@@ -1,6 +1,6 @@
 # What the Lean files prove
 
-Each standalone file imports Lean core. The table gives its use in the [manuscript](../output/pdf/hypothesis_s_paper.pdf) and an example declaration. The Hardy-space operator, the analytic estimates in §12.35–12.47 and the two limits in Theorem 12.2 are outside this formalization.
+Each standalone file imports Lean core. The table gives its use in the [manuscript](../output/pdf/hypothesis_s_paper.pdf) and an example declaration. The Hardy-space operator, the analytic estimates in §12.35–12.50 and the two limits in Theorem 12.2 are outside this formalization. In particular, Theorems 12.48–12.50 currently have manuscript proofs only. The [publication rule](../AGENTS.md) applies to subsequent theorem submissions.
 
 ## Checking the modules
 
