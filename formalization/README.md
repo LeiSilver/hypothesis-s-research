@@ -1,10 +1,19 @@
 # What the Lean files prove
 
-Each standalone file imports Lean core. The table gives its use in the [manuscript](../output/pdf/hypothesis_s_paper.pdf) and an example declaration. The Hardy-space operator, the analytic estimates in §12.35–12.50 and the two limits in Theorem 12.2 are outside this formalization. In particular, Theorems 12.48–12.50 currently have manuscript proofs only. The [publication rule](../AGENTS.md) applies to subsequent theorem submissions.
+The standalone files import Lean core. The tables below identify the result each one checks in the [manuscript](../output/pdf/hypothesis_s_paper.pdf). Theorems 12.48–12.50 have manuscript proofs only. The Hardy-space operator and the two limits in Theorem 12.2 remain outside the formalization.
+
+[CofactorRows.lean](analysis/CofactorRows.lean) uses mathlib to prove both estimates of Proposition 12.51. `packet_mark_discrepancy` gives the weighted bound for arbitrary pairs of residues and `fourth_power_mark_band` proves the normalized bound at $W=N^4$ with the stated ranges of $R$ and $Z$. The same file verifies enumeration of each residue class and vanishing of every omitted sample.
 
 ## Checking the modules
 
-With Elan and Python 3 installed, run `python formalization/check.py` from the repository root. Elan selects the version in [lean-toolchain](../lean-toolchain). The checker discovers every module, treats warnings as errors and reads the axiom report for every public theorem. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. To check one file, run `lean -DwarningAsError=true formalization/LeastPrimeSplit.lean`.
+With Elan and Python 3 installed, prepare the pinned mathlib dependencies once. From `formalization/analysis`, run
+
+```sh
+lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Analysis.Calculus.Deriv.Comp Mathlib.Analysis.SpecialFunctions.Pow.Real Mathlib.Analysis.Calculus.MeanValue Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+lake build
+```
+
+From the repository root, run `python formalization/check.py`. Elan selects the version in [lean-toolchain](../lean-toolchain). The checker treats warnings as errors and reads the axiom report for every public theorem. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Individual core files can be checked directly, for example with `lean -DwarningAsError=true formalization/LeastPrimeSplit.lean`.
 
 ## Congruence lines, finite grids and arithmetic cutoffs
 

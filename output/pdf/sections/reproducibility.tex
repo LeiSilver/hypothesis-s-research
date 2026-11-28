@@ -20,12 +20,14 @@ with OpenAI Codex assistance.
 
 \paragraph{Coverage of the local Lean files.}
 The \href{https://github.com/LeiSilver/hypothesis-s-research/tree/main/formalization}
-{formalization index} identifies the finite result used in each proof.
-Run \texttt{python formalization/check.py} from the repository root
-with Elan installed. For example, \texttt{MacroscopicLines.lean}
+{formalization index} gives the dependency setup and the statement
+checked by each module. Run \texttt{python formalization/check.py}
+from the repository root. For example, \texttt{MacroscopicLines.lean}
 checks congruence isolation in \cref{thm:macroscopiclines};
 \texttt{ComplementaryDivisor.lean} transfers the strict cutoff
 and recovers an integer sign given its product and square.
-The progression estimates and the operator norm comparisons are
-analytic arguments in this manuscript. The external Dirichlet GRH
+The mathlib module \texttt{CofactorRows.lean} proves both estimates in
+\cref{prop:cofactor-curvature}. The reduction in
+\cref{thm:mixed-unique-mark} and the operator norm comparisons have
+manuscript proofs. The external Dirichlet GRH
 development has its own verification record \cite{SutherlandGRH}.

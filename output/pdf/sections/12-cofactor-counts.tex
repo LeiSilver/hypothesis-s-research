@@ -1555,3 +1555,64 @@ smaller prime input is at most $N^{c/2}$ and the larger input
 is at least $2N^{2-\delta}$: the absolute small-side sum is
 $O(N^{c/4})$ and the upper packet sum costs $O(\sqrt L)$.
 \end{proof}
+
+\begin{proposition}[A smooth cofactor estimate for two residue classes]
+\label{prop:cofactor-curvature}
+Let $N\ge1$ be an integer, $W>0$, and let $g:\mathbb R\to\mathbb C$
+be twice differentiable with $g(0)=0$, $g(x)=0$ for $x\ge2$,
+and $|g''(x)|\le M$ for all $x$, where $M\ge0$. Write
+\[
+ K_k=\left\lceil\frac{2W}{Nk}\right\rceil,\qquad
+ F_{k,r}=\sum_{0\le j<K_k}g\big((r+jN)k/W\big).
+\]
+Take finite sets $\mathcal P,\mathcal D$ of positive integers.
+For each $(p,e)\in\mathcal P\times\mathcal D$, take a complex
+coefficient $c_{pe}$ and residues $0\le r_{pe},s_{pe}<N$. Put
+\[
+ B=\sum_{p\in\mathcal P}\sum_{e\in\mathcal D}c_{pe}
+        (F_{pe,r_{pe}}-F_{pe,s_{pe}}).
+\]
+If $Npe\le W$ for every such pair, then
+\[
+ |B|\le \frac{3NM}{W}\sum_{p\in\mathcal P}\sum_{e\in\mathcal D}|c_{pe}|pe.
+\]
+In particular, take $N\ge2$, $W=N^4$ and positive integers
+$R\le N^{7/3}$, $Z\le N^{1/40}$. If every $p\le R$, every $e\le Z$,
+and $|c_{pe}|\le\log(2R)$, then
+\[
+ \frac{|B|}{\sqrt W}\le 3M\log(2R)\,N^{-17/60}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $k=pe$, put $t=k/W$ and write $F(r)=F_{k,r}$.
+Shifting the row by $N$ leaves the endpoint difference
+$F(N)-F(0)=g(K_kNt)-g(0)=0$. Thus $\Delta F(r)=F(r+1)-F(r)$
+has mean zero over $0\le r<N$. Applying the mean-value inequality
+first to $g'$ and then to $x\mapsto g(x+t)-g(x)$ bounds each
+sampled second difference by $Mt^2$. Hence
+$|\Delta^2 F(r)|\le K_kMt^2$. Comparing $\Delta F(r)$ to its
+mean gives $|\Delta F(r)|\le NK_kMt^2$ for $0\le r<N$.
+Summation between the two residues costs at most another $N$.
+Since $K_kNk\le 2W+Nk\le3W$, the row difference is at most
+$3NMk/W$. Summing with weights $|c_{pe}|$ gives the first bound.
+
+In the stated band $Npe\le N^{1+7/3+1/40}\le N^4$. The sums of
+the indices in the two sets are at most $R^2$ and $Z^2$, respectively.
+After division by $N^2$ the resulting exponent of $N$ is
+$1+2(7/3)+2(1/40)-6=-17/60$.
+\end{proof}
+
+For the $D=1$ sum in \cref{thm:mixed-unique-mark}, take a smooth
+test supported in $[1,2]$ and consider $P<p\le N^{7/3}$ at $W=N^4$.
+Here $P=N^{2+\eta+(2-\delta)/8}$ and $m/p\ge N^{5/3}>1$ on the
+support. Expanding the roughness indicator uses $e\mid\prod_{\ell\le z}\ell$
+over prime $\ell$, with coefficient $\mu(e)\log p$ up to the overall
+sign. The product is at most $N^\eta$ for large $N$ as above.
+When $(pe,N)=1$, writing $m=peb$ puts $b$ in one residue class
+for each of the two unit targets. The sums in those classes are
+exactly the rows $F_{pe,r}$, since every later sample vanishes.
+When $(pe,N)>1$ both contributions vanish.
+The estimate therefore controls this band with a bound proportional
+to $\|g''\|_\infty$. The mixed operator norm takes a supremum
+with only $\|g\|_{H^1}$ bounded.

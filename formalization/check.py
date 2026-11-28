@@ -1,4 +1,4 @@
-"""Run the standalone Lean proofs and audit every public theorem's dependencies."""
+"""Check the core and mathlib proofs and audit every public theorem's dependencies."""
 
 import re
 import subprocess
@@ -16,14 +16,15 @@ REPORT = re.compile(
 def main():
     version = subprocess.check_output(["lean", "--version"], cwd=HERE, text=True).strip()
     print(version, flush=True)
-    files = sorted(HERE.glob("*.lean"))
+    files = sorted(HERE.glob("*.lean")) + sorted((HERE / "analysis").glob("*.lean"))
     if not files:
         raise ValueError("No Lean modules found")
     count = 0
     for path in files:
         names = set(re.findall(r"^(?:theorem|lemma) (\w+)", path.read_text(encoding="utf-8"), re.M))
+        env = [] if path.parent == HERE else ["lake", "env"]
         output = subprocess.check_output(
-            ["lean", "-DwarningAsError=true", path.name], cwd=HERE, encoding="utf-8",
+            [*env, "lean", "-DwarningAsError=true", path.name], cwd=path.parent, encoding="utf-8",
             stderr=subprocess.STDOUT,
         )
         reports = dict(REPORT.findall(output))
