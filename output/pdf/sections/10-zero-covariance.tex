@@ -1,0 +1,2582 @@
+\section{Dirichlet-zero covariance when both variables are large}
+\label{sec:zeros}
+
+With the inducing conductors $q_\chi$ of \cref{sec:cutoff}, set
+\[
+ b_N=\frac{2}{\varphi(N)}\sum_{\chi\ {\rm odd}}\log q_\chi.
+\]
+Use $\psi_\Gamma=\Gamma'/\Gamma$ for the digamma function.
+
+\begin{theorem}[High-support covariance formula]
+\label{thm:zeros}
+Fix $\delta>0$. Under $\grh(N)$, there is $c_\delta>0$
+such that for compactly supported tests $F,G$ in
+$r\ge(1+\delta)\log N$, the following error bound is uniform in
+the supports:
+\begin{align}
+ \B(f,g)
+ &=\frac{2}{\varphi(N)}\sum_{\chi\ {\rm odd}}
+       Z_\chi(F)\overline{Z_\chi(G)}
+    -\mathcal W_N(F,G)
+    +O_\delta\bigl(N^{-c_\delta}\NN(F)\NN(G)\bigr),
+ \label{eq:zeroform}\\
+ \mathcal W_N(F,G)
+ &=\frac1{2\pi}\int_{\mathbb R}\widehat F(t)\overline{\widehat G(t)}
+     \left(b_N-\log\pi+\Re\psi_\Gamma\!\left(\tfrac34+\tfrac{it}{2}\right)\right)
+     \ud t .
+ \label{eq:archdensity}
+\end{align}
+Write $\mathcal O_N(F,G)$ for the average over distinct zero labels
+\[
+ \frac{2}{\varphi(N)}\sum_{\chi\ {\rm odd}}
+     \sum_{\substack{\gamma,\gamma'\in\mathcal Z_\chi\\
+                     \text{distinct labels}}}
+         \widehat F(\gamma)\overline{\widehat G(\gamma')}.
+\]
+In a multiple zero with equal ordinates the distinct labels are
+included in this sum.
+If $|r-s|\le(2-\eta)\log N$ whenever $r,s$ are in the two
+log supports, where $0<\eta<2$ is fixed, then
+$\B(f,g)=\mathcal O_N(F,G)+O_{\delta,\eta}
+(N^{-c}\NN(F)\NN(G))$ for some $c>0$.
+For arbitrary support separation the corresponding correction
+is a signed progression sum given in \cref{eq:samelabelcorrection}.
+\end{theorem}
+
+\subsection{The conductor and gamma terms from the prime model}
+
+Write $L=\log N$ and use log packets with index $j\le k$ as in
+\cref{sec:cutoff}. Set $X=e^j$, $R=X/N$ and $D=e^{k-j}$.
+Rescale their two physical weights by $x=Xu$, absorbing $\sqrt X$
+into each weight. Denote the resulting weights by $w,z$, and write
+$I=\int w\overline z\,\ud u=\int F_j\overline{G_k}\,\ud r$.
+In these coordinates the continuous model equals
+$\sum_{a\ge1}\SSS(aN)J(a/R)$, with $J$ as in \cref{eq:model}
+using $w,z$. Thus $J$ is supported in $[0,2eD]$, has
+$J(0)=2I$, and $\int_0^\infty J(t)\,\ud t=0$.
+
+The divisor expansion of $\SSS(aN)$ gives the Dirichlet series
+\[
+ \sum_{a\ge1}\frac{\SSS(aN)}{a^s}
+ =\SSS(N)\zeta(s)\zeta(1+s)H_N(s),\qquad
+ H_N(s)=\prod_p(1-p^{-1-s})(1+a_N(p)p^{-s}).
+\]
+The Euler product for $H_N(s)$ converges absolutely for
+$\Re s>-1/2$. At primes not dividing $N$ the linear coefficient
+after multiplying the two local factors is $a_N(p)-1/p=O(p^{-2})$.
+The primes dividing $N$ satisfy the uniform bound
+$\SSS(N)|H_N(s)|\ll_\nu N^\nu$ on $\Re s\ge-1/8$ for each $\nu>0$.
+Indeed their factors have absolute values at most $1+p^{-7/8}$,
+and we may separate the finitely many primes with
+$1+p^{-7/8}>p^{\nu/2}$. The remaining factor
+$\SSS(N)\ll_\nu N^{\nu/2}$ follows in the same way.
+Local multiplication and differentiation give
+\begin{equation}
+ \SSS(N)H_N(0)=1,\qquad
+ c_N:=\frac{H_N'(0)}{H_N(0)}
+       =\sum_{p\mid N}\frac{\log p}{p-1}.
+ \label{eq:condconstant}
+\end{equation}
+
+Write $\widetilde J(s)=\int_0^\infty J(t)t^{s-1}\,\ud t$ in
+$\Re s>0$. Its Laurent expansion at zero is $2I/s+J_*+O(s)$, where
+\[
+ J_*=\int_0^\infty\frac{J(t)-2I\mathbf1_{t<1}}{t}\,\ud t.
+\]
+Two integrations by parts give
+$s(s+1)\widetilde J(s)=\int J''(t)t^{s+1}\,\ud t$.
+The latter extends to $\Re s\ge-1/8$.
+The $L^\infty$ norm of $J''$ is
+$O(\|F_j\|_{H^1}\|G_k\|_{H^1})$ by putting one derivative on
+each factor in each convolution. The rescaled $w,z$ have the
+required $H^1$ bounds uniformly for $D\ge1$. On the new vertical
+line this gives
+$|\widetilde J(-1/8+it)|\ll D^2(1+|t|)^{-2}
+\|F_j\|_{H^1}\|G_k\|_{H^1}$.
+Mellin inversion and a shift to $\Re s=-1/8$ give
+\begin{equation}
+ \mathcal M(F_j,G_k)
+   =-I\bigl(\log R+\gamma_{\mathrm E}+\log(2\pi)+c_N\bigr)
+      -\tfrac12 J_*
+      +O_\nu\bigl(N^\nu D^2 R^{-1/8}
+                   \|F_j\|_{H^1}\|G_k\|_{H^1}\bigr).
+ \label{eq:modelresidue}
+\end{equation}
+Here $\gamma_{\mathrm E}$ is Euler's constant. The pole at one of
+$\zeta(s)$ is cancelled by $\widetilde J(1)=0$. At zero use
+$\zeta(0)=-1/2$, $\zeta'(0)=-\tfrac12\log(2\pi)$, and the
+Laurent series of $\zeta(1+s)$. The shifted integral converges
+absolutely, since the functional equation and a truncated
+Dirichlet series give
+$|\zeta(-1/8+it)\zeta(7/8+it)|\ll (1+|t|)^{3/4}$.
+The twice integrated Mellin transform also makes the horizontal
+contours tend to zero. A related singular-series residue for a
+variance in the prime-modulus family appears in~\cite[Section~8]{TZLiu}.
+
+The diagonal satisfies, on overlapping packets,
+\[
+ \mathcal D(F_j,G_k)
+   =\int r F_j(r)\overline{G_k(r)}\,\ud r
+       +O\bigl(X^{-1/2}\log^3(2NX)\|F_j\|_{H^1}\|G_k\|_{H^1}\bigr).
+\]
+Indeed the Riemann hypothesis for $\zeta$, included in $\grh(N)$,
+gives the main term $\int_2^t\log u\,\ud u$ for
+$\sum_{n\le t,(n,N)=1}\Lambda(n)^2$ with an
+$O(\sqrt t\log^3(2Nt))$ error. This follows by partial summation
+of $\sum_{n\le t}\Lambda(n)$, removing the difference between
+$\Lambda(n)\log n$ and $\Lambda(n)^2$ at proper powers. The
+terms above primes dividing $N$ have weight $O(\log N\log t)$.
+Another partial summation against $F_j(\log x)\overline{G_k(\log x)}/x$
+gives the displayed packet bound. On disjoint packets both diagonal
+terms are zero.
+
+To compute $J_*$, change variables $u=e^v$, $y=e^z$ in the
+double integral for the two rescaled physical variables. The
+difference term uses the kernel $1/(2\sinh(|v-z|/2))$ and the
+reflected term uses $1/(2\cosh((v-z)/2))$.
+Cutting out $|u-y|\le a$ corresponds locally to
+$|v-z|\le a e^{-v}$, up to $O(a^2)$ on each fixed packet.
+If
+$K(t)=\operatorname{fp}(1/(2\sinh(|t|/2)))-1/(2\cosh(t/2))$,
+with finite part defined by adding $2\log a$ times evaluation at
+zero to the integral over $|t|>a$, this gives
+\[
+ J_*=2\int (r-\log X)F_j(r)\overline{G_k(r)}\,\ud r
+      +\iint F_j(r)\overline{G_k(s)}\,K(r-s)\,\ud r\,\ud s .
+\]
+The local cutoff change is justified by the $1/2$-H\"older
+bound for $H^1$ tests. The Fourier symbol of $K$ is
+\[
+ \widehat K(t)=-2\Re\psi_\Gamma(\tfrac12+it)
+                 -2\gamma_{\mathrm E}-\frac{\pi}{\cosh(\pi t)} .
+\]
+For the first term subtract the integral at $\psi_\Gamma(1)$
+from the digamma integral. The transform of the second kernel
+is the beta integral $\mathrm B(1/2+it,1/2-it)$.
+Digamma reflection and duplication \cite[Sections~5.5 and~5.9]{DLMF}
+give
+\[
+ \Re\psi_\Gamma(\tfrac12+it)+\frac{\pi}{2\cosh(\pi t)}
+   =\log 2+\Re\psi_\Gamma(\tfrac34+\tfrac{it}{2}).
+\]
+Consequently \cref{eq:modelresidue} plus the arithmetic diagonal
+has the symbol in \cref{eq:archdensity} with $b_N$ replaced
+by $\log N-c_N$.
+
+In the average over all characters modulo $N$, the mean of
+$\log q_\chi$ is $\log N-c_N$. For each $p^\nu\Vert N$,
+the mean conductor exponent lost at $p$ is the sum of the
+probabilities that the conductor divides $N/p^a$ for
+$1\le a\le\nu$. These probabilities sum to $1/(p-1)$.
+For the average over odd characters the same probabilities
+hold whenever $N/p^a\ge3$, since exactly half the characters
+of any such modulus are odd. The divisors $1,2$ change the
+answer by $O(L/\varphi(N))$. Thus
+$b_N=\log N-c_N+O(L/\varphi(N))$.
+
+\subsection{Uniformity of the reduction and the local off-diagonal sum}
+
+Choose $\beta=\min(\delta,1)/100$ and $\nu=\beta$ in
+\cref{eq:modelresidue}. For $|k-j|\le\beta L$ the error there is
+a power saving in $N$, since $D^2\le N^{2\beta}$ and
+$R\ge e^{-1}N^\delta$. On these packets
+$\|F_j\|_{H^1}\ll\NN(F_j)$ and similarly for $G_k$.
+The diagonal error is a power saving uniformly for all overlapping
+packets at these heights. There are $O_\delta(L)$ such nearby
+pairs per row or column. For $|k-j|>\beta L$ the arithmetic
+diagonal is zero and the model bound in \cref{eq:Mpacket}
+has summable tail $O(\SSS(N)L e^{-3\beta L/8})$. The convolution
+kernel of \cref{eq:archdensity} away from its diagonal is
+$-K/2$, and for $|t|\ge1$ the difference of the two hyperbolic
+kernels is $O(e^{-3|t|/2})$. The far tail of the archimedean
+form is therefore also a power saving. The Schur bound and
+bounded overlap prove that $\mathcal D+\mathcal M$ differs from
+$\mathcal W_N$ by $O_\delta(N^{-c_\delta})$ in norm.
+
+For each $\chi$, \cref{eq:poslogexplicit} gives
+$\ell_\chi(F)=-Z_\chi(F)$ up to
+$O(L N^{-(1+\delta)/2}\NN(F))$ on these supports.
+Indeed $\|F\|_{H^1}\ll\NN(F)$ on the positive log axis,
+so the trivial-zero and imprimitive estimates following
+\cref{eq:poslogexplicit} apply directly. The character norms
+of $\ell_\chi(F)$ and $Z_\chi(F)$ are $O(L\NN(F))$
+by \cref{eq:Utail} and the pointwise error. Replacing both
+character factors in \cref{eq:split} therefore changes the
+form by a power saving.
+This proves \cref{eq:zeroform}.
+
+To separate the same-label sum, put
+\[
+ C_{F,G}(v)=\int_{\mathbb R}F(r+v)\overline{G(r)}\,\ud r,
+ \qquad S_{F,G}(v)=C_{F,G}(v)+C_{F,G}(-v).
+\]
+The inverse Fourier transform of the even part of
+$\widehat F\overline{\widehat G}$ is $S_{F,G}/2$.
+In the Weil explicit formula \cite[Section~2]{HughesRudnick},
+we may use this even part since conjugation permutes the odd
+characters and reflects their zero ordinates.
+The archimedean part is $\mathcal W_N(F,G)$, and the
+prime-power terms subtract
+\[
+ \sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}S_{F,G}(\log n)
+      \frac{2}{\varphi(N)}\sum_{\chi\ {\rm odd}}\chi^*(n).
+\]
+The mean of $\chi^*(n)$ is real since the average is
+closed under conjugation. For $(n,N)=1$ it equals
+$\mathbf1_{n\equiv1\ (N)}-\mathbf1_{n\equiv-1\ (N)}$
+by odd-character orthogonality.
+
+For $p^\nu\Vert N$ and $n=p^k$, only characters whose conductor
+is coprime to $p$ contribute to the mean. They are induced from
+characters modulo $M=N/p^\nu$. The mean at $n$ is therefore
+\[
+ \frac{\mathbf1_{p^k\equiv1\ (M)}-\mathbf1_{p^k\equiv-1\ (M)}}
+           {\varphi(p^\nu)}
+\]
+if $M\ge3$, and is zero otherwise. The numerator can be
+nonzero only for $p^k\ge M-1$. Thus the absolute sum of the
+coefficients of $S_{F,G}$ from this prime is
+$O(\log p/(\varphi(p^\nu)\sqrt M))$ by the geometric series
+over $k$. The sum over $p\mid N$ is $O(L/\sqrt N)$, since
+$\varphi(p^\nu)\ge p^\nu/2$. Also
+$\|S_{F,G}\|_\infty\le2\|F\|_2\|G\|_2\ll\NN(F)\NN(G)$
+on the high supports. Combining the same-label formula
+with \cref{eq:zeroform} gives, uniformly in these supports,
+\begin{align}
+ \B(f,g)
+  &=\mathcal O_N(F,G)-\mathcal P_N(F,G)
+       +O_\delta(N^{-c}\NN(F)\NN(G)), \notag\\
+ \mathcal P_N(F,G)
+  &=\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}S_{F,G}(\log n)
+       \bigl(\mathbf1_{n\equiv1\ (N)}-\mathbf1_{n\equiv-1\ (N)}\bigr)
+       \label{eq:samelabelcorrection}
+\end{align}
+for some $c>0$. This invocation of the explicit formula
+extends to compact $H^1$ tests by density and the local zero
+count. In a common interval of length at most $\log 2$,
+the correlation vanishes at every $\pm\log n$, including
+the endpoints, so the same-label sum equals $\mathcal W_N$
+exactly.
+
+If the two log supports have all differences bounded in
+absolute value by $\log X$, only $n\le X$ can occur in
+$\mathcal P_N$. The relevant integers are $bN\pm1$ with
+$b\ge1$, so the sum of $\Lambda(n)/\sqrt n$ over them
+is $O(\sqrt X\,\log(2X)/N)$ for $X\ge N-1$ and is zero for
+$X<N-1$. This gives a power saving at $X=N^{2-\eta}$ and
+proves the bounded-separation assertion of \cref{thm:zeros}.
+
+For instance, when $N=2p$ with $p$ an odd prime, all the odd
+characters in the formula are induced from primitive characters
+modulo $p$. For $F(r)=b(r-B\log p)$ and $G=F$, with
+$b\in C_c^\infty(0,\log 2)$ and fixed $B>1$, hypothesis S would
+give an additive $o(1)$ remainder in the formula that equates
+the averaged squared zero sum to \cref{eq:archdensity}.
+Here $\SSS(2p)\asymp1$ and $\NN(F)$ stays bounded for fixed $B$.
+This specifies the precision needed for an application of
+fixed-modulus pair correlation beyond the leading term of
+order $\log p$.
+
+\subsection{A finite zero-ordinate cutoff}
+
+Fix $\delta>0$, keep $L=\log N$, and take $3\le\tau\le L$.
+On the support region of \cref{thm:zeros}, let $E_\infty$
+and $E_T$ be the normalized norms of the covariance form
+$\langle Z(F),Z(G)\rangle_\chi-\mathcal W_N(F,G)$ with,
+respectively, all ordinates and only $|\gamma|\le T$ in each
+character factor. For $T=L^3\tau^2$ they satisfy
+\begin{equation}
+ \max(E_\infty,E_T)\le (1+O((L\tau)^{-1}))\min(E_\infty,E_T)
+                               +O(\tau^{-1}).
+ \label{eq:zeronormcut}
+\end{equation}
+To see this, \cref{eq:globalzeroshigh} bounds the tail character
+norm for unit tests by $O(L^{-1/2}\tau^{-1})$. The archimedean
+form has norm $O(L)$ by \cref{eq:archdensity} and Plancherel in
+$H^1$. For either of the two covariance forms, positivity of
+the character square bounds the retained character vector
+for a unit test by $O(\sqrt{\SSS(N)(L+E)})$, where $E$ denotes
+its normalized form norm. Express the other form by adding
+or subtracting the tail vector in each argument. The mixed
+terms have normalized norm $O(\tau^{-1}\sqrt{1+E/L})$, and
+the term with two tail vectors has norm $O(L^{-1}\tau^{-2})$.
+Take the smaller of $E_\infty,E_T$ and use
+$\sqrt{1+v}\le1+v/2$ to get \cref{eq:zeronormcut}.
+Thus $\tau=\log L$ gives an equivalent high-support smallness
+criterion using only ordinates up to $L^3(\log L)^2$, by
+\cref{eq:zeroform}.
+
+\subsection{A finite zero-data criterion for the full norm}
+
+The full operator can also be represented using low zero
+ordinates, with the correction at primes dividing the
+modulus retained. This representation uses the signs and
+phases of the two test functions in the zero covariance.
+
+\begin{theorem}[The full norm from finite zero data]
+\label{thm:fullzerodata}
+Assume $\grh(N)$ and take $3\le\tau\le L=\log N$. There is a
+self-adjoint matrix with normalized norm $E_N^{\mathrm z}(\tau)$
+and dimension $O(L^2\tau)$ such that
+\begin{equation}
+ \max\!\left(E_N^{\mathrm z}(\tau),\frac{\|T_N\|}{\SSS(N)}\right)
+ \le (1+O(L^{-1}))
+    \min\!\left(E_N^{\mathrm z}(\tau),\frac{\|T_N\|}{\SSS(N)}\right)
+       +O(\tau^{-1}).
+ \label{eq:fullzerodata}
+\end{equation}
+The data required are the counts of zero labels with
+$|\gamma|\le L^3\tau^2$ in bins of width $L^{-5/2}/\tau$
+for the inducing primitive odd characters, prime powers up
+to $e L^{12}$ and the factorization of $N$. The remaining terms
+are explicit integrals involving the zeta function and
+a finite Euler product. The matrix is formed by compressing
+two initial matrices on the mesh of \cref{thm:mesh}. With
+$\tau=\log L$, its norm tending to zero is equivalent to
+\cref{eq:goal}.
+\end{theorem}
+
+Fix a smooth multiplier $\theta$ equal to zero for
+$r\le(\log 2)/2$ and one for $r\ge\log 2$. Then
+$\ell_\chi(\theta F)=\ell_\chi(F)$. Write
+$P=L^{12}$ and $T=L^3\tau^2$ and define
+\begin{align}
+ \ell_{\chi}^{\mathrm z}(F)
+  ={}&-\sum_{|\gamma|\le T}\widehat{\theta F}(\gamma)
+       -\int_0^\infty \frac{\theta(r)F(r)e^{-3r/2}}{1-e^{-2r}}
+                    \,\ud r \notag\\
+     &-\sum_{\substack{p\mid N,\ k\ge1\\p^k\le P}}
+       \frac{\log p\,\chi^*(p^k)}{p^{k/2}} F(\log p^k).
+ \label{eq:fullzeroell}
+\end{align}
+The explicit formula \eqref{eq:poslogexplicit} applies
+with this positive-support cutoff: its reflected prime
+terms and the terms at zero vanish, and its trivial-zero
+series sums to the displayed integral. The last line
+removes the Euler factors missing from the induced
+character. Its omitted tail is $O(LP^{-1/2}\NN(F))$,
+by point evaluation on the positive log axis and summing
+each geometric series. The bounds
+\eqref{eq:zeroshigh} and \eqref{eq:globalzeroshigh} together
+apply to $\theta F$ after a fixed localization between
+its initial bounded log interval and $r\ge2$. Thus,
+writing $U^{\mathrm z}$ for the vector in
+\cref{eq:fullzeroell}, we obtain
+\begin{equation}
+ \|U^{\mathrm z}(F)-U(F)\|_\chi
+       \ll L^{-1/2}\tau^{-1}\NN(F).
+ \label{eq:fullzeroU}
+\end{equation}
+For the binned version, set $\Delta=L^{-5/2}/\tau$. Replace
+each retained ordinate $\gamma$ by its bin midpoint
+$\widetilde\gamma$, repeating the midpoint according to
+the count of retained labels. For any $B$ supported on an
+interval of length $O(L)$, we have
+\[
+ \left\|\sum_{\gamma\in\mathcal Z_\chi}
+             \sup_{|u-\gamma|\le\Delta}|\widehat B(u)|\right\|_\chi
+ \ll L\|B\|_{H^1}.
+\]
+Indeed, since $\Delta\le L^{-1}$, a neighborhood of an
+ordinate in $I_m$ lies in $I_m$ and its two neighbors.
+Apply the triangle inequality in character mean square,
+then Cauchy--Schwarz with weights $1+(m/L)^2$ as in
+\cref{eq:shortzerosampling}. The other factor in Cauchy--Schwarz
+is $O(L^{1/2})$ by \cref{eq:shortzerocount} and the estimate
+\[
+ \sum_m \frac{(1+L^{-1}\log(2+|m|/L))^2}{1+(m/L)^2}\ll L.
+\]
+The fundamental theorem of calculus bounds the replacement
+error for the zero sum by $\Delta$ times the last
+character-norm bound with $B=r\theta F$, after partitioning
+it into smooth packets supported on intervals of length
+$O(L)$. The packet at $r\asymp jL$, with $j\ge0$
+including the initial interval, has $H^1$ norm
+$O(L(1+j)e^{-j}\NN(F))$ by the exponential energy weight.
+Summation gives an error $O(\Delta L^2\NN(F))$.
+Thus \cref{eq:fullzeroU} holds for the binned vector, and
+extends from smooth tests to the mesh tests by continuity.
+
+For the diagonal let $\eta(r)$ be a smooth cutoff taking
+values in $[0,1]$, zero on $r\le\log P$ and one on
+$r\ge\log P+1$, with bounded derivatives. Replace
+$\mathcal D$ by
+\begin{align}
+ \mathcal D^{\mathrm z}(F,G)
+  ={}&\sum_{\substack{2\le n\le eP\\(n,N)=1}}
+       (1-\eta(\log n))\frac{\Lambda(n)^2}{n}
+                        F(\log n)\overline{G(\log n)}
+             \notag\\
+     &+\int_{\mathbb R}\eta(r)r F(r)\overline{G(r)}\,\ud r .
+ \label{eq:fullzeroD}
+\end{align}
+Under the Riemann hypothesis for $\zeta$, the discrepancy
+between $\sum_{n\le x,\ (n,N)=1}\Lambda(n)^2$ and
+$\int_1^x\log t\,\ud t$ is
+$O(\sqrt x\log^3(2x)+L\log(2x))$. The last term bounds
+the contribution of the primes dividing $N$. For
+overlapping unit log packets near $j$ and $k$,
+the physical weight
+$\eta(\log x)F_j(\log x)\overline{G_k(\log x)}/x$
+has supremum and total variation
+$O(e^{-j}e^{-2j/L}\NN(F_j)\NN(G_k))$ on the positive
+log axis. Partial summation on packets meeting
+$r\ge\log P$ therefore bounds the diagonal replacement
+by a form of norm $O(L^{-4})$, using bounded overlap.
+In detail the local coefficient is
+$O((1+j)^3e^{-j/2}+L(1+j)e^{-j})$ for
+$j\ge\log P-O(1)$, with the weight $e^{-2j/L}$ available.
+
+For the matrix entries of the continuous model, set
+\[
+ J_{w,z}(u)=\int_0^\infty
+       \bigl(w(x)\overline{z(x+u)}
+              +w(x+u)\overline{z(x)}
+              -w(x)\overline{z(u-x)}\bigr)\,\ud x
+\]
+with the tests extended by zero, and write
+$\widetilde J_{w,z}(s)$ for its Mellin transform.
+Mellin inversion and the singular-series expansion in
+\cref{sec:zeros} give
+\begin{equation}
+ \mathcal M(F,G)
+   =\frac{\SSS(N)}{2\pi i}\int_{\Re s=\alpha}
+       N^{-s}\zeta(s)\zeta(1+s)H_N(s)
+                        \widetilde J_{w,z}(s)\,\ud s .
+ \label{eq:zeroMellin}
+\end{equation}
+Initially the line can be taken at $\Re s=2$. The pole
+at one is removable since $\widetilde J_{w,z}(1)=0$.
+For the mesh tests $w,z$ are compactly supported
+$H^1$ functions on the physical axis. Two integrations
+by parts, as in \cref{eq:modelresidue}, give
+$\widetilde J_{w,z}(s)=O((1+|\Im s|)^{-2})$ in the
+closed strip $\alpha\le\Re s\le 2$, with constants
+depending on the tests and $N$. The zeta factor on this
+strip is $O_\alpha((1+|\Im s|)^{1-\alpha})$ for
+$|\Im s|\ge2$, by Euler summation. This justifies
+the shift and absolute convergence of \cref{eq:zeroMellin}.
+We can also truncate the Euler product in \cref{eq:zeroMellin}.
+Let $H_N^{[P]}$ retain the factors at $p\le P$ and at all
+$p\mid N$, and let $\mathcal M^{\mathrm z}$ use this
+product in the integral. Write $h_N(d)$ for the Dirichlet
+coefficients of $H_N$. At $p\nmid N$, the two nonconstant
+coefficients are $a_N(p)-1/p$ and $-a_N(p)/p$, both
+$O(p^{-2})$. At $p\mid N$ the only such coefficient is
+$-1/p$. The absolute product bound
+$\prod_{p\mid N}(1+1/p)\ll\log L$ and the sum
+$\sum_{p>P}p^{-2}\ll P^{-1}$ show that the coefficients
+removed by the truncation have absolute sum
+$O(P^{-1}\log L)$.
+
+Since $a_N=h_N*(n\mapsto n^{-1})$, the trace series
+for $\mathcal M/\SSS(N)$ in \cref{sec:mesh} can be
+written as
+\[
+ \sum_d h_N(d)\sum_{k\ge1}
+          \frac{\mathcal C_{dkN}-\mathcal I}{k}.
+\]
+It is absolutely convergent in trace norm. Indeed the
+bound $O(L D^{-2/L})$ for $\mathcal C_D-\mathcal I$
+from the proof of \cref{thm:tracecompression} bounds
+the inner series by $O(L^2d^{-2/L})$. Deleting the
+indicated $h_N$ terms therefore changes the normalized
+trace norm by $O(L^2P^{-1}\log L)$, proving the same
+bound for $(\mathcal M-\mathcal M^{\mathrm z})/\SSS(N)$.
+The finite product formula agrees with this series by
+Mellin inversion on compact tests. The physical mesh
+weights are themselves linear combinations of $x^{1/2}$,
+$x^{-3/2-2\alpha}$ and $x^{-7/4}$ on each cell, by
+\cref{eq:exactcoord}.
+
+On the mesh take the difference of the matrices for
+$\langle U^{\mathrm z}(F),U^{\mathrm z}(G)\rangle_\chi$
+and $\mathcal D^{\mathrm z}+\mathcal M^{\mathrm z}$, both divided by
+$\SSS(N)$. Call its norm $E_*$. For either the exact
+or the new pair of forms on this space, positivity
+bounds the character vector on unit tests by
+$O(\sqrt{\SSS(N)(L+E)})$, where $E$ is its remainder norm.
+Here \cref{eq:DMtotal} and the two replacement bounds
+control the subtracted form. Starting with the smaller
+of $E_*$ and $E_N^{\mathrm{mesh}}$, expansion with
+\cref{eq:fullzeroU} then gives
+\[
+ \max(E_*,E_N^{\mathrm{mesh}})
+   \le (1+O((L\tau)^{-1}))\min(E_*,E_N^{\mathrm{mesh}})
+                  +O(\tau^{-1}).
+\]
+Indeed the two mixed terms cost
+$O(\tau^{-1}\sqrt{1+E/L})$, and the squared character
+error and the two replacements are smaller.
+
+The new positive character matrix has trace norm
+$O(L^2)$ on the normalized scale, by the damped
+Fourier bound in the proof of \cref{eq:traceterms},
+applied to the truncated zero sum in \cref{eq:fullzeroell}.
+For the rounded ordinates the same bound follows by using
+counts in the neighboring original bins.
+The trivial-zero functional is bounded and the finite
+Euler-factor correction has dual norm $O(L)$ in each
+character. The diagonal of \cref{eq:fullzeroD} has
+trace $O(L^2)$ by integrating the squared dual point
+evaluation norm in its continuous part and using the
+old atom bound in its discrete part. The model inherits
+the trace bound of \cref{eq:traceterms}. Compress the two
+matrices separately as in \cref{thm:tracecompression},
+using the span of their spectral directions above
+$\tau^{-1}$ in absolute value. This leaves $O(L^2\tau)$
+dimensions and changes the norm of their difference by
+at most $4/\tau$. The last comparison and
+\cref{thm:mesh} prove \cref{eq:fullzerodata}.
+
+\subsection{A necessary pair-correlation law}
+
+The following consequence concerns pairs from the same odd
+character, at a single even modulus. The sine kernel is the
+usual pair-correlation prediction for families of Dirichlet
+$L$-functions. In the prime-conductor setting, related
+form-factor statements are connected to Hooley's variance
+by~\cite{TZLiu}.
+
+\begin{theorem}[Pair correlation forced by hypothesis S]
+\label{thm:necessarypair}
+Assume $\grh(N)$ and the norm bound of \cref{thm:localderivative}
+along the sequence of even moduli $N$. For every nonnegative
+$f\in C_c^\infty(\mathbb R)$, define the even gap measure
+\[
+ \nu_{N,f}=\frac1L\mathbf E_N
+     \sum_{\gamma,\gamma'\in\mathcal Z_\chi}
+          \frac{f(\gamma)+f(\gamma')}{2}\,
+          \delta_{L(\gamma'-\gamma)/(2\pi)} .
+\]
+The two sums are over zero labels and include equal labels.
+Then, against every continuous compactly supported test,
+\begin{equation}
+ \nu_{N,f}\ \longrightarrow\
+ \frac{\int f}{2\pi}
+ \left[\delta_0+
+       \left(1-\left(\frac{\sin(\pi x)}{\pi x}\right)^2\right)
+                      \ud x\right].
+ \label{eq:necessarypair}
+\end{equation}
+In every fixed bounded interval of positive length, the
+ratio of simple labels to all zero labels tends to one,
+counting labels across all the odd characters of a modulus.
+\end{theorem}
+
+Fix $b>0$, take $a=b/L$, and put
+\[
+ K_a(t)=\frac{a}{a^2+t^2},\qquad
+ Z_{\chi,a}(t)=\sum_{\gamma\in\mathcal Z_\chi}K_a(t-\gamma).
+\]
+The real part of the completed logarithmic derivative of
+the inducing character at $1/2+a+it$ is $Z_{\chi,a}(t)$.
+Indeed the real part of the Hadamard constant cancels at
+$1/2+it$ by the functional equation, and the remaining
+real parts are the displayed Poisson terms. On a compact
+interval in $t$, this gives
+\[
+ Z_{\chi,a}(t)=\Re D_\chi(t)+\tfrac12\log q_\chi+O(\sqrt L).
+\]
+The gamma factor is bounded on the interval.
+The imprimitive Euler factors contribute $O(\sqrt L)$,
+since $\sum_{p\mid N}p^{-1/2}\log p\ll\sqrt L$ by
+splitting at $p=L$.
+The conductor computation in \cref{sec:zeros} gives
+$\mathbf E_N\log q_\chi=L+O(\log L)$. As
+$0\le\log q_\chi\le L$, the normalized conductor term
+tends to $1/2$ in character mean square. From the
+first and second moment limits in \cref{thm:localderivative},
+using Cauchy--Schwarz for the mixed error, we obtain
+\begin{equation}
+ \frac1{L^2}\mathbf E_N\int f(t)Z_{\chi,a}(t)^2\,\ud t
+       \longrightarrow \left(\frac{c(b)}2+\frac14\right)\int f .
+ \label{eq:poissonzsquare}
+\end{equation}
+
+Write $P_y(x)=y/(\pi(y^2+x^2))$ for the Poisson kernel.
+We next use
+\begin{equation}
+ \frac1{L^2}\mathbf E_N\int f(t)Z_{\chi,a}(t)^2\,\ud t
+       =\frac{\pi}{2}\int P_{b/\pi}(x)\,\ud\nu_{N,f}(x)+o(1).
+ \label{eq:gapstieltjes}
+\end{equation}
+For an unweighted product of two kernels, the integral is
+$\pi K_{2a}(\gamma'-\gamma)$ by the Poisson semigroup.
+It is enough to replace $f(t)$ in the product integral by
+$f(\gamma)$, since the resulting integral is even in the gap
+and hence has the same value with the symmetrized weight.
+
+Here are bounds for this replacement and the tails. On each
+gap bin $[k,k+1]$, $k\in\mathbb Z$, the mass of $\nu_{N,f}$
+is $O_f(1+L^{-1}\log(2+|k|))$. Indeed the first ordinate
+in the unsymmetrized sum lies in $O_f(L)$ bins of width
+$1/L$, each of bounded character mean square by
+\cref{eq:shortzerocount}. The second ordinate for each such
+bin lies in a bounded number of bins at distance $O((1+|k|)/L)$,
+and Cauchy--Schwarz gives the bound. Symmetrization preserves it.
+For $t$ in a compact set, binning the Poisson kernel using
+the same estimate gives $\|Z_{\chi,a}(t)\|_\chi\ll_b L$ there.
+The sum over $|\gamma-t|>R/L$ instead has character norm
+$O_b(L(1+\log(2+R))/R)$ for $R\ge2$.
+
+On $|t-\gamma|\le R/L$, the replacement costs $O_f(R/L)$
+times an integral of the squared kernel sum over a bounded
+interval. On the complement, the part with weight $|f(t)|$
+costs $O_{b,f}(L^2(1+\log(2+R))/R)$ before normalization,
+by the character norm bounds. For the part with weight
+$|f(\gamma)|$, gaps of size at least $R/(2L)$ have the same
+bound by the gap-bin estimate and the full product integral.
+With smaller gaps, $|t-\gamma'|\ge |t-\gamma|/2$ on the
+discarded $t$ range, so the product integral there is
+$O_b(L/R^3)$. There are $O_f(L(R+1))$ of these weighted
+pairs in character mean by the gap-bin estimate, for fixed
+$R$ as $N\to\infty$. After dividing by $L^2$, take $N\to\infty$
+and then $R\to\infty$. This proves the replacement, and the
+normalization of the full product integral gives
+\cref{eq:gapstieltjes}.
+
+The two equations identify all the Poisson integrals of any
+vague subsequential gap limit, since the gap-bin bound gives
+uniformly negligible weighted tails. Their values are
+$(c(b)+1/2)(\int f)/\pi$ at height $b/\pi$ for each $b>0$.
+The measure on the right of \cref{eq:necessarypair} has
+exactly these integrals. In fact the atom contributes $1/b$
+before the common factor $(\int f)/(2\pi)$, and convolution
+of the squared sinc with $P_{b/\pi}$ at zero gives
+\[
+ 2\int_0^1(1-u)e^{-2bu}\,\ud u
+                =\frac1b-\frac{1-e^{-2b}}{2b^2}
+\]
+by the triangular Fourier transform of that squared sinc.
+These integrals determine an even measure with
+$\int(1+x^2)^{-1}\,\ud\nu<\infty$. To see uniqueness,
+weight the difference of two such measures by $(1+x^2)^{-1}$
+and push it forward by $s=(1+x^2)^{-1}$ to $[0,1]$.
+The Stieltjes identities become zero integrals of
+$(1+(y^2-1)s)^{-1}$ for $y>0$. Expansion near $y=1$
+gives zero moments of every order. Polynomial density
+and evenness then identify the original measures.
+This proves \cref{eq:necessarypair}.
+Conversely, under $\grh(N)$, that gap limit for all $f$
+implies \cref{eq:localderivativelaw} for every fixed $b>0$.
+Indeed the uniform gap-bin bound and \cref{eq:gapstieltjes}
+give \cref{eq:poissonzsquare}. The conductor relation and
+the vanishing limits for the first and complex second
+moments in \cref{thm:localderivative} recover the mean
+square of $D_\chi$ from it.
+
+For the last assertion, the first moment from
+\cref{thm:localderivative} and the conductor estimate give
+$L^{-1}\mathbf E_N\int f(t)Z_{\chi,a}(t)\,\ud t\to \tfrac12\int f$.
+The unit-interval zero count, averaged and divided by $L$,
+is $O(1+L^{-1}\log(2+|t|))$ by \cref{eq:shortzerocount}.
+It allows replacing $P_a*f$ by $f$ in this limit:
+the approximation is uniform on compacts and the tails
+are $O_f(a/(1+t^2))$ away from the support. Thus the
+weighted zero-label count divided by $L$ tends to
+$(\int f)/(2\pi)$. The mass $\nu_{N,f}(\{0\})$ counts
+the squared multiplicities with the same weights.
+By the upper bound for mass on a closed singleton
+in \cref{eq:necessarypair}, its upper limit is also
+at most $(\int f)/(2\pi)$. Their difference bounds
+the labels at multiple zeros. Taking $f$ positive on
+the interval in question proves the assertion there,
+since the limiting one-level measure has positive constant
+density.
+
+\subsection{Zero covariance through the critical product}
+
+For microscopic variables use the Fourier transform
+$(\mathcal F h)(u)=\int h(x)e^{-2\pi iux}\,\ud x$. Set
+\[
+ X_{\chi,h}(t)=\sum_{\gamma\in\mathcal Z_\chi}
+                  h\!\left(\frac{L(\gamma-t)}{2\pi}\right).
+\]
+The expectations below are over all odd characters at the
+single modulus $N$. The prime-conductor calculations
+of Hughes and Rudnick~\cite{HughesRudnick} give the
+corresponding first and restricted second moments for a
+common filter centered at zero.
+
+\begin{theorem}[Mixed covariance and pair correlation in restricted Fourier support]
+\label{thm:restrictedzeropairs}
+Assume $\grh(N)$. Let $h,g$ be real even Schwartz functions
+with Fourier supports in $[-a,a]$ and $[-b,b]$, where
+$a,b>0$ and $a+b\le2$. For fixed $A,D>0$, uniformly for
+$|t|,|s|\le L^A$ and $|t-s|\le D$,
+\begin{equation}
+ \operatorname{Cov}_{\chi}\bigl(X_{\chi,h}(t),X_{\chi,g}(s)\bigr)
+  =\int_{\mathbb R}|u|\,\mathcal Fh(u)\mathcal Fg(u)
+                         e^{-i(t-s)Lu}\,\ud u
+       +O_{h,g,A,D}\!\left(\frac{\log L}{L}\right).
+ \label{eq:restrictedcovariance}
+\end{equation}
+In particular, the gap measure of \cref{thm:necessarypair}
+has the limit \eqref{eq:necessarypair} against real even
+Schwartz tests $\Phi$ with $\mathcal F(\Phi)$ compactly
+supported in $(-1,1)$. This remains true after replacing
+the height weight by $f((t-t_0)/H)$ and dividing both sides
+by $H$, where $f\in C_c^\infty(\mathbb R)$ is nonnegative,
+$|t_0|\le L^A$, $0<H\le1$, and $LH\to\infty$.
+The limiting height factor after division is $\int f$.
+For every interval within $[-L^A,L^A]$ of length $H$ in
+this range, the ratio of simple labels to all zero labels,
+summed over the odd characters, has lower limit at least
+\[
+ \frac32-\frac1{\sqrt2}\cot\!\left(\frac1{\sqrt2}\right)
+     =0.672500703679\ldots.
+\]
+\end{theorem}
+
+The Weil explicit formula for a translated test
+\cite[Lemma~1]{TZLiu} gives
+\begin{equation}
+ \begin{aligned}
+ X_{\chi,h}(t)&=\mathcal Fh(0)-P_{\chi,h}(t)
+    -\overline{P_{\chi,h}(t)}+\varepsilon_{\chi,h}(t),\\
+ P_{\chi,h}(t)&=\frac1L\sum_{n\ge2}
+       \frac{\Lambda(n)\chi(n)}{\sqrt n}\,
+          \mathcal Fh(\log n/L)e^{-it\log n}.
+ \end{aligned}
+ \label{eq:restrictedlinstat}
+\end{equation}
+We show $\|\varepsilon_{\chi,h}(t)\|_\chi
+\ll_{h,A}(\log L)/L$. The gamma term, including $-\log\pi$,
+is of this size uniformly for $|t|\le L^A$, since its symbol
+is $O(\log(2+|t|))$ and the translated kernel is Schwartz at
+scale $1/L$.
+For the conductor term, consider first the average over all
+characters. If $p^\nu\Vert N$, the lost conductor exponent
+$D_p$ satisfies $\Pr(D_p\ge j)\le2p^{-j}$ for
+$1\le j\le\nu$, by counting the characters modulo $p^{\nu-j}$.
+The $D_p$ are independent in this average by the Chinese
+remainder theorem. Thus the mean of $\log(N/q_\chi)$ is
+$O(\sum_{p\mid N}(\log p)/p)$, and its variance is
+$O(\sum_{p\mid N}(\log p)^2/p)$. The two sums are
+$O(\log L)$ and $O((\log L)^2)$, respectively, by
+splitting at $p=L$ and using Chebyshev's bound below it.
+The odd-character mean square is at most twice the
+all-character mean square, so $\|\log(N/q_\chi)\|_\chi\ll\log L$.
+In replacing $\chi^*$ by $\chi$, only powers of $p\mid N$
+can contribute, and only for characters whose local conductor
+at $p$ is trivial. Their odd-character proportion is at most
+$2/\varphi(p^\nu)$. The triangle inequality therefore bounds
+the unscaled Euler error by
+\[
+ O_h\!\left(\sum_{p^\nu\Vert N}
+      \frac{\log p}{\sqrt{p\varphi(p^\nu)}}\right)=O_h(\log L).
+\]
+These give the claimed error in \cref{eq:restrictedlinstat}.
+Also $\|X_{\chi,h}(t)\|_\chi\ll_{h,A}1$ by
+\cref{eq:shortzerocount}, summing the Schwartz majorant in bins.
+
+The character mean of $P_{\chi,h}$ is $O_h(N^{a/2-1})$
+for $a<2$. Indeed, only $n\equiv\pm1\pmod N$ with
+$2\le n\le N^a$ contribute. Their inverse square roots sum
+to $O(N^{a/2-1})$ if the range is nonempty, and
+$\Lambda(n)/L\ll_a1$. This proves
+$\mathbf E_N X_{\chi,h}(t)=\mathcal Fh(0)+O_{h,A,a}((\log L)/L)$.
+The same holds for $g$. In the covariance we may therefore
+use the products of $P_{\chi,h}+\overline{P_{\chi,h}}$ and
+$P_{\chi,g}+\overline{P_{\chi,g}}$ at cost $O((\log L)/L)$,
+by Cauchy--Schwarz and the mean-square bounds above.
+
+In $\mathbf E_N P_{\chi,h}(t)\overline{P_{\chi,g}(s)}$,
+odd-character orthogonality produces the equal and opposite
+unit residues of \cref{eq:form}. The Fourier restrictions
+give $mn\le N^{a+b}\le N^2$. The absolute off-diagonal
+estimate in the proof of \cref{thm:subcritical} gives a
+normalized bound $O(Q^{-1/2}+N^{-2/5})$ on $mn\le N^2/Q$.
+Here it is applied with smooth envelopes for
+$\mathcal Fh(r/L)$ and $\mathcal Fg(r/L)$ on the positive log
+axis. The envelopes equal one on the respective Fourier
+support intervals, have log supports of length $O(L)$,
+and each has energy norm $O(\sqrt L)$.
+If $N^2/Q<mn\le N^2$ is within the two supports, then
+$0\le a-\log n/L<\log Q/L$ and similarly for $b-\log m/L$,
+where $n$ is the input to $h$.
+The Fourier transforms vanish to every order at the
+endpoints. The product of the weights is thus
+$O_M((\log Q/L)^M)$ for each $M>0$.
+On this part use the same envelope bound with $Q=1$.
+Taking $Q$ to be a sufficiently large fixed power of $L$
+now gives $O_J(L^{-J})$ for the off-diagonal part of the
+averaged product, for every $J>0$, after the factor $L^{-2}$.
+
+For $\mathbf E_N P_{\chi,h}(t)P_{\chi,g}(s)$ the congruence
+condition is $nm\equiv\pm1\pmod N$. Write $d=nm$. Its total
+von Mangoldt coefficient is at most $(\Lambda*\Lambda)(d)
+\le(\log d)^2$, since $\sum_{n\mid d}\Lambda(n)=\log d$.
+On $d\le N^2/Q$ the sum of $d^{-1/2}$ over these two
+progressions is $O(Q^{-1/2})$ when nonempty. On the upper
+part it is $O(1)$, and the endpoint bound for the Fourier
+weights applies again. This product consequently contributes
+$O_J(L^{-J})$ for every $J>0$.
+
+The remaining two terms are conjugates of the diagonal
+in the first product. By partial summation using the
+prime-square weight estimate in the proof of
+\cref{eq:modelresidue}, that diagonal is
+\[
+ \frac1{L^2}\int_0^\infty r\,
+    \mathcal Fh(r/L)\mathcal Fg(r/L)e^{-i(t-s)r}\,\ud r
+       +O_{h,g,D}\!\left(\frac{1+(\log L)^2}{L^2}\right).
+\]
+Indeed the $O(\sqrt x\log^3(2x))$ discrepancy for the
+unrestricted sum has an integrable error against a weight
+of derivative $O_{h,g,D}(x^{-2})$. Excluding $p\mid N$
+costs $O(\sum_{p\mid N}(\log p)^2/(p-1))=O((\log L)^2)$
+before division by $L^2$. The integral and its conjugate
+give \cref{eq:restrictedcovariance}.
+
+For the gap measure let $f_H(t)=f((t-t_0)/H)$, with $LH\ge1$.
+Fixed compactly supported smooth weights are included by
+taking $H=1$. For real even $h,g$ as above,
+\begin{equation}
+ \int f_H(t)\,\mathbf E_N X_{\chi,h}(t)X_{\chi,g}(t)\,\ud t
+      =2\pi\int (h*g)\,\ud\nu_{N,f_H}+O_{f,h,g,A}(L^{-1}).
+ \label{eq:restrictedgaptransfer}
+\end{equation}
+To verify this, replace $f_H(t)$ by $f_H(\gamma)$ inside
+the integrated kernel product. Their difference is bounded
+by $O_f(|t-\gamma|/H)$ and vanishes unless $t$ or $\gamma$
+lies in the support of $f_H$. For the part with $t$ in this
+support, \cref{eq:shortzerocount} bounds the character norm
+of each absolute kernel sum by $O(1)$, with a gain $L^{-1}$
+for the sum containing $|t-\gamma|$. Integrating over a
+length $O(H)$ gives $O(L^{-1})$. With $\gamma$ in the
+support, the absolute integral for a pair is
+$O_M((L^2 H)^{-1}(1+|x|)^{-M})$, where
+$x=L(\gamma'-\gamma)/(2\pi)$. This follows by scaling the
+product of the two Schwartz kernels. The mean number of
+these pairs with $x\in[k,k+1]$ is bounded by
+\[
+ O_{A,f}\bigl((LH+1)(1+L^{-1}\log(2+|k|))\bigr).
+\]
+Indeed the first ordinate has $O_f(LH+1)$ bins of width
+$1/L$, the gap constrains the second to a bounded number
+per first bin, and Cauchy--Schwarz uses
+\cref{eq:shortzerocount}. Summation gives the same
+$O(L^{-1})$ error. The integrated unweighted kernel
+product is $(2\pi/L)(h*g)(x)$. It is even, which allows
+symmetrizing the weight in $\nu_{N,f_H}$.
+
+For a real even Schwartz $\Phi$ with $\mathcal F(\Phi)$
+compactly supported in $(-1,1)$, take $\mathcal Fh
+=\mathcal F(\Phi)$ and a real even $\mathcal Fg\in
+C_c^\infty(-1,1)$ equal to one on its support.
+Then $h*g=\Phi$, and using the means and covariance at
+equal heights gives
+\begin{equation}
+ \frac1H\int\Phi\,\ud\nu_{N,f_H}
+   =\frac{\int f}{2\pi}\left(\mathcal F(\Phi)(0)
+                   +\int_{-1}^1 |u|\mathcal F(\Phi)(u)\,\ud u\right)
+       +O\!\left(\frac{\log L}{L}+\frac1{LH}\right).
+ \label{eq:restrictedpairlaw}
+\end{equation}
+The expression in parentheses is the sine-kernel functional,
+by the triangular transform of the squared sinc. The
+conductor and Euler errors and the smoothing transfer are
+uniform for $|t_0|\le L^A$.
+
+For the simplicity bound, first use \cref{eq:restrictedlinstat}
+in the same transfer with a single $h$ and $\mathcal Fh(0)=1$.
+The replacement error is $O(L^{-1})$, by the same argument
+using $O_f(LH+1)$ expected labels in the support for the
+$\gamma$ term. It follows that
+$(LH)^{-1}\mathbf E_N\sum_\gamma f_H(\gamma)\to(\int f)/(2\pi)$.
+Now take $\Phi=|\check w|^2$, where $\check w$ is the inverse
+Fourier transform of an even real $w\in C_c^\infty(-1/2,1/2)$
+with $\int w=1$. Since $\Phi\ge0$ and $\Phi(0)=1$, the right
+side of \cref{eq:restrictedpairlaw} bounds the weighted mass
+of coincident pairs after division by $H$. Use smooth
+approximations to the Montgomery--Taylor test
+\cite[Section~3.5]{CarneiroEtAl},
+\[
+ w(u)=\frac{\cos(\sqrt2 u)}{\sqrt2\sin(1/\sqrt2)}
+           \mathbf1_{[-1/2,1/2]}(u).
+\]
+The expression in parentheses in \cref{eq:restrictedpairlaw}
+converges for these approximations to
+$\int w^2+\iint |u-v|w(u)w(v)\,\ud u\,\ud v$.
+On $[-1/2,1/2]$, the function
+$w(u)+\int |u-v|w(v)\,\ud v$ is even and has zero second
+derivative. Its value at $1/2$ is
+$1/2+(1/\sqrt2)\cot(1/\sqrt2)$. This gives the displayed
+quadratic expression since $\int w=1$.
+For a sharp height interval, sandwich its indicator between
+smooth nonnegative weights whose integrals tend to its
+length after scaling. The first moment estimate and the
+upper bound on coincident pairs then give the same constant
+as an upper limit for the ratio of squared multiplicities to
+total labels. A zero of multiplicity $m\ge2$ contributes
+$m^2-m\ge m$ to their difference, giving the claimed
+lower limit for the simple labels. Related results for
+the prime-modulus family without GRH are in~\cite{HuaYang}.
+
+\subsection{Averaging a common logarithmic translation}
+
+Let $E_N(u,v)$ denote the norm of the original form divided
+by $\SSS(N)$ when the log supports lie in $[u,u+1]$ and
+$[v,v+1]$, respectively. Both tests use the norm $\NN$.
+
+\begin{theorem}[Mean high-support norm at a fixed modulus]
+\label{thm:shiftmean}
+Fix $\delta>0$ and assume $\grh(N)$. Uniformly for
+$H_1,H_2\ge(1+\delta)L$, with $L=\log N$, there is $c_\delta>0$
+such that
+\begin{equation}
+ \frac1L\int_0^L E_N(H_1+s,H_2+s)\,\ud s
+     \ll_\delta L e^{-(H_1+H_2)/L}+N^{-c_\delta}.
+ \label{eq:shiftmean}
+\end{equation}
+In particular, if $H_1+H_2\ge(1+\varepsilon)L\log L$
+for fixed $\varepsilon>0$, the set of $s\in[0,L]$ on which
+$E_N(H_1+s,H_2+s)>L^{-\varepsilon/2}$ has measure
+$O_{\delta,\varepsilon}(L^{1-\varepsilon/2})$.
+\end{theorem}
+
+Let $\mathcal H=H^1_0(0,1)$ with the usual $H^1$ norm.
+For a real ordinate $\gamma$, write $v_\gamma$ for the
+functional $b\mapsto\widehat b(\gamma)$ in the Hilbert dual
+$\mathcal H^*$. Integration by parts gives
+$\|v_\gamma\|_{\mathcal H^*}\ll(1+|\gamma|)^{-1}$.
+For a translate with left endpoint $u$, set
+\[
+ A_N(u)=\frac{2}{\varphi(N)}
+   \sum_{\chi\ {\rm odd}}
+     \left\|\sum_{\gamma\in\mathcal Z_\chi}
+                    e^{iu\gamma}v_\gamma\right\|_{\mathcal H^*}^2 .
+\]
+We have $L^{-1}\int_0^L A_N(H+s)\,\ud s\ll L$ uniformly
+in real $H$. To prove this first truncate the ordinates.
+Majorize the indicator of $0\le s/L\le1$ by a fixed
+nonnegative Schwartz function whose Fourier transform is
+supported in $[-1,1]$, as in the construction for
+\cref{eq:shortzerocount}. On expanding the dual norm squared
+and integrating over $s$, only pairs with
+$|\gamma-\gamma'|\le1/L$ remain. The normalized integral
+of each exponential has bounded absolute value.
+In the bins $I_m=[m/L,(m+1)/L)$, write $M_{\chi,m}$ for
+the number of zero labels. Pairs occur only in the same
+or neighboring bins. The dual-norm bounds and
+$2ab\le a^2+b^2$ bound the integral by a constant times
+the character mean of
+\[
+ \sum_{m\in\mathbb Z}\frac{M_{\chi,m}^2}{1+(m/L)^2}.
+\]
+By \cref{eq:shortzerocount}, this mean is
+$O(\sum_m(1+\log(2+|m|/L)/L)^2/(1+(m/L)^2))=O(L)$.
+The truncated functional converges in $\mathcal H^*$ for
+each character and fixed $N$, by \cref{eq:zeroshigh}
+applied to the translated test. The bound passes to the
+limit by Fatou's lemma.
+
+On support $[u,u+1]$, the unweighted $H^1$ norm is
+$O(e^{-u/L}\NN(F))$ when $u\ge0$. The covariance term of
+\cref{eq:zeroform}, by Cauchy--Schwarz over the characters,
+has normalized norm on the two windows bounded by
+$O(e^{-(u+v)/L}\sqrt{A_N(u)A_N(v)})$.
+The archimedean form has norm $O(L e^{-(u+v)/L})$ by
+\cref{eq:archdensity}, Plancherel and the log growth of
+the digamma function. Apply Cauchy--Schwarz over
+$s\in[0,L]$ to the first bound and use the two estimates
+for $A_N$. The error term of \cref{eq:zeroform} is uniform
+on these windows, giving \cref{eq:shiftmean}. The final
+assertion follows from the mean bound by Markov's inequality.
+
+\subsection{A uniform upper product cutoff}
+
+Fix a smooth function $\Theta\colon\mathbb R\to[0,1]$ with
+$\Theta(t)=0$ for $t\le0$ and $\Theta(t)=1$ for $t\ge1$.
+For $H\ge5L$, let $T_N^{\rm tail}(H)$ be the form of $T_N$
+with both the arithmetic and continuous pair weights multiplied by
+\begin{equation}
+ \Theta\!\left(\frac{\log(xy)-H}{L}\right).
+ \label{eq:uppertailmask}
+\end{equation}
+Denote the three terms in \cref{eq:split} with this weight by
+$\mathcal A_H,\mathcal D_H,\mathcal M_H$. In the diagonal term
+the weight is evaluated at $x=y$. Their norms below use $\NN$
+in the two arguments.
+
+Under $\grh(N)$ the combined deterministic form on unit log
+packets with integer centers $j,k$ satisfies
+\begin{equation}
+ |(\mathcal D+\mathcal M)(F_j,G_k)|
+       \ll \SSS(N)L e^{-|j-k|/4}\|F_j\|_{H^1}\|G_k\|_{H^1}.
+ \label{eq:deterministicblock}
+\end{equation}
+To see this, take $j\le k$. The proof of \cref{eq:Mpacket}
+with unweighted $H^1$ gives a normalized model block bound
+$O((1+(k-L)_+)e^{-(k-j)/2})$. The diagonal has bound $O(1+k_+)$
+on overlapping packets. These prove \cref{eq:deterministicblock}
+for $k\le3L$. If $k>3L$ and $k-j>(k-L)/64$, the diagonal
+vanishes for large $N$ and the model bound is $O(e^{-(k-j)/4})$.
+In the remaining range $k>3L$, $k-j\le(k-L)/64$, we have $j\ge2L$.
+Apply \cref{eq:modelresidue} with $\nu=1/100$.
+Its error in the unweighted norms is bounded by a constant times
+\[
+ \exp\bigl(L/100+2(k-j)-(j-L)/8\bigr)\le e^{-(k-L)/16}.
+\]
+This is $O(e^{-(k-j)/4})$, as is the diagonal error
+$O(e^{-j/2}(1+j+L)^3)$ on overlap.
+The main terms together give $\mathcal W_N$ up to the
+$O(L/\varphi(N))$ conductor correction on overlap.
+For neighboring packets the symbol bounds this form by
+$O(L)$ in $H^1$. On packets separated by at least one
+its kernel is $O(e^{-3|r-s|/2})$.
+This proves \cref{eq:deterministicblock}.
+
+\begin{theorem}[An upper product cutoff at every modulus]
+\label{thm:upperproduct}
+Assume $\grh(N)$. Uniformly for $H\ge5L$,
+\begin{align}
+ \|\mathcal A_H\| &\ll_\Theta L^2 e^{-H/L},
+       \label{eq:uppercharacter}\\
+ \frac{\|\mathcal D_H+\mathcal M_H\|}{\SSS(N)}
+       &\ll_\Theta L e^{-H/L}.
+       \label{eq:uppermodel}
+\end{align}
+Consequently, for every $\kappa\ge1$ the tapered deletion of
+products above $N^{2\log\log N+\kappa}$ at
+$H=L(2\log L+\kappa)$ costs
+$O_\Theta(e^{-\kappa})$ in normalized norm.
+Already at $H=L(\log L+\kappa)$, the tail form differs from
+its character term by $O_\Theta(e^{-\kappa})$
+on the normalized scale, for sufficiently large $N$.
+\end{theorem}
+
+For the character term use a bounded-overlap smooth partition
+into log intervals $[(j-1)L,(j+1)L]$, with derivatives
+$O(L^{-1})$. The pieces with $j<0$ contain no arithmetic
+terms. For $j\ge2$, \cref{eq:Utail} bounds the character
+operator on the $j$th piece by $O(Le^{-j})$. For $j=0,1$
+the same bound, with a different absolute constant, follows
+by splitting off $r\le3$ and estimating its finitely many
+prime powers by point evaluation.
+
+On a packet pair write $t=(r+s)/L-j-k$, where $r=\log x$
+and $s=\log y$. Multiply $\Theta(t+j+k-H/L)$ by a
+fixed smooth bump equal to one on $[-2,2]$.
+Its Fourier transform has uniformly bounded
+$L^1$ norm with weight $(1+|\xi|)^2$, by four
+integrations by parts. Inverting the transform separates
+the weight into products of phase multipliers
+$e^{i\xi r/L}$ and $e^{i\xi s/L}$. The product rule costs
+$O((1+|\xi|)^2)$ in the two test norms. Integrating the
+packet bounds gives $O_\Theta(L^2 e^{-j-k})$, and
+the weighted form is zero when $j+k+2\le H/L$.
+The row and column sums of these coefficients are
+$O_\Theta(L^2 e^{-H/L})$ by a geometric sum.
+The squared norms of the localized tests sum to a bounded
+multiple of their starting squared norm, so the Schur
+bound gives \cref{eq:uppercharacter}.
+
+For the diagonal and model, use unit log packets with integer
+centers $j,k$. Fourier inversion on $t=r+s-j-k$ bounds
+the masked block by a constant times the bound in
+\cref{eq:deterministicblock}. Only $j+k>H-2$ can occur.
+For nonnegative $j,k$, conversion to the energy norm
+costs $O(e^{-(j+k)/L})$. If $j<0<k$, it costs
+$O(e^{-j/8}e^{-k/L})$, since $W_N(r)\gg e^{r/4}$
+for $r\le0$. The additional factor is at most $e^{|j-k|/8}$.
+The same reasoning applies for $k<0<j$.
+The resulting coefficients on the normalized scale are
+$O(L e^{-(j+k)/L}e^{-|j-k|/8})$, with row and column sums
+$O(L e^{-H/L})$ on the retained pairs.
+This proves \cref{eq:uppermodel}. The estimates extend from compact
+smooth tests to the operator norms by density, and
+$\SSS(N)\gg1$ gives the stated deletion error.
+
+\subsection{A tighter cutoff when one input is large}
+
+Let $\Theta$ be the same cutoff. For $\kappa\ge1$ put
+\[
+ p_0=L\bigl(\tfrac32\log L+\kappa\bigr),\qquad
+ q_0=L(\log L+\kappa),\qquad
+ \vartheta(r)=\Theta((r-q_0)/L).
+\]
+In the physical form multiply every pair weight by $1-m(r,s)$,
+where $r=\log x$, $s=\log y$ and
+\begin{equation}
+ m(r,s)=\Theta((r+s-p_0)/L)
+       \bigl(\vartheta(r)+\vartheta(s)-\vartheta(r)\vartheta(s)\bigr).
+ \label{eq:asymuppertailmask}
+\end{equation}
+Write $E_{\rm ret}$ for the norm of this retained form divided
+by $\SSS(N)$, and $E=\|T_N\|/\SSS(N)$.
+
+\begin{theorem}[An upper cutoff for pairs with one large input]
+\label{thm:asymupperproduct}
+Assume $\grh(N)$. For sufficiently large even $N$, uniformly
+in $\kappa\ge1$,
+\begin{equation}
+ |E-E_{\rm ret}|\ll_\Theta
+      e^{-\kappa}\bigl(1+\sqrt{\min(E,E_{\rm ret})}\bigr).
+ \label{eq:asymupperproduct}
+\end{equation}
+In particular, for any $\kappa=\kappa(N)\to\infty$, hypothesis S
+is equivalent to $E_{\rm ret}\to0$. The retained form is supported
+in the union of
+\[
+ \max(x,y)\le N^{\log L+\kappa+1},
+ \qquad
+ xy\le N^{(3/2)\log L+\kappa+1}.
+\]
+\end{theorem}
+
+By the Schur bound and bounded overlap, \cref{eq:deterministicblock}
+gives
+\begin{equation}
+ |(\mathcal D+\mathcal M)(F,G)|
+       \ll \SSS(N)L\|F\|_{H^1}\|G\|_{H^1}.
+ \label{eq:deterministicunweighted}
+\end{equation}
+
+For the deleted deterministic form the proof of
+\cref{eq:uppermodel} applies at $H=p_0$. In the Fourier inversion
+on a unit packet pair the additional factor
+$\vartheta(r)+\vartheta(s)-\vartheta(r)\vartheta(s)$ is a sum
+of three separated multipliers with uniformly bounded norms.
+It preserves the bounds for each packet pair and the
+restriction $j+k>p_0-2$ used there. The normalized deterministic
+deletion is thus $O_\Theta(Le^{-p_0/L})$.
+The finite norm of the deleted character form follows at once
+from \cref{eq:Utail} and the packet proof of
+\cref{eq:uppercharacter}, with the same three multipliers.
+
+Let $e_*=\min(E,E_{\rm ret})$. On tests $B$ supported in
+$0\le r\le q_0$ the two signed forms agree. By
+\cref{eq:split,eq:deterministicunweighted}, positivity gives
+\begin{equation}
+ \frac{\|U(B)\|_\chi}{\sqrt{\SSS(N)}}
+ \ll \sqrt{e_*}\,\NN(B)+\sqrt L\,\|B\|_{H^1}.
+ \label{eq:asymupperpositivity}
+\end{equation}
+For the character deletion, we may multiply each argument by
+the cutoff $\theta$ of \cref{eq:fullzeroell}, since it equals one
+at every arithmetic atom. This costs a bounded factor in the
+energy and puts both supports in $r\ge0$. Split the resulting
+tests into lower pieces supported in $r\le q_0$ and upper pieces
+supported in $r\ge q_0-L$, using the multiplier
+$\Theta((r-q_0+L)/L)$ for the upper pieces. The lower--lower
+deletion vanishes. For upper--upper, use the length-$L$ packet
+bounds $O(Le^{-j})$ for $U$ and the Fourier inversion from
+\cref{eq:uppercharacter}. The first nonzero packets have
+$j,k\ge q_0/L-2$. The coefficients $O_\Theta(L^2e^{-j-k})$
+have row and column sums $O_\Theta(L^2e^{-2q_0/L})$, so this
+part is $O_\Theta(e^{-2\kappa})$.
+
+For the mixed part take the lower test $F$ and the upper
+test $G$, each of bounded energy norm. The mask on these
+supports is $\Theta((r+s-p_0)/L)\vartheta(s)$. Localize
+$\vartheta G$ into length-$L$ packets $G_k$ supported in
+$[(k-1)L,(k+1)L]$, with $k\ge q_0/L-1$ and
+$\sum_k\NN(G_k)^2\ll_\Theta1$.
+In the variable $v=s/L-k$, insert a fixed smooth bump
+equal to one for $|v|\le1$ and zero for $|v|\ge2$. Fourier
+inversion now expresses $\Theta((r+s-p_0)/L)$ on the packet
+as an integral of $a_\xi(r)e^{i\xi v}$. The multipliers satisfy
+\[
+ |a_\xi(r)|+L|a_\xi'(r)|\ll_\Theta (1+|\xi|)^{-4},
+ \qquad a_\xi(r)=0\quad (r\le p_0-(k+2)L).
+\]
+These estimates follow by integration by parts in $v$,
+also after differentiating in $r$.
+Use \cref{eq:asymupperpositivity} for $a_\xi F$ and
+\cref{eq:Utail} for $e^{-i\xi v}G_k$. The latter multiplier
+costs $O(1+|\xi|)$ in energy. After integration over $\xi$,
+the normalized mixed block is bounded by
+\[
+ O_\Theta\!\left(L e^{-k}\NN(G_k)
+       \bigl(\sqrt{e_*}+\sqrt L\,b_k\bigr)\right),
+ \qquad
+ b_k^2=\int_{r>p_0-(k+2)L} (|F|^2+|F'|^2)\,\ud r.
+\]
+The part with $\sqrt{e_*}$ sums to
+$O_\Theta(L e^{-q_0/L}\sqrt{e_*})$ by Cauchy--Schwarz.
+For the other part, the sum of $e^{-2k}$ over the
+indices with $r>p_0-(k+2)L$ is
+$O(e^{-2p_0/L+2r/L})$. Hence
+\[
+ \sum_k e^{-2k}b_k^2
+ \ll e^{-2p_0/L}\int_0^\infty e^{2r/L}
+                 (|F|^2+|F'|^2)\,\ud r
+ \ll e^{-2p_0/L}\NN(F)^2.
+\]
+Cauchy--Schwarz over the packets therefore bounds this part
+by $O_\Theta(L^{3/2}e^{-p_0/L})$. The second mixed part follows
+by self-adjointness. Adding the deterministic deletion and
+taking the norm of the difference gives
+\cref{eq:asymupperproduct}.
+
+The lower product exclusion of \cref{thm:subcritical} can be
+imposed on the retained form at the same cost
+$O_\varepsilon(Q^{-1/2}+N^{-1/2+\varepsilon})$ for $Q\ge1$.
+Indeed, the upper mask is zero on $xy\le N^2/Q$. On $x<1$
+or $y<1$ there are only model terms. The $O(N^{-1})$ bound
+below one in the proof of \cref{thm:subcritical} also applies
+with the upper mask inserted. For fixed $x<1$, the difference
+on $[bN-x,bN+x]$ is now applied to
+$z(y)(1-m(\log x,\log y))$. Its derivative is bounded by
+$O_\Theta(|z'(y)|+|z(y)|/y)$, whose squared integral with
+weight $y^2$ is controlled by the same energy bound.
+
+\subsection{A conductor cutoff for the full form}
+
+Write $q_\chi$ for the conductor of a character modulo $N$,
+$L=\log N$, $u=\log L$, and $v=\log u$. For fixed $A>0$
+and sufficiently large $N$, set
+\[
+ R_A(N)=\exp(Au^2/v),\qquad
+ \mathcal B_N(A)=\{\chi\bmod N:\chi\ {\rm odd},\
+                                      N/q_\chi>R_A(N)\}.
+\]
+We use the uniform probability measure on the odd characters.
+Let $T_N^{\mathrm{near}}(A)$ denote the form obtained from
+\cref{eq:split} by omitting the characters in $\mathcal B_N(A)$
+from $\mathcal A$, with its original normalization.
+The diagonal and continuous terms in that definition are
+those for the full form.
+
+\begin{theorem}[A conductor cutoff at every modulus]
+\label{thm:conductorcutoff}
+Uniformly in even $N$ tending to infinity,
+\begin{equation}
+ \Pr_{\rm odd}(\mathcal B_N(A))\ \le\ L^{-A+o(1)}.
+ \label{eq:conductortail}
+\end{equation}
+Along the primorial moduli $N=\prod_{p\le y}p$ this probability
+is $L^{-A+o(1)}$.
+Under $\grh(N)$, for every $\epsilon>0$,
+\begin{equation}
+ \frac{\|T_N-T_N^{\mathrm{near}}(A)\|}{\SSS(N)}
+       \ll_{A,\epsilon}L^{2-A+\epsilon}.
+ \label{eq:conductordelete}
+\end{equation}
+Thus for any fixed $D>0$, $A>D+2$ gives an $O_{A,D}(L^{-D})$
+error in normalized norm on the full space. On the high supports
+of \cref{thm:zeros}, the same error bound applies when removing
+those characters from the centered zero covariance,
+where each removed character's archimedean density is
+removed with its zero sum.
+\end{theorem}
+
+We first use the uniform measure on all characters. For each
+$p^\nu\Vert N$ put $e_p=\nu-\operatorname{ord}_p(q_\chi)$.
+The Chinese remainder theorem makes the losses $e_p$
+independent. The proportion satisfying $e_p\ge j$, for
+$1\le j\le\nu$, is $\varphi(p^{\nu-j})/\varphi(p^\nu)\le2p^{-j}$,
+by counting characters induced from the smaller prime power.
+For $0<s\le1/2$, telescoping over the possible losses gives
+\begin{align*}
+ \mathbf E[p^{s e_p}]
+   &=1+\sum_{j=1}^\nu
+             (p^{sj}-p^{s(j-1)})\Pr(e_p\ge j)\\
+   &\le 1+\frac{2(p^s-1)}{p(1-p^{s-1})}.
+\end{align*}
+Consequently
+\[
+ \log\mathbf E[(N/q_\chi)^s]
+       \ll \sum_{p\mid N}\frac{p^s-1}{p}.
+\]
+Take $s=v/u$, so that $L^s=u$. For $p\le\sqrt L$ use
+$p^s-1\le s(\log p)p^s$ and partial summation with
+Chebyshev's bound to get $O(L^{s/2})=O(\sqrt u)$.
+For $\sqrt L<p\le L$, use $\log p\ge u/2$ and bound the
+sum by $(2/u)\sum_{p\le L}(\log p)p^{s-1}=O(u/v)$,
+again by partial summation. There are at most $L/u$
+prime divisors $p>L$. As $p^{s-1}\le L^{s-1}$, these cost
+$O(1)$. The logarithm of the moment is therefore $o(u)$.
+Markov's inequality gives $\exp(-Au+o(u))$, since
+$s\log R_A=Au$. Conditioning on odd parity at most doubles
+the probability. This proves \cref{eq:conductortail}.
+
+For the lower bound on primorials, fix $0<\eta<1/2$ and
+consider only primes $y^{1-\eta}<p\le y$. In this range $e_p$
+is either zero or one, with $\Pr(e_p=1)=\pi_p=1/(p-1)$.
+These losses remain independent under the conditional law on odd
+characters. In fact the unused factor $p=3$ supplies an independent
+local parity which is odd with probability $1/2$.
+Mertens' theorem gives $\lambda=\sum_p\pi_p\longrightarrow
+-\log(1-\eta)$, and $\max_p\pi_p=O(y^{-(1-\eta)})$.
+By the prime number theorem $L\sim y$. Set
+\[
+ k=\left\lceil \frac{Au^2}{v(1-\eta)\log y}\right\rceil .
+\]
+Exactly $k$ losses in this range suffice for $N/q_\chi>R_A$.
+Their probability is at least $\prod_p(1-\pi_p)$ times
+the sum of $\prod_{p\in I}\pi_p$ over sets $I$ of $k$ distinct
+primes. In the ordered expansion of $\lambda^k$, the tuples
+with a repeated prime cost at most
+$\binom{k}{2}\lambda^{k-2}\sum_p\pi_p^2=o(\lambda^k)$.
+The distinct-set sum is thus $(1+o(1))\lambda^k/k!$,
+and the product over $p$ is bounded below by a positive
+constant depending on $\eta$. Since
+$k\sim (A/(1-\eta))u/v$, this gives a probability at least
+$L^{-A/(1-\eta)+o(1)}$. Letting $\eta$ decrease to zero
+establishes the stated exponent. The same argument with fixed
+$k$ also shows that a cutoff $N/q_\chi\le L^C$, for any fixed
+$C$, can discard a proportion bounded away from zero along
+primorials.
+
+For \cref{eq:conductordelete} we need a higher-moment version of
+\cref{eq:shortzerocount}. For each fixed integer $m\ge2$, let
+$\|V\|_{2m,\mathrm{odd}}=(\mathbf E_{\rm odd}|V|^{2m})^{1/(2m)}$.
+Then, uniformly in $t\in\mathbb R$ under $\grh(N)$,
+\begin{equation}
+ \left\|\#\{\gamma\in\mathcal Z_\chi:|\gamma-t|\le1/L\}
+         \right\|_{2m,\mathrm{odd}}
+ \ll_m 1+\frac{\log(2+|t|)}{L}.
+ \label{eq:shortzerohighmoment}
+\end{equation}
+Use the nonnegative even explicit-formula majorant of the proof of
+\cref{eq:shortzerocount}, with its Fourier support reduced to
+$[-1/(4m),1/(4m)]$ in the scaled variable. Its conductor and gamma
+terms have the displayed bound. Its prime polynomials are supported
+on $n\le N^{1/(4m)}$ with coefficients bounded by
+$O_m(\Lambda(n)/(L\sqrt n))$. Replacing $\chi^*$ by $\chi$
+contributes $O_m(1)$ as before, and the terms from proper prime
+powers cost $O_m(1)$ pointwise. For the latter, the contribution of
+squares uses $\sum_{p\le x}(\log p)/p\ll\log(2x)$, and the sum
+over exponents at least three converges before division by $L$.
+
+For a remaining polynomial $\sum_p a_p\chi(p)$, its $m$th
+power is supported on integers at most $N^{1/4}$. Odd-character
+orthogonality leaves only the diagonal when its norm in
+$L^2$ is squared. Each integer arises from at most $m!$ ordered
+prime factorizations into $m$ primes. Cauchy--Schwarz therefore
+bounds this mean square by $m!(\sum_p|a_p|^2)^m=O_m(1)$.
+The conjugate polynomials obey the same bound. This proves
+\cref{eq:shortzerohighmoment}.
+
+The bin argument of \cref{eq:zeroslow,eq:zeroshigh} now works in
+$L^{2m}$ of the odd characters, using the triangle inequality
+in that norm, \cref{eq:shortzerohighmoment}, and the same
+Cauchy--Schwarz bound over the frequency bins. With $T=2$
+it gives $O_m(L\|F\|_{H^1})$ on log intervals of length $O(L)$.
+The error terms of \cref{eq:poslogexplicit} are pointwise and
+therefore satisfy the same bounds in $L^{2m}$. Partitioning
+the positive log axis into length-$L$ packets and summing
+their exponentially weighted norms as in \cref{eq:Utail} gives
+\begin{equation}
+ \|\ell_\chi(F)\|_{2m,\mathrm{odd}}\ll_m L\NN(F)
+ \label{eq:charhighmoment}
+\end{equation}
+on the full space of tests. The terms with $\log n\le3$ are
+handled by point evaluation at the finitely many atoms; the
+explicit formula is used only on packets in $r\ge2$.
+
+The deleted form is the average of
+$\ell_\chi(F)\overline{\ell_\chi(G)}$ over the event
+$\mathcal B_N(A)$, with the uniform probability weights on all odd
+characters. H\"older's inequality and \cref{eq:charhighmoment}
+bound its norm by $O_m(L^2\Pr_{\rm odd}(\mathcal B_N(A))^{1-1/m})$.
+Choose $m$ so large that $A/m<\epsilon/2$, and apply
+\cref{eq:conductortail}. Since $\SSS(N)\gg1$, this proves
+\cref{eq:conductordelete}. On high supports, the same argument
+applies to the zero sums by the bin estimates or
+\cref{eq:poslogexplicit}. The archimedean form for any one
+character, with $b_N$ in \cref{eq:archdensity} replaced by
+$\log q_\chi$, has norm $O(L)$ there. The archimedean contribution
+of the deleted set is thus $O(L\Pr_{\rm odd}(\mathcal B_N(A)))$.
+This proves the centered covariance assertion.
+
+In particular, if $N=2M$ with $M$ odd and all its prime factors
+exceed $R_A(N)$, the retained characters are exactly those
+induced from primitive odd characters of conductor $M$.
+The factor of $2$ contributes only the trivial local character,
+and omitting any prime-power factor of the conductor would
+make $N/q_\chi>R_A(N)$.
+
+\subsection{Primitivity at the large prime factors}
+
+For an even modulus $n$ and a set $P$ of odd prime divisors of
+$n$, write
+\[
+ \mathcal C_{n,P}(F,G)
+  =\frac2{\varphi(n)}
+   \sum_{\substack{\chi\bmod n,\ \chi\ {\rm odd}\\
+          \operatorname{ord}_p(q_\chi)=\operatorname{ord}_p(n)
+          \ (p\in P)}}
+       \left[ Z_\chi(F)\overline{Z_\chi(G)}
+                         -\mathcal W_{q_\chi}^{*}(F,G)\right].
+\]
+Here $\mathcal W_q^{*}$ is \cref{eq:archdensity} with $b_N$
+replaced by $\log q$. The centered covariance for all odd
+characters is $\mathcal C_{n,\varnothing}$. For $n=2$
+both forms are zero because there are no odd characters.
+Let $E_n^{\rm hi}(\delta)$ be the norm of
+$\mathcal C_{n,\varnothing}$ on tests supported in
+$r\ge(1+\delta)\log n$, divided by $\SSS(n)$.
+For $0<\rho<1$, define $P_n^{\rm hi}(\delta;\rho)$ in
+the same way using the prime set
+$P(n)=\{p\mid n:p>(\log n)^\rho\}$ for sufficiently large $n$.
+By \cref{thm:zeros}, the all-character norm equals that of
+the high-support physical form up to a power-saving error.
+
+\begin{theorem}[A two-way reduction at the large prime factors]
+\label{thm:largeprimeconductors}
+Fix $\delta>0$, $0<\rho<1$, and $D>0$. Take $A>D+3$.
+For even $N$ let $\mathcal I_A(N)$ consist of the even
+divisors $n$ of $N$ with $N/R_A(N)\le n\le N$, where
+$R_A$ is as in \cref{thm:conductorcutoff}. Under $\grh(N)$,
+\begin{align}
+ P_N^{\rm hi}(\delta;\rho)
+   &\ll_{\rho,\delta,A,D}
+          \max_{n\in\mathcal I_A(N)} E_n^{\rm hi}(\delta)
+                 +(\log N)^{-D}, \notag\\
+ E_N^{\rm hi}(\delta)
+   &\ll_{\rho,\delta,A,D}
+          \max_{n\in\mathcal I_A(N)} P_n^{\rm hi}(\delta;\rho)
+                 +(\log N)^{-D}.
+ \label{eq:largeprimeconductors}
+\end{align}
+Hence, under global Dirichlet GRH, decay on these high
+supports over all even moduli is equivalent to decay for
+the character families primitive at every prime factor
+above $(\log N)^\rho$, with the displayed normalization.
+\end{theorem}
+
+\begin{proof}
+For a prime set $P$ of odd divisors of $N$, let
+$\mathcal D_N(P)$ be the divisors of $N$ supported on $P$,
+including $1$. Induction of characters preserves their
+primitive zero sum and their own archimedean term.
+Inclusion--exclusion therefore gives
+\begin{align}
+ \mathcal C_{N,P}
+   &=\sum_{d\in\mathcal D_N(P)}
+         \mu(d)\frac{\varphi(N/d)}{\varphi(N)}
+                       \mathcal C_{N/d,\varnothing}, \label{eq:largeprimeinvert}\\
+ \mathcal C_{N,\varnothing}
+   &=\sum_{d\in\mathcal D_N(P)}
+        \frac{\varphi(N/d)}{\varphi(N)}
+                   \mathcal C_{N/d,P\cap\{p:p\mid N/d\}} .
+ \label{eq:largeprimereassemble}
+\end{align}
+In the first identity the characters with a loss at each prime
+in a selected subset are exactly those induced from the modulus
+obtained by dividing by the product of those primes. In the
+second identity the block indexed by $d$ fixes the entire
+conductor loss at the primes of $P$ to be $d$.
+
+For every even divisor $n=N/d$ of $N$, the normalized
+coefficient satisfies
+\begin{equation}
+ \frac{\varphi(n)\SSS(n)}{\varphi(N)\SSS(N)}
+     =\frac1d
+       \prod_{\substack{p>2,\ p\mid N\\p\nmid n}}
+           \frac{p(p-2)}{(p-1)^2}
+     \le\frac1d .
+ \label{eq:largeprimenormalization}
+\end{equation}
+If the primes of $P$ lie above $(\log N)^\rho/2$,
+then $\sum_{d\in\mathcal D_N(P)}1/d\ll_\rho1$.
+Indeed Mertens' theorem bounds the reciprocal prime
+sum from $(\log N)^\rho/2$ to $\log N$, and the prime
+divisors above $\log N$ add $O(1/\log\log N)$.
+We will also use the following uniform tail, allowing
+all divisors:
+\begin{equation}
+  \sum_{\substack{d\mid N\\d>R_A(N)}}\frac1d
+                     \le L^{-A+o(1)},\qquad L=\log N.
+ \label{eq:largeprimedivisortail}
+\end{equation}
+Take $s=\log\log L/\log L$ as in the proof of
+\cref{thm:conductorcutoff}. The sum of $d^{-1+s}$ is at most
+$\prod_{p\mid N}(1-p^{s-1})^{-1}$. The logarithm of this
+product is $o(\log L)$, since
+$\sum_{p\mid N}(p^s-1)/p=o(\log L)$ was proved there and
+$\sum_{p\mid N}1/p=O(\log\log L)$ by Mertens' theorem and
+the elementary bound for prime divisors above $L$.
+Multiplying by $R_A(N)^{-s}$ proves the tail bound.
+
+For the analytic comparison, write $\mathcal N_n$ for the energy
+with the modulus parameter $n$. Start with $F,G$ supported in
+$r\ge(1+\delta)L$. In the two forms at modulus $N$ we may
+truncate each test smoothly at $H=K L\log L$, with transition
+on $[H-L,H]$, for a fixed $K>D+3$. The error in either
+normalized form norm is $O(L^{2-K})$. In fact the estimates
+of \cref{eq:Utail,eq:poslogexplicit} and their proofs give
+the character mean-square norm of the zero sums as
+$O(L\NN(F))$, and $O(Le^{-(H-L)/L}\NN(F))$
+on a discarded part. Restriction to a subset of characters
+preserves these bounds with the original measure.
+The archimedean terms have bound
+$O(L\|F\|_{H^1}\|G\|_{H^1})$ on $r\ge0$ and hence the same
+exponential gain on a discarded part. The cutoff multiplier
+has energy norm at most $1+O(1/L)$.
+
+For $d\le R_A(N)$ and $n=N/d$ the truncated tests are
+supported in $r\ge(1+\delta)\log n$. On their support,
+\[
+ \frac{W_n(r)}{W_N(r)}
+       \le\exp\!\left(2r\left(\frac1{\log n}-\frac1L\right)\right)
+       =1+o(1)
+\]
+uniformly, because $0\le r\le H$ and $\log d=O_A((\log L)^2/
+\log\log L)$. Thus $\mathcal N_n$ costs at most $1+o(1)$
+relative to $\NN$ in all these terms.
+
+For the tail of either divisor sum we instead bound any
+single primitive zero sum with conductor dividing $N$ by
+$O(L^{3/2}\NN(F))$ on tests supported in $r\ge0$.
+To see this, on a unit log packet the unit-frequency-bin
+zero count is $O(L+\log(2+|t|))$. Cauchy--Schwarz with
+the Fourier supremum bound in each bin from the proof of
+\cref{eq:shortzerosampling}, now with unit bins, gives
+$O(L\|F_j\|_{H^1})$. The sum of the $H^1$ norms of
+these packets is $O(\sqrt L\,\NN(F))$ by Cauchy--Schwarz
+and $W_N(r)\gg e^{2r/L}$ for $r\ge0$.
+This bound together with the archimedean estimate gives a
+crude normalized norm $O(L^3)$ for each centered subfamily
+at $n$, measured in $\NN$ on the common support.
+\Cref{eq:largeprimenormalization,eq:largeprimedivisortail}
+then bound the tail by $L^{3-A+o(1)}\ll L^{-D}$.
+
+Taking $P=P(N)$ in \cref{eq:largeprimeinvert} and using the
+bounded sum of reciprocal weights proves the first inequality.
+For the reverse use \cref{eq:largeprimereassemble} with the
+same $P$. The threshold in a term at $n$ is initially
+$z=(\log N)^\rho$, whereas $P_n^{\rm hi}$ uses
+$z_n=(\log n)^\rho$. For $d\le R_A(N)$ every such $z_n$
+lies in $[z_-,z]$ with
+$z_-=(L-\log R_A(N))^\rho$. The interval $(z_-,z]$ has
+length $O_{\rho,A}(L^{\rho-1}\log R_A(N))=o(1)$
+and contains at most one prime $p_*$. If there is no
+extra prime in $P(n)$, the subfamily at $n$ already has
+the required threshold.
+
+If $p_*\mid n$ and $z_n<p_*\le z$, split the term at
+$n$ once more by \cref{eq:largeprimereassemble} at the
+single prime $p_*$, keeping the full-conductor conditions
+at the primes above $z$. Explicitly, a loss $p_*^j$
+gives the subfamily at $n'=n/p_*^j$ with full conductor
+at those primes and at $p_*$ if it still divides $n'$.
+If $dp_*^j\le R_A(N)$ then $z_{n'}\le z_n<p_*$,
+and the same interval $(z_-,z]$ contains no other prime.
+Thus the subfamily has exactly the required threshold
+$z_{n'}$. The new coefficient is bounded by $1/(dp_*^j)$
+by telescoping the factors in \cref{eq:largeprimenormalization}.
+Every new divisor $dp_*^j$ occurs at most once, since
+$p_*\nmid d$. The reciprocal sum is still $O_\rho(1)$,
+and \cref{eq:largeprimedivisortail} covers the new tail.
+This proves the reverse inequality and the equivalence.
+\end{proof}
+
+\subsection{A uniform bound on short gaps in the covariance}
+
+Let $P$ be any set of odd prime divisors of $N$. In the
+character family defining $\mathcal C_{N,P}$, put
+\[
+ \mathcal A_{N,P}^{\le u}(F,G)
+   =\frac2{\varphi(N)}
+      \sum_{\chi}
+      \sum_{\substack{\gamma,\gamma'\in\mathcal Z_\chi\\
+                         |\gamma-\gamma'|\le u/L}}
+        \widehat F(\gamma)\overline{\widehat G(\gamma')},
+       \qquad u\ge0.
+\]
+The inner sums are over labels, with multiplicity.
+Let $\mathcal W_{N,P}$ be the average of $\mathcal W_{q_\chi}^{*}$
+over the same family, with the same factor $2/\varphi(N)$.
+The complementary sum is denoted by $\mathcal A_{N,P}^{>u}$,
+so $\mathcal C_{N,P}=\mathcal A_{N,P}^{>u}
+                     +\mathcal A_{N,P}^{\le u}-\mathcal W_{N,P}$.
+Use the cutoff $\Theta$ of \cref{eq:uppertailmask}.
+
+\begin{theorem}[Short-gap deletion on the upper product range]
+\label{thm:shortgapdeletion}
+Assume $\grh(N)$. Uniformly in $P$, $u\ge0$, and $H\ge0$,
+on the positive log axis the form obtained from
+$\mathcal A_{N,P}^{\le u}-\mathcal W_{N,P}$ by multiplying
+its kernel by $\Theta((r+s-H)/L)$ has normalized norm
+\begin{equation}
+     \ll_{\Theta} (1+u)L e^{-H/L}.
+ \label{eq:shortgapupper}
+\end{equation}
+On a rectangle of log supports $r\ge H_1$, $s\ge H_2$,
+with $H_1,H_2\ge0$, the same estimate with $H=H_1+H_2$
+holds for the unmasked form. In particular, at
+$H=(1+\eta)L\log L$ for any fixed $0<\eta<1$, the tapered
+covariance differs in normalized norm by $O_\Theta(L^{-\eta/2})$
+from the tapered sum over pairs with
+$|\gamma-\gamma'|>L^{-1+\eta/2}$.
+\end{theorem}
+
+\begin{proof}
+Write $I_m=[m/L,(m+1)/L)$ and
+$c_m=1+L^{-1}\log(2+|m|/L)$. Let $M_{\chi,m}$ count
+the zero labels in $I_m$, and let $b_m(F)=\sup_{I_m}|\widehat F|$.
+A pair counted by $\mathcal A_{N,P}^{\le u}$ lies in bins
+with $|m-n|\le\lceil u\rceil$. By Cauchy--Schwarz and
+\cref{eq:shortzerocount}, the mean of $M_{\chi,m}M_{\chi,n}$
+over the chosen family, with its original normalization,
+is $O(c_m c_n)$. We may bound it by the corresponding
+mean over all odd characters because the counts are nonnegative.
+For tests on intervals of log length $O(L)$ this gives
+\begin{align*}
+ |\mathcal A_{N,P}^{\le u}(F,G)|
+   &\ll \sum_{|m-n|\le\lceil u\rceil}
+          c_m b_m(F)c_n b_n(G)\\
+   &\ll (1+u)L\,\|F\|_{H^1}\|G\|_{H^1}.
+\end{align*}
+For the second inequality sum over the $O(1+u)$ possible
+bin differences, use Cauchy--Schwarz for each, and apply
+\cref{eq:shortzerosampling} with
+$c_m^2\ll1+(m/L)^2$. This argument makes no use of the
+locations of the two log intervals. It also bounds the
+sum with each summand replaced by its absolute value.
+The archimedean form has bound $O(L\|F\|_{H^1}\|G\|_{H^1})$
+by \cref{eq:archdensity} since $q_\chi\le N$.
+
+For the product mask, use the length-$L$ packet partition
+from the proof of \cref{thm:upperproduct}, with centers $jL$
+and $kL$ on the positive log axis. Fourier separation of
+$\Theta((r+s-H)/L)$ on a packet pair has bounded Fourier
+$L^1$ norm with weight $(1+|\xi|)^2$, uniformly in $H,j,k$
+after inserting the fixed bump in $(r+s)/L-j-k$.
+The two phase multipliers cost at most this weight in the
+unweighted $H^1$ bounds just proved. For compact smooth tests,
+this operation multiplies the distribution kernel by the
+mask, by Fourier inversion on each packet. The packet
+bounds in energy are
+$O_\Theta((1+u)L e^{-(j+k)})$, since
+$W_N(r)\gg e^{2r/L}$ on $r\ge0$. They vanish for
+$j+k+2\le H/L$. The geometric row and column sums are
+$O_\Theta((1+u)L e^{-H/L})$, so the Schur bound and
+bounded overlap prove \cref{eq:shortgapupper}. The bounds
+extend to the supported energy spaces by density. The
+same sums, without a mask, have the bound with $H=H_1+H_2$
+when the two support restrictions are imposed.
+For the last assertion take $u=L^{\eta/2}$ and use
+$\SSS(N)\gg1$ as in the norm estimates.
+\end{proof}
+
+There is a different estimate for the part with identical
+labels, which works at lower products under a restriction on
+log separation. Let $\mathcal S_{N,P}$ be the part with
+identical labels in $\mathcal A_{N,P}^{\le0}$.
+Under $\grh(N)$, fix $D>0$ and take $A>D+3$. If the
+two tests are supported in $r,s\ge0$ with all differences
+satisfying
+\begin{equation}
+ |r-s|\le V,\qquad
+ V\le 2L-2\log R_A(N)-2(D+2)\log L,
+ \label{eq:projectedlogseparation}
+\end{equation}
+then
+\begin{equation}
+ \frac{|(\mathcal S_{N,P}-\mathcal W_{N,P})(F,G)|}{\SSS(N)}
+       \ll_{A,D} L^{-D}\NN(F)\NN(G)
+ \label{eq:projectedsamelabel}
+\end{equation}
+uniformly over all sets $P$ of odd prime divisors of $N$.
+For fixed $0<\eta<2$, the bound improves to
+$O_\eta(N^{-c_\eta}\NN(F)\NN(G))$ for some $c_\eta>0$
+if $V\le(2-\eta)L$.
+
+Indeed \cref{eq:largeprimeinvert} applies to both identical
+labels and the archimedean term. For $d\le R_A(N)$ put
+$n=N/d$. The explicit-formula calculation preceding
+\cref{eq:samelabelcorrection} applies to
+$\mathcal S_{n,\varnothing}-\mathcal W_{n,\varnothing}$,
+with the same log tests and $S_{F,G}(v)=0$ for $|v|>V$.
+This explicit-formula calculation uses compact test
+supports on the log axis. The unit part of
+the prime sum has coefficient mass
+$O(Le^{V/2}/n)$ by summing over the integers $bn\pm1$
+with $b\ge1$. The prime powers over primes dividing $n$
+give $O((\log n)/\sqrt n)$ as in that calculation.
+Here $\|S_{F,G}\|_\infty\le2\|F\|_2\|G\|_2\ll\NN(F)\NN(G)$
+on the positive log axis. By \cref{eq:projectedlogseparation}
+the first mass is $O(L^{-D-1})$ for every retained $n$.
+The reciprocal sum over all divisors of $N$ is $O(\log L)$
+by Mertens' theorem for primes up to $L$ and the bound for
+prime divisors above $L$. Use \cref{eq:largeprimenormalization}
+to add these terms.
+For $d>R_A(N)$, the individual zero-sum bound used in
+\cref{thm:largeprimeconductors} bounds the sum of absolute
+identical-label products by $O(L^3\NN(F)\NN(G))$ at
+every character. The archimedean part costs $O(L)$,
+so the tail estimate \eqref{eq:largeprimedivisortail}
+completes the proof of \cref{eq:projectedsamelabel}.
+For the power bound use the divisor cutoff $d\le N^{\eta/4}$.
+The first mass is now $O(LN^{-\eta/4})$. The tail reciprocal
+sum is bounded by
+\[
+ N^{-\eta/8}\prod_{p\mid N}(1-p^{-1/2})^{-1}
+       = N^{-\eta/8+o(1)},
+\]
+since $\sum_{p\mid N}p^{-1/2}=O(\sqrt L)$ by splitting at $L$.
+These two power savings absorb the logarithmic factors.
+In the range of \cref{eq:projectedlogseparation},
+$\mathcal C_{N,P}$ is therefore given, at that precision, by
+the sum over distinct labels.
+
+\subsection{Microscopic concentration and central nonvanishing}
+
+For $t\in\mathbb R$ and $h>0$, set
+\[
+ M_\chi(t,h)=\#\{\gamma\in\mathcal Z_\chi:|\gamma-t|\le h\},
+ \qquad L=\log N.
+\]
+The count includes all labels at a multiple zero.
+
+\begin{theorem}[A norm obstruction from concentrated zeros]
+\label{thm:microscopicconcentration}
+Assume $\grh(N)$. There is an absolute $c_0>0$ such that,
+for each fixed $B>0$, uniformly for $K\ge4$ and $|t|\le L^B$,
+\begin{equation}
+ \mathbf E_N M_\chi(t,c_0/(KL))^2
+ \ll_B \frac1K
+       +\frac{e^{2K}(1+t^2)}{KL}\,\SSS(N) E_N^{\rm hi}(1).
+ \label{eq:microscopicconcentration}
+\end{equation}
+Here $E_N^{\rm hi}(1)$ is the covariance norm on
+$r,s\ge2L$ as in \cref{thm:largeprimeconductors}.
+In particular, if the mean square of the multiplicity
+at a specified ordinate $t$ is at least $\epsilon>0$, then
+\begin{equation}
+ \|T_N\|\gg_{B,\epsilon}\frac{L}{1+t^2}
+ \label{eq:multiplicityobstruction}
+\end{equation}
+for sufficiently large $N$.
+
+More generally, put
+\[
+ Q_N(t)=\frac{L}
+        {(1+t^2)(1+\SSS(N)E_N^{\rm hi}(1))}.
+\]
+For $|t|\le L^B$ and $Q_N(t)\ge e^{16}$, the mean square
+of the count in the interval of radius
+$4c_0/(L\log Q_N(t))$ about $t$ is $O_B(1/\log Q_N(t))$.
+
+If hypothesis S holds along a sequence of moduli, then for
+each fixed $0\le\beta<1/2$ there is $c_\beta>0$ such that
+\begin{equation}
+ \sup_{|t|\le L^\beta}
+   \mathbf E_N M_\chi(t,c_\beta/(L\log L))^2
+             \ll_\beta (\log L)^{-1}.
+ \label{eq:microvanishing}
+\end{equation}
+In particular the proportion of odd characters with
+$L(1/2,\chi)=0$ is $O(1/\log\log N)$ on that sequence.
+\end{theorem}
+
+\begin{proof}
+Take an even smooth real bump $\phi$ supported in $[-1,1]$
+whose Fourier transform is nonnegative and has value one
+at zero. For example, use the autocorrelation of a smooth
+real function supported in $(-1/2,1/2)$ with nonzero
+integral, divided by the square of that integral.
+Choose $c_0>0$ so that $\widehat\phi(u)\ge1/2$ for
+$|u|\le c_0$. Let $\eta$ be a smooth function taking
+values in $[0,1]$ that is zero on $(-\infty,2]$ and one
+on $[3,\infty)$. Use the test
+\[
+ F(r)=\frac1{KL}\phi\!\left(\frac r{KL}\right)\eta(r/L)e^{-itr},
+ \qquad
+ h_{N,K}(r)=\frac1{KL}\phi\!\left(\frac r{KL}\right)
+                                  (1-\eta(|r|/L)).
+\]
+The test $F$ is supported on $[2L,KL]$.
+Adding the two reflected copies of its real envelope gives
+\begin{equation}
+ 2\Re\widehat F(\gamma)
+     =\widehat\phi(KL(\gamma-t))-\widehat h_{N,K}(\gamma-t).
+ \label{eq:microscopicreflection}
+\end{equation}
+This identity preserves a nonnegative contribution
+from every ordinate in the first term.
+
+The second envelope is supported on $[-3L,3L]$.
+Its $j$th derivative has $L^1$ norm $O_j(K^{-1}L^{-j})$
+for each fixed nonnegative integer $j$, by the product
+rule and $K\ge4$. Integration by parts therefore gives
+$|\widehat h_{N,K}(u)|\ll_j K^{-1}(1+L|u|)^{-j}$.
+Using \cref{eq:shortzerocount} in bins of width $1/L$
+centered relative to $t$ and the triangle inequality in
+character mean square gives
+\[
+ \left\|\sum_{\gamma\in\mathcal Z_\chi}
+                 \widehat h_{N,K}(\gamma-t)\right\|_\chi
+           \ll_B K^{-1}
+           \qquad (|t|\le L^B).
+\]
+Indeed the bin with offset $j$ from $t$ costs at most a
+constant times $K^{-1}(1+|j|)^{-3}
+(K^{-1}L^{-1})(1+|j|)^{-3}\log(2+|t+j/L|)$.
+Since $\widehat\phi$ is nonnegative and at least $1/2$ on
+$[-c_0,c_0]$, \cref{eq:microscopicreflection} bounds the
+mean square of $M_\chi(t,c_0/(KL))$ by
+$O_B(\mathbf E_N|Z_\chi(F)|^2+K^{-2})$.
+
+Write $F_0(r)=e^{itr}F(r)$. Its squared $H^1$ norm is
+$O((KL)^{-1})$, by its amplitude, support length, and
+the product rule at the two scales $L,KL$. Thus
+\[
+ \NN(F)^2\ll \frac{e^{2K}(1+t^2)}{KL},
+\]
+using $W_N(r)\le e^{2r/L}$ on the support.
+The symbol of \cref{eq:archdensity} is bounded by
+$O(L+\log(2+|u|))$ at frequency $u$.
+After shifting the frequency by $t$, Plancherel gives
+\[
+ |\mathcal W_N(F,F)|
+   \ll (L+\log(2+|t|))\|F_0\|_{H^1}^2
+   \ll_B K^{-1}.
+\]
+The definition of the high covariance norm gives
+\[
+ \mathbf E_N|Z_\chi(F)|^2\le|\mathcal W_N(F,F)|
+       +\SSS(N) E_N^{\rm hi}(1)\NN(F)^2.
+\]
+This proves \cref{eq:microscopicconcentration}.
+
+The multiplicity at $t$ is at most the count in each of
+these windows. If its mean square is at least $\epsilon$,
+choose a fixed $K$ large enough that the first bound is
+at most $\epsilon/2$. This gives the stated lower bound
+for $\SSS(N)E_N^{\rm hi}(1)$. By \cref{thm:zeros} this is
+bounded by $\|T_N\|+O(N^{-c})$ for some $c>0$, proving
+\cref{eq:multiplicityobstruction} for $|t|\le L^B$.
+
+For the estimate in terms of $Q_N(t)$ take
+$K=\frac14\log Q_N(t)$ in \cref{eq:microscopicconcentration}.
+The factor $e^{2K}(1+t^2)\SSS(N) E_N^{\rm hi}(1)/L$
+is at most $Q_N(t)^{-1/2}$.
+
+Under hypothesis S the same comparison gives
+$\SSS(N)E_N^{\rm hi}(1)=O(\log L)$, using
+$\SSS(N)\ll\log L$. Take
+$K=(1-2\beta)(\log L)/4$. On $|t|\le L^\beta$
+the coefficient $e^{2K}(1+t^2)/L$ is
+$O(L^{-(1-2\beta)/2})$. This proves
+\cref{eq:microvanishing} with $c_\beta=4c_0/(1-2\beta)$.
+An odd character whose central value vanishes contributes
+at least one label at $t=0$. The Euler factors of an
+induced character are nonzero at $1/2$, so central
+vanishing coincides for the induced and primitive
+characters. This proves the nonvanishing assertion.
+\end{proof}
+
+For $N=2p$ with $p$ an odd prime, the inducing family
+consists of exactly the odd primitive characters modulo
+$p$. The last consequence of \cref{thm:microscopicconcentration}
+then concerns central values at a single prime conductor.
+For an example of the mollified-moment theory of
+nonvanishing at prime conductors, see \cite{KMNNonvanishing}.
+
+\subsection{Covariance across the transition at the modulus}
+
+Put $L=\log N$ and $\ell=\log L$. For fixed $a,b\in
+C_c^\infty((0,\infty))$ define
+\[
+ Y_{\chi,a}(t)=
+       \sum_{\gamma\in\mathcal Z_\chi}\widehat a(L(\gamma-t)),
+ \qquad
+ \widehat a(v)=\int_{\mathbb R}a(u)e^{iuv}\,\ud u.
+\]
+We use the same convention for $b$.
+
+\begin{theorem}[A covariance formula close to the modulus]
+\label{thm:nearcriticalcovariance}
+Assume $\grh(N)$. For every fixed $D>0$ there is $A_D>0$
+such that the error in \cref{eq:zeroform} is
+$O_D(L^{-D}\NN(F)\NN(G))$ for both tests supported in
+\begin{equation}
+ r\ge L+A_D\ell^2/\log\ell .
+ \label{eq:nearcriticalsupport}
+\end{equation}
+In particular this permits physical supports beginning at
+$N\exp(A_D\ell^2/\log\ell)$.
+
+For every fixed $B>0$, uniformly for
+$|t|,|s|\le L^B$ and fixed $a,b$ as above,
+\begin{align}
+ \mathbf E_N Y_{\chi,a}(t)\overline{Y_{\chi,b}(s)}
+   &=\int_0^\infty \min(u,1)a(u)\overline{b(u)}
+                     e^{-i(t-s)Lu}\,\ud u \notag\\
+   &\quad+O_{a,b,B}\!\left(
+     \frac{(\ell^3+\|T_N\|)(1+|t|)(1+|s|)}{L}\right).
+ \label{eq:transitionmicroscopic}
+\end{align}
+Thus hypothesis S gives the indicated microscopic limit
+uniformly for $|t|,|s|\le L^\beta$ at each fixed
+$0\le\beta<1/2$, including tests crossing $u=1$.
+\end{theorem}
+
+\begin{proof}
+Use the Mellin calculation of \cref{eq:modelresidue},
+but move the contour to $-\lambda$ with
+$\lambda=(\log\ell)/\ell$. For sufficiently large $N$,
+$0<\lambda<1/8$. Uniformly on this line,
+\begin{equation}
+ \SSS(N)|H_N(-\lambda+i\tau)|\le L^{o(1)}.
+ \label{eq:movingcontoureuler}
+\end{equation}
+Indeed, the Euler factors at $p\nmid N$ have an absolutely
+summable deviation from one, uniformly for $\lambda\le1/8$.
+The factors at $p\mid N$ have logarithmic absolute value
+at most $p^{-1+\lambda}$.
+The proof of \cref{eq:conductortail} shows
+$\sum_{p\mid N}(p^\lambda-1)/p=o(\ell)$ for this choice of
+$\lambda$. Also $\sum_{p\mid N}p^{-1}=O(\log\ell)$,
+by Mertens' theorem up to $L$ and counting the prime
+divisors above $L$. Finally $\SSS(N)\ll\ell$.
+
+For $\Re z=-\lambda$ and $|\Im z|\le1$ the integrand
+in the shifted Mellin formula, apart from $R^{z}$ and
+$\SSS(N)H_N(z)$, is bounded in absolute value by
+\[
+ \frac{O(D_0^2\|F_j\|_{H^1}\|G_k\|_{H^1})}
+      {\lambda^2+(\Im z)^2},\qquad D_0=e^{k-j},\quad j\le k .
+\]
+Here $\zeta(1+z)$ contributes at most $O(1+|z|^{-1})$,
+and the two integrations by parts for $\widetilde J(z)$
+give the other factor $|z|^{-1}$. At $|\Im z|\ge1$ the
+zeta product is $O((1+|\Im z|)^{3/4}\log^2(2+|\Im z|))$
+uniformly in $\lambda$, by the functional equation and
+truncation of the two Dirichlet sums at length
+$O(1+|\Im z|)$. The same two integrations by parts
+give integrable decay there. The residue at zero is
+unchanged, so the error in \cref{eq:modelresidue} becomes
+\[
+ O\bigl(L^{o(1)}\lambda^{-1}D_0^2 R^{-\lambda}
+                   \|F_j\|_{H^1}\|G_k\|_{H^1}\bigr)
+ \qquad (R=e^j/N).
+\]
+
+Choose a fixed $B_0$ sufficiently large in terms of $D$.
+For $|j-k|\le B_0\ell$ one has $D_0^2\le L^{2B_0}$.
+On supports \eqref{eq:nearcriticalsupport},
+$R^{-\lambda}\le L^{-A_D+o(1)}$. Taking $A_D$
+sufficiently large makes the row and column sums of
+the near-packet errors $O_D(L^{-D})$, including the
+$O_{B_0}(\ell)$ packets per row. The arithmetic diagonal
+error and the difference between $b_N$ and $L-c_N$
+remain power savings at these supports.
+For the far packets use \cref{eq:Mpacket} in energy
+and the exponentially decaying kernel of
+\cref{eq:archdensity}, as in the proof of
+\cref{eq:zeroform}. Their Schur sums are
+$O(\SSS(N)L e^{-3B_0\ell/8})$ or smaller.
+The explicit-formula replacement of $\ell_\chi$ by
+$-Z_\chi$ still has a power-saving error because both log
+supports lie above $L$. This proves the first assertion.
+
+For the mixed statistic use
+$F(r)=L^{-1}a(r/L)e^{-itr}$ and
+$G(r)=L^{-1}b(r/L)e^{-isr}$. Their supports are contained
+in a fixed interval of positive scales times $L$, and
+$\NN(F)\ll_a(1+|t|)/\sqrt L$, with the analogous bound
+for $G$. The explicit formula replaces their character
+vectors by the negative zero sums with power-saving
+error in the resulting pairing, since the lower
+scaled support endpoint is positive. Write
+$h=A_1\ell^2/\log\ell$ with $A_1$ as in
+\cref{eq:nearcriticalsupport} for $D=1$. Split each test
+with smooth cutoffs into a lower piece supported in
+$r\le L-h$, an upper piece in $r\ge L+h$, and a middle
+piece in $[L-2h,L+2h]$. The cutoffs transition on
+intervals of length $h$ and leave each energy bound valid
+up to a constant.
+
+In the lower--lower pairing the model is zero, since
+the physical variables are below $Ne^{-h}$.
+The diagonal gives $\int rF_-\overline{G_-}\,\ud r$
+with power-saving error by the diagonal calculation
+preceding \cref{eq:modelresidue}. In the upper--upper
+pairing the combined diagonal and model give
+$\mathcal W_N(F_+,G_+)$ with error
+$O(L^{-1}\NN(F_+)\NN(G_+))$ by the first part of the proof.
+This archimedean term is
+$b_N\int F_+\overline{G_+}\,\ud r+O_{a,b,B}(\ell/L)$.
+Indeed the remaining symbol has logarithmic growth.
+In its weighted Fourier integral, shift by $t$ or $s$
+in each factor and use Cauchy--Schwarz. Each demodulated
+upper test has $H^1$ norm $O_{a,b}(L^{-1/2})$.
+Also $b_N=L+O(\ell)$.
+
+For a lower--upper pair the diagonal is zero and the
+model is $O(\SSS(N)L e^{-c h}\NN(F)\NN(G))$ by
+\cref{eq:Mpacket}. When one input is a middle piece,
+the diagonal costs $O_{a,b}(h/L)$ since each weight has
+amplitude $O_{a,b}(L^{-1})$ and the diagonal mass in a
+unit log packet at $r\asymp L$ is $O(L)$.
+For the model on such a pair, the packets with separation
+at most $h$ have $1+(\max(j,k)-L)_+=O(h)$.
+Their model bound, after summation over the separation,
+is $O(\SSS(N)h\NN(F)\NN(G))$.
+The other packets again have exponentially small Schur sum.
+Restoring the two integrals on either side of $r=L$
+costs $O_{a,b}(h/L)$. The sum of the resulting main terms is
+the integral in \cref{eq:transitionmicroscopic}.
+Finally $\mathcal A=\B+\mathcal D+\mathcal M$ and
+$|\B|\le\|T_N\|\NN(F)\NN(G)$. Since
+$\SSS(N)h\ll\ell^3$, this proves the estimate.
+\end{proof}
+
+Under hypothesis S, the pair law \eqref{eq:necessarypair}
+extends to shrinking height windows for every continuous
+compactly supported gap test. More precisely, fix
+$0\le\beta<1/2$ and a nonnegative $f\in C_c^\infty(\mathbb R)$.
+Put $f_H(t)=f((t-t_0)/H)$ with $0<H\le1$ and $LH\to\infty$.
+Uniformly for $|t_0|\le L^\beta$, one has
+\begin{equation}
+ \frac1H\nu_{N,f_H}
+  \ \longrightarrow\
+  \frac{\int f}{2\pi}
+      \left[\delta_0+
+         \left(1-\left(\frac{\sin\pi x}{\pi x}\right)^2\right)
+        \ud x\right].
+ \label{eq:fullpairshrinking}
+\end{equation}
+Here convergence is tested against each continuous compactly
+supported function of the gap variable.
+
+To prove this, take first an even real Schwartz test
+$\Phi$ with compact Fourier support, using $\mathcal F$
+as in \cref{thm:restrictedzeropairs}. Split $\mathcal F\Phi$
+smoothly into a part supported in $(-1,1)$ and an even part
+supported away from zero. The first part is covered by
+\cref{eq:restrictedpairlaw}. For the other part $\Phi_1$,
+take $a=\mathcal F\Phi_1$ on the positive axis and a real
+$b\in C_c^\infty((0,\infty))$ equal to one on its support.
+The transfer calculation in \cref{eq:restrictedgaptransfer}
+with the two Schwartz kernels $\widehat a(2\pi x)$ and
+$\widehat b(2\pi x)$ yields
+\[
+ \frac1H\int\Phi_1\,\ud\nu_{N,f_H}
+   =\frac1{\pi H}\Re\int f_H(t)
+         \mathbf E_N Y_{\chi,a}(t)\overline{Y_{\chi,b}(t)}
+            \,\ud t+O_{f,a,b,\beta}((LH)^{-1}).
+\]
+Indeed the unweighted kernel product gives
+$\int_0^\infty a(u)b(u)e^{-2\pi iux}\,\ud u$,
+whose real part is $\Phi_1(x)/2$. The two decay bounds
+in the proof of \cref{eq:restrictedgaptransfer} use the
+Schwartz absolute values and hold for these kernels.
+Apply \cref{eq:transitionmicroscopic} at $t=s$.
+Hypothesis S gives $\|T_N\|=O(\ell)$, so the error tends
+to zero even on $|t_0|\le L^\beta$.
+The main term is $(\int f)/(2\pi)$ times
+$\int_{\mathbb R}\min(|u|,1)\mathcal F\Phi_1(u)\,\ud u$.
+Adding the first part gives the sine-kernel functional.
+For general compactly supported tests take their even
+part and approximate by band-limited Schwartz tests using
+convolution with a Schwartz approximate identity of
+compact Fourier support. The approximation is uniform with
+weight $(1+|x|)^2$. It is valid for these measures since the
+bin-count estimate in the proof of \cref{eq:restrictedgaptransfer}
+gives $\nu_{N,f_H}([j,j+1])/H\ll_{f,\beta}1+\log(2+|j|)$
+for $LH\ge1$. This proves \cref{eq:fullpairshrinking}.
+
+\subsection{The model correction on primorial moduli}
+
+Let $y$ tend to infinity, and let $N=N(y)$ be a multiple of
+$\prod_{p\le y}p$ such that $L=\log N\le C_0y$ for a fixed
+$C_0>0$. The prime number theorem gives $L\asymp_{C_0}y$.
+Fix $A>0$ and a log width $W>0$, and set $X=NL^A$.
+Define
+\[
+ \mathcal R(A)=1+
+ \sum_{1\le k\le A}\frac{1}{k!}
+  \int_{\substack{u_1,\ldots,u_k\ge1\\
+                   u_1+\cdots+u_k\le A}}
+                     \frac{\ud u_1\cdots\ud u_k}{u_1\cdots u_k},
+ \qquad
+ d(A)=e^{-\gamma_{\mathrm E}}(A+1)-\mathcal R(A).
+\]
+The sum is over positive integers $k$.
+
+\begin{theorem}[A Buchstab correction at polylogarithmic supports]
+\label{thm:primorialmodel}
+Assume $\grh(N)$. Uniformly for tests $F,G$ supported in
+$[\log X,\log X+W]$,
+\begin{align}
+ \frac{\mathcal D(F,G)+\mathcal M(F,G)-\mathcal W_N(F,G)}
+                 {\SSS(N)}
+    &=d(A)\int_{\mathbb R}F(r)\overline{G(r)}\,\ud r
+                   +o_{A,W,C_0}(1)\NN(F)\NN(G).
+ \label{eq:primorialdefect}
+\end{align}
+Thus the covariance formula on these packets is
+\cref{eq:zeroform} with $\mathcal W_N$ increased by
+$\SSS(N)d(A)\int F\overline G$, at error
+$o_{A,W,C_0}(\SSS(N))$ in form norm.
+For fixed $0<A_1<A_2$, the correction on the full log
+window $[L+A_1\log L,L+A_2\log L]$ is instead
+\begin{equation}
+ \SSS(N)\int_{\mathbb R}
+       d\!\left(\frac{r-L}{\log L}\right)
+                         F(r)\overline{G(r)}\,\ud r.
+ \label{eq:primorialfullwindow}
+\end{equation}
+The error there is $o_{A_1,A_2,C_0}(\SSS(N))$ in form norm.
+The function $d(A)$ is nonzero for arbitrarily large $A$.
+In particular, for every fixed $A_0>0$, the uncorrected
+formula \eqref{eq:zeroform} fails at error $o(\SSS(N))$
+uniformly on supports above $N(\log N)^{A_0}$.
+\end{theorem}
+
+\begin{proof}
+Write $R=X/N=L^A$ and $I=\int F\overline G$.
+After scaling both physical variables by $X$, the model
+has the expression used in the proof of
+\cref{eq:modelresidue},
+\[
+ \mathcal M(F,G)=
+       \sum_{k\ge1}\SSS(kN)J(k/R).
+\]
+Here $J$ is defined by \cref{eq:model} using the rescaled
+weights, and is supported in a fixed interval $[0,T_W]$.
+We have $J(0)=2I$ and $\int_0^\infty J(t)\,\ud t=0$.
+Putting one derivative on each factor in the convolutions
+gives $\|J''\|_{1}\ll_W\NN(F)\NN(G)$, since the rescaled
+weights have $H^1$ norms bounded by the test energies.
+For $v>0$ let $B_J(v)=\sum_{m\ge1}J(mv)$. The trapezoidal
+rule, with error at most $O(v^2\|J''\|_1)$ for the
+integral, gives
+\[
+ B_J(v)=-I+O_W(v\NN(F)\NN(G)).
+\]
+Also $B_J(v)=0$ for $v>T_W$, so
+$\sup_{v>0}|B_J(v)|\ll_W\NN(F)\NN(G)$.
+
+By the divisor expansion of the singular series in
+\cref{sec:cutoff},
+\begin{equation}
+ \frac{\mathcal M(F,G)}{\SSS(N)}
+     =\sum_{d\ge1}a_N(d)B_J(d/R).
+ \label{eq:primorialmodeldivisors}
+\end{equation}
+We show that, for each fixed $w>0$,
+\begin{equation}
+ \sum_{d\le y^w}a_N(d)\longrightarrow \mathcal R(w).
+ \label{eq:primorialroughsum}
+\end{equation}
+The nonzero terms have $d$ squarefree and all prime
+factors $p>y$, with weight $\prod_{p\mid d}(p-2)^{-1}$.
+Omitting $p\mid N$ from these primes changes the total
+one-prime mass by $O_{C_0}(1/\log y)$ because
+\[
+ \sum_{\substack{p\mid N\\p>y}}\frac{1}{p-2}
+   \ll\frac{1}{y\log y}\sum_{p\mid N}\log p
+   \ll_{C_0}\frac1{\log y}.
+\]
+On any fixed interval $[1,w_1]$, $w_1>1$, the measures
+$\sum_{y<p\le y^{w_1},\,p\nmid N}(p-2)^{-1}
+\delta_{\log p/\log y}$ converge weakly to
+$\mathbf 1_{[1,w_1]}(u)\,\ud u/u$ by Mertens' theorem.
+Replacing $1/(p-2)$ by $1/p$ costs $O(1/y)$ in total.
+There are at most $\lfloor w\rfloor$ distinct factors in
+$d\le y^w$. In the $k$th product of the one-prime
+measure, tuples with a repeated prime have mass
+$O_{k,w_1}(1/y)$ by summing the squares of the prime
+weights and bounding the other factors by their
+total mass. The boundary $u_1+\cdots+u_k=w$ has
+zero measure in each limiting product for $k\ge1$.
+Taking the limit and dividing the ordered tuple
+count by $k!$ gives the corresponding integral.
+The term $d=1$ contributes one. This proves
+\cref{eq:primorialroughsum}.
+
+Fix $0<\epsilon<A$. Since $R\asymp_{A,C_0}y^A$,
+the terms $d\le y^{A-\epsilon}$ in
+\cref{eq:primorialmodeldivisors} have
+$B_J(d/R)=-I+O_{A,W,C_0}(y^{-\epsilon}\NN(F)\NN(G))$.
+The remaining terms can only have
+$y^{A-\epsilon}<d\le T_WR\le y^{A+\epsilon}$ for
+sufficiently large $y$. Their contribution is bounded
+by the reciprocal weight of that range times
+$O_W(\NN(F)\NN(G))$. By \cref{eq:primorialroughsum}
+and the continuity of $\mathcal R$ at positive arguments,
+letting $\epsilon\downarrow0$ gives
+\[
+ \mathcal M(F,G)/\SSS(N)
+      =-\mathcal R(A)I+o_{A,W,C_0}(1)\NN(F)\NN(G).
+\]
+
+The local Euler factors and Mertens' theorem give
+$\SSS(N)\sim e^{\gamma_{\mathrm E}}\log y$.
+Indeed the factors up to $y$ give
+$\prod_{p\le y}(1-1/p)^{-1}$ and the remaining factors
+have product $1+o(1)$, by the above estimate on $p\mid N$
+with $p>y$ and the convergent product over $p>y$.
+Similarly $c_N=\sum_{p\mid N}\log p/(p-1)\sim\log y$,
+since the terms $p>y$ contribute $O_{C_0}(1)$.
+The diagonal calculation in \cref{sec:zeros} gives
+$\mathcal D(F,G)=(\log X)I+O_W(\NN(F)\NN(G))$.
+The archimedean term is
+$(L-c_N)I+O_W(\NN(F)\NN(G))$ by \cref{eq:archdensity}
+and the estimate for $b_N$ following
+\cref{eq:condconstant}. Since $\log X-L=A\log L$
+and $\log L\sim\log y$, we obtain \cref{eq:primorialdefect}.
+The explicit formula replaces the character pairing by
+the zero pairing with power-saving error on these packets,
+as in \cref{eq:zeroform}, because $\log X\ge L$.
+
+For the full window, the convergence in
+\cref{eq:primorialroughsum} is uniform when $w$ lies
+in a compact positive interval. This follows by
+bracketing $w$ on a fixed fine grid, using monotonicity
+of the partial sums and continuity of $\mathcal R$.
+The preceding proof of \cref{eq:primorialdefect} is
+therefore uniform for $A$ in compact positive intervals.
+Split the full window into unit log packets as in
+\cref{sec:cutoff}. For a fixed $B_1>3$, any pair with
+center separation at most $B_1$ is contained in a
+single log interval of bounded width, starting at
+$L+A\log L$ for some $A$ within $O(1/\log L)$ of
+$[A_1,A_2]$. On its overlap, replace the constant
+$d(A)$ by $d((r-L)/\log L)$ at $o(1)$ normalized cost,
+by uniform continuity. There are only $O(B_1)$ such
+pairs per row or column. For a pair at separation
+$|k-j|>B_1$, the diagonal and the correction vanish.
+In the proof of \cref{eq:Mpacket}, before bounding the
+sum over divisors, the normalized model bound is
+\[
+ O\!\left(e^{-|k-j|/2}\NN(F_j)\NN(G_k)
+          \sum_{d\le 2e^{\max(j,k)+1}/N}a_N(d)\right).
+\]
+The divisor sum is $O_{A_2,C_0}(1)$ by
+\cref{eq:primorialroughsum}, since its upper endpoint
+is at most $y^{A_2+1}$ for sufficiently large $y$.
+The far archimedean kernel has exponential decay as
+in \cref{sec:zeros}. The far normalized Schur sums
+are thus $O_{A_2,C_0}(e^{-B_1/2})$. Taking the upper
+limit in $y$ and then letting $B_1$ increase proves
+the full-window assertion.
+
+For the final assertion, $\mathcal R=1$ on $(0,1]$ and
+\begin{equation}
+ A\mathcal R'(A)=\mathcal R(A-1)\qquad (A>1).
+ \label{eq:primorialdelay}
+\end{equation}
+To see this, differentiate each simplex integral
+in its upper boundary. On $\sum_i u_i=A$ multiplication
+by $A$ gives a sum of $k$ terms, each cancelling one
+denominator $u_i$. By symmetry their integrals agree.
+Cancelling $u_k$ leaves exactly the $(k-1)$-fold term
+at $A-1$, with its factorial. This proves the recurrence,
+initially away from integers and then by continuity
+of the derivatives for $A>1$. It identifies
+$\mathcal R'(A)$ with Buchstab's function for $A>1$
+\cite[Section~1]{WeingartnerBuchstab}.
+If $\mathcal R(A)=e^{-\gamma_{\mathrm E}}(A+1)$ on a tail,
+\cref{eq:primorialdelay} propagates that identity backward
+in steps of one until it holds on an interval in $(0,1)$.
+That contradicts $\mathcal R=1$ there.
+Thus for any $A_0$ one may choose $A>A_0$ with $d(A)\ne0$.
+Take $N=\prod_{p\le y}p$ and a fixed nonzero smooth
+profile translated into $[\log X,\log X+W]$ in both slots.
+Its energy norms are uniformly bounded and its $L^2$ norm
+is fixed. Equation \eqref{eq:primorialdefect} then gives
+a nonvanishing normalized error on supports above
+$N(\log N)^{A_0}$.
+\end{proof}
+
+\begin{theorem}[Log-power supports for almost all moduli]
+\label{thm:typicalpolylogcovariance}
+Fix $D>0$. There is $A_D>0$ such that for every $K>0$
+the error in \cref{eq:zeroform} is
+$O_D(L^{-D}\NN(F)\NN(G))$ on
+$r,s\ge L+A_D\log L$ for all but
+$O_K(Y(\log Y)^{-K})$ even $N\in[Y,2Y]$ satisfying
+$\grh(N)$. The same $A_D$ works for every $K$.
+\end{theorem}
+
+\begin{proof}
+On the fixed Mellin line $\Re z=-1/8$ the Euler product
+satisfies
+\[
+ \SSS(N)|H_N(z)|\ll
+ B_N,\qquad B_N=\prod_{p\mid N}(1+C_1p^{-7/8}),
+\]
+for an absolute $C_1$. For $p\nmid N$ the factors have
+summable deviation from one. For $p\mid N$ combine the
+bound $1+p^{-7/8}$ with the local factor of $\SSS(N)$.
+For a positive integer $m$ put
+$t_m(p)=(1+C_1p^{-7/8})^m-1$ and extend this
+multiplicatively over squarefree integers. Expanding
+the product and counting multiples gives
+\[
+ \sum_{N\le2Y}B_N^m
+ \le 2Y\sum_{\substack{d\ge1\\ d\ {\rm squarefree}}}
+                 \frac{t_m(d)}{d}
+ =2Y\prod_p(1+t_m(p)/p)\ll_m Y.
+\]
+The product converges because $t_m(p)\ll_m p^{-7/8}$.
+Thus $B_N\le\log Y$ outside
+$O_K(Y(\log Y)^{-K})$ moduli, by choosing $m\ge K$.
+
+Apply the fixed-line calculation for \cref{eq:modelresidue}
+on this set with $B_N$ in the error in place of $N^\nu$.
+For a packet pair with $|j-k|\le B_0\log L$,
+the error coefficient in energy is
+$O(L^{1+2B_0}(e^{\min(j,k)}/N)^{-1/8})$.
+Take $B_0$ sufficiently large that the far-packet
+Schur sums from \cref{eq:Mpacket} and the archimedean
+kernel are $O(L^{-D})$, as in
+\cref{thm:nearcriticalcovariance}. On the remaining
+packets take $A_D>8(D+2B_0+3)$ to make the near-packet
+Schur sums $O(L^{-D})$. The diagonal and the
+explicit-formula errors are power savings as before.
+\end{proof}
+
+\subsection{A uniform divisor-sum formula through the transition}
+
+Let $F_j,G_k$ be the unit log packets of \cref{sec:cutoff} and
+put $X=e^{\max(j,k)}$, $R=X/N$ for this pair. Use the physical
+profiles $w(u)=u^{-1/2}F_j(\log(Xu))$ and
+$z(u)=u^{-1/2}G_k(\log(Xu))$ for $u>0$, extended by zero.
+Let $J=J_{w,z}$ as in \cref{eq:model} and $I_{jk}=\int F_j\overline{G_k}$.
+Define the divisor sum $S_N(t)=\sum_{1\le d\le t}a_N(d)$, with the
+coefficients from \cref{sec:cutoff}. For integers $B,Q\ge3$, put
+$v_i=i/Q^3$ and define
+\begin{align}
+ \mathcal V_{N;B,Q}(F,G)
+   &=\sum_{|j-k|\le B}\left\{-I_{jk}S_N(R/Q)
+   +\sum_{i=Q^2+1}^{6Q^3}
+     \bigl(S_N(Rv_i)-S_N(Rv_{i-1})\bigr)
+     \sum_{m=1}^{6Q}J(mv_i)\right\}.
+ \label{eq:divisorgrid}
+\end{align}
+The scales and profiles inside the braces are those of the given pair.
+
+\begin{theorem}[Uniform covariance with divisor sums]
+\label{thm:divisorgridcovariance}
+For any even $N\ge4$ and tests supported on the positive log axis,
+the normalized continuous model satisfies
+\begin{equation}
+ \left|\frac{\mathcal M(F,G)}{\SSS(N)}-\mathcal V_{N;B,Q}(F,G)\right|
+ \ll \left((1+B)e^{-B/2}
+       +\frac{e^{B/2}+(1+B)\log(2Q)}{Q}\right)\NN(F)\NN(G).
+ \label{eq:divisorgriderror}
+\end{equation}
+In particular, fix $\delta,D>0$ and take
+$B=\max(3,\lceil2(D+2)\log L\rceil)$ and
+$Q=\max(3,\lceil L^{2D+4}\rceil)$, where $L=\log N$.
+On supports $x,y\ge N^\delta$, under $\grh(N)$ one has
+\begin{align}
+ \B(f,g)
+ &=\frac{2}{\varphi(N)}\sum_{\chi\ {\rm odd}}
+     Z_\chi(F)\overline{Z_\chi(G)}
+    -\int rF(r)\overline{G(r)}\,\ud r
+    -\SSS(N)\mathcal V_{N;B,Q}(F,G)\notag\\
+ &\qquad+O_{\delta,D}\bigl(\SSS(N)L^{-D}\NN(F)\NN(G)\bigr).
+ \label{eq:divisorgridcovariance}
+\end{align}
+The number of divisor-sum evaluations and the length of each shift
+sum per packet pair depend only on $Q$, even as $X/N$ grows.
+\end{theorem}
+
+\begin{proof}
+First, for $t>0$ the positive weights satisfy
+\begin{equation}
+ \sum_{t<d\le 2t}a_N(d)\ll 1,
+ \qquad \sum_{d\le t}d\,a_N(d)\ll t .
+ \label{eq:divisorgridmass}
+\end{equation}
+Indeed $a_N\le a_2$. The coefficients $h(k)$ of $H_2$ in the
+Euler product preceding \cref{eq:condconstant} have
+$\sum_k|h(k)|<\infty$. At $p>2$ the two nonconstant terms have
+coefficients $a_2(p)-1/p$ and $-a_2(p)/p$, both $O(p^{-2})$.
+The prime $2$ has just one nonconstant term. In the identity
+$a_2(d)=\sum_{km=d}h(k)/m$, the sum of $1/m$ on
+$t/k<m\le 2t/k$ is bounded absolutely, uniformly in $t,k$.
+This proves the first bound. Summing it on successive halved
+intervals, with $d\le t2^{-n}$ on the $n$th interval, proves the second.
+
+Write $B_J(v)=\sum_{m\ge1}J(mv)$. The packet model divided by
+$\SSS(N)$ is $\sum_d a_N(d)B_J(d/R)$, by the divisor expansion
+in \cref{sec:cutoff}. All sums here are finite since $J$ is supported
+in $[0,2e]$. Let $j\le k$ and $\rho=e^{j-k}$, and write
+$P_{jk}=\|F_j\|_{H^1}\|G_k\|_{H^1}$. The short profile has
+$\|w\|_1\ll \rho^{1/2}\|F_j\|_{H^1}$ and
+$\|w'\|_1\ll\rho^{-1/2}\|F_j\|_{H^1}$, by the change of variable
+$u=\rho e^{r-j}$. For the long profile,
+$\|z\|_\infty+\|z'\|_1+\|z'\|_2\ll\|G_k\|_{H^1}$.
+The odd-extension lattice comparison used for \cref{eq:Mpacket}
+therefore gives $|B_J(v)|\ll\rho^{1/2}P_{jk}$ for every $v>0$.
+Putting one derivative on each profile in the three convolutions
+gives $\|J''\|_1\ll \rho^{-1/2}P_{jk}$. Also
+$J(0)=2I_{jk}$ and $\int_0^\infty J=0$. The trapezoidal estimate
+used in \cref{thm:primorialmodel} gives
+\begin{equation}
+ |B_J(v)+I_{jk}|\ll v\rho^{-1/2}P_{jk} .
+ \label{eq:divisorgridtrapezoid}
+\end{equation}
+For $k<j$ interchange the profiles and conjugate throughout.
+
+When $|j-k|>2$, the overlap $I_{jk}$ is zero. Up to $d\le\rho R$,
+sum \cref{eq:divisorgridtrapezoid} using the weighted bound
+in \cref{eq:divisorgridmass}. Above $\rho R$ use
+$|B_J(v)|\ll\rho^{1/2}P_{jk}$ and the first bound in
+\cref{eq:divisorgridmass} on the $O(1+|j-k|)$ dyadic intervals
+up to $6R$. The normalized block is thus bounded by
+$O((1+|j-k|)e^{-|j-k|/2}P_{jk})$. The sum of coefficients
+in either index for $|j-k|>B$ is $O((1+B)e^{-B/2})$.
+
+On the retained packet pairs the terms $d\le R/Q$ give
+$-I_{jk}S_N(R/Q)$ with error $O(Q^{-1}e^{|j-k|/2}P_{jk})$,
+by \cref{eq:divisorgridtrapezoid,eq:divisorgridmass}.
+On $v>1/Q$ only $m\le6Q$ can contribute. Extend the profiles
+by zero on the entire real line and differentiate the long
+profile in each correlation or convolution. Cauchy--Schwarz
+gives $\|J'\|_\infty\ll\|w\|_2\|z'\|_2\ll P_{jk}$,
+since $\|w\|_2=\|F_j\|_2$. The sum over $m\le6Q$ is
+Lipschitz with constant $O(Q^2 P_{jk})$. Replacing $d/R$ by
+the right endpoint of its interval $(v_{i-1},v_i]$ changes
+it by at most $Q^{-3}$. The total divisor mass between
+$R/Q$ and $6R$ is $O(\log(2Q))$ by \cref{eq:divisorgridmass}.
+The resulting error is $O(Q^{-1}\log(2Q)P_{jk})$.
+All terms with $d>6R$ vanish. Summing the coefficients for
+$|j-k|\le B$ gives $O(Q^{-1}(e^{B/2}+(1+B)\log(2Q)))$
+in every row and column. The Schur bound and bounded packet
+overlap in energy prove \cref{eq:divisorgriderror}.
+
+For the covariance, the diagonal estimate following
+\cref{eq:modelresidue} gives $\int rF\overline G$ with a power
+saving. Only overlapping packets occur and $X\gg N^\delta$
+on these packets. The error factor $X^{-1/2}\log^3(2NX)$ is
+$O_\delta(N^{-c_\delta})$ uniformly for such $X$.
+On $r\ge\delta L$, \cref{eq:poslogexplicit,eq:Utail} and the
+estimate for the imprimitive terms give
+$\ell_\chi(F)=-Z_\chi(F)+O(LN^{-\delta/2}\NN(F))$ and
+$\|U(F)\|+\|Z(F)\|_\chi\ll L\NN(F)$.
+The error in the paired replacement in \cref{eq:split} is
+again a power saving. Applying \cref{eq:divisorgriderror}
+with the stated parameters proves \cref{eq:divisorgridcovariance}.
+\end{proof}
+
+\subsection{Low ordinates and separated pairs on the upper product range}
+
+Fix the cutoff $\theta$ from \cref{eq:fullzeroell}, with values in
+$[0,1]$. For $T\ge2$ and $u\ge0$, define
+\[
+ \mathcal Q_{N;T,u}(F,G)=
+ \frac{2}{\varphi(N)}
+ \sum_{\chi\ {\rm odd}}
+ \sum_{\substack{\gamma,\gamma'\in\mathcal Z_\chi\\
+                  |\gamma|,|\gamma'|\le T\\
+                  |\gamma-\gamma'|>u/L}}
+       \widehat{\theta F}(\gamma)
+       \overline{\widehat{\theta G}(\gamma')}.
+\]
+Write $\mathcal Q_{N;T,u,H}$ for the form obtained by
+multiplying the test-variable kernel of this form by
+$\Theta((r+s-H)/L)$, as in \cref{eq:uppertailmask}.
+
+\begin{theorem}[Finite zero pairs for the full upper product contribution]
+\label{thm:upperfinitezeros}
+Assume $\grh(N)$. Uniformly for sufficiently large even $N$,
+$H\ge5L$, $2\le T\le L^6$ and $u\ge0$, one has
+\begin{equation}
+ \frac{\|T_N^{\rm tail}(H)-\mathcal Q_{N;T,u,H}\|}{\SSS(N)}
+ \ll_{\Theta,\theta} e^{-H/L}
+           \left(L(1+u)+\frac{L^2}{\sqrt T}\right).
+ \label{eq:upperfinitezeros}
+\end{equation}
+The norm uses the full test space, including pairs with
+one physical input bounded independently of $N$.
+For any fixed $0<\eta<1$, at $H=(1+\eta)L\log L$ one can
+take $T=L^{2-\eta}$ and $u=L^{\eta/2}$ with normalized
+error $O_{\Theta,\theta}(L^{-\eta/2})$.
+More generally at $H=L(\log L+\kappa)$ with $\kappa\ge1$
+one can take
+\[
+ T=\max(2,L^2\tau^2e^{-2\kappa}),\qquad u=e^{\kappa/2},
+ \qquad 3\le\tau\le L,
+\]
+with normalized error $O_{\Theta,\theta}(e^{-\kappa/2}+\tau^{-1})$.
+\end{theorem}
+
+\begin{proof}
+We first bound the imprimitive Euler correction in character
+mean square. For a compact test $B$ supported in $r\ge0$, put
+\[
+ V_\chi(B)=
+ \sum_{\substack{p\mid N,\ a\ge1}}
+       \frac{\log p}{p^{a/2}}B(a\log p)\chi^*(p^a).
+\]
+Then
+\begin{equation}
+ \|V_\chi(B)\|_\chi\ll \|B\|_{H^1}.
+ \label{eq:eulerorthogonality}
+\end{equation}
+In fact, if $p^\nu\Vert N$, the coefficient $\chi^*(p^a)$
+is zero unless the local character at $p$ is principal.
+In that case it is the value at $p^a$ of the character
+modulo $N/p^\nu$ obtained from the other local components.
+Discard all terms with $p^a>N^{1/4}$ at pointwise cost
+$O(LN^{-1/8}\|B\|_\infty)$ by summing each geometric series.
+Discard the terms over $p^\nu>N^{1/4}$ at the same cost
+in character mean square. There are at most four such
+primes, and the odd-character proportion with principal
+local component is at most $2/\varphi(p^\nu)$.
+Also $\varphi(p^\nu)\ge p^\nu/2$ and
+$\sum_{a\ge1}p^{-a/2}\ll1$.
+
+For any two remaining powers $p^a,q^b$ in the square,
+the character average is restricted to characters trivial
+on the local components at $p,q$. The resulting odd
+characters are those modulo $M$ obtained by removing those
+prime-power factors of $N$, removing a factor only once
+when $p=q$. Thus $M\ge N^{1/2}$. Neither the difference of
+distinct powers nor the sum of any two powers is divisible
+by $M$, since their absolute values are smaller than $M$
+for large $N$. Odd-character orthogonality leaves only
+the equal-power contribution with weight $1/\varphi(p^\nu)$.
+Its sum is bounded by
+\[
+ \|B\|_\infty^2 \sum_{p^\nu\Vert N}
+     \frac{(\log p)^2}{(p-1)\varphi(p^\nu)}
+ \ll \|B\|_\infty^2,
+\]
+using the convergent sum $\sum_{p}(\log p)^2/(p-1)^2$.
+This proves \cref{eq:eulerorthogonality}.
+
+Since $\ell_\chi(\theta F)=\ell_\chi(F)$, the positive-support
+explicit formula gives, for $\theta F$,
+\[
+ \bigl\|\ell_\chi(F)+Z_\chi(\theta F)\bigr\|_\chi
+       \ll_\theta \|F\|_{H^1}.
+\]
+The trivial-zero term is bounded by Cauchy--Schwarz since
+the support of $\theta$ is bounded away from $0$.
+Here and in the remaining packet estimates we use the
+unweighted $H^1$ norm. For a test on an interval of length
+$O(L)$, \cref{eq:zeroslow,eq:zeroshigh} give a bound
+$O_\theta(L)$ for the operator taking the test to its full
+or truncated zero vector in character norm. Deleting
+ordinates above $T$ costs $O_\theta(L/\sqrt T)$ in that
+operator, since $T\le L^6$. Expanding the two character
+factors as in \cref{eq:split}, their paired replacement
+on such intervals costs $O_\theta(L+L^2/\sqrt T)$
+in unweighted norm. The short-gap part of the truncated
+pairing, including equal ordinates, has bound
+$O_\theta((1+u)L)$ by the absolute estimate in the proof
+of \cref{thm:shortgapdeletion}.
+
+These estimates apply on the positive log axis because
+the arithmetic and zero inputs are both multiplied by
+$\theta$. Use the length-$L$ packets and Fourier separation
+of the product mask from the proof of \cref{eq:uppercharacter}.
+On the pair with centers $jL,kL$, the modulation costs are
+integrable against the Fourier coefficient of the mask.
+The conversion to energy contributes $O(e^{-j-k})$.
+Only $j+k+2>H/L$ occurs and the geometric Schur sum gives
+$O_{\Theta,\theta}(e^{-H/L})$ times the unweighted block
+bound. The subtraction of $\mathcal D_H+\mathcal M_H$
+costs $O_\Theta(\SSS(N)L e^{-H/L})$ by
+\cref{eq:uppermodel}, including on log supports below $0$.
+Since $\SSS(N)\gg1$, adding these estimates proves
+\cref{eq:upperfinitezeros}. The choices of $T,u$ give the
+two asserted errors by direct substitution.
+\end{proof}

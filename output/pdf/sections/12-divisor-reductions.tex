@@ -1,0 +1,1397 @@
+\subsection{Subtracting the rational-frequency model on integer inputs}
+
+Use the short divisor sum of Goldston and Y{\i}ld{\i}r{\i}m
+\cite[(1.1)]{GoldstonYildirimRamanujan} in its Ramanujan expansion,
+\[
+ \lambda_Q(n)=\sum_{r\le Q}\frac{\mu(r)c_r(n)}{\varphi(r)},\qquad
+ \rho_Q(n)=\Lambda(n)-\lambda_Q(n),\qquad \lambda_0=0.
+\]
+For a real arithmetic weight $b$, let
+$S_F^b(\alpha)=\sum_{n\ge1} b(n)w_F(n)\sin(2\pi n\alpha)$.
+Write $P_N H=N^{-1}\sum_{k\bmod N}H(k/N)$ and
+$P H=\int_0^1 H(\alpha)\,\ud\alpha$. For any two weights $b,d$
+define the physical form
+\[
+ \mathcal C_N(b,d;F,G)
+ =2(P_N-P)\big(S_F^b\,\overline{S_G^d}\big).
+\]
+By sine orthogonality this is the double sum with coefficient
+$b(m)d(n)w_F(m)\overline{w_G(n)}$ and kernel
+$\mathbf1_{N\mid m-n}-\mathbf1_{m=n}-\mathbf1_{N\mid m+n}$.
+In particular the reflected term includes $m=n$ when $N\mid 2n$.
+There is no coprimality restriction or continuous shift model in
+$\mathcal C_N$.
+
+\begin{theorem}[The minor-arc discrepancy as an integer correlation]
+\label{thm:minor-residual-grid}
+Use the power parameters of \cref{thm:near-root-arcs} under
+Dirichlet GRH, with the same low cutoffs $F_0,G_0$. On the
+whole window $x,y\le Y$ one has, uniformly on the unit balls,
+\begin{align}
+ \B(F,G)
+ &=2(P_N-P)\big(\mathbf1_{\mathfrak m}S_{F_0}
+                      \overline{S_{G_0}}\big)+O(N^{-c})\notag\\
+ &=\mathcal C_N(\rho_Q,\rho_Q;F_0,G_0)+O(N^{-c})
+ \label{eq:minor-residual-physical}
+\end{align}
+for some $c>0$. Both in the circle norm and in the grid norm,
+$S^{\rho_Q}_{F_0}$ differs from $\mathbf1_{\mathfrak m}S_{F_0}$
+by $O(N^{-c})$. On $x,y\le RN$ with fixed $R$, all three
+errors are $O_{R,D}(L^{-D})$ with the logarithmic parameters of
+\cref{thm:near-root-arcs} taken at precision $2D+12$, $D\ge1$.
+\end{theorem}
+
+\begin{proof}
+Use measures $2\,\ud\alpha$ and $(2/N)\sum_k\delta_{k/N}$ for
+the two norms. The cutoff inputs have bounded energy on $[X,Y]$;
+drop their subscripts. On the arc at $t=a/r$, put
+$M_F(\alpha)=b_t u_F(\alpha-t)$, $b_t=\mu(r)/\varphi(r)$,
+and put $M_F=0$ on the complement. On the grid,
+$\|\mathbf1_{\mathfrak M}S_F-M_F\|\ll\Delta$ by
+\eqref{eq:numerator-mean-grid}. The identical bound holds on the
+circle: at fixed offset take the squared numerator estimate in
+that proof, integrate over $[-B/N,B/N]$, and add over $r$.
+Sine Plancherel gives
+$2\int_{\mathbb R}u_F\overline{u_G}=\int F\overline G$.
+Truncating the left integral to the arc radius costs
+$O(N/(XB))$ by the derivative bound on $w_F,w_G$. Since
+$\sum_t |b_t|^2=H_Q$, the continuous major-arc pairing therefore
+supplies $H_Q\int F\overline G$ to the required precision.
+Here the full circle norm of $S_F$ is $O(\sqrt L)$ by its
+diagonal evaluation, and its full grid norm is $O(L^{3/2})$.
+Subtract the continuous major arcs from the exact circle
+diagonal and use \cref{thm:near-root-arcs} for the grid. This
+proves the first equality, including the original low-input error.
+
+For the second equality put $V_F=S_F^1$. Symmetry of the
+reduced residues gives the exact synthesis
+$S_F^{\lambda_Q}(\alpha)=\sum_t b_t V_F(\alpha-t)$.
+Abel summation gives $|V_F(z)|\ll X^{-1/2}/\|z\|_{\mathbb R/\mathbb Z}$
+from $\int |w_F'|\ll X^{-1/2}$. On $|z|\le B/N$ the sum
+differs from $u_F(z)$ by $O(X^{-1/2}+(B/N)\sqrt Y)$, using
+the total variation of $w_F(x)\sin(2\pi zx)$. In either norm,
+\begin{equation}
+ \|S_F^{\lambda_Q}-M_F\|^2
+ \ll H_Q\left\{\frac{N}{XB}+\frac{Q^2L^2}{X}
+        +\frac BN\big(X^{-1/2}+(B/N)\sqrt Y\big)^2\right\}.
+ \label{eq:ramanujan-synthesis-grid}
+\end{equation}
+Indeed the centers have separation at least $Q^{-2}$. Keep a
+nearest center, breaking ties arbitrarily. Outside its arc its
+squared tail integrates or sums to $O(|b_t|^2N/(XB))$ over
+its own cell, since $B\ge1$. Inside its arc use the variation
+estimate above. For the other centers the sum of reciprocal
+distances is $O(Q^2L)$ at each point by spacing. Cauchy--Schwarz
+then leaves $\sum_t |b_t|^2/\|\alpha-t\|$, restricted for
+each $t$ to distances at least $1/(2Q^2)$. Its integral or
+grid average is $O(LH_Q)$, since $Q^2<N$ and every interval
+of length $1/N$ contains at most two grid points. This proves
+\eqref{eq:ramanujan-synthesis-grid}.
+
+The powers of two omitted in $S_F$ cost $O(X^{-1/2})$ on
+either space by a geometric sum. Subtracting the synthesis
+estimate from the prime approximation on the arcs now gives
+the claimed vector estimate on the whole circle and grid.
+For the power parameters $2q+a<1$ and $a<b$, so all three
+terms in braces save a power, as does $\Delta$. For the
+logarithmic parameters at precision $J=2D+12$, the largest
+completion term $H_Q N/(XB)$ is $O(L^{2+A-K})=O(L^{-J-3})$;
+the other terms and $\Delta^2$ are smaller. Taking square
+roots and pairing with the full vectors of norm $O(L^{3/2})$
+preserves the required accuracy. Sine orthogonality now gives
+the second equality in \eqref{eq:minor-residual-physical}.
+\end{proof}
+
+\begin{theorem}[Different subtraction levels on separated inputs]
+\label{thm:two-level-packets}
+Assume Dirichlet GRH. Let the unit tests have physical supports
+$[V,2V]$ and $[W,2W]$, with $1\le V\le W$ and $W\ge N/4$.
+Fix $0<\delta<1/3$, put $\kappa=\delta/8$, and suppose
+$W\sqrt V\le N^{2-\delta}$. Set
+\[
+ Q_s=\left\lfloor N^{1-\kappa}\sqrt V/W\right\rfloor,\qquad
+ Q_\ell=\left\lfloor N^{1-\kappa}/\sqrt W\right\rfloor .
+\]
+At every sufficiently large even modulus,
+\begin{equation}
+ \B(F,G)=\mathcal C_N(\rho_{Q_s},\rho_{Q_\ell};F,G)
+                          +O_\delta(N^{-c_\delta})
+ \label{eq:two-level-packets}
+\end{equation}
+for some $c_\delta>0$. The smaller cutoff may be zero.
+The formula applies on every critical pair
+$V=N^\lambda,\ W=N^{2-\lambda}$ with fixed $0<\lambda\le1$
+by taking $\delta<\lambda/2$. On the whole window
+$x,y\le N^{4/3-\delta}$ the sum of these residual correlations
+over a smooth dyadic partition, with the cutoffs chosen for each
+pair, recovers the original form with a power-saving error in norm.
+\end{theorem}
+
+\begin{proof}
+Write $\Sigma_T(h)=\sum_{r\le T}\mu(r)^2 c_r(h)/\varphi(r)^2$,
+including $\Sigma_0=0$. We give the estimates on each of the
+three lines in $J(h)$ separately. Let $\Phi$ be the product
+of the two physical test weights along a line, conjugating the
+second, and let $I_h=\int\Phi$. In either coordinate,
+\[
+ \|\Phi\|_\infty+\int|\Phi'|\ll(VW)^{-1/2},
+ \qquad |I_h|\ll\sqrt{V/W}.
+\]
+Indeed on each input packet $\|w_F\|_\infty+\|w_F'\|_1
+\ll V^{-1/2}$ by log Sobolev and Cauchy--Schwarz, and the
+intersection on a line has length $O(V)$.
+
+The divisor expansion of $c_r$ gives
+\[
+ \lambda_T(n)=\sum_{\substack{d\mid n\\d\le T}}u_d,\qquad
+ u_d=d\sum_{\substack{r\le T\\d\mid r}}
+                   \frac{\mu(r)\mu(r/d)}{\varphi(r)} .
+\]
+The sum of $|u_d|$ is bounded by
+$\sum_{r\le T}\mu(r)^2\prod_{p\mid r}(1+2/(p-1))\ll T$,
+by expanding the last product and summing multiples.
+On a line $m\pm n=\pm h$ consider $\Lambda$ on the input
+of scale $Z$ and $\lambda_T$ on the other. Each divisor fixes
+one residue class for the prime coordinate. Under GRH, up to
+every endpoint at most $2Z$ the Mangoldt sum on this class
+has error $O(\sqrt Z L^2)$ from its principal term, including
+nonunit classes whose mass is $O(L^2)$. This bound is uniform
+for the polynomial ranges here. Partial summation gives the
+mixed line sum as
+\[
+ I_h\Sigma_T(h)+O(T\sqrt Z L^2/\sqrt{VW}).
+\]
+For the main term, the uniform unit average of $c_r(h\pm n)$
+modulo $r$ is $\mu(r)c_r(h)/\varphi(r)$. This agrees with
+the unit densities obtained in the divisor expansion, by
+averaging over units of a common multiple and reducing to each
+modulus. For $\lambda_{Q_s}$ against $\lambda_{Q_\ell}$ the
+main term is $I_h\Sigma_{\min(Q_s,Q_\ell)}(h)$: averaging the
+additive characters retains only equal reduced denominators.
+The error is $O(Q_sQ_\ell/\sqrt{VW})$ by bounded variation
+on each CRT class of the two divisor conditions. These
+estimates are zero for a factor $\lambda_0$.
+
+Expand the product of the two remainders. The model coefficients
+to be subtracted are
+\[
+ \Sigma_{Q_s}(h)+\Sigma_{Q_\ell}(h)
+          -\Sigma_{\min(Q_s,Q_\ell)}(h)=\Sigma_{Q_\ell}(h).
+\]
+Thus the singular-series tail is controlled by the larger cutoff
+also when $Q_s=0$. There are $O(W/N)$ nonzero shifts $h=jN$
+in the signed sum, since $W\ge N/4$. Using the tail bound in
+\cref{thm:near-root-arcs}, the total error for all three lines is
+\[
+ \ll_\epsilon L^2\frac W{N\sqrt{VW}}
+       (Q_\ell\sqrt V+Q_s\sqrt W+Q_sQ_\ell)
+       +N^\epsilon\frac{\sqrt{VW}}{N Q_\ell}.
+\]
+Here $h\le4W$ and a smaller exponent in the coefficient tail
+absorbs the powers of $h$ and $Q_\ell$ into $N^\epsilon$.
+The first two terms in parentheses cost $O(L^2 N^{-\kappa})$
+after multiplication. The third has $Q_\ell/\sqrt W
+\le4N^{-\kappa}$. Since $W\le N^{2-\delta}$,
+$Q_\ell\asymp N^{1-\kappa}/\sqrt W$ uniformly. The last term
+is $O(N^{\epsilon+\kappa}W\sqrt V/N^2)$, a power saving.
+Using the unrestricted $\Lambda$ labels in the initial signed
+line sum costs $O(L^2/\sqrt N)$ by the nonunit-pair argument of
+\cref{thm:full-sine-denominators}, also for the base two.
+This includes the reflected diagonal correction. The signed
+integrals with coefficient $\SSS(h)$ are exactly the original
+continuous form. Subtraction proves \eqref{eq:two-level-packets}.
+
+For the window assertion first cut off $x\le1$ with a smooth
+transition up to two, and likewise for $y$. The discarded
+original form has a power saving by \cref{thm:subcritical}.
+A smooth dyadic partition on the remaining supports uses
+$O(L)$ bounded-energy pieces per input (one may use a fixed
+finer geometric spacing so each support fits in $[V,2V]$).
+For $W<N/4$ all nonzero lines are empty. Otherwise
+$W\sqrt V\le W^{3/2}\le N^{2-3\delta/2}$, after choosing
+packet lower endpoints within the window. Sum the uniform
+errors over the $O(L^2)$ pairs, using symmetry when the larger
+input comes first. This still saves a power.
+\end{proof}
+
+\begin{theorem}[Short divisors on all widely separated inputs]
+\label{thm:full-far-long-divisor}
+Fix $D\ge1$ and use the unit log partition of \cref{sec:cutoff}.
+For indices $0\le j<k$ with $k-j\ge (2D+12)\log L$, put
+\[
+ T_{jk}=\left\lfloor e^{(k-j)/2} L^{-D-4}\right\rfloor .
+\]
+On each such packet pair keep the unit restrictions and signs
+of the original arithmetic sum, drop its continuous shift
+model, and replace $\Lambda(m)$ on the larger input by either
+$\rho_{T_{jk}}(m)$ or the exact long-divisor weight
+\[
+ U_{T_{jk}}(m)=-\sum_{\substack{d\mid m\\d>T_{jk}}}
+                         \mu(d)\log(d/T_{jk}).
+\]
+Make the transposed replacement for the reversed packets and
+use the original form on all other pairs. The difference from
+$\B$ has unnormalized operator norm $O_D(L^{-D})$, uniformly
+in every sufficiently large even modulus. In particular full
+hypothesis S is equivalent to normalized norm decay of the
+resulting form under Dirichlet GRH. There is no upper cutoff
+on $k$. For the long-divisor version the complementary factor
+$m/d$ is $O(L^{D+4}e^{(k+j)/2})$.
+\end{theorem}
+
+\begin{proof}
+Write $s_i=W_N(i)^{-1/2}\ll e^{-i/L}$ for $i\ge0$ and denote
+the two packet norms by $f_j,g_k$. Consider subtracting any
+$b(m)=\sum_{d\mid m,\,d\le T}u_d$ with $\sum_d|u_d|\ll T$
+from the larger input. This covers $\lambda_T$ by the preceding
+proof and $\Lambda_T(m)=\sum_{d\mid m,\,d\le T}\mu(d)\log(T/d)$
+by direct summation. Since $m>1$, $\Lambda-\Lambda_T=U_T$.
+Fix a small input $n$ coprime to $N$. The conditions $d\mid m$
+and $m\equiv\pm n\bmod N$ are soluble for both signs exactly
+when $(d,N)=1$. In that case each gives one residue class
+modulo $dN$ and already implies $(m,N)=1$. The two sums of
+the large physical weight on those classes have the same
+integral divided by $dN$. Their difference is
+$O(\|w_{G_k}'\|_1)\ll e^{-k/2}s_k g_k$, by bounded variation,
+uniformly also when the period exceeds the support length.
+The two supports are disjoint, so there is no diagonal term.
+Chebyshev's upper bound and log Sobolev give
+$\sum_n\Lambda(n)|w_{F_j}(n)|\ll e^{j/2}s_j f_j$. The deleted
+arithmetic contribution on this packet pair is therefore
+\[
+ \ll T e^{-(k-j)/2}s_js_k f_jg_k
+ \ll L^{-D-4} e^{-(j+k)/L} f_jg_k .
+\]
+Both Schur sums of the last coefficient are $O(L^{-D-3})$.
+For the deleted continuous part, \eqref{eq:Mpacket} bounds
+its unnormalized packet coefficient by
+$O(\SSS(N)L e^{-(k-j)/2})$, since
+$(1+(k-L)_+)s_js_k\ll L$. Summing the geometric tail in the
+gap gives Schur sums $O(\SSS(N)L^{1-(D+6)})=O(L^{-D})$.
+The square sums of the packet norms are bounded by the
+respective full energies. This proves the assertion first on
+compact tests and then by continuity on the entire space.
+\end{proof}
+
+\subsection{Cancellation beyond the long-divisor cutoff at critical scales}
+
+\begin{theorem}[A power gain in the divisor cutoff near the critical product]
+\label{thm:far-critical-inverse-band}
+Fix $0\le\theta<3/8$ and
+\begin{equation}
+ 0<\gamma<\min\left\{\frac{1-\theta}{15},
+              \frac{1/2-\theta}{7},\frac{3-8\theta}{30}\right\}.
+ \label{eq:far-critical-exponents}
+\end{equation}
+There exist $\nu,c>0$ depending only on $\theta,\gamma$ with the
+following property at every sufficiently large even modulus. For
+unit log packets of scales $V=e^j$, $W=e^k$ satisfying
+\[
+  1\le V\le N^\theta,\qquad N^{2-\nu}\le VW\le N^{2+\nu},
+  \qquad T_*=\lfloor N^\gamma\sqrt{W/V}\rfloor ,
+\]
+keep the unit restrictions and the two signs in the arithmetic
+sum of \eqref{eq:form}, use $\Lambda$ at the smaller input and
+$U_{T_*}$ at the larger input, and omit the continuous form.
+The resulting pairing differs from $\B$ by $O(N^{-c})$ on the
+two unit energy balls under Dirichlet GRH. The estimate for the
+physical sum uses no zero hypothesis.
+
+More precisely, for each fixed $D\ge1$ take $T_{jk}$ from
+\cref{thm:full-far-long-divisor}. The contribution of any
+interval of divisors in $(T_{jk},T_*]$ to that theorem's
+original long-divisor pairing, with weight $\mu(d)\log(d/T_{jk})$,
+is $O(N^{-c})$ uniformly in the interval.
+In \cref{thm:full-far-long-divisor} one may therefore use $T_*$
+on all these packets and their transposes with the same
+$O_D(L^{-D})$ full-operator error. The surviving complementary
+factor satisfies $m/d\ll\sqrt{VW}\,N^{-\gamma}$. For example
+one can take $(\theta,\gamma)=(1/8,1/20)$ or $(1/64,1/16)$.
+\end{theorem}
+
+\begin{proof}
+Put $s=\log V/L$. We first prove a maximal bound for the
+M\"obius sum after completing the complementary factor.
+For some $\xi,\beta>0$ depending only on \eqref{eq:far-critical-exponents},
+uniformly for $0\le s\le\theta$,
+\begin{equation}
+ \sup_{I\subset [H,2H]}
+ \left|\sum_{\substack{d\in I\\(d,N)=1}}\mu(d)e_q(a\bar d)\right|
+ \ll N^{1-s-\beta}.
+ \label{eq:far-critical-inverse-max}
+\end{equation}
+Here $I$ is an interval, $(a,q)=1$, $q\mid N$,
+$q\ge N^{1-\gamma-\xi}$, and
+$N^{1-s-\xi}\le H\le N^{1-s+\gamma+\xi}$.
+We give the exponent calculation since the saving must survive
+the sum over the smaller input.
+
+Let $z=N^{1/10}$, let $b(n)=\mu(n)\mathbf1_{n\le z}$,
+and write $1$ for the constant arithmetic function and
+$\delta_1$ for the convolution identity. On $d\le2H$,
+\[
+ \mu(d)=\sum_{i=1}^{16}(-1)^{i-1}\binom{16}{i}
+                   (b^{*i}*1^{*(i-1)})(d).
+\]
+Indeed $(\delta_1-b*1)^{*16}*\mu$ is supported above $z^{16}$,
+since $\delta_1-b*1=(\mu-b)*1$. This exceeds $2H$.
+Split each variable dyadically, with singleton intervals at one.
+The condition of being a unit modulo $N$ separates over all
+variables. Choose a small fixed $\tau>0$, and set
+$A=\min(H^{1/3},N^{1/2-s-\tau})$.
+In a box with product comparable to $H$, if a single factor has
+scale exceeding $H/A$, it is unrestricted by $b$, since
+$H/A\ge H^{2/3}\gg z$. The other variables have total product
+$O(A)$ and $O_\epsilon(AN^\epsilon)$ choices by the divisor
+bound. For each choice, the large factor ranges over one
+interval. Remove the unit conditions away from $q$ by
+inclusion--exclusion over divisors of $N$. Completion of the
+incomplete inverse sum on units modulo $q$ and the Weil bound
+give $O_\epsilon(N^\epsilon(\sqrt q+H/q))$ including the
+complete periods; their Ramanujan sum has absolute value at
+most one. This is the completion step in the proof of
+\cref{lem:criticalgridinverse-mobius}. Since
+$H/q\le N^{2\gamma+2\xi}\le\sqrt N$, the box costs
+$O_\epsilon(N^{1-s-\tau+\epsilon})$.
+
+In the remaining boxes group the factors into two products
+of scales $U_1,U_2\gg A$ with $U_1U_2\asymp H$. A factor
+between $A$ and $H/A$ can stand alone. If all are smaller
+than $A$, multiply up to the first crossing of $A$; that
+product is at most $A^2$, and $A^3\le H$. The fixed dyadic
+constants only change the implied constants. Each grouped
+variable has divisor-bounded coefficients. Both scales are
+$O(H/A)=O(\max(H^{2/3},HN^{-1/2+s+\tau}))=o(q)$ for small
+$\xi,\tau$. Subdivide the grouped ranges into dyadic blocks.
+The sharp interval on the product can be imposed at logarithmic
+cost: smooth its indicator in the log product variable at width
+$N^{-3}$ on a fixed larger circle. Only $O(1)$ integer products
+at the endpoints can change, each of divisor-bounded weight.
+The Fourier coefficients have absolute sum $O(L)$ by integration
+by parts once and twice, and the Fourier characters separate.
+Thus the reciprocal-energy bound \eqref{eq:criticalgridinversebilinear}
+applies. With $S$ denoting a box sum, it gives
+\[
+ |S|^8\ll_\epsilon N^\epsilon H^8
+   \left(\frac N{H^2}+\frac{\sqrt N}{\sqrt H A^{3/2}}
+                       +\frac1{\sqrt H}\right).
+\]
+All terms increase with $H$ after inserting either branch of
+$A$. Divide by $N^{8(1-s)}$ and use the upper endpoint for $H$.
+At $\xi=\tau=0$ the four exponents, separating the two branches
+in the middle term, are
+\[
+ 6\gamma-1+2s,\quad 7\gamma-\tfrac12+s,\quad
+ \tfrac{15}2\gamma-\tfrac34+2s,\quad
+ \tfrac{15}2\gamma-\tfrac{1-s}{2}.
+\]
+All are strictly negative uniformly for $s\le\theta$ by
+\eqref{eq:far-critical-exponents}. Choose $\tau,\xi>0$ small
+enough to preserve strict negativity, then absorb the dyadic
+losses and $N^\epsilon$ in the two types of bounds. This gives
+\eqref{eq:far-critical-inverse-max} for some $\beta>0$.
+
+Choose $0<\omega<\min(\beta,\xi)/20$ and
+$0<\nu<\omega/10$. Write $D_0=N^{-\omega}\sqrt{W/V}$.
+To replace $\Lambda$ by $U_{T_*}$ we must delete the divisors
+$d\le T_*$ with coefficients $\mu(d)\log(T_*/d)$. For $d\le
+D_0$, the two residue classes for each unit small input $n$
+have equal density, as in \cref{thm:full-far-long-divisor}.
+Their total cost is $O(L D_0\sqrt{V/W})=O(LN^{-\omega})$.
+
+On $D_0<d\le T_*$ write the large physical weight as
+$W^{-1/2}g(m/W)$, with $g$ supported on a fixed compact
+subinterval of $(0,\infty)$ and $\|g\|_{H^1}\ll1$. Smooth
+$g$ at scale $N^{-\omega}$. Its uniform change is
+$O(N^{-\omega/2})$ and its derivatives of order $i$ now
+cost $O_i(N^{i\omega})$. Each sampled integer has total
+absolute divisor weight $O_\epsilon(N^\epsilon)$ and each
+of the two progressions has $O(W/N)$ samples, since $W\gg N$.
+The small-input weights have total absolute value $O(\sqrt V)$.
+Hence the change costs
+$O_\epsilon(N^{-\omega/2+\epsilon}\sqrt{VW}/N)$, which saves
+a power by the choice of $\nu$.
+
+Take a block $H<d\le2H$ clipped to $(D_0,T_*]$ and put $M=W/H$.
+For a unit small input $n$ and $(d,N)=1$, write $m=du$.
+Poisson summation on $u\equiv\pm n\bar d\bmod N$ gives the
+signed difference, with the factor $W^{-1/2}$ suppressed, as
+\[
+ \frac MN\sum_{h\ne0}
+ \widehat g_d(hM/N)
+       \big[e_N(hn\bar d)-e_N(-hn\bar d)\big],
+ \qquad g_d(t)=g((d/H)t).
+\]
+Repeated integration by parts truncates this to
+$|h|\le N^{2\omega}N/M$ with an error smaller than any
+prescribed negative power after summation, by taking sufficiently
+many derivatives. Its reduced modulus is $q=N/(h,N)$ and its
+numerator is a unit since $(n,N)=1$. The support conditions
+give $|h|\ll N^{\gamma+2\omega+\nu/2}$ and place $H$ between
+constant multiples of $N^{1-s-\omega-\nu/2}$ and
+$N^{1-s+\gamma+\nu/2}$. Thus \eqref{eq:far-critical-inverse-max}
+applies, including noncoprime frequencies $h$. For each fixed
+frequency the supremum plus total variation in $d$ of
+$\log(T_*/d)\widehat g_d(hM/N)$ is $O(LN^\omega)$, by
+differentiation in $d/H$ under the integral. Partial summation
+and the frequency count times $M/N$ therefore bound the block
+after both physical weights by
+\[
+ \ll L N^{3\omega}\sqrt{V/W}\,N^{1-s-\beta}
+ \ll L N^{3\omega+\nu/2-\beta}.
+\]
+The $O(L)$ blocks still save a power. For the assertion about
+the original long-divisor weight, $D_0<T_{jk}$ for large $N$.
+Intersect each block with the prescribed interval and replace
+$\log(T_*/d)$ by $\log(d/T_{jk})$. Its supremum is $O(L)$
+and its variation on a block is $O(1)$, so the same bound
+applies with exactly the original coefficients. The continuous model
+costs $O(\SSS(N)L\sqrt{V/W})$ by \eqref{eq:Mpacket}, also
+a power saving. These estimates prove the packet assertion.
+Only $O(L^2)$ packet pairs meet the critical product and scale
+conditions. Their individual errors thus still give a power
+saving in operator norm. On the other pairs the absolute
+Schur bounds of \cref{thm:full-far-long-divisor} apply on any
+subset, proving the full-operator assertion.
+\end{proof}
+
+\begin{theorem}[A second divisor cutoff from the small prime input]
+\label{thm:far-critical-small-pnt}
+Under Dirichlet GRH, on the separated pairs of
+\cref{thm:full-far-long-divisor} the long-divisor cutoff can
+also be taken as
+\[
+ T'_{jk}=\max\left(T_{jk},
+               \left\lfloor\frac{N}{\sqrt W L^{D+8}}\right\rfloor\right),
+ \qquad V=e^j,\quad W=e^k .
+\]
+The total unnormalized norm error is $O_D(L^{-D})$. On the
+packets covered by \cref{thm:far-critical-inverse-band} one
+may take the largest of the three cutoffs. In particular, if
+$V\asymp N^s$, $VW\asymp N^2$, and $2/3<s<1$ is fixed,
+the new cutoff is $\asymp N^{s/2}L^{-D-8}$.
+\end{theorem}
+
+\begin{proof}
+Only consider packets where the maximum raises the cutoff;
+then $W\le N^2$ and there are $O(L^2)$ such pairs. If
+$W<N/(2e)$ the signed lines are empty. On the remaining pairs
+let $Q\le N$ and consider subtracting
+$\sum_{d\mid m,\,d\le Q}a_d$ at the larger coordinate,
+where $|a_d|\le L$. We claim the signed arithmetic contribution
+has unnormalized bound
+\begin{equation}
+ \ll L^4\sqrt{V/W}+ L^3 Q\sqrt W/N .
+ \label{eq:far-small-pnt-type-i}
+\end{equation}
+The gap ensures that the support at $W$ lies above the one at
+$V$. Writing the physical weights as $w,z$, the two lines
+are $m=bN+n$ and $m=bN-n$ for $b\ge1$, with opposite signs.
+We need only $(d,N)=1$ by the original unit restriction.
+At each $b$, the small prime coordinate lies in one residue
+class modulo $d$ for each sign. Up to any endpoint of its
+packet the Mangoldt sum in that class differs from its
+principal term by $O(\sqrt V L^2)$ under GRH. This includes
+nonunit classes, which have only powers of primes dividing $d$.
+Deleting the powers at primes dividing $N$ costs at most
+$O(L^2)$ in this partial sum. For either sign the supremum
+plus total variation of $w(x)\overline{z(bN\pm x)}$ is
+$O((VW)^{-1/2})$. Hence the summed error over $O(W/N)$ shifts
+and all $d$ is the second term of \eqref{eq:far-small-pnt-type-i}.
+
+Since $(d,N)=1$, the main coefficient for both signs is
+$\mathbf1_{(b,d)=1}/\varphi(d)$. Expand this indicator as
+$\sum_{r\mid(b,d)}\mu(r)$. For $x$ on the small support,
+the sum of $z(bN+x)-z(bN-x)$ over positive multiples $b$ of
+$r$ is exactly $\sum_{\ell\in\mathbb Z}z_o(x+\ell rN)$,
+where $z_o$ is the odd extension. Indeed $z(x)=0$, and a
+negative argument of magnitude at most $x$ is outside the
+large support. The integral of $z_o$ vanishes. Comparison
+on consecutive intervals of length $rN$ bounds the lattice
+sum by $\|z_o'\|_1\ll W^{-1/2}$, uniformly in $r$. Integration
+against $w$ costs $O(\sqrt V)$. Finally
+$\sum_{d\le Q}\tau(d)/\varphi(d)\ll L^3$ by the harmonic
+divisor sum and $d/\varphi(d)\ll L$. This proves the first
+term of \eqref{eq:far-small-pnt-type-i}.
+
+Take $Q=\lfloor N/(\sqrt W L^{D+8})\rfloor$ and
+$a_d=\mu(d)\log(Q/d)$ to obtain $U_Q$ on the larger coordinate.
+The same estimate holds when restricted to any subinterval
+of the newly removed divisors with the old logarithmic weight,
+since only the bound on $|a_d|$ was used. The gap gives
+$L^4\sqrt{V/W}\le L^{-D-2}$, and the progression error is
+$O(L^{-D-5})$. Summing the packet bounds still costs at most
+$O_D(L^{-D})$. The continuous terms have the same absolute
+Schur bounds as in \cref{thm:full-far-long-divisor}. These
+estimates and the preceding theorem permit packetwise selection
+of the largest cutoff. At $VW\asymp N^2$ the power in this
+second cutoff is $s/2$, which exceeds the power $1-s$ in
+$\sqrt{W/V}$ exactly when $s>2/3$.
+\end{proof}
+
+\subsection{Sampling the smaller input at reciprocal residues}
+
+\begin{theorem}[A divisor cutoff from the small-input second moment]
+\label{thm:critical-reciprocal-sampling}
+Fix $0<s_0\le s_1<1$ and
+$0<\gamma<\min(s_0/4,1-s_1)$. For some $\nu,c>0$, at every
+sufficiently large even $N$ the packet conclusion of
+\cref{thm:far-critical-inverse-band} holds with
+\[
+ N^{s_0}\le V\le N^{s_1},\qquad
+ N^{2-\nu}\le VW\le N^{2+\nu},\qquad
+ T=\lfloor N^\gamma\sqrt{W/V}\rfloor.
+\]
+In fact the signed arithmetic pairing with a divisor weight
+$\sum_{d\mid m,\,d\le T}b_d$ on the larger input is $O(N^{-c})$
+whenever $|b_d|\le L$. On the small side one may use arbitrary
+coefficients on the unit residues with squared sum $O(L)$,
+including the physical test weight in these coefficients.
+The arithmetic estimate is unconditional and permits any subset
+of the indicated divisors. For $s_0=3/8$, $s_1=2/3$ one may
+take $\gamma=1/12$.
+\end{theorem}
+
+\begin{proof}
+We first bound the number of reciprocal points in a short
+interval of the circle. For $V\ge4$, $1\le H\le N^2$ and
+$0<|h|<N/(2\sqrt V)$, write
+$t_d=h\bar d/N\bmod1$ for $H<d\le2H$, $(d,N)=1$.
+Every interval of length $1/V$ contains, with multiplicities,
+\begin{equation}
+ O_\epsilon\big(N^\epsilon(1+H/\sqrt V)\big)
+ \label{eq:reciprocal-small-occupancy}
+\end{equation}
+of these points. Indeed approximate its center by $a/r$ with
+$1\le r\le\lfloor\sqrt V\rfloor$ and distance at most
+$1/(r\lfloor\sqrt V\rfloor)$. For each point in the interval
+there is a signed integer $t\equiv rh\bar d\bmod N$ with
+$|t|\ll N/\sqrt V$. Thus $dt=rh+\ell N$, with
+$|\ell|\ll1+H/\sqrt V$. The right-hand side is nonzero since
+$0<|rh|<N$, and its size is polynomial in $N$. The divisor
+bound gives \eqref{eq:reciprocal-small-occupancy}; this argument
+does not require $h$ to be a unit.
+
+Let $P(t)=\sum_{n\asymp V}a_ne(nt)$ with
+$\sum|a_n|^2\ll L$. Partition the circle into $\lceil V\rceil$
+equal intervals. On each, the supremum of $|P|^2$ is at most
+its local average plus the integral of $2|P P'|$. Summing and
+applying Parseval and Cauchy--Schwarz gives
+$\sum_I\sup_I |P|^2\ll V\sum_n|a_n|^2$. Therefore
+\begin{align}
+ \sum_{\substack{H<d\le2H\\(d,N)=1}}|P(t_d)|^2
+       &\ll_\epsilon N^\epsilon L(V+H\sqrt V),\notag\\
+ \sum_{\substack{H<d\le2H\\(d,N)=1}}|P(t_d)|
+       &\ll_\epsilon N^\epsilon\big(\sqrt{HV}+HV^{1/4}\big).
+ \label{eq:reciprocal-small-first}
+\end{align}
+For the actual small input $a_n=\mathbf1_{(n,N)=1}
+\Lambda(n)w_F(n)$ the squared-sum bound follows from
+Chebyshev's estimate and $|w_F(n)|\ll V^{-1/2}$.
+
+Take a small $\omega>0$ and $\nu<\omega/10$, to be specified
+by the strict exponent margins. The two supports are disjoint.
+For $d\le N^{-\omega}\sqrt{W/V}$ use the equal densities
+in the signed classes modulo $dN$ as in
+\cref{thm:full-far-long-divisor}. Their cost is
+$O(L^2 N^{-\omega})$ since $\sum |a_n|\ll\sqrt{VL}$.
+For the remaining blocks smooth the larger test at relative
+scale $N^{-\omega}$ as in \cref{thm:far-critical-inverse-band}.
+The physical error is $O_\epsilon(N^{-\omega/2+\epsilon}
+\sqrt{VW}/N)$ by the divisor bound, also for arbitrary $b_d$
+as stated. Fix $H<d\le2H$ and put $M=W/H$.
+The signed Poisson formula of that theorem now contains the
+small-input polynomials $P(t_d)-P(-t_d)$ after summing in $n$.
+The zero frequency vanishes. The large-input transform is
+uniformly bounded, and $b_d$ costs at most $L$. Repeated
+integration by parts again gives the cutoff
+$|h|\le N^{2\omega}N/M$ with negligible error. It implies
+$|h|\ll N^{2\omega+\gamma+\nu/2}<N/(2\sqrt V)$, since
+$\gamma<1-s_1$ and $\omega,\nu$ can be chosen small.
+
+The number of nonzero frequencies times $M/N$ is at most
+$2N^{2\omega}$. Inserting \eqref{eq:reciprocal-small-first},
+including the large physical normalization, bounds the block by
+\[
+ \ll_\epsilon N^{2\omega+\epsilon}
+        \left(\sqrt{HV/W}+HV^{1/4}/\sqrt W\right).
+\]
+Writing $V=N^s$ and using $H\le T$, the two exponents in
+parentheses are at most $(\gamma+s-1)/2+\nu/4$ and
+$\gamma-s/4$, respectively. Both are strictly negative
+uniformly for $s_0\le s\le s_1$ with $\nu$ small. Choose
+$\omega,\nu,\epsilon$ in that order to preserve the savings
+here and in the smoothing error, then sum $O(L)$ blocks.
+For the original form the continuous model is
+$O(\SSS(N)L\sqrt{V/W})$ by \eqref{eq:Mpacket}, again a
+power saving. Taking $b_d=\mu(d)\log(T/d)$ gives $U_T$ as
+the remaining weight. Restricting $b_d$ instead to a subset
+of $(T_{jk},T]$ with its old logarithmic weight proves the
+same power bound there (an absolute constant in $|b_d|\ll L$
+is immaterial).
+\end{proof}
+
+\begin{theorem}[Long divisors at every critical input scale]
+\label{thm:all-critical-long-cofactor}
+Assume Dirichlet GRH and fix $0<\gamma<1/22$. There exist
+$0<\nu<\gamma$ and $c>0$ such that, for every sufficiently
+large even $N$, on every pair of unit log packets of scales
+$1\le V\le W$ with $N^{2-\nu}\le VW\le N^{2+\nu}$, one has
+\begin{equation}
+ \B(F,G)=\mathcal A_N(\Lambda,U_T;F,G)+O(N^{-c}),\qquad
+ T=\lfloor N^\gamma\sqrt{W/V}\rfloor .
+ \label{eq:all-critical-long-cofactor}
+\end{equation}
+Here $\mathcal A_N$ is the arithmetic sum in \eqref{eq:form}
+with its unit restrictions and deleted diagonal, using the
+indicated weights in place of the two Mangoldt factors.
+Put $U_T$ on the larger input, choosing either side in case
+of a tie. All complementary factors in its divisor expansion
+satisfy $m/d\ll \sqrt{VW}\,N^{-\gamma}\ll N^{1-\gamma+\nu/2}$.
+Replacing the original form on all these packet pairs, including
+their transposes, incurs unnormalized operator-norm error
+$O(N^{-c'})$ for some $c'>0$.
+\end{theorem}
+
+\begin{proof}
+Write $V=N^s$. For $s\le2/11$ take $\theta=2/11$ in
+\cref{thm:far-critical-inverse-band}; the smallest of its three
+upper bounds on $\gamma$ is $1/22$. For $2/11\le s\le3/4$
+use \cref{thm:critical-reciprocal-sampling} with those
+endpoints. This gives the same admissible range of $\gamma$.
+
+For $s\ge3/4$ the supports can overlap. In this case we
+evaluate the continuous main term of the subtracted weight
+$\Lambda_T(m)=\sum_{d\mid m,\,d\le T}\mu(d)\log(T/d)$.
+The identity $\Lambda-\Lambda_T=U_T$ holds for $m>1$.
+If $2eW<N$ all lines are empty. Otherwise there are $O(W/N)$
+positive shifts $h=bN$ on each of the three types of line in
+\eqref{eq:model}. On a line let $\Phi$ be the product of the
+physical test weights, with its usual conjugation, and $I_h$
+its integral. As in \cref{thm:two-level-packets},
+$\|\Phi\|_\infty+\|\Phi'\|_1\ll1/\sqrt{VW}$ and
+$|I_h|\ll\sqrt{V/W}$. First sum on the unrestricted line.
+For a divisor $d$ of the larger coordinate the smaller prime
+coordinate lies in one class modulo $d$. The GRH progression
+estimate, partial summation and
+$\sum_{d\le T}|\mu(d)\log(T/d)|\ll T$ give
+\[
+ \sum_{\rm line}\Lambda(n)\Lambda_T(m)\Phi
+    = C_T(h)I_h+O(L^2T/\sqrt W),\quad
+ C_T(h)=\sum_{q\le T} a_q b_q^* c_q(h).
+\]
+Here $a_q$ is the Ramanujan coefficient of $\Lambda_T$ and
+$b_q^*=\mu(q)/\varphi(q)$. The average of $c_q(h\pm n)$ over
+the units $n\bmod q$ gives $b_q^*c_q(h)$, as in
+\cref{prop:single-test-long-divisors}. The GRH partial-sum
+error on a nonunit class includes its possible prime powers.
+The original unit restriction removes only small-coordinate
+powers at bases dividing $N$, with total Mangoldt weight
+$O(L^2)$ per line. Since $|\Lambda_T(m)|\ll_\epsilon N^\epsilon$
+there, this costs $O_\epsilon(N^\epsilon/\sqrt{VW})$ per
+line. A reflected pair with $m=n=h/2$ is already excluded
+by the unit condition. The difference lines have $h>0$.
+
+Extend $a_q$ by zero for $q>T$. The coefficient estimate in
+the proof of \cref{prop:single-test-long-divisors} gives
+$\sum_q|a_q-b_q^*|^2|c_q(h)|\ll_\epsilon N^\epsilon/T$
+in this range ($T<\sqrt h$ for small $\nu$).
+Also $\sum_q|b_q^*|^2|c_q(h)|\ll_\epsilon N^\epsilon$
+by the absolutely convergent Euler product, separating primes
+dividing $h$. Cauchy--Schwarz and the full singular series
+expansion give $|C_T(h)-\SSS(h)|\ll_\epsilon N^\epsilon/\sqrt T$.
+Thus the total error after subtracting the original continuous
+model is bounded by
+\[
+ O_\epsilon\left(L^2 T\sqrt W/N
+      +N^\epsilon\frac{\sqrt{VW}}{N\sqrt T}
+      +N^\epsilon\frac{\sqrt{W/V}}N\right).
+\]
+The first term has power exponent at most
+$\gamma+1-3s/2+\nu$ up to logarithms. The second saves a
+power because $T\gg N^\gamma$ and $\nu$ may be taken smaller
+than $\gamma/2$. The last is $O(N^{-s+\nu/2+\epsilon})$.
+All save a power for $s\ge3/4$. Choose the smaller collar
+and saving among the three ranges. There are $O(L^2)$
+nonnegative-index packet pairs in the collar. Their norms
+are individually bounded by the corresponding full input
+norms times a constant, so summing the errors still saves
+a power. This proves the full-operator assertion.
+\end{proof}
+
+\begin{theorem}[A common sharp cofactor cutoff through the critical product]
+\label{thm:sharp-common-cofactor}
+Assume Dirichlet GRH. For each fixed $0<\gamma<1/22$ there
+are $\delta,c>0$ such that the following replacement has
+unnormalized full-operator error $O(N^{-c})$ at every
+sufficiently large even modulus. On the physical region
+$x,y\ge1$, $xy\le N^{2+\delta}$, omit the continuous shift
+model and use the arithmetic coefficient
+\begin{equation}
+ \Lambda(\min(m,n))\,R_K(\max(m,n)),\qquad
+ R_K(v)=\sum_{\substack{u\mid v\\ u\le K}}\mu(v/u)\log u,\qquad
+ K=\lfloor N^{1-\gamma}\rfloor .
+ \label{eq:common-sharp-cofactor}
+\end{equation}
+Keep the original congruence signs, unit restrictions and
+deleted diagonal. On the complement use the original form.
+The cutoff is the same for all samples and all energy tests.
+\end{theorem}
+
+\begin{proof}
+Write $P=N^{2+\delta}$ and partition into unit log packets of
+scales $V\le W$ as above. There are $O(L^2)$ relevant pairs
+since $x,y\ge1$. Fix $\gamma<\gamma_1<1/22$ to allow room for
+the width of the product range. We detail the changes needed
+for a sharp cofactor cutoff; the summand now has logarithm
+$\log u$, and the product cap is imposed on the actual pair.
+
+First consider $VW=N^{2+v}$ with $|v|$ sufficiently small
+and $s=\log V/L\le3/4$. The supports are disjoint. Initially
+allow arbitrary interval cuts on each support. In the signed
+arithmetic sum the deleted part of $\Lambda(m)$ is exactly
+\[
+ \sum_{\substack{du=m\\u>K}}\mu(d)\log u ,
+\]
+by $\mu*\log=\Lambda$. Its divisors satisfy $d\ll W/K$.
+Choose a small $\omega>0$ using the exponent margins in the
+proofs of \cref{thm:far-critical-inverse-band,thm:critical-reciprocal-sampling}
+at $\gamma_1$. For $d\le N^{-\omega}\sqrt{W/V}$ the condition
+$u>K$ holds throughout the packet when $|v|$ is small enough:
+$m/d\gg N^\omega\sqrt{VW}\gg K$. The large weight times
+$\log(m/d)$ and its interval indicator have total variation
+$O(L/\sqrt W)$. Equal signed progression densities as in
+\cref{thm:full-far-long-divisor} bound this range by $O(LN^{-\omega})$.
+
+For the other divisors smooth the large test at relative scale
+$N^{-\omega}$, including its interval endpoints. The $H^1$
+smoothing error costs $O_\epsilon(N^{-\omega/2+\epsilon}
+\sqrt{VW}/N)$ as before. Each endpoint strip of length
+$O(WN^{-\omega})$ meets a progression modulo $N$ in
+$O(1+WN^{-\omega}/N)$ samples, each of divisor weight
+$O_\epsilon(N^\epsilon)$. Thus the additional endpoint error
+is $O_\epsilon(N^\epsilon(\sqrt{V/W}+N^{-\omega}\sqrt{VW}/N))$.
+Restriction of the small input to an interval does not change
+the bounds used in either proof.
+
+Smooth the step at $u=K$ inside $|u/K-1|\le N^{-\omega}$.
+On a block $d\asymp H$ the Poisson transform is now formed
+from $g((d/H)t)\log(Mt)$ times the smoothed step at $Mt=K$,
+where $M=W/H$ and $t$ ranges in a fixed compact positive
+interval. Each derivative of order $i$ costs $O_i(LN^{i\omega})$.
+The total variation with respect to $d/H$ costs $O(LN^\omega)$
+since the step is independent of $d$ in these coordinates.
+For $s\le2/11$ apply \eqref{eq:far-critical-inverse-max};
+for $2/11\le s\le3/4$ apply \eqref{eq:reciprocal-small-first}.
+All block and frequency ranges are admissible: $W/K\ll
+N^{\gamma+v/2}\sqrt{W/V}$ and $|h|\ll N^{2\omega}N/K$
+at the largest block. Taking $|v|$ and $\omega$ sufficiently
+small relative to the fixed margins at $\gamma_1$ gives the
+same power savings. The zero frequency cancels between the signs.
+
+To justify the sharp step, majorize the endpoint error in
+absolute value by a smooth bump of width $O(N^{-\omega})$
+in $u/K$, retaining both progressions with a plus sign.
+Use a fixed smooth majorant on the large packet, the absolute
+small weights, $|\mu(d)|\le1$, and $\log u\ll L$. Here
+$H\asymp W/K$ and $M\asymp K$. The zero mode is
+$O(L N^{-\omega}\sqrt{VW}/N)$ after summing $d$ and $n$,
+because the normalized bump integral is $O(N^{-\omega})$.
+For the nonzero modes and $s\ge2/11$ the bound
+\eqref{eq:reciprocal-small-first} already allows these unsigned
+coefficients. For $s\le2/11$ the sum over unit $d$ now has
+coefficient one. On every subinterval completion gives
+$O_\epsilon(N^\epsilon(\sqrt q+H/q))$ as in the one-variable
+completion in \cref{thm:far-critical-inverse-band}. In the
+present ranges this is $O_\epsilon(N^{1/2+\epsilon})$.
+Partial summation, the frequency count and the two physical
+normalizations cost at most
+$O_\epsilon(N^{3\omega+\epsilon}\sqrt{V/W}\,N^{1/2})$,
+which saves a power uniformly. This proves the endpoint estimate
+without assuming cancellation from M\"obius signs in the error.
+
+The preceding bound has some saving $N^{-b}$ uniform on packet
+rectangles for sufficiently small $|v|$. To impose $nm\le P$,
+divide the small support into $O(N^\kappa)$ intervals of relative
+width $N^{-\kappa}$ with fixed $0<\kappa<b/2$. Freeze $P/n$
+at one endpoint in each. Where the large support is crossed,
+the change has width $O(WN^{-\kappa})$. Counting its samples
+separately at each $n$ costs in total
+$O_\epsilon(N^\epsilon(\sqrt{V/W}+N^{-\kappa}\sqrt{VW}/N))$.
+After shrinking $|v|$ further this saves a power, as does the
+sum of the rectangle errors. The continuous model with the
+physical cap remains $O(\SSS(N)L\sqrt{V/W})$: in the lattice
+comparison of \eqref{eq:Mpacket}, for each fixed small $x$ cut
+the large weight at $P/x$. This preserves its variation bound
+$O(W^{-1/2})$ and its odd extension still has integral zero.
+
+It remains to treat $s\ge3/4$ in the same product range.
+Designate the larger sampled integer by $m$. On overlapping
+packets split each line at $m=n$ and use either orientation;
+the two packet scales are then comparable. For each $d\ll W/K$
+the complementary condition is exactly $m>dK$. In the
+small-coordinate GRH progression estimate of
+\cref{thm:all-critical-long-cofactor}, include the cuts
+$m>dK$, $mn\le P$, $m\ge n$ in the line weight. They give
+a bounded number of intervals on each line (the product is
+quadratic there). The extra logarithm $\log(m/d)$ costs $O(L)$
+in the supremum and variation bounds. The aggregate progression
+error is consequently $O(L^3(W/K)\sqrt W/N)$, a power saving
+since $s\ge3/4$, $\gamma<1/22$ and $|v|$ is small. As before
+one may impose the unit restrictions after evaluation of the
+unrestricted lines; per line the cost is
+$O_\epsilon(N^\epsilon/\sqrt{VW})$ by the divisor bound.
+The possible reflected diagonal is included in this error.
+
+At each real large coordinate $y\asymp W$ on a line of shift
+$h$ the summed principal coefficient is
+\[
+ \sum_{\substack{d<y/K\\(d,h)=1}}
+           \frac{\mu(d)}{\varphi(d)}\log(y/d)
+       =\SSS(h)+O_\epsilon(N^\epsilon (y/K)^{-1/2+\epsilon}).
+\]
+For details, factor the Dirichlet series of the coefficients
+$\mu(d)\mathbf1_{(d,h)=1}/\varphi(d)$ as
+$G_h(z)/\zeta(1+z)$. Away from $h$ the local factor of $G_h$
+is $(1-p^{-z}/(p-1))/(1-p^{-1-z})$; at $p\mid h$ it is
+$(1-p^{-1-z})^{-1}$. Its coefficients have absolute
+$(1/2-\epsilon)$-moment $O_\epsilon(h^\epsilon)$ by the
+Euler products. Evaluation gives $G_h(0)=\SSS(h)$ for even
+$h$. The RH bound for partial sums of $\mu$ used in
+\cref{prop:single-test-long-divisors}, partial summation and
+convolution therefore give a tail $O_\epsilon(h^\epsilon
+R^{-1/2+\epsilon})$ at $R=y/K$ for the unmarked sum; a
+logarithmic factor for the log-marked sum is absorbed by
+choosing a smaller $\epsilon$. The complete sums with weights
+$1$ and $-\log d$ are respectively $0$ and $G_h(0)$ by the
+value and derivative at zero. Either endpoint convention
+satisfies the stated error. This proves the coefficient formula.
+Its integrated error over all lines is
+$O_\epsilon(N^\epsilon(\sqrt{VW}/N)(W/K)^{-1/2+\epsilon})$.
+Here $W/K\gg N^{\gamma+v/2}$, so uniformly for small $|v|$
+the main term recovers the restricted continuous model with
+a power saving.
+
+Finally choose $\delta>0$ so that all of the preceding savings
+hold for $|v|\le 3\delta$. Packet centers above $e^2P$ give
+no pairs. Below $VW=N^{2-2\delta}$, the original and replacement
+arithmetic sums each have absolute packet bound
+$O_\epsilon(N^\epsilon\sqrt{VW}/N)$ by the divisor bound and
+counting the $O(W/N)$ partners per small sample whenever a
+nonzero line exists. The absolute model bound follows from
+\eqref{eq:subseries} and the $O(V)$ length of each line.
+These too save a power. Summing all packet errors completes
+the proof.
+\end{proof}
+
+\begin{corollary}[Composite larger inputs in the capped remainder]
+\label{cor:critical-composite-cofactor}
+In \cref{thm:sharp-common-cofactor} the larger sampled integer
+can be restricted to integers with at least two distinct prime
+divisors, with a power-saving norm error. If such an integer
+has the form $m=pa$ with $p>K$ prime and $a\le K$, its exact
+coefficient on the larger side is $-\Lambda(a)$. In particular,
+for $m\le K^2$ this describes every surviving sample having a
+prime factor above $K$.
+\end{corollary}
+
+\begin{proof}
+The subcritical packet bound in the last paragraph of the proof
+of \cref{thm:sharp-common-cofactor} is absolute. On the remaining
+packets the larger sampled integer is $\asymp W$ and exceeds $K$,
+after shrinking $\delta<\gamma/4$. Hence $R_K(p)=0$ for primes.
+For $m=p^j>K$, $j\ge2$, its only possible contribution is
+$-\log(p^{j-1})\mathbf1_{p^{j-1}\le K}$. If $V\le N^\gamma$
+then $W\ge N^{2-2\delta-\gamma}$ and $m>K^2$, so this also
+vanishes. Otherwise the $O(\sqrt W L)$ proper powers each
+have at most $O(1+V/N)$ smaller partners on the two residue
+classes. With the physical weights this costs
+$O(L^3(1+V/N)/\sqrt V)$ per packet. Since $N^\gamma<V
+\ll N^{1+\delta}$ this still saves a power after summation.
+Finally in $m=pa$ with $p>K\ge a$ every divisor $u\le K$
+in \eqref{eq:common-sharp-cofactor} divides $a$, and every
+divisor of $a$ is included. Thus $R_K(pa)=-(\mu*\log)(a)
+=-\Lambda(a)$. If $m\le K^2$, any prime factor $p>K$ has
+cofactor $a<K$.
+\end{proof}
+
+\subsection{Divisibility conditions on the sharp cofactor sum}
+
+For $P\ge1$, let $\mathcal R_{N,P}(f)$ denote the arithmetic form
+in \cref{thm:sharp-common-cofactor} on $x,y\ge1$, $xy\le P$,
+multiplied by $f(m)$ at the larger sampled integer $m$.
+Thus the coefficient there is $f(m)R_K(m)$, and the smaller
+coordinate carries $\Lambda$. Take $0<\gamma<1/22$ fixed and
+$K=\lfloor N^{1-\gamma}\rfloor$. All norms below are unnormalized
+unless a singular-series denominator is displayed.
+
+\begin{lemma}[Cancellation on multiples of a small modulus]
+\label{lem:cofactor-multiples}
+Under Dirichlet GRH there are $\xi,\delta_0,c_0>0$ such that
+at each sufficiently large even $N$,
+\[
+ \sup_{\substack{2\le r\le N^\xi\\1\le P\le N^{2+\delta_0}}}
+     \|\mathcal R_{N,P}(\mathbf1_{r\mid m})\|\ll N^{-c_0}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $(r,N)>1$ the unit condition makes the sum empty. Suppose
+$(r,N)=1$. Use the packet decomposition and the margins of
+\cref{thm:sharp-common-cofactor}, writing $V\le W$ for the scales
+and $H<d\le2H$ for a divisor block. Its below-critical estimate
+is absolute and uniform for a smaller cap. On critical packets,
+the true Mangoldt weight on $r\mid m$ contributes only powers at
+bases dividing $r$. There are $O(L^2)$ such large samples and
+each has $O(1+V/N)$ smaller partners. After physical normalization
+their contribution is $O_\epsilon(N^\epsilon(1+V/N)/\sqrt{VW})$,
+a power saving. We evaluate the subtracted divisor sum
+$\sum_{du=m,\,u>K}\mu(d)\log u$ on the same multiples.
+
+First take $\log V/L\le3/4$. For the short $d$ the two signed
+progressions now use $[d,r]\mid m$, with the same density for
+each sign (or both are empty). For the other blocks fix
+$g=(d,r)$ and write $\ell=r/g$. Nonzero M\"obius coefficients
+require $g$ squarefree, $d=gd'$ with $(d',r)=1$, and
+$\mu(d)=\mu(g)\mu(d')$. Then $u=\ell v$, $m=rd'v$ and
+$v\equiv\pm n\bar r\,\overline{d'}\bmod N$. The scale of
+$d'$ is $H/g$ and the scale for Poisson summation in $v$ is
+$M'=W/(H\ell)$. The normalized transform on a block is still
+formed from $g_0((d'/(H/g))t)\log(\ell M't)$, with the smooth
+large test $g_0$ and step at $\ell M't=K$. Consequently its
+derivative and variation bounds in the proof of
+\cref{thm:sharp-common-cofactor} are unchanged. The frequency
+cutoff grows by at most $r$, while its product with $M'/N$
+is still $O(N^{2\omega})$ in the notation of that proof.
+
+For $\log V/L\le2/11$ use \eqref{eq:far-critical-inverse-max}
+with the additional unit condition $(d',r)=1$. In its proof this
+condition separates over the convolution factors. On the free
+factor in the one-variable completion, inclusion--exclusion has
+at most $\tau(Nr)$ terms; in the bilinear estimate the condition
+is absorbed in the coefficients. Thus it costs only $N^\epsilon$.
+The lower bound on the divisor scale loses at most $N^\xi$ and
+the lower bound on the reduced modulus loses at most $N^\xi$.
+Choose $\xi$ within the strict margins for both bounds. For
+$2/11\le\log V/L\le3/4$ use \eqref{eq:reciprocal-small-first}.
+Its occupancy argument also holds for numerator $h\bar r$
+whenever $0<|h|\sqrt V<N$: for an approximating denominator
+$b\le\sqrt V$ center the product equation at the least absolute
+residue of $bh\bar r\bmod N$. This residue is nonzero and again
+gives $O(1+(H/g)/\sqrt V)$ possible translates. Shrinking
+$\xi$ preserves the frequency inequality. The first-moment
+bound only decreases on replacing $H$ by $H/g$.
+
+In the unsigned majorant for the cofactor endpoint one can sum
+over $g\mid r$ and over all unit $d'$ for an upper bound,
+omitting the extra coprimality restrictions. Its zero-mode count
+on each such block has $(H/g)M'\le W$ in place of $HM=W$.
+For nonzero modes the same one-variable completion or occupancy
+bound applies. The physical smoothing and the rectangular
+approximation of the product boundary have absolute errors
+bounded by the old estimates, with the extra indicator at most
+one. The $\tau(r)$ blocks per old block cost only $N^\epsilon$.
+These arguments keep a fixed power saving: first fix the strict
+slack between $\gamma$ and the exponent $\gamma_1$ in the
+original proof, then take the smoothing exponents, $\xi$ and
+the product width small enough that the perturbed divisor and
+frequency exponents lie inside the same open bounds. The cap
+itself may be clipped at any $P$ in the stated range.
+
+For $\log V/L\ge3/4$ the divisor condition on a line of shift
+$h$ is $[r,d]\mid m$. The smaller prime coordinate still occupies
+one residue class, so the GRH progression error over all lines
+is $O(L^3(W/K)\sqrt W/N)$ as before. The actual larger-coordinate
+cut and the product boundary still give boundedly many intervals
+on a line. The principal coefficient at physical coordinate
+$y\asymp W$ is now
+\[
+ \sum_{d<y/K}
+   \frac{\mu(d)\mathbf1_{([r,d],h)=1}}{\varphi([r,d])}\log(y/d).
+\]
+It is zero for $(r,h)>1$. Otherwise the Dirichlet series before
+the logarithm is
+\[
+ \frac{1}{\varphi(r)}
+ \prod_{p\mid r}(1-p^{-z})\,\frac{G_{hr}(z)}{\zeta(1+z)}
+\]
+with $G_{hr}$ as in \cref{thm:sharp-common-cofactor}. The value
+and first derivative at zero both vanish because $r>1$.
+The additional finite product divided by $\varphi(r)$ has
+absolute $(1/2-\epsilon)$-moment bounded by
+$\prod_{p\mid r}(1+\sqrt p)/\varphi(r)\ll_\epsilon N^\epsilon$.
+The same convolution and RH tail estimate therefore bounds the
+whole coefficient by $O_\epsilon(N^\epsilon(y/K)^{-1/2+\epsilon})$.
+There is no continuous main term on these multiples. The integral
+of the absolute weight on each line is $O(\sqrt{V/W})$;
+summing the coefficient error still saves a power. The unit
+and diagonal corrections are bounded as in the original proof.
+Finally sum over the $O(L^2)$ packet pairs, shrinking the
+saving if necessary.
+\end{proof}
+
+\begin{theorem}[Squarefree rough composites with the same sharp cutoff]
+\label{thm:common-cofactor-sifted}
+Assume Dirichlet GRH and fix $A\ge1$, $0<\gamma<1/22$.
+In \cref{thm:sharp-common-cofactor} one may keep only larger
+integers $m$ that are squarefree, have at least two prime factors,
+and have every prime factor greater than $z=L^A$. The same
+$K=\lfloor N^{1-\gamma}\rfloor$ works with unnormalized error
+$O(N^{-c})$ through $P=N^{2+\delta}$ for some $\delta,c>0$
+depending on $A,\gamma$. This holds at every sufficiently large
+even modulus. In the resulting expansion $m=du$ one has
+$(d,u)=1$, both factors are squarefree, and $z<u\le K$ for
+every nonzero summand.
+\end{theorem}
+
+\begin{proof}
+Let $Z=N^\alpha$ with $3\alpha<\xi$, $2\alpha<c_0/2$ and
+$\alpha<1/10$, using \cref{lem:cofactor-multiples}. Truncate
+$\mu^2(m)=\sum_{\ell^2\mid m}\mu(\ell)$ at $\ell\le Z$.
+For the roughness indicator truncate inclusion--exclusion to
+products of fewer than $t=\lfloor\log Z/\log z\rfloor$ distinct
+primes at most $z$. Every retained squarefree product $b$ is at
+most $Z$. Each combined term restricts to multiples of
+$[\ell^2,b]\le Z^3$. Only $(\ell,b)=(1,1)$ gives modulus one.
+All other terms together cost $O(Z^2 N^{-c_0})$ even with
+the sharp physical product cap.
+
+We bound the two truncation errors in absolute value. The square
+tail is supported on multiples of some $\ell^2$ with $\ell>Z$,
+with multiplicity at most $\tau(m)$. For packets $V\le W$ with
+nonempty lines, $W\gg N$ and $VW\ll N^{2+\delta}$. If
+$W\le N^{151/100}$, apply \eqref{eq:largesquareinterval} on
+each of $O(W/N)$ lines, using an interval of length $O(V)$.
+The two physical test weights contribute $O(1/\sqrt{VW})$,
+giving the absolute packet bound
+\[
+ \ll_\epsilon N^\epsilon
+     \left(\frac{\sqrt{VW}}{NZ}+\frac{W^{79/120}}{N}\right).
+\]
+Here one may use $\min(V,W^{19/60})\le\sqrt V W^{19/120}$
+for the interval count error. For $W>N^{151/100}$ use
+\eqref{eq:largesquareprogression} at each unit small coordinate.
+For $W>N^2$ its root count in the proof picks up at most a factor
+$O(1+\sqrt W/N)$ on the $N^\epsilon W^{1/3}$ term, by counting
+all lifts of a root modulo $N$. The resulting packet bound is
+\[
+ \ll_\epsilon N^\epsilon\frac{\sqrt{VW}}{N}
+ \left(Z^{-1}+\frac{N}{W^{2/3}}(1+\sqrt W/N)\right).
+\]
+Both bounds save a power for $\delta,\epsilon$ sufficiently
+small. All divisor multiplicities and $|R_K(m)|$ have been
+absorbed by $N^\epsilon$.
+
+For the roughness truncation the elementary binomial identity
+for partial inclusion--exclusion bounds the pointwise error by
+the number of $b\mid m$ made of exactly $t$ distinct primes
+at most $z$. The truncated squarefree multiplier costs at most
+$\tau(m)$. For a single $b$ coprime to $N$, counting the larger
+coordinate on a progression modulo $Nb$ at each smaller sample
+costs $O(V(W/(Nb)+1))$ pairs. Alternatively count multiples of
+$b$ in an interval of length $O(V)$ on each of $O(W/N)$ lines.
+After division by $\sqrt{VW}$ the smaller error of the two
+counts is at most
+$\min(\sqrt{V/W},\sqrt{W/V}/N)\le N^{-1/2}$.
+The common main bound is $O(\sqrt{VW}/(Nb))$.
+Nonunit $b$ give no samples. These upper bounds also hold with
+the cap or additional indicators present. There are at most $Z$
+products, and
+\[
+ \sum_b\frac1b\le\frac{(\sum_{p\le z}1/p)^t}{t!}
+        \le N^{-\alpha/A+o(1)}.
+\]
+The last estimate follows from $t\sim\alpha L/(A\log L)$
+and $\sum_{p\le z}1/p=O(\log\log(3z))$. Thus the roughness
+error costs $O_\epsilon(N^\epsilon(N^{\delta/2-\alpha/A+o(1)}
++Z/\sqrt N))$ per packet. Take $\delta$ smaller than
+$\alpha/A$, $\delta_0$ and the preceding square-tail margins,
+then take $\epsilon$ small. Summing the packet errors proves
+the two restrictions simultaneously. The prime-power deletion
+in \cref{cor:critical-composite-cofactor} is absolute. The
+assertions about $d,u$ now follow from squarefreeness and from
+$\log1=0$.
+\end{proof}
+
+\begin{theorem}[Fewer factors through logarithmic product caps]
+\label{thm:common-cofactor-few-factors}
+Fix $B\ge0$, $D\ge1$ and $0<\gamma<1/22$. Under Dirichlet GRH
+there is $\lambda>0$ such that through $P=N^2 L^B$ the
+replacement of \cref{thm:common-cofactor-sifted} holds with
+unnormalized error $O_{B,D,\gamma}(L^{-D})$ for the larger cutoff
+\[
+ z=\exp\left(\lambda L\,\frac{\log\log L}{\log L}\right).
+\]
+Thus the squarefree larger input and its coprime cofactorization
+have in total at most $O_{B,D,\gamma}(\log L/\log\log L)$ prime
+factors, each greater than $z$. The cutoff $u\le K$ and all
+input ratios are as in \cref{thm:sharp-common-cofactor}.
+\end{theorem}
+
+\begin{proof}
+We need an absolute moment on the actual signed congruence lines.
+Count both signs with positive multiplicity and omit the equal
+coordinate on the difference line. For each fixed integer $k\ge1$
+and packet with $VW\le e^2N^2L^B$,
+\begin{equation}
+ \frac{1}{\sqrt{VW}}\sum_{\rm pairs}\tau(m)^k
+ \ll_{k,B} L^{C_k}\left(\frac{\sqrt{VW}}{N}+N^{-1/4}\right)
+ \label{eq:cofactor-packet-divisor-moment}
+\end{equation}
+for some fixed $C_k$, where $m$ is the larger integer. To see
+this, $m\le N^3$ for large $N$. At most $24$ of its prime
+factors, with repetitions, exceed $N^{1/8}$. Group the others
+until the product first exceeds $N^{1/8}$, then start a new
+group. Each product is at most $N^{1/4}$ and there are at most
+$25$ groups including the final one. Submultiplicativity gives
+\[
+ \tau(m)^k\ll_k
+       \sum_{\substack{d\mid m\\d\le N^{1/4}}}\tau(d)^{25k}.
+\]
+The two pair counts in the proof of \cref{thm:common-cofactor-sifted}
+bound the scaled number for each $d$ by
+$O(\sqrt{VW}/(Nd)+N^{-1/2})$. If $(d,N)>1$ it is zero.
+The sums of $\tau(d)^{25k}/d$ up to $N^{1/4}$ are bounded by a
+fixed power of $L$ by the Euler product (its first local
+coefficient is $2^{25k}$). This proves
+\eqref{eq:cofactor-packet-divisor-moment}.
+
+Use the same $Z=N^\alpha$ as in \cref{thm:common-cofactor-sifted}.
+Group primes into blocks $z^{2^{-i-1}}<p\le z^{2^{-i}}$,
+ending when the lower endpoint is below two. There are $O(\log L)$
+blocks and the sum of $1/p$ in each is bounded by an absolute
+constant $C_*$, by Mertens' estimate. In each block retain
+products of fewer than $t=\lceil M\log L/\log\log L\rceil$
+distinct primes in inclusion--exclusion. Choose $M$ large in
+terms of $B,D$ and $C_6$, and then take $\lambda<\alpha/(3M)$.
+Every term of the multiplied truncations has modulus
+$b\le z^{2t}\le Z$. Its assignment to the blocks is unique.
+Combining with the squarefree truncation at $Z$ again leaves only
+$O(Z^2)$ terms of modulus at most $Z^3$, handled by
+\cref{lem:cofactor-multiples}. The square-tail error remains
+power saving before expanding the exact roughness indicator.
+
+The roughness truncation is exact unless $m$ has at least $t$
+distinct prime divisors in some block. Its absolute value is at
+most $\tau(m)$, since each divisor occurs at most once. For a
+bad block, a product of exactly $t$ primes divides $m$. These
+witnesses satisfy $b\le Z$ and their reciprocal mass over all
+blocks is at most
+\[
+ O(\log L)\frac{C_*^t}{t!}=L^{-M+o(1)}.
+\]
+The number of witnesses is $O(Z\log L)$. Consequently the
+scaled number of bad pairs is
+$O((\sqrt{VW}/N)L^{-M+o(1)}+Z(\log L)N^{-1/2})$ by the
+same two pair counts. In the error sum the squarefree truncation,
+the difference of the roughness indicators and $R_K$ together
+cost $O(L\tau(m)^3)$; the small Mangoldt weight costs $O(L)$.
+Apply Cauchy--Schwarz to this bad set and use
+\eqref{eq:cofactor-packet-divisor-moment} with $k=6$. Since
+$\sqrt{VW}/N\ll L^{B/2}$, the result is $O(L^{-D-3})$ per
+packet by the choice of $M$. Summation and the absolute
+prime-power deletion give the claimed norm error. Finally
+the number of factors is at most $\log m/\log z$, as stated.
+\end{proof}
+
+\begin{theorem}[A bounded number of factors at fixed precision]
+\label{thm:fixed-precision-rough}
+Fix $0<\gamma<1/22$ and $C\ge1$. In the sharp cofactor sum
+through $P=CN^2$ let $J_\eta$ restrict the larger integer to
+squarefree composites all of whose prime factors exceed $N^\eta$.
+Under Dirichlet GRH, for sufficiently small fixed $\eta>0$,
+\[
+ \limsup_{2\mid N,\ N\to\infty}
+ \frac{\|\mathcal R_{N,P}(1)-\mathcal R_{N,P}(J_\eta)\|}{\SSS(N)}
+ \ll_{C,\gamma}\exp\{-c_\gamma\eta^{-1}\log(1/\eta)\}
+\]
+with $c_\gamma>0$. In particular at any prescribed norm precision
+the number of distinct factors can be bounded independently of
+$N$ on this cap, by choosing $\eta$ first. The remaining signed
+sum still requires cancellation.
+\end{theorem}
+
+\begin{proof}
+Use the squarefree truncation at $Z=N^\alpha$ as in
+\cref{thm:common-cofactor-sifted}, taking also $\alpha<1/32$.
+Its error against an exact roughness indicator is absolutely
+power saving. Divide primes up to $z=N^\eta$ into the blocks of
+\cref{thm:common-cofactor-few-factors}, indexed from the largest.
+In block $j$ keep products of fewer than $t_j=t_0+j$ primes,
+where $t_0=\lfloor\alpha/(8\eta)\rfloor$. Since
+$\eta\sum_{j\ge0}2^{-j}t_j<\alpha$, every combined modulus
+before including the squarefree factor is at most $Z$. Each
+assignment is unique. The fully truncated sum therefore differs
+from $\mathcal R_{N,P}(1)$ by $O(Z^2N^{-c_0})$ by
+\cref{lem:cofactor-multiples}.
+
+Telescope the exact and truncated block products, keeping the
+\emph{smaller} primes exactly sifted in each error. For a block
+with lower endpoint $y=z^{2^{-j-1}}$, any such sample has no
+prime factor at most $y$. The single-block error is bounded by
+the number of divisors $b\mid m$ made of exactly $t_j$ block
+primes. The truncated factors for larger primes together have
+absolute value at most $\tau(m)$. With $|R_K(m)|\le L\,O(\tau(m))$
+and the squarefree truncation, it suffices, for each witness $b$,
+to count with weight $O(L\Lambda(n)\tau(m)^3)$, where $n$ is
+the smaller input. We retain the restriction on primes up to
+$y$ in this positive bound.
+
+Write $m=bv$. Then $\tau(m)^3\le 8^{t_j}\tau(v)^3$. By
+grouping the primes of $v\le N^3$ as in
+\eqref{eq:cofactor-packet-divisor-moment}, now making groups of
+size at most $N^{1/32}$ (start a new group upon crossing
+$N^{1/64}$), one has
+\[
+ \tau(v)^3\ll\sum_{d\mid v,\ d\le N^{1/32}}\tau(d)^E
+\]
+with an absolute fixed $E$: there are at most $193$ groups
+and at most $192$ individual primes above $N^{1/64}$.
+All primes of $d$ exceed $y$. The harmonic sum of these
+coefficients satisfies
+\[
+ \sum_{\substack{d\le N^{1/32}\\p\mid d\Rightarrow p>y}}
+       \frac{\tau(d)^E}{d}
+ \ll_E \left(\frac{L}{\log(2y)}\right)^{M_0}
+\]
+for a fixed $M_0$, by the Euler product and Mertens' estimate
+on the interval $(y,N^{1/32}]$. In particular this cost grows
+only polynomially in $2^j/\eta$.
+
+Here are the counts used with this harmonic sum. Take $V\le W$
+in a packet and first suppose $W\ge N^{5/4}$. For a fixed
+unit $n$ and $m=bdw$ on either progression, $w$ is in a unit
+class modulo $N$. Its progression variable runs over an interval
+of length $H\asymp W/(bdN)\gg N^{3/16}$. Sift $w$ at primes
+up to $y$, omitting primes dividing $N$. Equation
+\eqref{eq:uniformsieve} bounds the count by
+$O(H(N/\varphi(N))/\log(2y))$. Indeed $y\le N^\eta$ is
+below the allowed sifting level for small $\eta$; inapplicable
+primes have zero excluded residues. The sieve remainder is
+absorbed since $H$ has polynomial size. Sum $\Lambda(n)$ by
+Chebyshev. After insertion of $L$ and the two packet suprema
+the result per $b,d$, before divisor weights, is at most
+\[
+ O\left(\SSS(N)\frac{\sqrt{VW}}{Nbd}
+                 \left(\frac{L}{\log(2y)}\right)^2\right).
+\]
+For $W<N^{5/4}$ and $V\ge N^{1/2}$ count on lines of shift
+$h$ instead. On a padded interval of length $\asymp V/(bd)$
+for $w$, sift both $w$ and $\pm bdw\pm h$ up to $y$ when
+$n$ is prime. No prime up to $y$ divides $bd$; outside $h$
+there are two excluded residues, and at a prime dividing $h$
+there is one. The resulting count is
+$O(V\SSS(h)/(bd\log^2(2y)))$. Summing the shifts using
+\eqref{eq:subseries} gives the displayed bound with both
+logarithmic weights included. Proper powers in $n$ cost
+$O_\epsilon(N^\epsilon\sqrt W/N)$ per packet directly before
+the divisor expansion, since all truncated products and the
+witness multiplicity are divisor bounded. If also $V<N^{1/2}$
+the entire packet costs $O_\epsilon(N^\epsilon\sqrt{VW}/N)$
+before expansion. These errors save powers, also after summing
+over blocks. Empty lines need no estimate.
+
+The reciprocal mass of the witnesses is at most $C_*^{t_j}/t_j!$
+as in the previous block sieve. The positive error bound on each
+packet is consequently $\SSS(N)\sqrt{VW}/N$ times
+\[
+ O\left(\sum_{j\ge0}(2^j/\eta)^{M_0+2}
+                      (8C_*)^{t_0+j}/(t_0+j)!\right).
+\]
+For $\eta$ small the ratio of consecutive terms is at most
+$1/2$, and Stirling's bound on the first gives the stated
+exponential estimate. Both geometric Schur sums for
+$\sqrt{VW}/N$ are $O(\sqrt C)$. Thus there is no packet-count
+logarithm in the fixed-precision error. Prime powers in the
+larger coordinate can finally be deleted by the absolute estimate
+of \cref{cor:critical-composite-cofactor}.
+\end{proof}
+
+\begin{proposition}[A large prime factor with a small complementary weight]
+\label[proposition]{prop:common-cofactor-large-prime}
+Fix $0<\gamma<1/22$. Let $1\le C\le N^{\delta}$ for a fixed
+small $\delta<1/8$, and $2\le Y\le N^{1/8}$. In the arithmetic
+weight \eqref{eq:common-sharp-cofactor} through $P=CN^2$, retain
+only $m=pa$ with $p>K$ prime and $a\le Y$. Even upon taking
+absolute values on both congruence signs and both test inputs,
+the resulting pairing on the unit balls, divided by $\SSS(N)$,
+is bounded by
+\begin{equation}
+ \ll \sqrt C\,\frac{\log(2Y)}{\log N}+N^{-1/10}.
+ \label{eq:large-prime-small-complement}
+\end{equation}
+This estimate uses no zero hypothesis and allows further
+restrictions on individual samples. For fixed $C$ it is $o(1)$
+whenever $\log Y=o(\log N)$.
+\end{proposition}
+
+\begin{proof}
+Here $Y<K$ for large $N$, so $a$ is uniquely determined and the
+absolute large weight is precisely $\Lambda(a)$. Consider packets
+of scales $V\le W$, with the sampled smaller and larger integers
+called $n$ and $m$. Their physical suprema have product
+$O((VW)^{-1/2})$ on unit packet tests. We may restrict to
+$W\ge N/(2e)$ and $VW\le e^2 C N^2$. If the supports overlap,
+split at the ordering of the samples; either orientation has
+the same estimates up to fixed constants.
+
+For $W\ge N^{5/4}$, fix a unit $n$ and $a\le Y$, $(a,N)=1$.
+Each sign gives one unit class for $p\bmod N$. The
+Brun--Titchmarsh bound \cite{MontgomeryVaughanSieve} up to
+$eW/a$ counts $O(W/(a\varphi(N)L))$ primes since
+$W/(aN)\ge N^{1/8}$. Chebyshev gives small-input mass $O(V)$,
+and $\sum_{a\le Y}\Lambda(a)/a\ll\log(2Y)$. By
+\eqref{eq:subseries} the resulting packet coefficient is
+\[
+ \ll \SSS(N)\frac{\sqrt{VW}}N\frac{\log(2Y)}L .
+\]
+
+Suppose $W<N^{5/4}$ and $V\ge N^{1/2}$. Proper powers in
+the smaller coordinate cost $O(L^4\sqrt W/N)$ on the packet:
+there are $O(\sqrt V L)$ such samples and each has $O(W/N)$
+partners of absolute weight at most $O(L)$. For an ordinary
+prime $n$, fix $a$ and a shift $h=bN$. Sift the two linear
+forms $p$ and $\pm ap\pm h=n$ on an interval padded to length
+$\asymp V/a\gg N^{3/8}$. If $(a,h)>1$ then the prime $n$
+divides $a$, which is impossible since $n\gg V>eY$.
+Otherwise the two forms exclude two residues away from $ah$
+and one at primes dividing $ah$; the factor at two is bounded
+in the admissible case. By \eqref{eq:uniformsieve} and Mertens'
+product this counts $O(V\SSS(h)/(a L^2))$ pairs. Indeed $a$
+is a prime power whenever its weight is nonzero and the one
+extra local factor is bounded. Both required primes exceed
+the sifting level. Insert the weights $\log n\ll L$ and
+$\Lambda(a)$, and use $\sum_{b\ll W/N}\SSS(bN)\ll(W/N)\SSS(N)$.
+This gives the same packet coefficient as above.
+If also $V<N^{1/2}$, counting all $O(W/N)$ partners per small
+input costs just $O(L^2\sqrt{VW}/N)\ll L^2N^{-1/8}$.
+
+For each fixed packet index the geometric sum of $\sqrt{VW}/N$
+over the other indices with $VW\le e^2CN^2$ is $O(\sqrt C)$.
+Apply the two Schur bounds and sum the negligible errors over
+$O(L^2)$ pairs. This proves \eqref{eq:large-prime-small-complement}.
+\end{proof}
+
+For example, on each fixed macroscopic window $x,y\le RN$,
+$R\ge1$, the following criterion uses an upper as well as a
+lower restriction on the prime factors. Fix $A\ge1$, and let
+$H_N(\gamma,A,R)$ be the norm divided by $\SSS(N)$ of the
+arithmetic form on that window with the weight of
+\cref{thm:common-cofactor-sifted}, retaining only larger
+integers whose prime factors are all at most $K$. Under
+Dirichlet GRH one has the iterated limit
+\begin{equation}
+ \lim_{\gamma\downarrow0}\limsup_{2\mid N,\ N\to\infty}
+ H_N(\gamma,A,R)
+     =\limsup_{2\mid N,\ N\to\infty} W_N(R).
+ \label{eq:macroscopic-sifted-cofactor-limit}
+\end{equation}
+Indeed $m\le RN<K^2$ there, so any prime factor $p>K$
+has $a=m/p\le RN/K$. Use \cref{prop:common-cofactor-large-prime}
+with $C=R^2$ and $Y=\max(2,RN/K)$. The omitted norm is
+$O_R(\gamma+L^{-1})$ uniformly in the limit for each fixed
+$\gamma$. The squarefree and lower-prime restrictions cost
+$o(1)$ by \cref{thm:common-cofactor-sifted}, and the model at
+a physical coordinate below one costs a power saving by the proof
+of \cref{thm:subcritical}. This proves the equality and specifies
+the order of limits.

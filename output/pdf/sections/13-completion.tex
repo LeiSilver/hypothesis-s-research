@@ -1,0 +1,2500 @@
+\subsection{Screened Type II coefficients at the rational centers}
+
+Use the scales and parameters of \cref{thm:criticalgridcommonconductors},
+and fix the set $\mathcal T$ in \cref{thm:criticalgridproductpowers}.
+Set $K=V/P$, $Q_0=\lfloor K\rfloor$, $R_*=Q_*Y^{-\xi/4}$ and
+$z=(\log Y)^A$ for fixed $A>0$. Retain the characters and
+conductors of \cref{thm:criticalgridsquarepart,thm:criticalgridproductpowers}.
+For a reduced residue $a\bmod q$, let $s_+,s_-$ be the two
+neighbor denominators of \cref{eq:criticalgridfareymask}.
+Define
+\begin{equation}
+ w_q(a)=f_q(s_+)+f_q(s_-),\qquad
+ f_q(s)=
+ \begin{cases}
+  1,&s\ge q,\\
+  \min(1,(K-q)/s),&s<q .
+ \end{cases}
+ \label{eq:criticalgridarclengthweight}
+\end{equation}
+Thus $w_q(a)/(Kq)$ is the length assigned to the arc
+centered at $a/q$. We use the notation $s_z(t)$ of
+\cref{thm:criticalgridcoprimetypeii}.
+
+\begin{theorem}[Screened Type II replacement on the retained arcs]
+\label{thm:criticalgridfrozenvaughan}
+Fix $0<\zeta<\xi$ and integers $U,W\ge1$ with
+$UW\le P Y^{-\zeta}$. For a retained character $\chi\bmod k$,
+replace its integrated coefficient by
+\begin{align}
+ \widetilde\gamma_{q,k}(\chi)
+  ={}&\frac{\chi(-1)\tau(\bar\chi)}{Kq\,\varphi(k)}
+    \sum_{a\bmod q}^* \chi(a) w_q(a) P_I^-(a/q)
+      \sum_{t\in J}s_z(t)\mathcal L_{U,W}(t)e(at/q).
+ \label{eq:criticalgridfrozenvaughancoeff}
+\end{align}
+Use this in the character expansion preceding
+\cref{thm:criticalgridglobalcharacters}, with the
+$\beta$ integral and the phase $e(-\beta bN)$ already removed.
+In other words, for each $q,b,N$ this coefficient multiplies
+$\chi((b/e_b)(N/d))$. Denote the resulting sum by
+$\widetilde W_N$, and its part at primitive conductor $c$
+by $\widetilde W_{c,N}$.
+Under Dirichlet GRH there is a $\delta>0$, uniform in
+$U,W,I,J$, such that
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}}
+            |B_N^{\rm p}(I,J)-\widetilde W_N|^2
+      \ll_{C,Q,\eta,\xi,\zeta,A,\mathcal T}Y^{3-\delta}.
+ \label{eq:criticalgridfrozenvaughanerror}
+\end{equation}
+The full second moment can be evaluated up to a power-saving
+error by the conductor-pair sum with
+$(c,c')<Y^{\xi/4}$ and $|c-c'|>Y^{1+3\xi/4}$.
+For $X\le Y^\kappa$, the same statement holds for the pair
+integrals on $(\mathbb R/\mathbb Z)\setminus\mathfrak M_Y$.
+For example, $W=1$ and $U=\lfloor P Y^{-\zeta}\rfloor$ retain
+only $t=dm$ with $d>P Y^{-\zeta}$ and $m\ll K Y^\zeta$,
+weighted by $\mu(d)\log m$ on the squarefree, $z$-rough support.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal S$ be the selected sampling map in the
+theorem, using the original $\beta$ phase and arbitrary
+input functions $H_q$ on the assigned arcs. Let
+$\mathcal S_0$ be the same map with that phase set to one.
+The proof of \cref{eq:criticalgridcommonsieve}, with $g=1$
+and the prescribed character selection, gives
+\begin{equation}
+ \|\mathcal S H\|_{\ell^2(N)}^2+
+ \|\mathcal S_0 H\|_{\ell^2(N)}^2
+   \ll_\epsilon BY^\epsilon\sum_{q>R_*}\|H_q\|_2^2 .
+ \label{eq:criticalgridselectedsampler}
+\end{equation}
+In fact for a dyadic conductor block $C_1<c\le2C_1$
+its sieve loss after extracting $B$ is
+$O((Y+C_1^2)/(K C_1))\ll1$.
+The argument applies separately at every Taylor degree $j$.
+Since $|V\beta|\le V/(K R_*)\ll_{C,Q}Y^{-7\xi/4}/X$
+on the retained arcs, in the bound for degree $j$ one
+can also insert a factor $(V/(K R_*))^{2j}$.
+Summing degrees $j\ge1$ with the absolutely summable scalar
+coefficients therefore bounds the squared norm of
+$(\mathcal S-\mathcal S_0)H$ by
+$O_\epsilon(BY^\epsilon (V/(K R_*))^2\sum_q\|H_q\|_2^2)$.
+
+Next let $G$ be any trigonometric polynomial with
+frequencies of absolute value $O(V)$. For each dyadic
+denominator block $S<q\le2S$ with $q>R_*$, the additive
+large sieve on the reduced fractions $a/q$ gives
+\[
+ \sum_{q,a}^* |G(a/q)|^2\ll (V+S^2)\|G\|_2^2.
+\]
+The same estimate holds with a common translation of the
+points. Thus on multiplying by the arc lengths and summing
+the blocks,
+\begin{equation}
+ \sum_{R_*<q\le Q_0}\frac{1}{Kq}
+              \sum_{a\bmod q}^*|G(a/q)|^2\ll\|G\|_2^2 .
+ \label{eq:criticalgridfrozendiscreteenergy}
+\end{equation}
+Here $S\gg R_*$ and $V\ll R_*^2$, so the block factor
+is $O(S/K)$ and the geometric sum is bounded.
+For freezing the values, write $G(a/q+\beta)-G(a/q)$
+as an integral of $G'$. Cauchy--Schwarz on this segment
+and the translated large sieve give
+\[
+ \sum_{q,a}^* |G(a/q+\beta)-G(a/q)|^2
+       \ll |\beta|^2 (V+S^2)\|G'\|_2^2 .
+\]
+Integration over $|\beta|\le1/(KS)$ and
+$\|G'\|_2\ll V\|G\|_2$ give a bound
+$O(V^2\|G\|_2^2/(K^3 S))$ per block.
+Summing gives $O(V^2\|G\|_2^2/(K^3 R_*))$.
+
+Take $G=P_I^- T_J$. Its energy is $O(X^2 V L)$.
+The preceding bounds and \cref{eq:criticalgridselectedsampler}
+show that discarding the phase and freezing $G$ cost a
+power saving in squared norm, since $BX^2V\ll_C Y^3$ and
+$V/(K R_*)\ll_{C,Q}Y^{-7\xi/4}/X$.
+Integrating the now constant prime polynomial over an
+assigned arc gives exactly \cref{eq:criticalgridarclengthweight}.
+The identity in \cref{prop:criticalgridfarey} for summation
+over $v\bmod k$ then gives
+\cref{eq:criticalgridfrozenvaughancoeff} with $\Lambda(t)$
+temporarily in place of the screened Type~II weight.
+
+For the arithmetic replacement, an error sequence $E(t)$
+on $J$ satisfies
+\begin{equation}
+ \left\|P_I^-(\theta)\sum_{t\in J}E(t)e(t\theta)\right\|_2^2
+                    \ll X^2\sum_{t\in J}|E(t)|^2
+ \label{eq:criticalgridfrozenerrorenergy}
+\end{equation}
+by $\|P_I^-\|_\infty\ll X$ and Parseval. Combining
+\cref{eq:criticalgridselectedsampler,eq:criticalgridfrozendiscreteenergy}
+with this estimate transfers any power saving in the
+coefficient energy to a power saving in the squared norm
+over the moduli. In particular, we may replace $\Lambda(t)$
+by $s_z(t)\Lambda(t)$, since on $J$ the difference consists
+only of proper prime powers, with squared weight
+$O(\sqrt V(\log V)^3)$.
+
+Write $\Lambda=I_{U,W}+\mathcal L_{U,W}$ on $J$, where
+the short Vaughan term vanishes since $t>W$. In
+$s_z(t) I_{U,W}(t)$ replace the squarefree divisor sum by
+its terms with square root at most $Z=Y^{\zeta/8}$.
+Replace the roughness inclusion--exclusion by terms with
+at most $m=\lfloor \log Z/\log z\rfloor-1$ primes at
+most $z$. The square truncation can change values on
+$O(V/Z+\sqrt V)$ integers in $J$. The roughness
+truncation agrees with the full expansion when $t$ has
+at most $m$ distinct prime factors at most $z$.
+The number of other integers is at most
+\[
+ \frac{V}{(m+1)!}
+       \left(\sum_{p\le z}\frac1p\right)^{m+1}+O(Z)
+              \ll_{A,\zeta} VY^{-c_0}
+\]
+for some $c_0>0$. Indeed every product of $m+1$ distinct
+primes in this range is at most $Z$, and the factorial
+dominates the reciprocal sum because
+$m+1\sim(\zeta/(8A))L/\log L$ and
+$\sum_{p\le z}1/p\ll\log z$. All the weights on the
+exceptional set are bounded by $Y^\epsilon$ for any
+$\epsilon>0$, using the divisor bound. Hence these
+truncation errors can be absorbed by
+\cref{eq:criticalgridfrozenerrorenergy}.
+
+The truncated Type~I weight is a sum of terms with a
+divisibility condition $d\mid t$ and a constant or
+logarithmic weight in $t$. The modulus $d$ is the least
+common multiple of a Vaughan divisor at most $UW$,
+a square at most $Z^2$, and a roughness divisor at most
+$Z$. Thus $d\le D=UW Z^3\le P Y^{-5\zeta/8}$.
+For fixed $d$, all three divisors divide $d$, so the
+aggregated coefficients are bounded by $Y^\epsilon$.
+For instance the Vaughan logarithm $\log(t/d_0)$ splits
+into $\log t-\log d_0$. Partial summation in the
+corresponding progression therefore bounds the Type~I
+exponential sum $T_{\rm I}(a/q)$ at $q>R_*$ by
+\[
+ |T_{\rm I}(a/q)|\ll_\epsilon
+             Y^\epsilon\sum_{d\le D}\|ad/q\|^{-1}.
+\]
+Here $\|x\|$ denotes distance to an integer.
+The residues $ad\bmod q$ are distinct and nonzero for
+$1\le d\le D<q$ and $(a,q)=1$. This gives the maximum
+bound $O_\epsilon(Y^\epsilon q\log(2q))$.
+For fixed $d$, put $g=(d,q)$. As $a$ varies, the nonzero
+residues $ad\bmod q$ have multiplicity at most $g$ and
+are multiples of $g$. Their reciprocal distances sum
+to $O(q\log(2q))$. Consequently
+\[
+ \sum_{a\bmod q}^* |T_{\rm I}(a/q)|^2
+       \ll_\epsilon Y^\epsilon D q^2
+\]
+by the maximum bound and the first absolute moment.
+Multiplying by $\|P_I^-\|_\infty^2$, weighting by
+$(Kq)^{-1}$ and summing $q\le Q_0$ gives
+$O_\epsilon(Y^\epsilon X^2 D K)$ for the frozen
+Type~I arc energy. The squared norm after applying
+$\mathcal S_0$ is thus $O_\epsilon(Y^{3+\epsilon} D/P)$.
+This saves a power of $Y$ and completes the
+replacement by the screened Type~II coefficient.
+Combining with \cref{thm:criticalgridproductpowers} and
+\cref{eq:criticalgridsquarepart} proves
+\cref{eq:criticalgridfrozenvaughanerror}.
+
+For the pair assertion, the screened Type~II polynomial
+has energy $O_\epsilon(X^2 VY^\epsilon)$ by the divisor
+bound, and its frozen arc energy satisfies the same
+estimate by \cref{eq:criticalgridfrozendiscreteenergy}.
+The proofs of the conductor-pair estimates in
+\cref{thm:criticalgridcommonconductors} therefore give
+power savings for the new coefficients, on the whole
+circle or on the indicated complement. Parseval and
+Cauchy--Schwarz transfer \cref{eq:criticalgridfrozenvaughanerror}
+to those squared integrals. On the complement use also
+\cref{eq:criticalgridmodulusarcs}. Finally $B_1(m)=\log m$,
+and $d>\lfloor P Y^{-\zeta}\rfloor$ implies $d>P Y^{-\zeta}$.
+The formula for $m$ follows from $dm<2V$.
+\end{proof}
+
+\clearpage
+\subsection{Completion in the complementary Type II factor}
+
+Use \cref{thm:criticalgridfrozenvaughan} with $W=1$
+and $U=\lfloor P Y^{-\zeta}\rfloor$. Fix
+$0<\rho<\min(\xi/100,\zeta/10)$ and put $Z=Y^{\rho/3}$.
+Let $\mathcal R$ consist of the squarefree products $\ell$
+of at most $\lfloor\log Z/\log z\rfloor-1$ primes at most
+$z$, including $\ell=1$. Take a smooth $u_Y$, supported in
+$[1/2,3]$, with $0\le u_Y\le1$ and
+$\|u_Y^{(j)}\|_\infty\ll_j Y^{j\rho}$. Choose it to coincide
+with $1_J(Vx)$ outside the $Y^{-\rho}$ neighborhoods of
+the two endpoints of $J/V$. For $d\le3V$, write
+$f_d(x)=u_Y(x)\log(Vx/d)$ on $x>0$ and extend by zero.
+Use the Fourier transform
+$\widehat f_d(y)=\int_{\mathbb R} f_d(x)e(-xy)\,\ud x$.
+
+\begin{theorem}[Completion with a reduced denominator]
+\label{thm:criticalgridpoisson}
+Under the hypotheses of \cref{thm:criticalgridfrozenvaughan},
+retain the same characters and conductors. For $q>R_*$, in
+the frozen coefficient \cref{eq:criticalgridfrozenvaughancoeff}
+replace the larger-input exponential sum by
+\begin{align}
+ {\cal P}_q(a)
+  =\sum_{\substack{s\le Z\\\ell\in\mathcal R}}\mu(s)\mu(\ell)
+    \sum_{\substack{U<d\le3V\\(d,q)\le Y^\rho\\d>(V/q)Y^{-4\rho}}}
+       \mu(d)\,M
+    \sum_{\substack{0<|j|\le Y^{2\rho}q'/M\\
+                        j\equiv-av\bmod q'}}
+                   \widehat f_d(Mj/q').
+ \label{eq:criticalgridpoisson}
+\end{align}
+The parameters inside the sums are
+\begin{equation}
+ \begin{gathered}
+ H=\operatorname{lcm}(s^2,\ell),\qquad r=H/(H,d),\qquad
+ g_0=(q,dr),\\
+ q'=q/g_0,\qquad v=dr/g_0,\qquad M=V/(dr).
+ \end{gathered}
+ \label{eq:criticalgridpoissonparameters}
+\end{equation}
+Here $g_0\le Y^{2\rho}$, and every displayed frequency $j$
+is a unit modulo $q'$. The replacement has squared error
+$O(Y^{3-\delta})$ in the even-modulus sequence for some
+$\delta>0$ depending on the fixed parameters. The
+conductor-pair moment assertions of
+\cref{thm:criticalgridfrozenvaughan} hold with these
+coefficients and a power-saving error.
+
+In the part $d\le P Y^\nu$ for fixed $\nu>0$, the frequency
+range is $|j|\le Y^{\nu+3\rho}$. After interchanging the
+$a,j$ sums in \cref{eq:criticalgridfrozenvaughancoeff}, the
+numerators $a$ lie in one class modulo $q'$, with at most
+$g_0$ lifts modulo $q$. In particular, when $g_0=1$ the
+unique numerator satisfies
+\begin{equation}
+ a\equiv-j\,\overline{dr}\pmod q,\qquad
+ \bar a\equiv-dr\,\bar j\pmod q.
+ \label{eq:criticalgridpoissoninverse}
+\end{equation}
+In this case the Farey weight depends on the residue
+$-dr\,\bar j$, while $P_I^-(a/q)$ has the inverse phases
+$e(\pm p j\,\overline{dr}/q)$.
+
+If $0<\nu<\xi/4$, then for fixed $(a,q)$ all contributing
+tuples in $d\le P Y^\nu$ have the same nonzero quotient
+$g_0j/(dr)$. If this quotient in lowest terms is $h/s_0$
+with $s_0>0$, then
+\begin{equation}
+ \frac{V}{q}Y^{-2\rho}\le s_0\le P Y^{\nu+\rho},
+ \qquad \frac{dr}{s_0}\le Y^{\nu+3\rho}.
+ \label{eq:criticalgridpoissonratio}
+\end{equation}
+The transform argument $Mj/q'$ then equals $Vh/(q s_0)$
+for every tuple in the group.
+\end{theorem}
+
+\begin{proof}
+A convolution of $1_J(Vx)$ with a smooth probability
+density supported on $[-Y^{-\rho},Y^{-\rho}]$ gives
+the stated $u_Y$. Smoothing changes the weights on
+$O(VY^{-\rho}+1)$ integers, and every screened Type~II
+weight is $O_\epsilon(Y^\epsilon)$. Truncate the square
+and roughness expansions as in the proof of
+\cref{thm:criticalgridfrozenvaughan}, now with $s\le Z$
+and $\ell\in\mathcal R$. By the square-divisor bound and
+the factorial estimate used there, this changes the
+weights on $O(VY^{-c_0})$ integers for some $c_0>0$.
+Both changes save a power in the squared norm by
+\cref{eq:criticalgridselectedsampler,eq:criticalgridfrozendiscreteenergy,eq:criticalgridfrozenerrorenergy}.
+The truncated screen is
+\[
+ s_z^{\,*}(t)=
+ \sum_{\substack{s\le Z\\s^2\mid t}}\mu(s)
+ \sum_{\substack{\ell\in\mathcal R\\ \ell\mid t}}\mu(\ell).
+\]
+
+We now remove the terms with $(q,d)>Y^\rho$ directly
+in the arc energy. Set $D_0=Y^\rho$ and
+$\lambda(g)=\sum_{h\mid g,\,h>D_0}\mu(g/h)$.
+Then $1_{(q,d)>D_0}=\sum_{g\mid(q,d)}\lambda(g)$, with
+$|\lambda(g)|\le\tau(g)$ and $\lambda(g)=0$ for $g\le D_0$.
+For fixed $g$ the corresponding polynomial is
+\[
+ A_g(\theta)=P_I^-(\theta)\sum_{t} u_Y(t/V)s_z^{\,*}(t)e(t\theta)
+             \sum_{\substack{d\mid t,\ d>U\\g\mid d}}\mu(d)\log(t/d).
+\]
+Its larger-input coefficients vanish unless $g\mid t$
+and are $O_\epsilon(Y^\epsilon)$, so
+$\|A_g\|_2^2\ll_\epsilon X^2 VY^\epsilon/g$ for $g\le Q_0$.
+For the denominators $S<q\le2S$ that are multiples of $g$,
+the reduced fractions have spacing at least $g/(4S^2)$
+by the determinant divisibility used in
+\cref{eq:criticalgridcommonsieve}. Apply the additive
+large sieve to $A_g$ on these fractions.
+Cauchy--Schwarz over the divisors of each $q$ and
+$|\lambda(g)|\le\tau(g)$ give
+\begin{align}
+ &\sum_{R_*<q\le Q_0}\frac1{Kq}
+  \sum_{a\bmod q}^*
+       \left|\sum_{\substack{g\mid q\\g>D_0}}\lambda(g)A_g(a/q)\right|^2
+ \notag\\
+ &\qquad\ll_\epsilon
+ X^2 VY^\epsilon\sum_S
+  \left(\frac{V}{KS}\sum_{D_0<g\le2S}\frac1g
+             +\frac{S}{K}\sum_{g>D_0}\frac1{g^2}\right)
+ \ll_\epsilon X^2 VY^\epsilon
+                   \left(\frac{V}{K R_*}+\frac1{D_0}\right).
+ \label{eq:criticalgridpoissongcd}
+\end{align}
+We absorb the logarithm into $Y^\epsilon$.
+Since $V/(K R_*)\ll_{C,Q}Y^{-7\xi/4}/X$, the removed
+terms save a power by \cref{eq:criticalgridselectedsampler}.
+
+For each remaining $s,\ell,d$ the screening condition is
+$H\mid dm$, or equivalently $r\mid m$. Put $m=rn$.
+Then $g_0\le(q,d) r\le Y^{2\rho}$, since $H\le Z^3$,
+and $(v,q')=1$. In particular $q'>1$. The inner sum on
+the $m$ progression becomes
+\[
+ \sum_{n\in\mathbb Z} f_d(n/M)e(av n/q')
+  =M\sum_{\substack{j\in\mathbb Z\\j\equiv-av\bmod q'}}
+                  \widehat f_d(Mj/q'),
+\]
+by Poisson summation. The congruence makes $j$ a unit
+modulo $q'$ and excludes $j=0$.
+The derivatives of $f_d$ have $L^1$ norms
+$O_j(LY^{j\rho})$. For each $J_0>2$ this implies
+$|\widehat f_d(y)|\ll_{J_0}L(1+|y|Y^{-\rho})^{-J_0}$.
+Consequently the sum of absolute omitted terms with
+$|j|>Y^{2\rho}q'/M$, including the prefactor $M$, is
+at most
+\[
+ O_{J_0}\bigl(LY^{-(J_0-2)\rho}(M+q'Y^\rho)\bigr).
+\]
+This follows by extracting the indicated power
+and summing the remaining inverse-square bound on all
+integers. Taking $J_0$ sufficiently large makes this a
+negligible error even after summation over $s,\ell,d$.
+If $d\le(V/q)Y^{-4\rho}$ then the upper frequency bound
+is at most $Y^{-\rho}<1$, so no term remains.
+This proves \cref{eq:criticalgridpoisson} and the squared
+error, using \cref{eq:criticalgridselectedsampler} also for
+the negligible uniform tail.
+
+The preceding changes have power-saving arc energy
+relative to $X^2 V$, and the starting frozen energy is
+$O_\epsilon(X^2 VY^\epsilon)$. Thus the new energy
+satisfies the same bound and the conductor-pair removals
+apply as in \cref{thm:criticalgridfrozenvaughan}.
+For $d\le P Y^\nu$, use $q'\le K$ and $r\le Y^\rho$
+in the frequency bound. Solving the frequency congruence
+for $a\bmod q'$ gives the one class and the lift bound.
+When $q'=q$ the inverse formula in
+\cref{eq:criticalgridpoissoninverse} then follows by
+multiplying by the two unit inverses.
+
+For the quotient assertion, each tuple satisfies
+$q\mid a\,dr+g_0j$ and $|g_0j|\le Y^{2\rho}q\,dr/V$.
+In the lower range $dr\le P Y^{\nu+\rho}$, so
+$|g_0j|\le Y^{\nu+3\rho}$. For any two such tuples
+the determinant of the pairs $(dr,g_0j)$ is divisible
+by $q$ and has magnitude at most $2P Y^{2\nu+4\rho}$.
+This is smaller than $q>R_*$ since
+$R_*/P\gg_{C,Q} XY^{7\xi/4}$. The determinant vanishes,
+which gives the common quotient. Its absolute value
+is at most $Y^{2\rho}q/V$, so its nonzero numerator
+in lowest terms implies $s_0\ge (V/q)Y^{-2\rho}$.
+Also $s_0\mid dr$, giving the upper bound, and
+$dr/s_0\le |g_0j|$.
+\end{proof}
+
+\clearpage
+\subsection{Cancellation on the full assigned arcs}
+
+Keep all parameters and selections of
+\cref{thm:criticalgridpoisson}. Fix $\nu>0$ with
+$2\nu+9\rho<\xi$.
+On $R_*<q\le K/2$ the Farey weight in
+\cref{eq:criticalgridarclengthweight} equals two.
+Let $W_N^{\rm flat}$ denote the part of the completed
+sequence from these $q$ and $d\le P Y^\nu$ in
+\cref{eq:criticalgridpoisson}, with the original character
+restrictions.
+
+\begin{theorem}[Deleting short M\"obius divisors on full arcs]
+\label{thm:criticalgridflatdeletion}
+Under Dirichlet GRH, there is $\delta>0$, depending on the
+fixed parameters, such that
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}}|W_N^{\rm flat}|^2
+                \ll Y^{3-\delta}.
+ \label{eq:criticalgridflatdeletion}
+\end{equation}
+Consequently one may omit all these terms in the second
+moment conclusions of \cref{thm:criticalgridpoisson},
+including on the modulus minor arcs in the stated
+small-input range, with a power-saving error.
+\end{theorem}
+
+\begin{proof}
+The frozen arc energy of the part under consideration is
+$O_\epsilon(X^2 VY^\epsilon)$. Indeed, before imposing
+$(d,q)\le Y^\rho$, the truncated and smoothed coefficient
+with $d\le P Y^\nu$ is uniformly $O_\epsilon(Y^\epsilon)$
+and independent of $q$. Apply
+\cref{eq:criticalgridfrozendiscreteenergy,eq:criticalgridfrozenerrorenergy}.
+The proof of \cref{eq:criticalgridpoissongcd} applies to
+this shorter divisor sum and handles the restriction on
+$(d,q)$, and the Poisson tail is negligible.
+
+Choose a smooth $\omega$, between zero and one, supported
+in $(R_*,K/2)$ and equal to one outside endpoint intervals
+of total length $O(KY^{-\rho})$ within that interval.
+Take $\|\omega^{(j)}\|_\infty\ll_j (Y^\rho/R_*)^j$.
+Inserting $\omega(q)$ costs $O_\epsilon(Y^{3-\rho+\epsilon})$
+in squared norm. To see this, write $H_q$ for the input
+functions on these arcs. For a fixed $q$ and a group
+indexed by $d_N=(q,N)$ and $e_b=(b,q/d_N)$, the
+character argument $N/d_N$ runs over an interval of
+length at most $1+Y/d_N$, shorter than
+$k=q/(d_N e_b)\ge c>R_*$ for large $Y$.
+Complete this sum to a full residue system modulo $k$
+and apply multiplicative orthogonality, followed by
+\cref{eq:criticalgridcommoncoeff} with $j=0$.
+Cauchy--Schwarz over the divisor groups proves
+\[
+ \|(\mathcal S_0 H)_q\|_{\ell^2(N)}^2
+       \ll_\epsilon Y^\epsilon (B/K)\|H_q\|_2^2
+\]
+for the part at this denominator. Summing the at most
+$O(KY^{-\rho})$ affected denominators by Cauchy--Schwarz
+gives the claimed loss.
+
+Next restore all nonprincipal characters on the smoothed
+part. The small-conductor estimate in the proof of
+\cref{thm:criticalgridcommonconductors}, the square-divisor
+deletion, and the small-power-conductor deletion all apply
+to arbitrary inputs of the displayed arc energy. In each
+case one may use just the degree-zero term. Their proofs
+therefore give a power-saving squared cost for this
+restoration. The principal characters can also be restored
+with a power-saving squared cost. In fact, with
+$r_N=q/(q,N)$ the Cauchy--Schwarz principal bound in
+\cref{thm:criticalgridglobalcharacters} gives
+$O_\epsilon(Y^\epsilon K^{-1/2}(B/r_N)\|H_q\|_2^2)$
+per denominator at $N$. Use the fixed-$N$ bound
+$\sum_q1/r_N\ll \tau(N)\log(2Y)$ and the fixed-$q$ bound
+$\sum_{N\sim Y}1/r_N\ll (Y/q)\tau(q)$, as there.
+The squared cost is
+\[
+ O_\epsilon\!\left(
+   Y^\epsilon\frac{B^2Y}{K R_*}\sum_q\|H_q\|_2^2\right)
+ \ll_\epsilon Y^{3+\epsilon}\frac{V}{K R_*}.
+\]
+After restoration the sum over $a$ is the original additive
+sample, with factor $2e(-a bN/q)/(Kq)$.
+
+We now estimate that sum pointwise in $N$. Retain the
+notation $H,r,g_0,q',v,M$ of
+\cref{eq:criticalgridpoissonparameters} and put $D=dr$.
+The quantity $D$ is at most $P Y^{\nu+\rho}$.
+Replace the Poisson cutoff by a smooth factor
+$\vartheta(z_0/Y^{2\rho})$ at $z_0=M j/q'$, where
+$\vartheta$ is one for $|z_0|\le1$ and zero for $|z_0|\ge2$.
+This costs only the negligible tail in
+\cref{thm:criticalgridpoisson}. We may now sum up to
+$0<|j|\le 2Y^{\nu+3\rho}$. The local lower bound on $d$
+may be omitted here, since below that bound the support
+condition would require $0<|j|\le2Y^{-\rho}$.
+
+For each $s,\ell,d$, sum over $g\mid D$ with
+$g\le Y^{2\rho}$ and $(g,d)\le Y^\rho$, writing
+$q=g x$ with $(x,D/g)=1$. These conditions on $g$
+impose the original bound on $(q,d)$, since $d\mid D$
+and $(q,d)=((q,D),d)$. Set $v=D/g$.
+For $n=bN+\sigma p$, with $\sigma=\pm1$, expand the
+unit condition on $a\bmod gx$ by divisors $h\mid g$.
+If $(j,x)>1$ there are no unit numerators in the
+class $a\equiv-j\bar v\bmod x$. Otherwise for a divisor
+$h$ coprime to $x$, put $a=h a_1$. Summing $a_1$ over the
+lifts of $-j\overline{h v}\bmod x$ gives
+\begin{align}
+ &\sum_{\substack{a\bmod gx\\(a,gx)=1\\a\equiv-j\bar v\bmod x}}
+                 e(-an/(gx)) \notag\\
+ &\qquad=
+ \sum_{\substack{h\mid g,\ (h,x)=1\\t=g/h,\ t\mid n}}
+             \mu(h)t\,e\!\left(\frac{j(n/t)\overline{h v}}{x}\right).
+ \label{eq:criticalgridflatlifts}
+\end{align}
+Indeed the geometric sum over $t$ lifts vanishes unless
+$t\mid n$. For $k=h v=D/t$, additive reciprocity gives
+\[
+ e\!\left(\frac{j(n/t)\bar k}{x}\right)
+  = e\!\left(-\frac{j(n/t)\bar x}{k}\right)
+    e\!\left(\frac{j n}{D x}\right).
+\]
+
+For fixed $s,\ell,d,g,h,j,n$, with $t\mid n$, the remaining
+sum over $x$ is a smooth sum of the periodic function
+$1_{(x,kj)=1}e(-j(n/t)\bar x/k)$ of period $k|j|$.
+Its smooth weight is
+\[
+ W_n(x)=\frac{2M}{K g x}\omega(gx)
+         \widehat f_d(Mj/x)\,
+         \vartheta(Mj/(xY^{2\rho})) e(j n/(D x)).
+\]
+On its support $x\ge R_*/g$, $|Mj/x|\le2Y^{2\rho}$,
+and $|n|\ll V$. For every integer $i\ge0$,
+\[
+ \|W_n^{(i)}\|_1\ll_i
+  \frac{M}{K g}L^2 \left(\frac{gY^{2\rho}}{R_*}\right)^i.
+\]
+This follows by differentiating the weight, using compact
+support for $f_d$ to bound the derivatives of its Fourier
+transform. Completion in $x$ leaves only the zero Fourier
+coefficient up to $O_{A_0}(Y^{-A_0})$ for any fixed $A_0>0$.
+Indeed all complete coefficients are at most the period
+in absolute value, and the ratio governing the nonzero
+frequencies satisfies
+\[
+ \frac{k|j|\,gY^{2\rho}}{R_*}
+  \ll \frac{P}{R_*}Y^{2\nu+8\rho}
+  \ll_{C,Q} Y^{-7\xi/4+2\nu+8\rho}.
+\]
+Inversion permutes the units modulo $k$. The additional
+condition $(x,j)=1$ supplies a density
+$\prod_{p_0\mid j,\ p_0\nmid k}(1-1/p_0)$, independent of
+$n$, by the Chinese remainder theorem. Thus the zero-mode
+term, apart from this density and the factor $\mu(h)$, is
+\begin{equation}
+ 1_{t\mid n}\frac{c_k(jn/t)}{k}\, I(n),
+ \qquad I(n)=t\int_{\mathbb R} W_n(x)\,\ud x ,
+ \label{eq:criticalgridflatramanujan}
+\end{equation}
+where $c_k$ is the Ramanujan sum.
+
+As a function of $b$, the Ramanujan weight in
+\cref{eq:criticalgridflatramanujan} has period
+$D/(D,N)$. Its two signed versions have the same average
+on that period, by $b\mapsto-b$ and $c_k(-m)=c_k(m)$.
+Each absolute sum on a period is
+$O(|j|\tau(D))$. For this bound use
+\[
+ 1_{t\mid n}\frac{|c_k(jn/t)|}{k}
+            \le \frac{|j|}{D}(D,n).
+\]
+For each $f\mid D$ the condition $f\mid bN+\sigma p$
+holds on at most $(D/(D,N))(f,N)/f\le D/f$ positions
+per period. The divisor identity for $(D,n)$ then proves
+the period bound.
+
+The function $I(n)$ has supremum
+$O(L^2 M/(K h))$ and derivative
+$O(L^2(M/(K h))Y^{2\rho}/V)$ on the relevant
+interval. These bounds follow by differentiating only the
+last phase of $W_n$. One may replace $I(bN+\sigma p)$
+by $I(bN)$ at cost
+$O_\epsilon(Y^{2\rho+\epsilon}(M/(K h))|j|)$ in the
+summed contribution of the two signs. Indeed there are
+at most $O(B+1)$ periods involved, and
+$p(B+1)/V\ll 1$. The difference of the two Ramanujan
+weights has all partial sums $O(|j|\tau(D))$ by
+the period bound. Partial summation against $I(bN)$
+therefore gives the same estimate for the signed sum
+itself, using $BN\ll V$.
+
+Sum this bound using $M/K=P/(dr)\le P/d$,
+the divisor bound for $g,h$, and
+$\sum_{j\le 2Y^{\nu+3\rho}} j\ll Y^{2\nu+6\rho}$.
+There are at most $Z^2$ pairs $s,\ell$ and the prime
+weights sum to $O(X)$. Including the negligible errors
+from the two completions, the restored smoothed output
+at every $N$ is
+\[
+ O_\epsilon\!\left(XP\,Y^{2\nu+9\rho+\epsilon}\right)
+       =O_\epsilon\!\left(Y^{1-\xi+2\nu+9\rho+\epsilon}\right).
+\]
+This saves a power for the stated $\nu,\rho$.
+Combining the squared bound with the restoration
+and smoothing costs proves \cref{eq:criticalgridflatdeletion}.
+
+The remaining arc energy is bounded by the same estimates
+as in \cref{thm:criticalgridpoisson}, since the deleted block
+has arc energy $O_\epsilon(X^2 VY^\epsilon)$.
+The conductor-pair deletions thus apply to the new
+coefficients. Parseval and Cauchy--Schwarz transfer the
+squared error to any modulus Fourier subset, followed by
+\cref{eq:criticalgridmodulusarcs} when applicable.
+\end{proof}
+
+\clearpage
+\subsection{Cancellation with the clipped Farey lengths}
+
+Keep the parameters and restrictions of
+\cref{thm:criticalgridpoisson}. For $\nu>0$, write
+$W_N^{\le}$ for the part of that sequence with
+$d\le P Y^\nu$ on all the retained arcs.
+
+\begin{theorem}[Deleting short M\"obius divisors on all assigned arcs]
+\label{thm:criticalgridclippeddeletion}
+Assume Dirichlet GRH and $\nu+9\rho<\xi$.
+For some $\delta>0$ depending on the fixed parameters,
+\begin{equation}
+ \sum_{\substack{Y\le N\le 2Y\\2\mid N}}|W_N^{\le}|^2
+                 \ll Y^{3-\delta}.
+ \label{eq:criticalgridclippeddeletion}
+\end{equation}
+Thus the conductor-pair moment of \cref{thm:criticalgridpoisson}
+may be restricted to $d>P Y^\nu$ in both coefficients, with
+a power-saving error. This also holds on the modulus minor
+arcs in the stated small-input range.
+For any fixed $0<\varepsilon<\xi$, take
+$\nu=\xi-\varepsilon$ and $\rho$ sufficiently small
+to obtain the cutoff $d>Y^{1-\varepsilon}/X
+\asymp_{C,Q} B Y^{-\varepsilon}$.
+\end{theorem}
+
+\begin{proof}
+The shorter divisor sum has frozen arc energy
+$O_\epsilon(X^2 VY^\epsilon)$ by the argument at the start
+of the proof of \cref{thm:criticalgridflatdeletion}, which
+only uses the upper bound $w_q(a)\le2$ for this energy.
+Insert a smooth taper $\omega(q)$ supported in $(R_*,K)$,
+with $K-q\gg K Y^{-\rho}$ on its support. Take it equal
+to one on the remaining interval outside endpoint intervals
+of total length $O(KY^{-\rho})$, and with
+$|\omega^{(i)}(q)|\ll_i (Y^\rho/q)^i$ for $q>0$.
+The per-denominator bound in that proof applies to these
+arcs as well, so the taper has squared cost
+$O_\epsilon(Y^{3-\rho+\epsilon})$.
+
+Let $u$ be the representative of $\bar a\bmod q$ with
+$0<u<q$. The two neighbor denominators in
+\cref{eq:criticalgridarclengthweight} are lifted from
+$u$ and $q-u$. For either residue $u_0$ between zero and
+$q$, the lift is $u_0$ when $u_0>Q_0-q$. Otherwise it
+is at least $q$, and $u_0\le K-q$. Consequently
+\begin{equation}
+ w_q(a)=\phi\!\left(\frac{u}{K-q}\right)
+        +\phi\!\left(\frac{q-u}{K-q}\right),
+ \qquad
+ \phi(y)=
+ \begin{cases}
+  1,&y\le1,\\
+  y^{-1},&y>1 .
+ \end{cases}
+ \label{eq:criticalgridclippedweight}
+\end{equation}
+Smooth $\phi$ by convolution at scale $Y^{-2\rho}$,
+giving a function $\phi_\rho$ with Lipschitz
+constant at most one, uniform error $O(Y^{-2\rho})$,
+and $\|\phi_\rho^{(i)}\|_\infty\ll_i Y^{2i\rho}$.
+Let $w^\#(q,u)$ be the resulting weight.
+Since $w_q(a)\gg Y^{-\rho}$ on the support of $\omega$,
+the relative change is $O(Y^{-\rho})$.
+Apply \cref{eq:criticalgridselectedsampler} to the error on
+the assigned arcs. This costs $O_\epsilon(Y^{3-2\rho+\epsilon})$
+in squared norm. As in \cref{thm:criticalgridflatdeletion},
+all characters can now be restored with a power-saving
+squared cost. The proof there uses only the arc energy
+and $q>R_*$. The restored output samples the additive
+phase $e(-a bN/q)$ with weight $\omega(q)w^\#(q,u)/(Kq)$.
+
+Use the smooth Poisson cutoff $\vartheta$ from
+\cref{thm:criticalgridflatdeletion}, taking it even.
+As there we can omit the local lower bound on $d$ and sum
+over $0<|j|\le 2Y^{\nu+3\rho}$ up to negligible error.
+It suffices to estimate $j>0$, since replacing $a$ by
+$-a$ makes the negative part its complex conjugate.
+Fix the screen parameters and $d$, and use
+$D=dr$, $g=(D,q)$, $q=g x$ and $v=D/g$.
+We sum over $g\mid D$ with $(g,d)\le Y^\rho$ and
+$g\le Y^{2\rho}$. For such $g$, the condition on $x$
+is $(x,v)=1$. Because $D\le P Y^{\nu+\rho}$ and
+$q>R_*$, one has $x>v$ throughout the support.
+
+For a given $j>0$, the numerator condition is
+$av+j\equiv0\bmod x$. Nonempty unit classes require
+$(x,j)=1$. In terms of the inverse numerator, all
+possibilities are
+\begin{equation}
+ u_L(x)=(Lx-v)/j,\qquad 1\le L\le g j ,
+ \label{eq:criticalgridclippedbranches}
+\end{equation}
+subject to integrality and $(u_L(x),g)=1$.
+Indeed $j u+v$ must be a multiple of $x$, and $x>v$
+gives the indicated range. Conversely these conditions
+and $(x,vj)=1$ make $u_L(x)$ a unit modulo $gx$.
+Write $av+j=m x$. For each allowed $u=u_L(x)$,
+the class of $m$ modulo $D$ is specified by
+\begin{equation}
+ m x\equiv j\pmod v,\qquad m u\equiv L\pmod D .
+ \label{eq:criticalgridclippedclasses}
+\end{equation}
+In fact $a=(mx-j)/v$, and $v(au-1)=x(mu-L)$.
+This proves equivalence to the inverse constraint
+and uniqueness modulo $D$.
+
+Factor $D=D_0D_1$ with $D_0$ supported on the primes
+dividing $g j$ and $(D_1,g j)=1$. Here $g\mid D_0$,
+and $D_0\le r g j$ since $d$ is squarefree on the
+support of $\mu(d)$. Set $M_0=jD_0$.
+Fix $L$ and a class $x_0\bmod M_0$. Call this pair
+admissible when $(x_0,jD_0/g)=1$, the linear
+expression $u_0=(Lx_0-v)/j$ is integral, and $(u_0,g)=1$.
+These conditions are independent of the representative.
+For $(x,D_1)=1$ in this class the two congruences in
+\cref{eq:criticalgridclippedclasses} give
+a class $m_0\bmod D_0$ independent of $x$, and
+$m\equiv j\bar x\bmod D_1$. To see this, the conditions
+at $D_0$ are $m_0 x_0\equiv j\bmod D_0/g$ and
+$m_0u_0\equiv L\bmod D_0$. At $D_1$ the second
+congruence follows from the first and $j u=Lx-v$.
+The uniqueness and existence just proved, applied to
+an integer $x>v$ coprime to $D_1$ in the class,
+give the same for $m_0$. For each $x_0$, at most
+$g$ values of $L$ are admissible, since integrality
+prescribes one residue modulo $j$ in $1\le L\le gj$.
+
+For $n=bN+\sigma p$, write
+$e(-an/q)=e(-mn/D)e(jn/(Dx))$.
+On each admissible pair, the sum over $x$ is a smooth
+sum against a function of period $M_0D_1=jD$.
+Its weight is
+\[
+ F_{L,n}(x)=\frac{M}{K g x}\omega(gx)
+    w^\#(gx,u_L(x))\,\widehat f_d(Mj/x)
+    \vartheta(Mj/(xY^{2\rho}))\,e(jn/(Dx)),
+ \qquad M=V/D.
+\]
+For $|n|\ll V$ one has
+\[
+ \|F_{L,n}^{(i)}\|_1\ll_i
+     \frac{M}{Kg}(\log Y)^2
+        \sup_{x\in\operatorname{supp}F_{L,n}}
+             \left(\frac{Y^{4\rho}}{x}\right)^i .
+\]
+For the two ratios in \cref{eq:criticalgridclippedweight},
+their derivatives of order $i\ge1$ are
+$O_i((g/K)^iY^{(i+1)\rho})$ on the taper.
+This follows by differentiating the affine numerator
+and the denominator $K-gx$. Composition with $\phi_\rho$
+costs at most the indicated $Y^{4i\rho}$ factor, since $gx<K$.
+For the other factors use $x\ge R_*/g$,
+$|Mj/x|\le 2Y^{2\rho}$, and the compact support of $f_d$.
+The zeroth-order integral costs at most a further
+logarithm from $\int \ud x/x$.
+
+Complete the $x$ sum. On the support of the weight,
+$Mj/x\le 2Y^{2\rho}$, so
+\[
+ \frac{jD Y^{4\rho}}{x}
+       \ll Y^{6\rho}\frac{D^2}{V}
+       \ll_{C,Q}Y^{-2\xi+2\nu+8\rho}.
+\]
+This bounds the ratio for integration by parts at each
+nonzero dual frequency. The nonzero modes are therefore
+$O_{A_0}(Y^{-A_0})$ for any fixed $A_0>0$.
+For the zero mode the Chinese remainder theorem
+and inversion on the units modulo $D_1$ give
+\begin{equation}
+ \frac{1}{M_0} A_{L,x_0}(n) I_L(n),\qquad
+ A_{L,x_0}(n)=e(-m_0 n\overline{D_1}/D_0)\frac{c_{D_1}(n)}{D_1},
+ \qquad I_L(n)=\int_{\mathbb R}F_{L,n}(x)\,\ud x .
+ \label{eq:criticalgridclippedramanujan}
+\end{equation}
+We used $(jD_0,D_1)=1$ in the Ramanujan sum.
+The terms with a modulus one use the trivial phase.
+
+Pair $(L,x_0)$ with $(L',-x_0)$, with
+$L'\equiv-L\bmod gj$ in $1\le L'\le gj$.
+Write $L'=c_0gj-L$, where $c_0$ equals one or two.
+The new $u_0'$ is congruent to $u_0-c_0g x_0\bmod D_0$.
+In particular it stays a unit modulo $g$.
+The new class $m_0'$ is $-m_0\bmod D_0$: the first
+congruence at $D_0/g$ is preserved, and for the second
+use $m_0 g x_0\equiv gj\bmod D_0$.
+This is an involution on the admissible pairs and
+it sends $A_{L,x_0}(n)$ to $A_{L,x_0}(-n)$.
+At the same real $x$ one has
+$u_L(x)+u_{L'}(x)=c_0gx-2v/j$.
+The weight $w^\#$ is even on the circle of length $gx$
+and is Lipschitz there with constant $O((K-gx)^{-1})$.
+Thus
+\begin{align*}
+ |I_L(n)| &\ll \frac{M}{Kg}(\log Y)^2,\\
+ |I_L'(n)| &\ll \frac{M}{Kg}(\log Y)^2\frac{Y^{2\rho}}V,\\
+ |I_L(n)-I_{L'}(n)|
+     &\ll \frac{M}{Kg}(\log Y)^2\frac{vY^\rho}{jK}.
+\end{align*}
+
+For each pair use the average of $I_L$ and $I_{L'}$.
+After replacing $bN\pm p$ by $bN$ in this average,
+the sum of the paired signed weights has mean zero on
+the slope period $D/(D,N)$, by reflection of $b$.
+Over one period, each absolute sum of
+$A_{L,x_0}(bN\pm p)$ is $O(D_0\tau(D))$.
+More generally its absolute sum over $\mathcal B$ is
+\begin{equation}
+ \ll \tau(D)
+       \left(\frac{B(p,D_1,N)}{D_1}+D_0\right).
+ \label{eq:criticalgridclippedperiod}
+\end{equation}
+For these bounds use $|A_{L,x_0}(n)|\le (D_1,n)/D_1$,
+since $(jD_0,D_1)=1$.
+For each $f\mid D_1$, the congruence $f\mid bN\pm p$
+has at most $(D/(D,N))(f,N)/f$ solutions in a period.
+If solvable it requires $(f,N)\mid p$.
+The divisor identity for $(D_1,n)$ gives both
+bounds by counting full periods and a partial period.
+
+Partial summation uses the period bound and the derivative
+of the symmetric average. Before the factor $1/M_0$,
+the bound per branch is
+\[
+ O_\epsilon\!\left(Y^{2\rho+\epsilon}\frac{M D_0}{K g}\right).
+\]
+This includes shifting the argument by $\pm p$,
+since the derivative bound and $p(B+1)/V\ll1$
+control the accumulated shifts. The total branch weight
+$\sum_{L,x_0}1/M_0$ is at most $g$.
+As $d$ is squarefree, its part supported on primes of
+$g j$ divides $g(d,j)$. Hence $D_0\le r g(d,j)$.
+For $J_*=2Y^{\nu+3\rho}$ one has
+$\sum_{1\le j\le J_*}(d,j)\le J_*\tau(d)$ by the divisor
+identity for the gcd. Summing over $j,d$ and the
+screen parameters gives
+$O_\epsilon(XP Y^{\nu+9\rho+\epsilon})$.
+Here $M/K\le P/d$, the choices of $g$ cost $Y^\epsilon$,
+and there are at most $Z^2$ screen pairs.
+
+For the antisymmetric difference use the last bound for
+$I_L-I_{L'}$ and \cref{eq:criticalgridclippedperiod}.
+After summing branches, its cost for fixed $p,d,j,g$
+and screen pair is at most
+\[
+ O_\epsilon\!\left(
+  Y^{\rho+\epsilon}\frac P {jK}
+         \left(\frac{B(p,D_1,N)}{gD_1}+\frac{D_0}{g}\right)\right).
+\]
+For the first term use
+$1/(gD_1)=D_0/(gD)\le j/d$ and
+$(p,D_1,N)\le Y^\rho(p,d)$.
+The sum $\sum_{d\le P Y^\nu}(p,d)/d\ll \log Y$
+is uniform for prime $p$. For the second use
+$D_0/g\le Y^\rho j$ and the number of available $d$.
+Summing all variables bounds the antisymmetric error by
+\[
+ O_\epsilon\!\left(XP Y^\epsilon
+       \left(\frac B K Y^{\nu+6\rho}
+                      +\frac P K Y^{2\nu+6\rho}\right)\right).
+\]
+Since $B/K=Y^{-\xi}/X$ and $P/K\ll_{C,Q} Y^{-2\xi}/X$,
+this also saves a power after extracting $XP=Y^{1-\xi}$.
+
+The restored smoothed sum is therefore
+$O_\epsilon(Y^{1-\xi+\nu+9\rho+\epsilon})$ at each $N$.
+Restore the previous selections and sharp arc ranges
+using the squared costs at the start of the proof.
+This gives \cref{eq:criticalgridclippeddeletion}.
+The remaining arc energy stays $O_\epsilon(X^2 VY^\epsilon)$,
+so the same conductor-pair deletions apply. Parseval
+and Cauchy--Schwarz transfer the error to the second
+moment, on the whole circle or on the modulus minor arcs.
+\end{proof}
+
+\clearpage
+\subsection{Two complete sums for the remaining long divisors}
+
+Take the cutoff $d>A_*=Y^{1-\varepsilon}/X$ of
+\cref{thm:criticalgridclippeddeletion}. Fix
+$0<\varepsilon<\xi$ and choose the parameters of
+\cref{thm:criticalgridpoisson} with $9\rho<\varepsilon$.
+Use the taper $\omega$ and the even cutoff $\vartheta$
+from the proof of \cref{thm:criticalgridclippeddeletion}.
+Write $\phi_\rho$ for the smoothing of $\phi$ used there
+and define, for $q$ on the taper,
+\[
+ a_h(q)=\int_0^1
+   \left[\phi_\rho\!\left(\frac{qt}{K-q}\right)+
+         \phi_\rho\!\left(\frac{q(1-t)}{K-q}\right)\right]
+   e(-ht)\,\ud t,\qquad H_*=\lceil Y^{4\rho}\rceil.
+\]
+For a positive integer $F$ put
+\[
+ S(A,B;F)=\sum_{y\bmod F}^{*}e((Ay+B\bar y)/F)
+\]
+with $S(A,B;1)=1$.
+
+\begin{theorem}[Double completion for the long-divisor remainder]
+\label{thm:criticalgriddoublecompletion}
+Assume Dirichlet GRH. In the total even-modulus sequence,
+the long-divisor remainder of
+\cref{thm:criticalgridclippeddeletion} can be replaced, with
+$O(Y^{3-\delta})$ squared error for some $\delta>0$, by the
+sum described below.
+
+Retain the screen parameters $s,\ell$, the divisor $d>A_*$,
+and $r$ from \cref{eq:criticalgridpoissonparameters}. Put
+$D=dr$, $M=V/D$, and sum over $g\mid D$ with
+$g\le Y^{2\rho}$ and $(g,d)\le Y^\rho$. For $v=D/g$
+sum over $1\le j\le 6 K Y^{3\rho}$.
+Factor $D=D_0D_1$ by putting all prime powers of $D$
+at primes dividing $gj$ into $D_0$. Factor $j=j_0j_1$
+by putting all prime powers of $j$ at primes dividing
+$D$ into $j_0$, and put $J_0=D_0j_0$.
+
+For each $n=bN+\sigma p$ in the signed sampling sum,
+the arc contribution at these fixed screen and divisor
+parameters is
+\begin{align}
+ &2\operatorname{Re}\sum_{\substack{|h|\le H_*\\ k\in\mathbb Z}}
+       \frac{\widehat\Phi_{h,n}(k/(Dj))}{Dj}\,
+       C_0(k,h,n)
+       S\!\left(k\overline{D_0j},-j n\overline{D_0};D_1\right)
+       \notag\\[-2pt]
+ &\hspace{8em}\times
+       S\!\left(k\overline{J_0D_1},
+                          h v\overline{g j_0};j_1\right).
+ \label{eq:criticalgriddoublecomplete}
+\end{align}
+Here $\Phi_{h,n}$ is supported on $x>0$ and equals
+\[
+ \frac{M}{K g x}\omega(gx)a_h(gx)\widehat f_d(Mj/x)
+   \vartheta(Mj/(xY^{2\rho}))\,
+   e\!\left(\frac{j n/D-h v/(g j)}{x}\right).
+\]
+The finite coefficient $C_0$ is defined in
+\cref{eq:criticalgriddoublecompletebad} below and satisfies
+$|C_0(k,h,n)|\le gJ_0$. The sampling sum uses the same
+weights $\mu(s)\mu(\ell)\mu(d)\sigma\log p$ and the same
+$\mathcal B$ and $I$ as before. The series in $k$ is
+absolutely convergent for each choice of the other parameters.
+It can be cut to $|k|\le Y^{8\rho}D^2/V$ with negligible
+error in the sampling sum.
+
+If $\lambda>0$ and $\varepsilon+\lambda+2\rho<\xi$,
+one can omit all terms with $k=0$, $h\ne0$ and
+$D_0\le Y^\lambda$ with a power-saving squared error.
+If in addition $\beta>0$ and
+\begin{equation}
+ \tfrac52\beta+\varepsilon+\lambda+16\rho<\xi/2 ,
+ \label{eq:criticalgriddoubletransitioncondition}
+\end{equation}
+one can omit the terms with $k\ne0$, $d\le B Y^\beta$
+and $D_0\le Y^\lambda$ as well. Thus in this divisor
+range with small $D_0$, only $k=h=0$ remains.
+Both omissions apply in the full second moment and
+in the modulus minor-arc integral when it is available.
+\end{theorem}
+
+\begin{proof}
+First sum with $d>A_*$ as in
+\cref{thm:criticalgridclippeddeletion}. The same frozen
+arc energy estimate $O_\epsilon(X^2 VY^\epsilon)$ holds
+for this divisor range. Thus the endpoint taper,
+smooth Farey weight and restoration of all characters
+have the squared costs proved there.
+Write $u$ for the inverse numerator modulo $q$.
+The Fourier series of $w^\#(q,u)$ as a function of $u/q$
+has coefficients $a_h(q)$. Its total variation on a
+period is $O(1)$, and the total variation of its
+first derivative in $u/q$ is $O(q/(K-q))$.
+Indeed each summand is monotone, and $\phi'$ has
+bounded variation, which the convolution preserves.
+The endpoint contribution to the derivative variation
+has that same bound. Consequently
+\begin{equation}
+ |a_h(q)|\ll (1+|h|)^{-1},\qquad
+ \sum_{|h|>H_*}|a_h(q)|\ll \frac{q}{(K-q)H_*}.
+ \label{eq:criticalgridfrozenmaskdecay}
+\end{equation}
+On the taper $w_q(a)\gg Y^{-\rho}$, so truncating the
+Fourier series gives a relative error $O(Y^{-2\rho})$.
+Apply \cref{eq:criticalgridselectedsampler} before
+restoring the characters to bound its squared cost.
+The restored sampler now uses
+$\omega(q)\sum_{|h|\le H_*}a_h(q)e(hu/q)/(Kq)$.
+
+As in \cref{thm:criticalgridflatdeletion}, replacing the
+sharp cutoff in $j$ by $\vartheta$ adds a negligible tail.
+The local lower bound on $d$ may then be omitted, since
+below it the support would require $0<|j|\le2Y^{-\rho}$.
+On its support $|j|\le 6 K Y^{3\rho}$.
+The negative-$j$ part is the conjugate of the positive part,
+using $a\mapsto-a$ and the real even Farey weight
+with its symmetric Fourier truncation.
+
+For fixed $s,\ell,d,g,j$ write $q=gx$. We impose
+$(x,vj)=1$, as required by $(q,D)=g$ and the Poisson
+congruence. The inverse branch may still be written as
+$u=(Lx-v)/j$ for $1\le L\le gj$, now using $u$ modulo
+$gx$. Indeed replacing $L$ by $L+gj$ adds $gx$ to $u$.
+Thus the branch parametrization does not need $x>v$.
+The conditions are that $u$ be integral and a unit
+modulo $g$. It is a unit modulo $x$ since $(x,vj)=1$.
+The integer $m=(av+j)/x$ then satisfies
+\cref{eq:criticalgridclippedclasses}. Changing the lift of
+$a$ adds a multiple of $D$ to $m$.
+As in \cref{thm:criticalgridclippeddeletion},
+$m\equiv j\bar x\bmod D_1$ and $m\equiv m_0\bmod D_0$.
+The latter class is determined by the branch and by
+$x\bmod D_0j$. Since
+\[
+ e(-an/q)e(hu/q)=e(-mn/D)e(hL/(gj))
+                   e\!\left(\frac{j n/D-h v/(g j)}{x}\right),
+\]
+the weight in the completion in $x$ is $\Phi_{h,n}$.
+It is smooth with compact support. The arithmetic factor
+has period $Dj$, so Poisson summation on its residue
+classes gives the terms in \cref{eq:criticalgriddoublecomplete}
+with normalized complete coefficients. Repeated integration
+by parts also gives absolute convergence.
+
+For the quantitative frequency bound, the derivatives of
+$a_h(gx)$ of order $i$ on the taper are
+$O_i((Y^{4\rho}/x)^i)$, by the same differentiation of the
+length ratios as in \cref{thm:criticalgridclippeddeletion}.
+On the support of the smooth cutoff $Mj/x\le2Y^{2\rho}$.
+The phase adds the scale $|h|v/(g jx)$ to the bound
+$Y^{4\rho}$ for the differentiated factors.
+After multiplying the derivative scale by the period,
+the resulting bound is
+\[
+ \frac{Dj}{x}\left(Y^{4\rho}+\frac{|h|v}{g jx}\right)
+ \ll Y^{6\rho}\frac{D^2}{V}+\frac{|h|D^2}{q^2}
+ \ll Y^{6\rho}\frac{D^2}{V}.
+\]
+The last estimate uses $|h|\le H_*$,
+$V/R_*^2\ll_{C,Q}Y^{-3\xi/2}/X$, and $q>R_*$.
+Thus integration by parts bounds the transform at $k\ne0$
+by
+\[
+ \ll_i \frac{M}{K g}(\log Y)^2
+                  \left(\frac{Y^{6\rho}D^2}{V|k|}\right)^i .
+\]
+Past $Y^{8\rho}D^2/V$ the ratio is $O(Y^{-2\rho})$.
+The normalized complete coefficient has a polynomial
+bound, as does the number of all the other summation
+indices. Summing the tail using sufficiently many
+integrations by parts therefore proves the frequency cutoff.
+
+We describe the CRT factorization of the complete coefficient.
+The three relatively prime factors of $Dj$ are
+$D_1,j_1,J_0$. The units $x\bmod D_1$ occur freely,
+and their contribution is the first Kloosterman sum.
+For the other factors write $x_b\bmod J_0$ and
+$L_b\bmod g j_0$ for the classes away from $j_1$.
+An admissible pair $(x_b,L_b)$ satisfies
+$(x_b,j_0D_0/g)=1$, $j_0\mid L_bx_b-v$, and
+$(u_b,g)=1$, where
+\[
+ u_b=\overline{j_1}(L_bx_b-v)/j_0\pmod{D_0}.
+\]
+Here the division by $j_0$ is made first.
+There is one $m_0\bmod D_0$ solving
+$m_0 x_b\equiv j\bmod D_0/g$ and
+$m_0 u_b\equiv L_b\bmod D_0$.
+These conditions are independent of the lift of $L_b$.
+In fact adding $g j_0$ to $L_b$ adds
+$g x_b\overline{j_1}$ to $u_b$. Multiplication by $m_0$
+gives $g j_0\bmod D_0$ using the first congruence.
+They are likewise independent of the lift of $x_b$,
+since $J_0=D_0j_0$. Existence and uniqueness follow
+from the branch inverse as in \cref{eq:criticalgridclippedclasses},
+by choosing a lift via the Chinese remainder theorem.
+
+For each such pair, $x_1=x\bmod j_1$ ranges over all units
+and $L\bmod j_1$ equals $v\bar x_1$.
+The complete coefficient in $x_1$ is therefore the
+second Kloosterman sum in \cref{eq:criticalgriddoublecomplete}.
+The remaining factor is
+\begin{equation}
+ C_0(k,h,n)=\sum_{(x_b,L_b)\ {\rm admissible}}
+ e\!\left(-\frac{m_0 n\overline{D_1}}{D_0}
+          +\frac{k x_b\overline{j_1D_1}}{J_0}
+          +\frac{h L_b\overline{j_1}}{g j_0}\right).
+ \label{eq:criticalgriddoublecompletebad}
+\end{equation}
+For each $x_b$ there are at most $g$ possible $L_b$,
+which proves its bound.
+The Weil bound for the two classical sums
+\cite[(9.6)]{KnightlyLiKuznetsov} consequently bounds
+their product with $C_0/(Dj)$ by
+\[
+ O_\epsilon\!\left(
+    \frac{gY^\epsilon}{\sqrt{D_1 j_1}}\,
+      \sqrt{(k,n,D_1)(k,h,j_1)}
+ \right).
+\]
+
+We finish by estimating the proposed zero-mode deletion.
+At $k=0$ the two complete sums have absolute values
+$|c_{D_1}(n)|$ and $|c_{j_1}(h)|$, respectively, since
+the other multipliers are units. By
+\cref{eq:criticalgridfrozenmaskdecay},
+$|\widehat\Phi_{h,n}(0)|\ll (M/(K g))(\log Y)^2/(1+|h|)$.
+Thus the absolute sum of these terms over $b\in\mathcal B$
+for each $p,\sigma,d,g,j,h$ is
+\[
+ \ll_\epsilon
+   \frac{P Y^\epsilon}{d(1+|h|)}
+   \left(\frac{B(p,D_1,N)}{D_1}+D_0\right)
+     \frac{(h,j_1)}{j_1}.
+\]
+Here we used the period bound
+\cref{eq:criticalgridclippedperiod} for the Ramanujan
+factor and $M/K\le P/d$.
+For $D_0\le Y^\lambda$, the parentheses are at most
+$Y^{\lambda+\rho}(1+B(p,d)/d)$.
+Indeed $D_1\ge dY^{-\lambda}$ and
+$(p,D_1,N)\le(p,d)(p,r)\le Y^\rho(p,d)$.
+
+The number of possible $j_0\le 6 K Y^{3\rho}$ for each
+fixed $D$ is $O_\epsilon(Y^\epsilon)$.
+For a fixed small $t>0$, Rankin's bound is
+$(6 K Y^{3\rho})^t\prod_{p_0\mid D}(1-p_0^{-t})^{-1}$.
+The product is $Y^{o(1)}$, since there are $O(\log Y)$
+distinct primes and their sum of $p_0^{-t}$ is
+$O_t((\log Y)^{1-t})$ for $0<t<1$.
+For each $h\ne0$, summing $(h,j_1)/j_1$ over $j_1$
+costs at most $O(\tau(|h|)\log Y)$ by the divisor
+identity for the gcd. Thus the $j$ and nonzero $h$
+sums, including the displayed harmonic weight, cost
+$O_\epsilon(Y^\epsilon)$ apart from the uniform
+$Y^{\lambda+\rho}$ factor already extracted.
+Finally
+\[
+ \sum_{A_*<d\le3V}\frac{(p,d)}{d^2}\ll A_*^{-1},
+ \qquad \sum_{d\le3V}\frac1d\ll\log Y
+\]
+uniformly for prime $p$, by splitting into multiples of $p$
+and the other integers. Summing also over $g$, the screen
+pairs and the prime weights gives
+\[
+ \ll_\epsilon XP Y^{\lambda+2\rho+\epsilon}
+                       (1+B/A_*)
+ \ll_{C,Q,\epsilon}Y^{1-\xi+\varepsilon+\lambda+2\rho+\epsilon}.
+\]
+This is a power-saving pointwise bound on the removed
+zero-mode sum.
+
+For the nonzero modes, split $d$ into dyadic blocks
+$T\le d<2T$. On such a block the cutoffs above give
+\[
+ j\ll (T/P)Y^{3\rho},\qquad |k|\ll Y^{10\rho}T^2/V .
+\]
+For fixed $k,h$ write out $C_0$ by branches and the
+first Kloosterman factor by units $y\bmod D_1$.
+Their combined phase in $n=bN+\sigma p$ is
+$e(-n\gamma_y)$, where
+\[
+ \gamma_y=\frac{m_0\overline{D_1}}{D_0}
+                   +\frac{j\overline{D_0}\bar y}{D_1}.
+\]
+As $y$ varies, the frequencies $N\gamma_y$ modulo one
+are on a translated lattice of spacing $(D_1,N)/D_1$,
+with multiplicity at most $(D_1,N)$.
+The sum of the absolute geometric progression bounds
+over $y$ is therefore $O(D_1\log(2D_1)+B(D_1,N))$.
+This estimate allows one position closest to an integer
+to use the trivial interval bound $O(B)$.
+
+The transform $\widehat\Phi_{h,n}(k/(Dj))$ has absolute
+bound $O((P/(Dg))(\log Y)^2/(1+|h|))$.
+Its derivative in $n$ costs at most a factor
+$O(Y^{2\rho}/V)$, since the phase derivative in the
+integrand is $2\pi i j/(D x)$ and $Mj/x\le2Y^{2\rho}$.
+Partial summation in $b$ therefore costs
+$O_\epsilon((P/(Dg))Y^{2\rho+\epsilon}/(1+|h|))$
+times the preceding geometric bound, using $BN\ll V$.
+With at most $gJ_0$ branches, normalization by $Dj$
+and Weil's bound for the second Kloosterman sum give,
+for fixed $p,\sigma,d,g,j,h,k$, the bound
+\[
+ O_\epsilon\!\left(
+ \frac{P Y^{2\rho+\epsilon}}{d(1+|h|)}
+       \left(1+\frac{B(D_1,N)}{D_1}\right)
+                     \frac{(k,j_1)^{1/2}}{\sqrt{j_1}}
+ \right).
+\]
+For $k\ne0$ and $J\ge1$ the elementary estimate
+\[
+ \sum_{1\le j_1\le J}\frac{(k,j_1)^{1/2}}{\sqrt{j_1}}
+       \ll \tau(|k|)\sqrt J
+\]
+follows by expanding the gcd bound over divisors of
+$k$ and summing over multiples. After counting the
+possible $j_0$ by Rankin's bound as above, the $j$ sum
+thus costs $O_\epsilon(Y^{3\rho/2+\epsilon}\sqrt{T/P})$.
+The harmonic weight absorbs the sum over $h$ into
+$Y^\epsilon$.
+
+If $D_0\le Y^\lambda$ then
+\[
+ (D_1,N)/D_1 \le Y^{\lambda+\rho}(d,N)/d .
+\]
+The bound $\sum_{T\le d<2T}(d,N)\ll T\tau(N)$
+follows by counting multiples of divisors of $N$.
+Hence, after summing $d,g$, the screen pairs and the
+prime weights, the nonzero-$k$ bound on the block is
+\[
+ O_\epsilon\!\left(
+ X\sqrt{PT}\,Y^{5\rho+\epsilon}
+       (1+Y^{10\rho}T^2/V)
+       (1+(B/T)Y^{\lambda+\rho})\right).
+\]
+Here $Z^2=Y^{2\rho/3}$ accounts for the screen pairs.
+On the specified range
+$A_*/2\le T\le B Y^\beta$, one has
+$P/B\asymp_{C,Q}Y^{-\xi}$, $T^2/V\ll_{C,Q}Y^{2\beta}$
+and $B/T\ll_{C,Q}Y^\varepsilon$.
+The sum over the blocks is
+\[
+ O_\epsilon\!\left(
+        Y^{1-\xi/2+(5/2)\beta+\varepsilon+\lambda+16\rho+\epsilon}\right),
+\]
+which saves a power by \cref{eq:criticalgriddoubletransitioncondition}.
+
+The two pointwise bounds give the required squared
+errors on the modulus interval. Parseval and
+Cauchy--Schwarz give the asserted effect on the second
+moment after the replacements.
+\end{proof}
+
+\clearpage
+\subsection{Reconstruction of the double zero mode}
+
+Keep the notation of \cref{thm:criticalgriddoublecompletion},
+and put $T_*=B Y^\beta$. Define the physical Type~II sum
+\begin{equation}
+ U_N=\sum_{p\in I}\log p\sum_{b\in\mathcal B}
+       \sum_{\sigma=\pm1}\sigma\,1_{n\in J}s_z(n)
+       \sum_{\substack{d\mid n\\A_*<d\le T_*}}
+                    \mu(d)\log(n/d),
+ \qquad n=bN+\sigma p.
+ \label{eq:criticalgridtransitionphysical}
+\end{equation}
+The prime sum here has the same convention as the
+sampling sum of \cref{thm:criticalgriddoublecompletion}.
+
+\begin{theorem}[Physical sum on the transition range]
+\label{thm:criticalgriddoublezero}
+Assume Dirichlet GRH and the conditions of
+\cref{thm:criticalgriddoublecompletion}, including
+\cref{eq:criticalgriddoubletransitioncondition}. Suppose
+also that $\lambda>\beta+4\rho$.
+In the completed sequence the entire part with
+$A_*<d\le T_*$ and $D_0\le Y^\lambda$ may be replaced
+by $U_N$, with $O(Y^{3-\delta})$ squared error for some
+$\delta>0$. The difference between the capped and uncapped
+double zero modes on this divisor range itself has a
+power-saving pointwise bound.
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:criticalgriddoublecompletion}, it suffices
+to treat $k=h=0$. We use the cutoff $D_0\le Y^\lambda$
+at first and also compute the effect of lifting it.
+Use the convolution construction of $u_Y$ in the proof
+of \cref{thm:criticalgridpoisson}, so that
+$\int|u_Y'|\ll1$. In particular
+$\|f_d\|_\infty+\|f_d'\|_1\ll\log Y$ and
+$\|f_d^{(i)}\|_1\ll_i Y^{i\rho}\log Y$.
+
+Fix $s,\ell,d,g$ and write $q=gx$ and $v=D/g$ as above.
+For signed $j\ne0$, use the unit-lift identity
+\cref{eq:criticalgridflatlifts}, which does not require an
+upper bound on $D/x$. For $h_0\mid g$, put $t=g/h_0$
+and $c=D/t$. Reciprocity and the mean in $x$ give the
+Ramanujan factor
+\begin{equation}
+ \mu(h_0)t\,1_{t\mid n}\frac{c_c(jn/t)}c
+                 \prod_{p_0\mid j,\ p_0\nmid c}(1-1/p_0).
+ \label{eq:criticalgriddoublezero-ramanujan}
+\end{equation}
+The integral multiplying it is
+\[
+ \int_0^\infty \frac{M}{K g x}\omega(gx)a_0(gx)
+   \widehat f_d(Mj/x)\,\vartheta(Mj/(xY^{2\rho}))
+                     e(jn/(Dx))\,\ud x .
+\]
+Indeed, at $h=0$ the arc weight is independent of the
+inverse numerator, and \cref{eq:criticalgridflatlifts}
+with reciprocity evaluates the mean by permutation of
+the units modulo $c$. The extra coprimality with $j$
+gives the displayed product. The mean can equivalently
+be taken modulo $Dj$, since the period $c|j|$ divides
+$D|j|$. Negative $j$ accounts for the conjugate part.
+
+Expand the Ramanujan weight in \cref{eq:criticalgriddoublezero-ramanujan}
+over $e\mid c$, with $f=c/e$. Its terms have coefficient
+$\mu(e)/e$ and condition $f\mid jn/t$.
+Regroup by $u=(f,j)$, writing $j=u a$, so that
+$(a,f/u)=1$. Put $m=eu$ and $L_f=D/m$. Then
+$t\mid n$ and $f\mid jn/t$ are together equivalent to
+$L_f\mid n$. In fact $f/u$ divides $n/t$ by coprimality,
+and $L_f=t f/u$.
+Define
+\[
+ R_D=\operatorname{rad}(D),\qquad
+ \mathcal D_g(b)=\prod_{p_0\mid gb}p_0^{v_{p_0}(D)} .
+\]
+The arithmetic weight on the nonzero integers $a$ is
+\[
+ 1_{(a,c/m)=1}\,1_{\mathcal D_g(ua)\le Y^\lambda}
+                 \prod_{p_0\mid a,\ p_0\nmid c}(1-1/p_0).
+\]
+The factors at primes dividing $D$ give a function
+$F(a)$ of $(a,R_D)$ taking values in $[0,1]$.
+The other factors equal
+$\sum_{b_0\mid |a|,\,(b_0,D)=1}\mu(b_0)/b_0$.
+Write $\overline F=R_D^{-1}\sum_{a\bmod R_D}F(a)$.
+The mean to be used below is
+\begin{equation}
+ \mathfrak m_\lambda
+    =\overline F\prod_{p_0\nmid D}(1-p_0^{-2}).
+ \label{eq:criticalgriddoublezero-density}
+\end{equation}
+The same definitions without the cutoff give
+$\mathfrak m_\infty$.
+
+To evaluate the sum in $a$, put $Q_x=x/(M u)$ and
+$\Psi_n(y)=\widehat f_d(y)\vartheta(y/Y^{2\rho})e(yn/V)$.
+For each progression $a\in l\mathbb Z$ the sum of
+$\Psi_n(a/Q_x)$ over $a\ne0$ is
+$(Q_x/l)\int\Psi_n+O(Y^{2\rho}\log Y)$, by comparing
+the sum with the integral one mesh interval at a time.
+The corresponding error after differentiating in $n$
+is $O(Y^{4\rho}(\log Y)/V)$. These bounds follow from
+the supremum and total variation of $\Psi_n$ and
+$\partial_n\Psi_n$ on $|y|\le2Y^{2\rho}$, for
+$|n|\ll V$.
+
+By M\"obius inversion on the divisors of $R_D$, write
+$F(a)=\sum_{v_0\mid(a,R_D)}F^*(v_0)$, with
+$|F^*(v_0)|\le\tau(v_0)$. Use the progression bound on
+multiples of $v_0b_0$ for $b_0\le\lceil2Q_xY^{2\rho}\rceil$.
+The sum of the error weights is $O_\epsilon(Y^\epsilon)$
+by the divisor bound and the harmonic sum in $b_0$.
+Extending the main coefficient in $b_0$ to infinity
+costs $O_\epsilon(Y^\epsilon)$ times the supremum
+and variation bounds just used, since
+$Q_x\sum_{b_0>2Q_xY^{2\rho}}b_0^{-2}\ll1$
+with the ceiling understood.
+The sum $\sum_{v_0\mid R_D} F^*(v_0)/v_0$ is
+$\overline F$. Finally Fourier inversion gives
+$\int\Psi_n(y)\,\ud y=f_d(n/V)$ up to a negligible
+error, also after differentiating with respect to $n$.
+This follows by repeated integration by parts for
+$\widehat f_d$ outside $|y|\le Y^{2\rho}$.
+Thus the $a$ sum is
+\begin{equation}
+  Q_x\mathfrak m_\lambda f_d(n/V)+E(n;x),\qquad
+ |E(n;x)|\ll_\epsilon Y^{2\rho+\epsilon},\quad
+ |\partial_n E(n;x)|\ll_\epsilon Y^{4\rho+\epsilon}/V .
+ \label{eq:criticalgriddoublezero-lattice}
+\end{equation}
+All estimates hold as well for $\lambda=\infty$.
+
+For fixed remaining indices, $L_f\mid bN\pm p$ describes
+either two empty progressions or two residue classes
+of the same modulus. Their signed count on any interval
+is $O(1)$. Replace $E(bN\pm p;x)$ by $E(bN;x)$ at cost
+$O_\epsilon(pB Y^{4\rho+\epsilon}/V)$ and then apply
+partial summation over $b$ to the signed progressions.
+The total error in the slope sum is
+$O_\epsilon(Y^{4\rho+\epsilon})$.
+Integration against $M\omega(gx)a_0(gx)/(K g x)$
+and multiplication by $t/e$ cost at most
+$O_\epsilon((P/d)Y^\epsilon)$.
+Sum the divisor choices at a divisor-bound loss, the
+screen pairs at cost $Z^2$, and the prime weights at
+cost $O(X)$. Since $\sum_d d^{-1}\ll\log Y$ in the
+indicated range, the total error is
+$O_\epsilon(XP Y^{5\rho+\epsilon})$, a pointwise
+power saving.
+
+Put $\kappa_Y=K^{-1}\int_0^\infty\omega(q)a_0(q)\,\ud q$.
+The main contribution from \cref{eq:criticalgriddoublezero-lattice}
+is now, before the screen and prime weights,
+\begin{equation}
+ \kappa_Y\frac{\mu(h_0)\mu(e)t}{g^2 e u}\,
+        \mathfrak m_\lambda\,1_{L_f\mid n} f_d(n/V).
+ \label{eq:criticalgriddoublezero-local}
+\end{equation}
+Here $Q_x=x/(M u)$ cancels the $x$ and $M$ in the
+weight, and the substitution $q=gx$ supplies the
+second factor $1/g$.
+
+We bound the change on lifting the cap in this main
+contribution. On the support of $\mu(d)$, $d$ is
+squarefree and
+$\mathcal D_g(ua)\le r g u(d,a)\le Y^{3\rho}u(d,a)$.
+Over $a\bmod R_D$ the probability of
+$(d,a)>Y^{\lambda-3\rho}/u$ is
+$O_\epsilon(Y^{3\rho-\lambda+\epsilon}u)$, by summing
+$1/v_0$ over the divisors $v_0\mid d$ above that threshold.
+Consequently
+$|\mathfrak m_\lambda-\mathfrak m_\infty|
+ \ll_\epsilon Y^{3\rho-\lambda+\epsilon}u$.
+The same comparison of the two signed progressions
+bounds the slope sum with $f_d(n/V)$ by $O(\log Y)$,
+using $\|f_d'\|_1\ll\log Y$, and
+$pBY^\rho/V\ll1$ for the shift by $p$.
+Thus the factor $u$ from lifting the cap is canceled
+by $1/u$ in \cref{eq:criticalgriddoublezero-local}.
+Using $d\le B Y^\beta$ and $XB\asymp_{C,Q}Y$, the
+total cost is
+$O_\epsilon(Y^{1+\beta+4\rho-\lambda+\epsilon})$.
+This proves the claimed saving for lifting the cap.
+
+In the uncapped coefficient, for fixed $m=eu\mid c$,
+the density depends only on $c/m$, since $u\mid c$.
+Thus the sum over $e\mid m$ carries the factor
+$\sum_{e\mid m}\mu(e)$, and only $m=1$ survives.
+Its condition is $D\mid n$, and its density is
+\[
+ \alpha(c)=\frac{\varphi(c)}c\prod_{p_0\nmid c}(1-p_0^{-2}).
+\]
+We may now restore all $g\mid D$. Each previously
+excluded $g$ exceeds $Y^\rho$, and its coefficient
+summed over $h_0\mid g$ is $O_\epsilon(Y^{-\rho+\epsilon})$.
+For each sampled $n$ the condition $D\mid n$ allows at
+most $\tau(n)$ choices of $d$. Counting the $b,p$
+samples and the screen pairs bounds the restoration
+by $O_\epsilon(Y^{1-\rho/3+\epsilon})$.
+The full coefficient in $g,h_0$ is
+\begin{align*}
+ \sum_{g\mid D}\frac1g
+      \sum_{h_0\mid g}\frac{\mu(h_0)}{h_0}\alpha(h_0 D/g)
+ &=\sum_{t\mid D}\frac{\alpha(D/t)}t
+                     \sum_{h_0\mid D/t}\frac{\mu(h_0)}{h_0^2}\\
+ &=\frac{1}{\zeta(2)D}\sum_{v_0\mid D}\varphi(v_0)
+ =\frac1{\zeta(2)}.
+\end{align*}
+
+The scalar $\kappa_Y$ equals $\zeta(2)+O(Y^{-\rho})$.
+Indeed smoothing the length function changes its mean
+by $O(Y^{-2\rho})$, and the taper drops a fraction
+$O(Y^{-\rho})$ of the $q$ interval.
+Without either change the mean length, integrated
+in $q/K$, is
+\[
+ 1+2\int_0^1\frac{r_0(1-\log r_0)}{(1+r_0)^2}\,\ud r_0
+      =\zeta(2).
+\]
+Here the first term is from $q\le K/2$, and for
+$q>K/2$ we put $r_0=(K-q)/q$.
+The equality follows by integration by parts and
+$\int_0^1(-\log r_0)/(1+r_0)\,\ud r_0=\zeta(2)/2$.
+The scalar error costs $O_\epsilon(Y^{1-\rho/3+\epsilon})$
+by the same divisor count at each sampled $n$.
+
+Finally, $D=dr=\operatorname{lcm}(d,\operatorname{lcm}(s^2,\ell))$.
+The condition $D\mid n$ therefore reconstructs the
+truncated screen $s_z^*(n)$ together with $d\mid n$.
+The physical sum now has the weight
+$u_Y(n/V)s_z^*(n)$ in place of $1_J(n)s_z(n)$.
+Their discrepancy is on $O(VY^{-c_0})$ integers
+for some $c_0>0$, by the screen estimates of
+\cref{thm:criticalgridpoisson} and the width of the
+endpoint smoothing. For each fixed $p,\sigma$ such
+integers have at most $O(VY^{-c_0+\epsilon})$ representations
+as $n=bN+\sigma p$, by counting divisors of $n-\sigma p$.
+Thus the sum over $N$ of the absolute error is
+$O_\epsilon(Y^{2-c_0+\epsilon})$, and the maximum
+over $N$ is $O_\epsilon(Y^{1+\epsilon})$.
+Their product gives a power-saving squared error.
+Together with the earlier pointwise savings this
+proves the replacement by \cref{eq:criticalgridtransitionphysical}.
+\end{proof}
+
+\begin{proposition}[The lower endpoint of the reconstructed range]
+\label[proposition]{prop:criticalgriddoublezero-lower}
+For any fixed $J_0>0$ one can choose the exponent in
+$z=(\log Y)^A$ and the constant $A_0$ sufficiently large
+that, with
+\[
+ H_0=\exp\!\left(
+       A_0\frac{(\log\log Y)^2}{\log\log\log Y}\right),
+\]
+raising the lower bound on $d$ in
+\cref{eq:criticalgridtransitionphysical} from $A_*$ to
+$B/H_0$ costs $O(Y^3(\log Y)^{-J_0})$ in squared norm.
+\end{proposition}
+
+\begin{proof}
+Apply \cref{thm:criticalgridlongmobius} with $W=1$ and
+the two cutoffs $U_1=\lfloor A_*\rfloor$ and
+$U_2=\lfloor B/H_0\rfloor$. They are ordered for large $Y$
+and both are allowed, since $A_*/B\asymp_{C,Q}Y^{-\varepsilon}$
+and $H_0=Y^{o(1)}$. Subtracting the two Type~II sums
+selects exactly $U_1<d\le U_2$. The theorem bounds that
+difference in squared norm with an arbitrarily large
+logarithmic saving.
+
+To compare the conventions in the two sums, changing
+$1_J(bN)$ to $1_J(bN+\sigma p)$ costs a power saving.
+For each $p,\sigma$ their difference restricts $n$ to
+intervals of total length $O(X)$ at the endpoints of
+$J$. As in the preceding proof, count representations of
+$n-\sigma p$ and use the maximum per-modulus bound.
+The range of $b$ with $bN\in J$ lies in $\mathcal B$.
+
+It remains to include $p\mid N$ or $p\mid b$.
+If either holds, $p\mid n$, so the screen forces $p>z$.
+For fixed $p$ the number of such pairs $(N,b)$ is
+$O(YB/p)$, since $p\ll\min(Y,B)$. The square of
+the weight at $n$ is at most $\tau(n)^2(\log Y)^2$,
+and its second moment over $(N,b)$ is
+$O(V(\log Y)^C)$ for some fixed $C$.
+This follows from the divisor bound for the number of
+representations of $n-\sigma p$ and the divisor moments
+used in \cref{thm:criticalgridlongmobius}.
+Cauchy--Schwarz on the exceptional pairs, and then the
+weighted Cauchy--Schwarz bound with total weight
+$O(XB)$ per modulus, give squared error
+$O(Y^3z^{-1/2}(\log Y)^C)$, increasing $C$ if necessary.
+Choose $A$ sufficiently large. This proves the bound
+with the sampling convention of
+\cref{eq:criticalgridtransitionphysical}.
+\end{proof}
+
+\begin{theorem}[Reconstruction without a shared-prime cutoff]
+\label{thm:criticalgriduncappedtransition}
+Assume Dirichlet GRH and retain the hypotheses of
+\cref{thm:criticalgriddoublecompletion} used to obtain the
+completed sequence. Suppose that $\beta>0$ and
+\begin{equation}
+ \tfrac52\beta+\varepsilon+16\rho<\xi/2 .
+ \label{eq:criticalgriduncappedcondition}
+\end{equation}
+The entire completed block $A_*<d\le T_*=BY^\beta$
+equals $U_N$ of \cref{eq:criticalgridtransitionphysical}
+up to squared error $O(Y^{3-\delta})$ over the even moduli,
+for some $\delta>0$. In particular, writing $\mathcal W_N^{>T_*}$
+for the completed sequence restricted to $d>T_*$, one has
+\begin{equation}
+ \sum_{\substack{Y\le N\le 2Y\\2\mid N}}
+ |B_N^{\rm p}(I,J)-U_N-\mathcal W_N^{>T_*}|^2
+ \ll Y^{3-\delta}.
+ \label{eq:criticalgriduncappedreduction}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First take $k\ne0$. For fixed $d,g,j$ put
+$a=\prod_{p_0\mid(d,j),\,p_0\nmid g}p_0$.
+The arithmetic function of $x$ prior to denominator
+completion has period $Dj/a$. To see this, fix a prime
+$p_0\mid a$ and let $A=v_{p_0}(D)$ and $J_1=v_{p_0}(j)$.
+The admissibility condition at this prime is that $x$ is
+a unit and $L\equiv v\bar x\bmod p_0^{J_1}$. In the phase
+$m\equiv j\bar x\bmod p_0^A$. In fact $p_0\nmid g$, so
+the first congruence for $m$ already specifies its residue
+modulo $p_0^A$, and the second is automatic from
+$ju=Lx-v$ and $p_0^A\mid v$. Thus the admissible branch
+and its phase at this prime depend on $x$ only modulo
+$p_0^{\max(J_1,A-J_1)}$. This divides $p_0^{A+J_1-1}$.
+The other prime-power components are unchanged under
+translation by $Dj/a$, by the Chinese remainder theorem.
+The complete coefficient at frequency $k$ therefore
+vanishes unless $a\mid k$.
+
+On a block $T\le d<2T$ the fixed-index estimate of
+\cref{thm:criticalgriddoublecompletion} for $k\ne0$ is
+\[
+ O_\epsilon\!\left(
+ \frac{P Y^{2\rho+\epsilon}}{d(1+|h|)}
+ \left(1+\frac{B(D_1,N)}{D_1}\right)
+ \frac{(k,j_1)^{1/2}}{\sqrt{j_1}}\right).
+\]
+Since $d$ is squarefree, write $d=a w$ and $a_g=(d,g)$.
+Then $w/a_g\mid D_1$, so
+\[
+ \frac{(D_1,N)}{D_1}\le
+       \frac{(w/a_g,N)}{w/a_g}
+       \le Y^\rho\frac{(w,N)}{w}.
+\]
+For each fixed $k\ne0$ we may sum over $a\mid k$.
+The sum of $(w,N)/w$ over $T/a\le w<2T/a$ is
+$O(\tau(N))$, by expanding $(w,N)$ as the totient
+sum over common divisors and summing $1/l$ on a dyadic
+interval for the corresponding quotients $l$.
+For each $d,g$ and possible $a$, the $j$ sum costs
+$O_\epsilon(Y^{3\rho/2+\epsilon}\sqrt{T/P})$, by the
+same Rankin and gcd bounds as in
+\cref{thm:criticalgriddoublecompletion}, with
+$j\ll Y^{3\rho}T/P$. These bounds absorb the extra
+factor $\tau(|k|)$ from the $a$ sum.
+Summing $h,g$ and the screen pairs, and then
+$0<|k|\ll Y^{10\rho}T^2/V$, gives the pointwise bound
+\[
+ O_\epsilon\!\left(
+ X\sqrt{PT}\,Y^{5\rho+\epsilon}
+   (1+Y^{10\rho}T^2/V)(1+(B/T)Y^\rho)\right).
+\]
+Summing $T$ costs at most
+$O_\epsilon(Y^{1-\xi/2+(5/2)\beta+\varepsilon+16\rho+\epsilon})$,
+using $B/A_*\ll_{C,Q}Y^\varepsilon$. This saves a power
+by \cref{eq:criticalgriduncappedcondition}.
+
+Now take $k=0$ and $h\ne0$. First remove
+$e(-hv/(g j x))$ from the integrand in the transform.
+Its difference from one is $O(|h|D/(g j R_*))$.
+The absolute Ramanujan estimate from
+\cref{thm:criticalgriddoublecompletion} bounds the
+error after summing over $b$, for fixed $p,\sigma$
+and the other indices, by
+\[
+ O_\epsilon\!\left(
+ \frac{P Y^\epsilon}{d(1+|h|)}
+ \left(\frac{B(p,D_1,N)}{D_1}+D_0\right)
+ \frac{(h,j_1)}{j_1}\frac{|h|D}{g j R_*}\right).
+\]
+Here $D_0\le r\,(d,g)(d,j)\le Y^{2\rho}j$.
+Also $(p,D_1,N)\le Y^\rho(p,d)$.
+Using $D\le Y^\rho T_*$ and summing as in the
+zero-frequency estimate of \cref{thm:criticalgriddoublecompletion},
+the error is
+\[
+ O_\epsilon\!\left(
+ XP Y^{9\rho+\epsilon}\frac{T_*}{R_*}(1+B/A_*)\right).
+\]
+Indeed $|h|/(1+|h|)\le1$, the $h$ count is
+$O(Y^{4\rho})$, and the remaining harmonic sum in
+$j_1$ and the count of $j_0$ cost $O_\epsilon(Y^\epsilon)$.
+Since $T_*/R_*\ll_{C,Q}Y^{\beta-3\xi/4}/X$,
+this also saves a power.
+
+After removal of that phase, the transforms for
+$h$ and $-h$ agree, since $a_h=a_{-h}$.
+The map $(x_b,L_b)\mapsto(-x_b,-L_b)$ preserves
+admissibility, keeps $u_b$ fixed and negates $m_0$.
+It follows that $C_0(0,h,-n)=C_0(0,-h,n)$.
+Thus the sum $F(n)$ of the two coefficients $C_0$,
+normalized by $gJ_0$, is even in $n$ and $|F(n)|\le2$.
+This sum has a period $E\mid r\,(d,g)$.
+For primes dividing $g$, the full $D$-component at
+such primes already divides $r(d,g)$. At the other
+primes of $D_0$, one has $m_0=j\bar x_b$ on the
+local component, so the period in $n$ divides
+$p_0^{\max(v_{p_0}(D)-v_{p_0}(j),0)}$.
+This divides the corresponding prime power of $r$
+since $d$ is squarefree. In particular $E\le Y^{2\rho}$
+and $(E,D_1)=1$.
+
+For any interval of $b$ the signed sum of
+$F(bN+\sigma p)c_{D_1}(bN+\sigma p)/D_1$ is
+$O(E\tau(D_1))$. Expand the Ramanujan sum on divisors
+$v_0\mid D_1$ and fix a residue $u_0\bmod E$.
+For a given $v_0$, pair the positive congruences
+$bN+p\equiv u_0\bmod E$, $v_0\mid bN+p$ with
+the negative congruences at residue $-u_0$.
+The two solution sets are reflections in $b$,
+and are both empty or single residue classes of
+the same period. The discrepancy on an interval
+is at most two, and $F$ has the same value on the
+paired residues. Summing $u_0,v_0$ with weights
+$v_0/D_1$ proves the bound.
+
+For the new transform at $k=0$, the bound
+$O_\epsilon(PY^\epsilon/(Dg(1+|h|)))$ and its
+$n$-derivative bound with the extra factor $Y^{2\rho}/V$
+still hold. Replacing $n=bN+\sigma p$ by $bN$
+in the transform alone costs a relative bound
+$O(pB Y^{2\rho}/V)$ in the slope sum, using the
+supremum bound on the normalized arithmetic coefficient.
+Partial summation against the signed progression
+bound then gives a total contribution
+\[
+ O_\epsilon\!\left(
+ \frac{P Y^{4\rho+\epsilon}}{d(1+|h|)}
+                \frac{(h,j_1)}{j_1}\right)
+\]
+for each $p,d,g,j$ and pair $h,-h$.
+The sums over $j_0,j_1,h$ again cost
+$O_\epsilon(Y^\epsilon)$. With the screen, divisor and
+prime sums the pointwise bound is
+$O_\epsilon(XP Y^{5\rho+\epsilon})$.
+
+Only the uncapped $k=h=0$ term remains. Use
+\cref{eq:criticalgriddoublezero-lattice} with
+$\mathfrak m_\infty$ directly and the uncapped
+normalization in the proof of
+\cref{thm:criticalgriddoublezero}.
+The smoothing, screen and progression errors there
+are power saving and require no bound on $D_0$.
+This gives $U_N$ with the asserted squared error.
+The approximation of the original sequence by the
+full completed sum follows from
+\cref{thm:criticalgridfrozenvaughan,thm:criticalgridpoisson,thm:criticalgridclippeddeletion,thm:criticalgriddoublecompletion}.
+Combining the squared errors proves
+\cref{eq:criticalgriduncappedreduction}.
+\end{proof}
+
+\begin{proposition}[The longer-divisor remainder in physical variables]
+\label[proposition]{prop:criticalgriduncappedtail}
+Under the preceding hypotheses, fix $J_0>0$ and choose the
+exponent of $z$ sufficiently large. Then $\mathcal W_N^{>T_*}$
+equals the signed physical sum in
+\cref{eq:criticalgridtransitionphysical} with $d>T_*$
+in place of $A_*<d\le T_*$, up to squared error
+$O(Y^3(\log Y)^{-J_0})$ over the even moduli.
+Every complementary factor $m=n/d$ in this physical
+remainder satisfies $m\ll Y^{1-\beta}$.
+\end{proposition}
+
+\begin{proof}
+Apply \cref{thm:criticalgridlongmobius} with $W=1$ and
+$U=\lfloor A_*\rfloor$, adopting the sampling conventions
+of \cref{eq:criticalgridtransitionphysical} by the endpoint
+and screen estimates of \cref{prop:criticalgriddoublezero-lower}.
+Their bounds use only the divisor majorant for the weight,
+so apply to the entire physical sum with $d>A_*$.
+Subtract $U_N$ and use \cref{eq:criticalgriduncappedreduction}.
+Finally $n\ll V$ and $V/T_*=Y^{1-\beta}$.
+\end{proof}
+
+\clearpage
+\subsection{Cancellation for M\"obius divisors near the modulus scale}
+
+For $q\ge2$, write $\bar x$ for the inverse of a unit
+$x\bmod q$, and write $e_q(t)=e(t/q)$. We first give
+the inverse-residue estimate used below. Its argument
+uses the small-multiplier method for modular hyperbolas
+\cite{CillerueloGaraevHyperbolas} and the inverse-energy
+approach to bilinear sums \cite{BourgainGaraevRings}.
+
+\begin{lemma}[A M\"obius sum with an inverse phase]
+\label{lem:criticalgridinverse-mobius}
+Let $Y^{967/1000}\le D\le 2Y^{1033/1000}$ and
+$Y^{967/1000}\le q\le2Y$. Let $q\mid F$, with $F\le Y^4$, and
+let $(a,q)=1$. Uniformly over intervals $L\subset[D,2D]$,
+\[
+ \left|\sum_{\substack{d\in L\\(d,F)=1}}
+                  \mu(d)e_q(a\bar d)\right|
+ \ll D Y^{-1/28}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $1\le M<q/2$ let $J_q(M)$ count quadruples of
+units in $(M,2M]$ with
+$\bar x_1+\bar x_2=\bar x_3+\bar x_4\bmod q$.
+If $r(\lambda)$ counts the ordered pairs with inverse
+sum $\lambda$, then $J_q(M)=\sum_\lambda r(\lambda)^2$
+and $r(\lambda)\ll M$. We show that
+\begin{equation}
+ J_q(M)\ll_\epsilon q^\epsilon M^2
+                    (1+M^{3/2}/\sqrt q).
+ \label{eq:criticalgridinverseenergy}
+\end{equation}
+Let $T=\lfloor\sqrt{q M}\rfloor$. For residues
+$\lambda$ of additive order at most $T$, the gcd
+$g=(q,\lambda)$ satisfies $g\ge q/T$.
+The equation $\lambda xy\equiv x+y\bmod q$ imposes
+$g\mid x+y$. Hence the number of pairs with any such
+$\lambda$ is
+$O(\sum_{g\mid q,\ g\ge q/T}(M^2/g+M))$.
+Multiplying this bound by $\max_\lambda r(\lambda)\ll M$
+gives the bound in \cref{eq:criticalgridinverseenergy}
+on these residues.
+
+For larger additive order, the pigeonhole principle
+on the multiples of $\lambda$ gives integers
+$1\le t\le T$ and $0<|u|\ll q/T$ with $t\lambda\equiv u\bmod q$.
+The nonzero condition follows from the order bound.
+Each pair satisfies
+\[
+ uxy-t(x+y)=kq,\qquad
+ (ux-t)(uy-t)=t^2+ukq.
+\]
+There are $O(1+M^{3/2}/\sqrt q)$ possible $k$, by
+the sizes of $u,t,x,y$. For nonzero right-hand side
+in the second identity, the divisor bound gives
+$O_\epsilon(q^\epsilon)$ pairs since the right-hand
+side has polynomial size in $q$. If it vanishes,
+one of $x,y$ equals $t/u$ and the other is fixed
+modulo $q$ by the original inverse sum. This accounts
+for at most two pairs. Thus $r(\lambda)$ has the
+bound in parentheses times $O_\epsilon(q^\epsilon)$.
+Summing against $r(\lambda)$ and using
+$\sum_\lambda r(\lambda)\ll M^2$ proves
+\cref{eq:criticalgridinverseenergy}.
+
+For $U,V_1<q/2$ and bounded coefficients on
+$(U,2U]\times(V_1,2V_1]$, both restricted to units,
+let $S$ be the corresponding bilinear sum of
+$e_q(a\bar u\bar v)$. Applying Cauchy--Schwarz
+in $u$ and then to the pairs $(v,v')$ gives
+\begin{align*}
+ |S|^4
+ &\ll U^2 V_1^2
+   \sum_{v,v'}\left|\sum_u e_q(a\bar u(\bar v-\bar v'))\right|^2\\
+ &\ll U^2 V_1^2\sqrt{q J_q(U) J_q(V_1)} .
+\end{align*}
+For the last bound expand the square and use
+Cauchy--Schwarz and Parseval for the distributions
+of the inverse differences. Multiplication by
+$a$ permutes the residues. The same estimate
+applies to subintervals by setting coefficients
+to zero. In particular, allowing divisor-bounded
+coefficients at a cost $Y^\epsilon$, we obtain
+\begin{equation}
+ \left(\frac{|S|}{UV_1}\right)^8
+ \ll_\epsilon Y^\epsilon\left(
+     \frac{q}{(UV_1)^2}
+     +\frac{\sqrt q}{\sqrt{UV_1}\min(U,V_1)^{3/2}}
+     +\frac1{\sqrt{UV_1}}\right).
+ \label{eq:criticalgridinversebilinear}
+\end{equation}
+
+Take $R=\lfloor Y^{21/100}\rfloor$. Write $\mu_{\le R}$
+and $\mu_{>R}$ for the two restrictions of $\mu$.
+Since $\mu*1$ is the convolution identity, for $d>R$,
+\begin{equation}
+ \mu(d)=-(\mu_{\le R}*\mu_{\le R}*1)(d)
+                        +(\mu_{>R}*\mu_{>R}*1)(d).
+ \label{eq:criticalgridinversemobiusidentity}
+\end{equation}
+For the first term, fix the two factors at most $R$.
+The third factor varies in an interval and is restricted
+to be coprime with $F$. Remove the extra restrictions
+away from $q$ by inclusion--exclusion. Each resulting
+sum is an incomplete inverse exponential sum with
+unit numerator. Completion and the Weil bound
+\cite[(9.6)]{KnightlyLiKuznetsov} bound it by
+$O_\epsilon(Y^\epsilon(\sqrt q+D/q))$, since each
+full period is a Ramanujan sum of absolute value
+at most one for a unit numerator. The number of terms in the
+inclusion--exclusion is at most $\tau(F)$, which
+is absorbed by $Y^\epsilon$. The first term is
+therefore $O_\epsilon(Y^{92/100+\epsilon})$.
+
+In the second term, keep the first factor $u>R$ and
+combine the second and third into $v>R$, with coefficient
+$\sum_{c\mid v,\ c>R}\mu(c)$. The unit restrictions
+separate over $u,v$. Split them into dyadic intervals.
+For boxes meeting $uv\in L$ we have $UV_1\asymp D$,
+$\min(U,V_1)\ge Y^{209/1000}$ for large $Y$ and
+$2\max(U,V_1)<q$. The right-hand side of
+\cref{eq:criticalgridinversebilinear} is at most
+$O_\epsilon(Y^{-29/100+\epsilon})$.
+To impose $uv\in L$, write it as an interval
+condition on $\log(uv/(UV_1))\in[0,\log 4]$.
+Convolve the interval indicator on a fixed larger
+circle with a smooth probability density at scale
+$Y^{-1/20}$. This costs
+$O_\epsilon(DY^{-1/20+\epsilon})$ by the divisor
+bound, since only products within $O(DY^{-1/20})$
+of an endpoint change. The Fourier coefficients of the
+smoothed interval have absolute sum $O(\log Y)$,
+by their $O(1/|j|)$ bound from the first derivative
+and $O(Y^{1/20}/j^2)$ bound from the second derivative.
+Each Fourier character of the product separates as a
+weight in $u$ times a weight in $v$, both of absolute
+value one. Thus the box costs
+$O_\epsilon(DY^{-29/800+\epsilon})$.
+Summing the dyadic boxes and combining both parts of
+\cref{eq:criticalgridinversemobiusidentity}
+give the asserted bound.
+\end{proof}
+
+\begin{theorem}[Power saving near the modulus scale]
+\label{thm:criticalgridbalancedmobius}
+Keep the critical scale conditions of
+\cref{thm:criticalgridcoprimetypeii}, with
+$2\le X\le(\log Y)^A$ for a fixed $A>0$.
+Let $\gamma=1/32$, and choose the exponent of
+$z=(\log Y)^K$ so that $K>A$. In the physical sum
+\cref{eq:criticalgridtransitionphysical} replace the
+restriction on $d$ by any interval inside
+$[Y^{1-\gamma},Y^{1+\gamma}]$.
+For some $\delta>0$ its absolute value is
+$O(Y^{1-\delta})$ at each even modulus, uniformly over
+the divisor interval and over $I,J$.
+In particular its squared norm is $O(Y^{3-2\delta})$
+over the even moduli.
+\end{theorem}
+
+\begin{proof}
+Put $\omega=1/100000$ and $Z=Y^\omega$. Use the
+truncations of the squarefree and roughness expansions
+as in \cref{thm:criticalgridpoisson}, with $s\le Z$
+and $\ell$ the products of at most
+$\lfloor\log Z/\log z\rfloor-1$ distinct primes
+at most $z$. The resulting screen has at most
+$Z^2$ terms with $H=\operatorname{lcm}(s^2,\ell)\le Z^3$.
+The original screen gives zero for $p\mid N$, since
+$p\le2X<z$ for large $Y$. Keep only $(p,N)=1$ before
+making the replacements. For each such $p$, sign and
+modulus, the large square divisors affect at most
+$O_\epsilon(B/Z+Y^\epsilon V^{1/3})$ samples by
+\cref{eq:largesquareprogression}. In the roughness
+expansion the error is supported on multiples
+of products of exactly $\lfloor\log Z/\log z\rfloor$
+primes at most $z$. The sum of the reciprocals
+of these products is bounded by the corresponding
+power of $\sum_{\ell_0\le z,\ \ell_0\ {\rm prime}}1/\ell_0$
+divided by the factorial of the number of factors.
+This is $O(Y^{-c})$ for some $c>0$ depending on
+$K,\omega$. Count each progression of multiples
+in the unit class modulo $N$ by $O(B/\ell+1)$.
+There are at most $Z$ products, so the roughness
+error affects $O(BY^{-c}+Z)$ samples.
+
+Replace $1_J(n)$ by $u_Y(n/V)$ from convolution at
+scale $Y^{-\omega}$, as for
+\cref{thm:criticalgridpoisson}. The endpoint intervals
+have length $O(VY^{-\omega})$ and meet each
+progression in $O(BY^{-\omega}+1)$ samples.
+All discrepancy weights are $O_\epsilon(Y^\epsilon)$
+by the divisor bound. Since $XB\asymp Y$ and
+$V^{1/3}=Y^{2/3+o(1)}$, the total error at each
+modulus saves a power after summing prime weights,
+whose sum is $O(X)$.
+
+For fixed $H$ and a dyadic block
+$D<d\le2D$, write $g=(d,H)$, $d=g d'$ and
+$r=H/g$. The nonzero $\mu(d)$ terms have $g$
+squarefree and $(d',H)=1$. The criterion $H\mid dm$
+reduces to $r\mid m$, so write $m=r m'$ and
+$n=H d'm'$. If $(H,N)>1$, there are no terms.
+Otherwise for each $d'$ coprime to $N$ the slope
+condition is equivalent to
+\[
+ m'\equiv \sigma p\,\overline H\,\overline{d'}
+                                \pmod N.
+\]
+Every positive $m'$ in these classes with nonzero
+weight gives a slope in $\mathcal B$, by
+$V(1-o(1))\le H d'm'\le V(2+o(1))$.
+Thus we may complete the whole progression.
+
+Set $D'=D/g$, $M'=V/(Dr)$ and
+$G_{d'}(t)=u_Y((d'/D')t)\log(r M't)$, supported in
+a fixed compact subset of $(0,\infty)$.
+Poisson summation in the two $m'$ progressions gives
+\begin{equation}
+ \frac{M'}{N}\sum_{k\ne0}\widehat G_{d'}(kM'/N)
+ \left[e_N(kp\overline H\,\overline{d'})
+       -e_N(-kp\overline H\,\overline{d'})\right].
+ \label{eq:criticalgridinversecompletion}
+\end{equation}
+The $k=0$ term cancels exactly. Derivatives of
+order $j$ of $G_{d'}$ are $O_j(Y^{j\omega}\log Y)$,
+so repeated integration by parts permits the cutoff
+$|k|\le Y^{2\omega}N/M'$ with negligible error
+after all sums. For retained $k\ne0$,
+$|k|\le Y^{33/1000}$, using $D\ll Y^{1+\gamma}$,
+$r\le Z^3$ and $V=Y^{2+o(1)}$.
+The reduced modulus $q=N/(k,N)$ is at least
+$Y^{967/1000}$, and the numerator after reduction
+is a unit because $(pH,N)=1$.
+The scale $D'$ lies in the range of
+\cref{lem:criticalgridinverse-mobius}. Apply that lemma
+with $F=[H,N]$ to sum the $d'$ weights.
+The transform in \cref{eq:criticalgridinversecompletion}
+has supremum $O(\log Y)$ and variation
+$O(Y^\omega\log Y)$ in $d'$ on the block.
+This follows by differentiating $u_Y((d'/D')t)$
+under the integral. Partial summation therefore
+bounds the $d'$ sum for either phase by
+$O(D'Y^{-1/28+\omega}\log Y)$.
+
+The number of retained frequencies times $M'/N$
+is $O(Y^{2\omega})$. Sum over $g\mid H$,
+the $Z^2$ screen terms, the dyadic blocks and the
+prime weights. Using $D'\ll Y^{1+\gamma}$, the
+result is $O_\epsilon(Y^{1+\gamma-1/28+5\omega+\epsilon})$
+at each modulus. The exponent is strictly less than
+one. Combining with the pointwise screen and endpoint
+errors proves the theorem.
+\end{proof}
+
+\begin{proposition}[Deleting the modulus-scale range from the prime count]
+\label[proposition]{prop:criticalgridbalancedmobius}
+Under the conditions of \cref{thm:criticalgridbalancedmobius},
+$B_N^{\rm p}(I,J)$ equals the physical sum in
+\cref{eq:criticalgridtransitionphysical} restricted to
+$d>Y^{1+\gamma}$, with pointwise error
+$O(Y^{1-\delta})$ at each even modulus for some
+$\delta>0$.
+The retained complementary factor satisfies
+$m\ll VY^{-1-\gamma}$.
+\end{proposition}
+
+\begin{proof}
+For $n=bN\pm p$ in the prime count one has
+$s_z(n)\Lambda(n)=\Lambda_{\rm p}(n)$, since
+$n>z$ and the screen removes proper powers.
+Expand $\Lambda(n)=\sum_{d\mid n}\mu(d)\log(n/d)$.
+To estimate $d\le Y^{1-\gamma}$, truncate the
+screen as in \cref{thm:criticalgridbalancedmobius}.
+The same pointwise progression bounds give a
+power-saving error on the centered range $bN\in J$.
+For each screen pair and each $d$ the condition is
+$[d,H]\mid bN\pm p$. If $([d,H],N)>1$ both
+signs have no solutions, since $(p,N)=1$.
+Otherwise the two signs give one class each,
+with discrepancy $O(1)$ on intervals of $b$.
+Replacing $\log((bN\pm p)/d)$ by $\log(bN/d)$
+costs $O(p/V)$ per term. The total cost is
+$O_\epsilon(XB(X/V)Y^\epsilon)$ by the
+divisor bound on the number of patterns at each
+sampled integer. Partial summation against
+$\log(bN/d)$ costs $O(\log Y)$ per pattern.
+There are at most $Z^2 Y^{1-\gamma}$ patterns.
+The prime weights have sum $O(X)$, so this
+part saves a power by $2\omega<\gamma$.
+
+Moving the sharp endpoints from $bN$ to $bN\pm p$
+changes $O(1)$ values of $b$ per prime and costs
+$O_\epsilon(XY^\epsilon)$ by the divisor bound.
+The screen gives zero whenever $p\mid bN$, so
+the unit conventions agree with those in the
+physical sum. Now \cref{thm:criticalgridbalancedmobius}
+deletes the range $Y^{1-\gamma}<d\le Y^{1+\gamma}$.
+The remaining factor bound follows from $dm\ll V$.
+\end{proof}
+
+\clearpage
+\subsection{Removing small prime factors from the long-divisor sum}
+
+\begin{theorem}[A power-sized roughness cutoff in mean square]
+\label{thm:criticalgridrough-tail}
+Assume Dirichlet GRH and the scale conditions of
+\cref{thm:criticalgridbalancedmobius}. Fix $0<\theta<1/3$
+and $J_0>0$. Let $\sqrt{2V}\le D_*\le Y^{1+1/32}$.
+In the physical sum with $d>D_*$, the screen
+$s_z(n)$ with sufficiently large fixed $K$ can be replaced
+by $s_{Y^\theta}(n)$ with squared error
+$O(Y^3(\log Y)^{-J_0})$ over the even moduli, uniformly
+over the intervals $I,J$.
+\end{theorem}
+
+\begin{proof}
+Write $L=\log Y$. The difference of the two screens
+selects squarefree $n$ whose least
+prime factor $\ell$ satisfies $z<\ell\le Y^\theta$.
+Write $n=\ell t$. Then $\mu^2(t)=1$ and
+$P^-(t)>\ell$, where $P^-$ denotes the least prime
+factor and $P^-(1)=+\infty$. Splitting the divisors
+of $n$ according to whether they contain $\ell$ gives
+the divisor weight
+\begin{align}
+ &\sum_{\substack{e\mid t\\e>D_*}}\mu(e)\log(t/e)
+ +\log\ell\sum_{\substack{e\mid t\\e>D_*}}\mu(e)
+ -\sum_{\substack{e\mid t\\\ell e>D_*}}\mu(e)\log(t/e).
+ \label{eq:criticalgridrough-tail-split}
+\end{align}
+The slope sum is equivalent to $\ell t\equiv\pm p\bmod N$
+on this support. A solution determines exactly one
+$b\in\mathcal B$ for the corresponding sign. The screen
+forces $p\nmid N$ whenever there is a solution, since
+$p\le2X<z$.
+
+Divide the dyadic $\ell$ ranges into intervals
+$(u,u']$ with $u'/u\le1+\Delta$, where $\Delta=L^{-H}$
+and $H$ is a sufficiently large fixed constant.
+On each interval impose $P^-(t)>u'$ and require
+that $ut,u't\in J$. In the last term of
+\cref{eq:criticalgridrough-tail-split}, impose $ue>D_*$.
+These restrictions depend only on the long variable
+$t$ and its divisors. The first restriction can change
+the sum only when $n$ has two prime factors $\ell,r$
+with $z<\ell<r\le(1+\Delta)\ell$. Their number of
+multiples in the range is
+\[
+ \ll V\sum_{\substack{z<\ell\le Y^\theta\\\ell\ {\rm prime}}}
+             \frac{\Delta+\ell^{-1}}{\ell}
+ \ll V(\Delta\log L+z^{-1}).
+\]
+Here the count of $r$ is bounded by the number of
+integers in its interval. The condition involving $J$
+can change only within $O(\Delta V)$ of its endpoints.
+Finally the cutoff on $e$ can change only for $n$
+with a divisor in $(D_*,(1+\Delta)D_*]$. Counting
+multiples of these divisors gives $O(V(\Delta+D_*^{-1}))$
+integers. Tightening the least-prime condition preserves
+the uniqueness of the chosen $\ell$. In particular all
+error weights are bounded by $O(\tau(n)L)$.
+
+For each $p$ and sign the number of representations
+$n=bN\pm p$ is at most $\tau(n\mp p)$. If a set of
+affected integers has size at most $\eta V$, Cauchy--Schwarz
+and the divisor moments give
+\[
+ \sum_{n\in\text{set}}\tau(n)\tau(n\mp p)L
+     \ll V \eta^{1/2} L^{C_1}
+\]
+with an absolute $C_1$. The prime weights have sum
+$O(X)$, so the endpoint and cutoff replacements give
+an arbitrarily large logarithmic saving relative to $Y^2$
+in the summed absolute error, by taking $H,K$ large.
+
+Each remaining expression on one $\ell$ interval is,
+up to a factor $O(L)$, a convolution of a
+long divisor-bounded sequence $\alpha(t)$ and a
+short sequence $\beta(\ell)$ supported on primes.
+The short sequence is an interval restriction of
+$1_{\ell\ {\rm prime}}$ or of
+$1_{\ell\ {\rm prime}}\log\ell/\log(4V)$.
+The long sequence contains the independent
+conditions on $t,e$ and satisfies $|\alpha(t)|\le\tau(t)$
+after the same logarithmic normalization of its weights.
+Split $t$ further into a bounded number of dyadic
+intervals for each fixed dyadic $\ell$ range. Write
+$D$ and $M$ for the long and short dyadic scales and
+$F=DM\asymp V=Y^{2+o(1)}$. It remains to show, for
+$1\le |a|\le2X$, that
+\begin{equation}
+ \sum_{\substack{Y\le q\le2Y\\(q,a)=1}}
+ \left|\sum_{t\ell\equiv a\bmod q}\alpha(t)\beta(\ell)
+  -\frac{1}{\varphi(q)}
+     \sum_{(t\ell,q)=1}\alpha(t)\beta(\ell)\right|
+ \ll_{A_1} F L^{-A_1}
+ \label{eq:criticalgridrough-tail-dispersion}
+\end{equation}
+for each fixed $A_1>0$ and sufficiently large $K$.
+Endpoint moduli may be included by using two dyadic
+ranges when applying the dispersion bounds below.
+
+On $M\ge Y^{1/50}$ use Fouvry's convolution theorem
+\cite[Th\'eor\`eme~1]{Fouvry1984}. For
+$\nu=\log M/\log(4F)$ the allowed exponent before its
+fixed margin is $\min(1/2+\nu/2,5/8-3\nu/4)$.
+It exceeds $1/2$ by a positive constant, since
+$1/100+o(1)\le\nu\le\theta/2+o(1)$ and $\theta<1/3$.
+Thus the range covers $q\le2Y$, with the required
+uniformity for $|a|\le2X$. The short sequence meets
+the Siegel--Walfisz condition with an auxiliary
+coprimality restriction $(\ell,v)=1$. In fact the
+GRH prime-character estimate for a nonprincipal
+character modulo $r$ is
+$O(\sqrt x(\log(2rx))^2)$ up to $x$
+\cite[Section~4]{LeeGRH}, also on
+subintervals and with the normalized logarithmic
+weight by partial summation. Removing primes dividing
+$v$ costs at most $\tau(v)$. For $r$ past a suitably
+large log power of $x$, the trivial class bound and
+the principal average suffice. These estimates are
+uniform in the short interval and give the required
+Siegel--Walfisz bounds to each fixed logarithmic order.
+
+On $z/2\le M<Y^{1/50}$ use the explicit dispersion
+estimate of Fouvry and Radziwi{\l}{\l}
+\cite[Theorem~1.1 of the preprint]{FouvryRadziwillUnbalanced}.
+The lower bound on $M$ holds for every nonzero short
+box. We verify its short-sequence error functional
+directly. For $(b,r)=1$ set
+\[
+ E^\star(r,b;v)=
+  \sum_{\substack{\ell\equiv b\bmod r\\(\ell,v)=1}}\beta(\ell)
+    -\frac{1}{\varphi(r)}\sum_{(\ell,rv)=1}\beta(\ell).
+\]
+The error functional is the sum of $|E^\star(r,b;v)|^2$
+over $1\le r\le2Y$, $v\asymp Y/r$ in the corresponding
+dyadic range and unit classes $b\bmod r$.
+For $r\le L^T$, orthogonality of characters and the
+GRH estimate just used give
+$|E^\star(r,b;v)|\ll \sqrt M L^2+\tau(v)$.
+Summing the bound with the divisor moments costs
+$O(YM L^{T+C_2})$ for an absolute $C_2$.
+For $L^T<r\le2M$, the bound is $O(M L/r)$
+by $|\beta|\le1$ and the elementary totient bound.
+This range costs $O(YM^2 L^{2-T})$.
+When $r>2M$, each residue has at most one term.
+The sum of squares over $b$ is
+$O(M+M^2/\varphi(r))=O(M L)$.
+Summing $v$ and $r$ gives $O(YM L^2)$.
+Consequently the entire error functional is
+$O_{A_1}(YM^2 L^{-A_1})$, on taking $T$ and then $K$
+sufficiently large.
+
+For the same dispersion theorem choose its auxiliary
+cutoff to be $L^{T_1}$ with $T_1$ sufficiently large,
+and then take $K>10T_1$. The long scale satisfies
+$D>Y F^{1/1000}$, and the short scale exceeds
+$L^{10T_1}$. After division by $DM^2$, the two terms
+in its power error, before the factor
+$F^{1/1000}L^{O(1)}$, are bounded by
+\[
+   F^{-17/20}M^{9/5}Y^{33/20}
+     + F^{-1}M^{15/8}Y^{15/8}.
+\]
+Both save a power for $M\le Y^{1/50}$ and
+$F=Y^{2+o(1)}$. The $M^2Y$ term saves a power
+because $Y/D$ does, and the auxiliary-cutoff term
+gives any fixed logarithmic saving with $T_1$ large.
+The factor $\|\alpha\|_2$ is at most
+$D^{1/2}L^{O(1)}$ by the divisor moment bound.
+This proves \cref{eq:criticalgridrough-tail-dispersion}
+also on the shorter boxes.
+
+The principal averages in
+\cref{eq:criticalgridrough-tail-dispersion} cancel
+between $a=p$ and $a=-p$. Summing the estimate
+over the $O(L^{H+1})$ boxes and the prime weights,
+and including the rounding errors, gives
+$\sum_N |T_N|\ll_{A_1} Y^2 L^{-A_1}$ for each desired
+fixed $A_1$ and sufficiently large $K$, where $T_N$
+is the contribution of the discarded
+integers in the original count. Finally
+\[
+ \sum_N |T_N|^4
+   \ll (XB)^3 L^4\sum_{p\in I}\log p
+               \sum_{N,b,\sigma:\ n=bN+\sigma p\in J}\tau(n)^4
+   \ll Y^5 L^{C_3}.
+\]
+The first bound is weighted H\"older, and the last follows by counting
+representations of $n\mp p$ and using divisor moments.
+Interpolating the first and fourth moments by
+H\"older proves the asserted squared-norm bound.
+\end{proof}
+
+\newpage
+\begin{proposition}[A remaining sum with at most two complementary primes]
+\label[proposition]{prop:criticalgridrough-tail}
+Take $\theta=21/64$ and $D_*=Y^{1+1/32}$ in
+\cref{thm:criticalgridrough-tail}.
+Up to squared error $O(Y^3(\log Y)^{-J_0})$ for each
+fixed $J_0>0$, the prime count
+$B_N^{\rm p}(I,J)$ is the physical count on squarefree
+$n=bN\pm p\in J$ with all prime factors greater than
+$Y^{21/64}$, weighted by
+\[
+ \mu(n)\!\!\sum_{\substack{m\mid n\\1<m<n/Y^{1+1/32}}}
+                         \mu(m)\log m .
+\]
+There are at most six prime factors of $n$, and the
+sum over $m$ has only primes and products of two
+distinct primes. At a value with exactly six prime
+factors the weight is $4\log n$.
+\end{proposition}
+
+\begin{proof}
+Combine \cref{prop:criticalgridbalancedmobius,thm:criticalgridrough-tail}
+and use $\mu(n/m)=\mu(n)\mu(m)$ on squarefree values.
+The term at $m=1$ is zero. Since $7(21/64)>2$ and
+$3(21/64)>1-1/32$, seven prime factors of $n$ or three
+of $m$ would exceed $n\ll V$ or $m\ll VY^{-1-1/32}$,
+respectively, for large $Y$.
+For six prime factors, every singleton and every pair
+is allowed in the sum over $m$, since the complementary
+divisor contains at least four primes and
+$4(21/64)>1+1/32$. In the singleton sum each prime
+logarithm occurs once with a negative sign, and in the
+pair sum it occurs five times with a positive sign.
+Since $\mu(n)=1$, their sum is $4\log n$.
+\end{proof}
+
+The prime prefix maximum in \cref{thm:criticalmeangrid}
+may therefore be computed using this remaining sum.
+Indeed, $\SSS(N)\sqrt{XV}\gg_{C,Q}Y$ on the grid.
+The sum of the squared errors of all the normalized
+tests over the even moduli is
+$O_{C,Q,M}(Y(\log Y)^{-J_0}\log\log Y)$, by the test
+count and the uniformity in the endpoints. The
+difference of the two maxima thus tends to zero in
+mean square after averaging over these moduli.
+
+\begin{proposition}[Five prime factors suffice for the density criterion]
+\label[proposition]{prop:criticalgridrough-endpoint}
+Retain the hypotheses of \cref{thm:criticalgridrough-tail}
+and put $w=(2C)^{1/6}Y^{1/3}$. Define $R_N(I,J)$ by
+the physical sum of \cref{prop:criticalgridbalancedmobius}
+with screen $s_w$ and cutoff $d>\sqrt{2V}$.
+Then, uniformly over $I,J$,
+\[
+ \frac1Y\sum_{\substack{Y\le N\le2Y\\2\mid N}}
+ \left|\frac{B_N^{\rm p}(I,J)-R_N(I,J)}
+                 {\SSS(N)\sqrt{XV}}\right|^2=o(1).
+\]
+The same conclusion holds for the difference of the
+normalized prefix maxima in \cref{thm:criticalmeangrid}.
+In $R_N(I,J)$, each nonzero weight is at a value $n$
+with two to five prime factors. Each contributing
+complementary divisor is a prime or the product of
+two distinct primes. The weight on a five-prime
+value is $-3\log n$.
+\end{proposition}
+
+\begin{proof}
+Fix $21/64\le\theta<1/3$. In changing the screen
+from $s_{Y^\theta}$ to $s_w$ the only deleted values
+are squarefree $n$ with a prime factor
+$Y^\theta<\ell\le w$ and all prime factors greater
+than $Y^\theta$. These values have at most six prime
+factors, so their divisor weight is $O(\log Y)$.
+
+Fix $N,p,\sigma$ with $(p,N)=1$, and fix such a prime
+$\ell$. If $\ell\mid N$, then $\ell\nmid bN+\sigma p$
+since $\ell>p$. Otherwise $n=\ell h$ implies
+$h\equiv \sigma p\,\overline\ell\bmod N$, a unit class.
+The interval for $h$ lies in $J/\ell$, so its
+progression parameter lies in an interval of length
+at most $O(B/\ell)$. Pad the interval to length
+$H\asymp B/\ell$. We have $\log H\asymp\log Y$
+uniformly in $\theta$ and $\ell$. The roughness of $n$
+forces $h$ to avoid all primes up to $H^c$ for the
+small fixed $c$ from \cref{eq:uniformsieve}.
+The one-class application of that sieve gives
+\[
+ \#\{h\}\ll \frac{B}{\ell}\,
+                    \frac{N}{\varphi(N)\log Y}.
+\]
+Indeed primes not dividing $N$ each exclude one
+residue of the progression parameter, while primes
+dividing $N$ exclude none. Mertens' bound gives the
+displayed main bound and the error $H^{2/5}$ is smaller.
+
+Sum first over $\ell$, then over $p$ with weight
+$\log p$, and use $\SSS(N)\asymp N/\varphi(N)$.
+The pointwise difference of the physical sums, divided
+by $\SSS(N)\sqrt{XV}$, is at most a constant times
+\[
+ \sum_{\substack{Y^\theta<\ell\le w\\\ell\ {\rm prime}}}
+        \frac1\ell
+ \ll_C (1/3-\theta)+\frac{1}{\log Y}.
+\]
+For the last inequality apply Chebyshev's bound by
+partial summation. It bounds the reciprocal sum by
+a constant times $\log\log w-\log(\theta\log Y)$
+plus $O(1/\log Y)$. The displayed estimate follows
+uniformly for $\theta\ge21/64$.
+
+The interval from $\sqrt{2V}$ to $Y^{1+1/32}$ lies
+in the range of \cref{thm:criticalgridbalancedmobius}.
+Its pointwise bound permits lowering the divisor cutoff
+in \cref{prop:criticalgridbalancedmobius} to $\sqrt{2V}$.
+Now \cref{thm:criticalgridrough-tail} shows that for
+each fixed $\theta$ the first replacement, from the
+prime prefix to the sum with screen $s_{Y^\theta}$,
+costs $O(Y^3(\log Y)^{-J_0})$ in squared norm for
+every fixed $J_0$.
+For the normalized prefix maxima the corresponding mean
+squared error tends to zero by summing over the
+$O(\log\log Y)$ tests, using their endpoint uniformity.
+The bound for the second replacement holds at every
+modulus uniformly over the tests. The limit superior
+of either averaged squared error is thus
+$O_C((1/3-\theta)^2)$. The endpoint sum with screen
+$s_w$ is independent of $\theta$, so letting
+$\theta$ increase to $1/3$ proves the claims.
+
+Finally $n\le2V\le2CY^2=w^6$. Six primes greater
+than $w$ would exceed this bound. Any complementary
+divisor with three prime factors would exceed
+$w^3\ge\sqrt{2V}$, whereas the cutoff $d>\sqrt{2V}$
+gives $m<\sqrt{2V}$. The term at $m=1$ is zero,
+so prime $n$ has zero weight. When $n$ has five
+prime factors, the complement of every singleton
+or pair contains at least three primes, hence passes
+the divisor cutoff. Each prime logarithm occurs
+once in the singleton sum and four times in the
+pair sum. Inserting their signs and $\mu(n)=-1$
+gives $-3\log n$.
+\end{proof}
+
+\begin{proposition}[The divisor cutoff at the square root of each value]
+\label[proposition]{prop:criticalgridmovingroot}
+Under the hypotheses of \cref{prop:criticalgridrough-endpoint}, both
+of its normalized mean-square conclusions hold with $d>\sqrt n$ in
+place of $d>\sqrt{2V}$. In the rows for two to four prime factors,
+write the factors in increasing order as $a,b,c,e$, stopping at the last factor.
+On the squarefree support $P^-(n)>w$, the resulting divisor weight is
+\[
+\begin{array}{c|l}
+\text{number of prime factors} & \text{weight}\\ \hline
+1 & 0\\
+2 & -\log a\\
+3 & \mathbf 1_{c<ab}\log n\\
+4 & \log\min\{a^2,abc/e\}\\
+5 & -3\log n .
+\end{array}
+\]
+In particular the three-prime part needs only triples whose largest
+prime is smaller than the product of the other two.
+\end{proposition}
+
+\begin{proof}
+First fix $21/64\le\theta<1/3$ and put $L=\log Y$. For any fixed
+$J_0>0$, the replacement of $B_N^{\rm p}(I,J)$ by the count with
+screen $s_{Y^\theta}$ and a constant cutoff $d>D$ has squared
+error $O(Y^3L^{-J_0})$ uniformly for $\sqrt V\le D\le\sqrt{2V}$.
+Indeed this interval lies in
+$[Y^{1-1/32},Y^{1+1/32}]$ for large $Y$, so
+\cref{thm:criticalgridbalancedmobius,prop:criticalgridbalancedmobius}
+give the replacement with $s_z$. The proof of
+\cref{thm:criticalgridrough-tail} applies down to $\sqrt V$:
+rounding the divisor condition in
+\cref{eq:criticalgridrough-tail-split} costs
+$O(V(\Delta+D^{-1}))$ affected integers, and the resulting long
+coefficient has the same divisor bound for every $D$. The
+dispersion ranges depend on the extracted prime and $V$ alone.
+
+Partition $J\subset[V,2V]$ into $O(L^H)$ disjoint intervals of
+length at most $VL^{-H}$, with $H$ fixed below. On each interval
+of upper endpoint $v$ use $D=\sqrt v$. The prime counts add over
+the partition, with disjoint endpoint conventions. The triangle
+inequality in $\ell^2(N)$ costs at most $O(L^H)$ times the
+single-interval error norm. We may choose its logarithmic saving
+after fixing $H$.
+
+Switching these cutoffs to $\sqrt n$ affects only integers
+$n=dk$ with $\sqrt n<d\le\sqrt v$. Hence $d\asymp\sqrt V$ and
+$0<d-k=(d^2-n)/d\ll\sqrt V L^{-H}$. Counting the possible
+$(d,k)$ shows that the union $\mathcal A$ of affected integers
+has size $O(VL^{-H}+\sqrt V)$ over the entire partition.
+At a sampled integer the absolute change is at most $\tau(n)L$
+up to an absolute constant. For each modulus the total sampling
+weight $\sum_{p,b,\sigma}\log p$ on this range is $O(XB)=O(Y)$.
+Weighted Cauchy--Schwarz and the bound $\tau(n-\sigma p)$ for
+the number of possible moduli give the squared error bound
+\[
+ \ll YL^2\sum_{p\in I}\log p\sum_{\sigma=\pm1}
+       \sum_{n\in\mathcal A}\tau(n)^2\tau(n-\sigma p)
+ \ll YXV (|\mathcal A|/V)^{1/2} L^{C_0}
+\]
+for an absolute $C_0$. The last inequality follows by
+Cauchy--Schwarz on $\mathcal A$ and the divisor moments on
+$[1,3V]$, uniformly in the shift $p$. Since $XV\asymp Y^2$,
+taking $H$ sufficiently large gives $O(Y^3L^{-J_0})$.
+
+We can now pass to $s_w$ with this moving cutoff. In the screen
+comparison in \cref{prop:criticalgridrough-endpoint}, the deleted
+squarefree integers have at most six prime factors. The absolute
+divisor weight is therefore $O(L)$ for either cutoff. The same
+one-class sieve bounds the normalized change by
+$O_C(1/3-\theta+1/L)$ pointwise and uniformly over the tests.
+For fixed $\theta$, summing the previous squared errors over
+$O(\log\log Y)$ normalized tests costs $o(Y)$. Taking the upper
+limit and then sending $\theta$ to $1/3$ proves the assertion
+also for the prefix maximum.
+
+Finally, the new weight is
+$\mu(n)\sum_{m\mid n,\,m<\sqrt n}\mu(m)\log m$.
+For $n=ab$ only $a$ contributes. For $n=abc$ with $c<ab$ the
+three singletons contribute, and with $c>ab$ the contributing
+divisors are $a,b,ab$, whose signed logarithms sum to zero.
+Equality is excluded by unique factorization.
+For four primes every triple exceeds $w^3\ge\sqrt n$, so all
+singletons contribute. From each complementary pair of
+two-prime divisors precisely the smaller one occurs, giving
+$ab,ac,\min(ae,bc)$. Their product divided by $n$ is
+$\min(a^2,abc/e)$. For five primes every pair has a complementary
+triple above $\sqrt n$. Counting the singleton and pair
+logarithms gives $-3\log n$ as before. The term $m=1$ has weight
+zero throughout.
+\end{proof}
+
+\clearpage

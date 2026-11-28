@@ -116,6 +116,9 @@ theorem reduced_power_threshold {modulus base cutoff exponent : Nat}
   have hAtMostOne := Nat.le_of_dvd (show 0 < (1 : Nat) by decide) hGcd
   omega
 
+#print axioms difference_branch_iff
+#print axioms reflection_branch_iff
+#print axioms proper_power_threshold
 #print axioms equal_residue_branch_iff
 #print axioms opposite_residue_branch_iff
 #print axioms signed_row_branches_disjoint

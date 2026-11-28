@@ -1,0 +1,95 @@
+\section{Certification on the balanced window}
+\label{sec:certificate}
+
+\subsection{A finite comparison for the full Sobolev norm}
+
+Put $h(u)=g(1-u)$. The bound $E_N\le\lambda$ is equivalent to
+nonnegativity, for all real $f,h\in H^1_0(I)$, of
+\begin{equation}
+ Q_\lambda(f,h)=\lambda\bigl(\E(f)+\E(h(1-\cdot))\bigr)
+       +2\int_I fh\,\ud\nu_N .
+ \label{eq:Q}
+\end{equation}
+This follows by testing both signs of $h$ and rescaling $f$ and $h$
+independently. For complex functions the corresponding Hermitian
+form is the sum of its real and imaginary component forms.
+
+Partition $I$ using every atom of $\nu_N$ and a uniform auxiliary
+mesh. On a cell of length $\ell$, bound the coefficient pairs for
+$f(u)$ and $h(u)$ in \cref{eq:sturm} using endpoint values of
+$p(u),a(u),q(u)$ and their reflections. For instance, over a cell
+$[b,c]$, the lower and upper mass coefficients for $f$ are
+$a(b)(3/4+q(c)/2)$ and $a(c)(3/4+q(b)/2)$. Let $P_-$ be the diagonal
+matrix of lower derivative coefficients and let
+\[
+ M_-=\begin{pmatrix}\lambda d_{f,-}&1\\1&\lambda d_{h,-}\end{pmatrix},
+ \qquad
+ p_*=\min\operatorname{diag}P_-,
+ \qquad
+ d_*=\max(d_{f,-},d_{h,-}).
+\]
+Decompose the vector of cell functions into its linear interpolant
+$v$ and a remainder $r$ that vanishes at the endpoints. The derivative
+cross term for $P_-$ vanishes, because $v'$ is constant. Also
+$M_-\succeq-\mathrm{Id}$ and $\|M_-\|\le1+\lambda d_*$. Poincar\'e's
+inequality with $\pi^2\ge9$ and completion of the square give
+\begin{align}
+ &\int_{\text{cell}}
+       \bigl[\lambda (v'+r')^\top P_-(v'+r')
+             +(v+r)^\top M_-(v+r)\bigr]\,\ud u
+     \notag\\
+ &\hspace{2em}\ge
+     \int_{\text{cell}}\bigl[\lambda v'^\top P_-v'
+                 +v^\top(M_--\Delta_\ell\mathrm{Id})v\bigr]\,\ud u,
+     \label{eq:cell}\\
+ &\hspace{2em}
+    \Delta_\ell=
+     \frac{\ell^2(1+\lambda d_*)^2}{9\lambda p_*-\ell^2}
+     \quad\text{if }9\lambda p_*>\ell^2 .
+     \notag
+\end{align}
+The atoms are already evaluated exactly at the interpolant nodes.
+After assembly, positive definiteness of the lower block
+tridiagonal matrix proves $E_N\le\lambda$. Conversely, on a fixed
+piecewise linear test, using the upper coefficient bounds gives a
+finite quadratic form that bounds $Q_\lambda$ from above. A certified
+strictly negative value proves $E_N>\lambda$.
+
+\subsection{Interval implementation and results}
+
+The implementation represents the atom positions and auxiliary nodes
+as rational numbers. An integer sieve identifies prime powers, and
+each weight uses the logarithm of its prime base. The product in
+\cref{eq:series} is enclosed by rounding the finite product outward
+and bounding the omitted product between $1-(P-1)^{-1}$ and $1$
+at prime cutoff $P$. This follows from
+$\sum_{j\ge P}j^{-2}\le (P-1)^{-1}$. The balanced computation uses
+$P=10^6$, 2,048 uniform auxiliary cells and 45 decimal digits of
+interval working precision. Floating point selects proposed
+thresholds and trial vectors. The upper bound is then checked by
+interval block $LDL^\top$ pivots from \cref{eq:cell}, and the lower
+bound by direct interval evaluation on the fixed trial vector.
+
+\begin{table}[htbp]
+\centering
+\caption{Two-sided enclosures for the normalized balanced norm $E_N$,
+conditional on $\grh(N)$. Endpoints are rounded outward. Atom counts
+refer to the ordered, von Mangoldt-weighted sum in \cref{eq:nu}.}
+\label{tab:balanced}
+\small
+\begin{tabular}{@{}r r r l@{}}
+\toprule
+$N$ & Atoms & Mesh cells & Interval for $E_N$\\
+\midrule
+$32\,762$     & $172$    & $2\,220$  & $[2.96102,\,2.96945]\times10^{-3}$\\
+$1\,048\,576$ & $2\,668$ & $4\,716$  & $[3.57933,\,3.59681]\times10^{-4}$\\
+$4\,194\,286$ & $8\,788$ & $10\,836$ & $[1.30227,\,1.31193]\times10^{-4}$\\
+$4\,194\,304$ & $8\,706$ & $10\,754$ & $[5.22515,\,5.24432]\times10^{-4}$\\
+$16\,777\,216$& $29\,212$& $31\,260$ & $[2.10371,\,2.11076]\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two moduli near $2^{22}$ have disjoint enclosures and balanced
+norms differing by about a factor of four. These five moduli provide
+finite-scale information about the restriction in \cref{eq:balance}.

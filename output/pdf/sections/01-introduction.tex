@@ -1,0 +1,84 @@
+\section{Introduction}
+
+Li and Liu~\cite{LiLiu} express a weighted Goldbach correlation using odd
+Dirichlet characters modulo the even integer being represented. After they
+subtract the diagonal and a continuous model, the remainder defines a compact
+self-adjoint operator $T_N$ under their modulus-specific generalized Riemann
+hypothesis, denoted here by $\grh(N)$. Their spectral hypothesis S controls
+the ensuing operator norm. We study the eventual smallness condition
+\begin{equation}
+  \frac{\|T_N\|}{\SSS(N)}\longrightarrow 0
+  \qquad (N\to\infty,\;N\text{ even}),
+  \label{eq:goal}
+\end{equation}
+where $\SSS(N)$ is the two-prime singular series. Li and Liu
+preassign an admissible $h(N)\to\infty$. Their equation~(2.28)
+bounds this ratio by $1/(2h(N)\sqrt{1-\eta_N})$, with
+$\eta_N=h(N)^2(\log N)^3/(N\SSS(N))\le1/4$ eventually
+\cite{LiLiu}. Any such prescribed bound implies \eqref{eq:goal}.
+Conversely, if the ratio $r_N$ tends to zero, the choice
+$h(N)=\min(N^{1/8},\max(r_N,N^{-1})^{-1/2})$ is admissible
+for large $N$ and gives the bound since $h(N)r_N\to0$.
+Equation~\eqref{eq:goal} therefore corresponds to existence of
+an admissible rate. A particular rate specified in advance
+requires its own estimate.
+
+We use the Dirichlet generalized Riemann hypothesis as a theorem
+of Alp\"oge and Claude~\cite{AlpogeGRH}. Their Lean proof covers
+all Dirichlet $L$-functions, including the Riemann zeta function.
+The independent verification records include checks of the
+Dirichlet theorem statements, their axiom dependencies, and
+the exported proof in multiple kernels~\cite{SutherlandGRH,RubinsteinGRH}.
+They also verify the same Dirichlet statements in the shorter
+Lean development released on 25 November 2026~\cite{ShortGRH}.
+The notation $\grh(N)$ in individual statements specifies the
+modulus-specific zero-location input used in each argument.
+
+\paragraph{Status of the proof under Dirichlet GRH.}
+For $L=\log N$ and $A=L^2(\log L)^4$, \cref{thm:small-input-gram}
+reduces the unrestricted goal \eqref{eq:goal} to the vanishing
+of both the ordinary-prime form norm $P_N(A)$ and the mixed
+matrix quantity $j_k$ as $N$ runs through all even moduli.
+The first permits arbitrarily large inputs above $A$. The second
+measures the signed progression rows \eqref{eq:pprows}.
+Both limits remain open. On each fixed window $x,y\le RN$,
+\cref{thm:quantitativenormexceptions,thm:window-probe-variance}
+give a mean-square estimate with a possible exceptional set.
+For the sharp critical product range on the factored family
+$\mathcal G(Y)$, \cref{thm:power-small-factors} already covers
+all input sizes in mean square using GRH. The intermediate
+range in \cref{thm:unconditional-upper-inputs} concerns the
+estimates obtained independently of GRH. Neither averaged
+statement supplies the two limits above through all even moduli.
+
+The norm in \cref{eq:goal} is a supremum over test functions whose supports
+may move with $N$. When both supports lie in $(N/3,2N/3)$, the only
+off-diagonal congruence contribution is the reflection $m+n=N$. This
+restriction makes it possible to compare operator norm with subinterval
+counting discrepancy. It also reduces the computation to an interval
+problem on a line. The full norm can sample other regions, including a
+pair of windows with respective scales $\sqrt N$ and $N^{3/2}$.
+
+For the unrestricted problem, read the physical identity
+\eqref{eq:form} and the equivalence in \cref{thm:small-input-gram}
+first. On a fixed window, \cref{thm:macroscopiclines} requires
+an estimate for each shift at each modulus. The mean-square
+estimate of \cref{thm:quantitativenormexceptions} bounds the
+sum of the squared window norms and allows exceptional moduli.
+For the long-divisor argument, follow
+\cref{thm:full-far-long-divisor,thm:sharp-common-cofactor} to
+\cref{thm:positive-rough-cofactor,cor:positive-fixed-factors}.
+The latter results express the window error using a count of
+prime pairs with a rough cofactor. The reference density is
+explicit; the discrepancy still needs a pointwise bound.
+\Cref{sec:certificate,sec:rect,sec:witness} give numerical
+certificates at individual moduli.
+
+\setcounter{tocdepth}{1}
+\begingroup
+\makeatletter
+\renewcommand*{\l@section}{\@dottedtocline{1}{0em}{2em}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage

@@ -1,0 +1,1106 @@
+\subsection{The main terms at fixed factor count}
+
+Fix $0<\eta<\gamma<1/22$, and let $B_{k,N}(m)$ equal $R_K(m)$
+on squarefree products of exactly $k\ge2$ primes exceeding
+$N^\eta$, and zero elsewhere. Write $L=\log N$. On the simplex
+$t_i>0$, $\sum_{i=1}^k t_i=1$, set $t_S=\sum_{i\in S}t_i$.
+Use $dt=dt_1\cdots dt_{k-1}$ with $t_k=1-\sum_{i<k}t_i$.
+Define the signed density
+\begin{equation}
+ D_k(a,b)=\frac1{k!}\int_{\min t_i>a}
+     \sum_{\varnothing\ne S\subseteq\{1,\ldots,k\}}
+        (-1)^{k-|S|} t_S\mathbf1_{t_S\le b}
+            \frac{dt}{\prod_i t_i}.
+ \label{eq:cofactor-sector-density}
+\end{equation}
+On a compact macroscopic interval of physical coordinates $y$
+write $D_{k,N}(y)=D_k(\eta L/\log y,(1-\gamma)L/\log y)$
+and $d_k=D_k(\eta,1-\gamma)$.
+
+\begin{theorem}[Macroscopic congruence lines at fixed factor count]
+\label{thm:cofactor-sector-lines}
+Assume Dirichlet GRH. Fix $0<s<R$ and a positive integer $j$.
+There is $c>0$ depending on the fixed parameters such that,
+outside $O(X^{1-c})$ even moduli $N\in[X,2X]$, the following
+holds on each of $n+m=jN$ and $n-m=\pm jN$. For any interval
+on the line restricted to $sN\le n,m\le RN$,
+\begin{equation}
+ \sum_{\rm interval}\Lambda(n) B_{k,N}(m)
+ =\SSS(jN)\int_{\rm interval}D_{k,N}(y)\,\ud y
+                      +O(X^{1-c}).
+ \label{eq:cofactor-sector-line}
+\end{equation}
+The integration variable is the $m$ coordinate. One can impose
+the original unit and diagonal conventions. For every modulus
+the major arcs alone give the main term to power accuracy;
+the exceptional set bounds the complementary Fourier coefficient.
+\end{theorem}
+
+\begin{proof}
+Work in a fixed box $sX\le n,m\le 2RX$. Put $Q=X^\lambda$
+with $\lambda>0$ sufficiently small. First freeze the lower
+prime cutoff $z\asymp X^\eta$ and upper cofactor cutoff
+$K'\asymp X^{1-\gamma}$. Expand $B$ as $1/k!$ times the sum
+over ordered distinct prime tuples and over their nonempty
+subsets $S$, with sign $(-1)^{k-|S|}$ and weight
+$\log(\prod_{i\in S}p_i)$ on $\prod_{i\in S}p_i\le K'$.
+We can work with each nonnegative subset weight separately.
+On this box the full subset contributes zero for large $X$.
+For every unit class modulo $q\le Q$ and every $m$-interval,
+the sum of the subset weight is its real prime-density integral
+divided by $\varphi(q)$, with error $O(X^{1-e})$ for some
+$e=e(k,\eta)>0$. The real integral uses $\prod_i dp_i/\log p_i$
+over the same product region.
+
+Indeed omit repeated primes at cost $O(X^{1-\eta+o(1)}+
+X^{1/2+o(1)})$ by summing $O(X/p^2+1)$ over $z<p\ll\sqrt X$;
+each sample has bounded multiplicity and logarithmic weight.
+Freeze all but one factor. Its allowed values form an interval,
+and the residue of the product fixes one unit class since
+$z>Q$. GRH and partial summation replace this prime variable
+by its density, with error $O(X^{o(1)}\sqrt{X/v})$ when
+$v$ is the other product, including the logarithmic mark.
+On every nonempty interval $X/v\gg z$, so this costs
+$O(X^{1-\eta/2+o(1)}/v)$. Integrating or summing $1/v$
+over the other variables costs at most a power of $\log X$.
+After the first replacement the congruence has supplied the
+constant $1/\varphi(q)$; replace the remaining prime variables
+without congruences in the same way, using Fubini. The exponent
+$e$ can be chosen independently of sufficiently small $\lambda$.
+With $y=\prod_i p_i$ and $t_i=\log p_i/\log y$, the volume
+element times the mark is exactly
+$t_S\,dy\,dt/\prod_i t_i$. This gives the corresponding
+term of \eqref{eq:cofactor-sector-density}, with parameters
+$\log z/\log y,\log K'/\log y$. Its density is bounded and of
+uniformly bounded variation on the box: each moving face sweeps
+volume $O(|\Delta a|+|\Delta b|)$, and the denominators stay
+bounded away from zero. This also gives
+$D_{k,N}(y)=d_k+O(1/L)$ there.
+
+Use the arcs of radius $2Q/(qX)$ at reduced fractions of
+denominator $q\le Q$. They are disjoint for small $\lambda$.
+Partial summation in each class and summation of the additive
+phases over unit classes replace the exponential sum of the subset weight
+on an arc by $\mu(q)/\varphi(q)$ times the Fourier transform
+of its density on the interval. The pointwise error is
+$O(Q^2 X^{1-e})$; nonunit samples do not arise since all
+factors exceed $Q$. The prime polynomial in the other variable
+satisfies the same approximation by GRH (including its
+nonunit prime powers at logarithmic cost). Both full transforms
+are $O(X\log X)$ and the arc measure is $O(Q^2/X)$, giving a
+power saving relative to $X$ in each coefficient for small
+$\lambda$. The model transforms are
+$O(\min(X,|\beta|^{-1}))$. Completing the integrals and the
+Ramanujan series costs
+\[
+ \ll X\sum_{q\ge1}\min(1,q/Q)
+               \frac{\mu(q)^2|c_q(h)|}{\varphi(q)^2}
+ \ll_\epsilon XQ^{-1/2}|h|^\epsilon
+\]
+at each nonzero shift $h=\pm jN$, by the Euler-factor tail
+argument in \cref{thm:sampled-major-arc-model}. Fourier
+inversion gives the claimed line integral. This major-arc
+calculation is uniform in the frozen cutoffs and intervals
+and thus also applies at their actual values for each $N$.
+
+On the minor arcs the ordinary prime polynomial, including
+prime powers, is $O(X^{1-e_1})$ for some $e_1>0$ by Vaughan's
+bound as in \eqref{eq:almostminor}. The squared circle norm
+of the other polynomial is $O_k(X\log^2 X)$ by Parseval.
+Bessel therefore bounds the sum of squared minor coefficients
+over shifts by $O(X^{3-e_2})$ for some $e_2>0$, for each
+fixed choice of endpoints and cutoffs. To pass to moving
+parameters use an $X^{1-\kappa}$ mesh for physical endpoints
+in the box and for the parameter in $[X,2X]$ determining
+the two power cutoffs. For a nonnegative subset term enclose
+the true region between nested mesh regions, rounding the
+two cutoffs in opposite directions as needed. The continuous
+integrals differ by $O(X^{1-\kappa})$ by the face bound and
+the endpoint widths (before the factor $\SSS(h)\ll\log\log X$).
+Use all rounded regions, at most $O(X^{6\kappa})$, and apply
+Chebyshev at threshold $X^{1-\kappa}$ to each. The map
+$N\mapsto\pm jN$ is injective. Taking $10\kappa<e_2$ gives
+the stated power savings with a smaller $c$. Restore the fixed
+finite subset signs. On a line the excluded nonunits require
+the prime coordinate to have a base dividing $N$, so their
+total cost is $O(\log^3 X)$; a possible reflected diagonal
+likewise costs only logarithmic weight.
+\end{proof}
+
+\begin{corollary}[Opposite contributions on a reflection test]
+\label{cor:cofactor-sector-compensation}
+Choose real nonzero $f\in C_c^\infty((1/3,1/2))$, put
+$g(v)=f(1-v)$, and let $I_f=\int f^2$. In the cofactor
+arithmetic form let $E_{k,N}$ be the contribution of the
+$k$-factor sector, including the reflection sign and divided
+by $\SSS(N)$ as in \eqref{eq:form}. Then on a set of even
+moduli of density one,
+\[
+ E_{k,N}=-d_k I_f+O_{f,k,\eta,\gamma}(1/L),\qquad
+ -d_2=\log((1-\eta)/\gamma)>0 .
+\]
+In particular the semiprime contribution alone fails to decay.
+For each fixed $\gamma$ and sufficiently small fixed $\eta$,
+\[
+ \sum_{3\le k\le\lceil 2/\eta\rceil} d_k
+ =\log((1-\eta)/\gamma)
+       +O_\gamma(\exp\{-c_\gamma\eta^{-1}\log(1/\eta)\}).
+\]
+\end{corollary}
+
+\begin{proof}
+The supports allow only $n+m=N$ and put the larger integer
+on the $g$ side. Partial summation of the uniform interval
+estimate against $f(n/N)^2$, followed by division by
+$N\SSS(N)$, proves the first formula. At $k=2$ symmetry
+reduces $-d_2$ to $\int_\eta^{1-\gamma}dt/(1-t)$, giving
+the stated value. The original balanced form divided by
+$\SSS(N)$ tends to zero in density by
+\cref{thm:quantitativenormexceptions}. The replacements of
+\cref{thm:sharp-common-cofactor,thm:fixed-precision-rough}
+apply on this support with $C=1$. Thus $|\sum_{k\ge2}d_k|$
+is bounded by the fixed-precision error
+times $\limsup_{N\to\infty}\E(f)^{1/2}\E(g)^{1/2}/I_f$.
+For the coefficient identity fix one such test
+once and for all; its energies are uniformly bounded by
+\eqref{eq:sturm}. The intersection of the finitely many
+density-one estimates suffices, and no sector above
+$\lceil2/\eta\rceil$ occurs for large $N$. Subtraction of
+$d_2$ yields the second formula.
+\end{proof}
+
+In particular there is a conclusion through \emph{every} even modulus.
+Write $M_N(J)$ for the sum of the major-arc coefficients in
+\cref{thm:cofactor-sector-lines} over the retained counts $k\ge2$
+on a macroscopic line interval $J$. Then
+\[
+ \limsup_{2\mid N,\ N\to\infty}\ \sup_J
+ \frac{|M_N(J)|}{N\SSS(jN)}
+ \ll_{s,R,\gamma}\exp\{-c_\gamma\eta^{-1}\log(1/\eta)\}.
+\]
+Indeed one may use the same sufficiently small major-arc exponent
+for the finitely many counts at fixed $\eta$. Their densities sum
+to $\sum_{k\ge2}d_k+O_{s,R,\eta,\gamma}(1/L)$ uniformly on the
+box, and $|J|\le RN$. The density identity just proved bounds the
+constant sum independently of $N$. For an individual remaining
+modulus, the minor-arc coefficient of the signed sum is still needed.
+
+\begin{corollary}[Compensation requires at least four distinct primes]
+\label{cor:four-factor-compensation}
+For fixed $\gamma$ and sufficiently small $\eta$ as above,
+\[
+ \sum_{k\ge4}d_k\ \ge\
+ \log((1-\eta)/\gamma)+\tfrac12\log^2(1/(8\gamma))
+       -\frac{\pi^2}{12}
+       -O_\gamma(\exp\{-c_\gamma\eta^{-1}\log(1/\eta)\}).
+\]
+In particular the sectors with at least four prime factors
+carry a nonvanishing combined reflection contribution on a
+density-one set. This statement concerns the original cofactor
+weights with the indicated lower prime cutoff.
+\end{corollary}
+
+\begin{proof}
+There is a useful samplewise sign rule. For a squarefree
+composite $m>K$ put $H=m/K$ and let $b$ be the product of
+its prime factors strictly below $H$. If $b<H$, all omitted
+complementary divisors $d<H$ are precisely the divisors of
+$b$. Hence $R_K(m)=-\sum_{d\mid b}\mu(d)\log(m/d)$, which is
+$-\log m$ for $b=1$, $-\log p$ for $b=p$, and zero otherwise.
+Positive weight requires at least two such primes and $b\ge H$.
+
+In the limiting three-factor simplex the only positive cell
+therefore has two coordinates $x,y<\gamma$ with $x+y\ge\gamma$;
+the third is $1-x-y>\gamma$. The mark in
+\eqref{eq:cofactor-sector-density} there is $1-x-y$.
+Its positive integral, allowing $x,y$ down to zero, is
+\[
+ \frac12\int_0^\gamma\int_{\gamma-x}^\gamma
+           \frac{dy\,dx}{xy}
+   =\frac12\int_0^1\frac{-\log(1-u)}u\,du=\frac{\pi^2}{12}.
+\]
+The factor $1/2$ orders the two smaller primes. On the disjoint
+cell $2\gamma<x,y<1/4$ the third coordinate exceeds $1/2$;
+all three exceed $\gamma$, so the mark is $-1$. This cell
+contributes at most $-\tfrac12\log^2(1/(8\gamma))$, using
+$(1-x-y)^{-1}\ge1$. All other negative cells can only reduce
+$d_3$. Subtract its upper bound from
+\cref{cor:cofactor-sector-compensation}. The sign on the actual
+reflection line is the negative of the density sign.
+\end{proof}
+
+\subsection{Logarithmic prime-divisor weights at an individual modulus}
+
+Fix $0<s<R$, an integer $j\ge1$, $h=jN$, and
+$K=\lfloor N^{1-\gamma}\rfloor$ with $0<\gamma<1/22$.
+Let $J$ be an interval in the physical $m$ coordinate on any
+of $n+m=h$, $n-m=\pm h$, restricted to $sN\le m,n\le RN$.
+Write $S_J(w)=\sum_J\Lambda(n)R_K(m)w(m)$, with the unit and
+diagonal conventions of \eqref{eq:form}. One may further cut at
+$m=n$ to place the cofactor on the larger side. For $Y=N^\theta$ set
+\[
+ w_{\le Y}(m)=\frac1{\log m}\sum_{p\le Y}v_p(m)\log p,
+ \qquad w_{>Y}(m)=1-w_{\le Y}(m).
+\]
+Each prime thus receives a share of the logarithm with multiplicity.
+
+\begin{theorem}[Prime-divisor marks on the full congruence line]
+\label{thm:cofactor-prime-marks}
+Assume Dirichlet GRH. At every sufficiently large even $N$,
+uniformly in $J$, for fixed $\gamma<\theta<1/2-\gamma$ one has
+\begin{equation}
+ S_J(w_{\le N^\theta})=(1-\theta)\SSS(h)|J|
+       +O\left(N\SSS(h)\frac{1+\log\log N}{\log N}\right).
+ \label{eq:cofactor-small-marks}
+\end{equation}
+For fixed $\gamma<\alpha<\beta<1/2-\gamma$ one has the sharper
+interval formula, with $c>0$ depending on the fixed parameters,
+\begin{equation}
+ S_J(w_{\le N^\beta}-w_{\le N^\alpha})
+ =-\SSS(h)(\beta-\alpha)\log N\int_J\frac{\ud y}{\log y}
+       +O(N^{1-c}).
+ \label{eq:cofactor-band-marks}
+\end{equation}
+In particular two disjoint prime bands of equal logarithmic width
+in this range give line sums differing by $O(N^{1-c})$ at
+each modulus, including moduli exceptional in
+\cref{thm:cofactor-sector-lines}.
+\end{theorem}
+
+\begin{proof}
+Write $H_y=y/K$ and $L=\log N$. Use
+\[
+ R_K(m)=\Lambda(m)-\sum_{d\mid m,\ d<H_m}\mu(d)\log(m/d).
+\]
+The $\Lambda(m)$ term with a small mark requires a proper prime
+power $m$ and costs $O(\sqrt N L^3)$. Units and the possible
+diagonal may be restored at $O_\epsilon(N^\epsilon)$ cost:
+on a nonunit sample with $\Lambda(n)\ne0$ its prime base divides
+$N$, and $|R_K(m)|\le\tau(m)\log m$. Here and
+below it suffices that the coordinate carrying $\Lambda(n)$
+lies in the stated box.
+
+First consider the band in \eqref{eq:cofactor-band-marks}.
+Every marked $p$ exceeds $H_m$, so $d$ and $p$ are coprime.
+Replacing $v_p(m)$ by $\mathbf1_{p\mid m}$ costs
+$O(N^{1-c})$: the number of multiples of squares of primes
+$p>N^\alpha$ in the box is $O(N^{1-\alpha}+\sqrt N)$, and
+the sample weights are $O_\epsilon(N^\epsilon)$.
+For fixed $p,d$ the prime coordinate lies in one class modulo
+$pd$, with the interval cut $m>dK$. GRH and partial summation
+replace the Mangoldt sum by the integral with density
+$\mathbf1_{(pd,h)=1}/\varphi(pd)$, at cost $O(\sqrt N L^4)$
+including logarithmic weights. Nonunit classes contain only
+powers of primes dividing the modulus, covered by this error.
+There are $O(N^{\gamma+\beta})$ pairs. Their total error saves a
+power by the upper endpoint hypothesis. The integral for the
+subtracted divisor sum has density
+\[
+ \frac{1}{\log y}
+ \sum_{\substack{N^\alpha<p\le N^\beta\\p\nmid h}}
+     \frac{\log p}{p-1}
+ \sum_{\substack{d<H_y\\(d,h)=1}}\frac{\mu(d)}{\varphi(d)}
+                                      \log(y/d).
+\]
+The second sum is $\SSS(h)+O(N^{-c})$ uniformly on the box
+by the RH tail estimate in \cref{thm:sharp-common-cofactor}.
+The first is $(\beta-\alpha)L+O(N^{-c})$ by partial summation
+of the RH prime number theorem; primes dividing $h$ in the
+band cost $O(LN^{-\alpha})$. This proves the band formula with
+the sign of the subtraction.
+
+For the cumulative mark put $A_Y(v)=\sum_{p\le Y}v_p(v)\log p$.
+Since $d<H_m<Y$, one has $A_Y(m)=\log d+A_Y(m/d)$ whenever
+$d\mid m$. This identity accounts for shared prime divisors.
+In the second term expand $A_Y(m/d)$ into divisibility by prime
+powers $r=p^a$, retaining $r\le Y$. The omitted samples require
+$p^a\mid m$ with $a\ge2$, $Y<p^a\le RN$. Their number is
+$O((N/\sqrt Y+\sqrt N)L^2)$ by counting multiples and summing
+the reciprocal tail of proper powers on dyadic blocks. The
+discarded weight at a sample is $O_\epsilon(N^\epsilon)$.
+The remaining divisor condition is $dr\mid m$, including the
+case $p\mid d$. The same GRH argument now costs
+$O(N^{1/2+\gamma+\theta}L^4)$ in total. For squarefree $d$
+coprime to $h$, division by the base density $1/\varphi(d)$
+gives the local multiplier $1/\varphi(p^a)$ for $p\nmid dh$,
+$1/p^a$ for $p\mid d$, and zero for $p\mid h$.
+In the resulting densities we may sum all powers of $p\le Y$:
+the reciprocal tail beyond $Y$ is $O(Y^{-1/2}L^2)$, even with
+the factor $\log p$, by partial summation; the remaining absolute
+divisor mass and logarithmic weights cost only powers of $L$.
+Consequently the principal density of the subtracted divisor
+sum equals, to power accuracy,
+\[
+ \frac1{\log y}\sum_{d<H_y}a_h(d)\log(y/d)
+ \left(\log d+B_h(Y)-\sum_{p\mid d}\frac{\log p}{(p-1)^2}\right),
+\]
+where
+\[
+ a_h(d)=\frac{\mu(d)\mathbf1_{(d,h)=1}}{\varphi(d)},\qquad
+ B_h(Y)=\sum_{\substack{p\le Y\\p\nmid h}}\frac{p\log p}{(p-1)^2}.
+\]
+One has $B_h(Y)=\log Y+O(1+\log\log N)$. Indeed the unexcluded
+sum is $\log Y+O(1)$ by Mertens' estimate. For the excluded
+primes, split $\sum_{p\mid h}\log p/(p-1)$ at $L^2$ and use
+$\sum_{p\mid h}\log p\le\log h$ above the split.
+
+Let $F_h(z)=\sum a_h(d)d^{-z}=G_h(z)/\zeta(1+z)$, as in
+\cref{thm:sharp-common-cofactor}. Then $F_h(0)=0$,
+$F_h'(0)=\SSS(h)$ and
+$F_h''(0)=O(\SSS(h)(1+\log\log N))$. For the last bound the
+logarithmic derivative of $G_h$ at zero costs
+$O(\log p/p^2)$ at $p\nmid h$ and $O(\log p/(p-1))$ at
+$p\mid h$; $2\mid h$. The same RH partial-sum tail used above
+allows up to two logarithms by partial summation, with error
+$O_\epsilon(N^\epsilon H_y^{-1/2+\epsilon})$ after absorbing
+logarithms. Hence the sum marked by $\log d$ in the numerator
+is $-\log y\,F_h'(0)-F_h''(0)+O(N^{-c})$.
+
+The last mark in parentheses contributes $O(\SSS(h))$ before
+division by $\log y$. To see this, put $d=pe$. For
+$p\le\sqrt{H_y}$ the inner $e$ sum with weight
+$a_{hp}(e)\log((y/p)/e)$ up to $H_y/p$ is
+$\SSS(hp)+O(N^{-c})$ by the same tail bound.
+Here $\SSS(hp)\ll\SSS(h)$, and the outer absolute weights
+$\log p/(p-1)^3$ are summable. For $p>\sqrt{H_y}$ their tail
+saves a power even with the trivial polylogarithmic inner bound.
+Combining the three terms and reversing the subtraction yields
+density $\SSS(h)(1-\log Y/\log y)
++O(\SSS(h)(1+\log\log N)/L)$. Integration proves
+\eqref{eq:cofactor-small-marks}.
+\end{proof}
+
+Choose $1/3<\theta<1/2-\gamma$. The unweighted cofactor
+discrepancy $S_J(1)=o(N\SSS(h))$, uniformly in these intervals
+through all even $N$, is now equivalent to
+\[
+ S_J(w_{>N^\theta})=-(1-\theta)\SSS(h)|J|+o(N\SSS(h)).
+\]
+Only composites with a marked prime $p>N^\theta$ need enter
+this last sum, up to a power-saving error from proper powers.
+There are at most two such prime factors with multiplicity,
+and writing $m=pa$ gives $a\le RN^{1-\theta}$. All smaller
+prime factors of $a$ are allowed. This equivalence follows by
+addition of the two complementary weights and uses no average
+over moduli. The required large-prime correlation is open.
+
+\subsection{Extracting a large prime from the complementary factor}
+
+In the arithmetic coefficient $R_K(m)$ of
+\eqref{eq:common-sharp-cofactor}, expand $\log u$ for each
+individual divisor $u\le K$ of $m$. For any real $Y\ge2$ define
+\begin{equation}
+ B_{K,Y}(m)=-\sum_{\substack{m=pa\\Y<p\le K\\p\ {\rm prime}}}
+                 \log p\sum_{\substack{d\mid a\\d<m/K}}\mu(d).
+ \label{eq:internal-cofactor-prime}
+\end{equation}
+Here a prime $p$ is counted once per factorization $m=pa$.
+The strict boundary in the inner sum includes the contribution
+of $u=K$ in the original expression.
+
+\begin{theorem}[A marked prime in the capped operator at every input ratio]
+\label{thm:internal-cofactor-prime}
+Assume Dirichlet GRH and fix $0<\gamma<1/22$,
+$K=\lfloor N^{1-\gamma}\rfloor$. There exist $\xi,\delta,c>0$
+such that on the physical region $x,y\ge1$, $xy\le N^{2+\delta}$,
+one may replace $R_K(m)$ at the larger sampled integer in
+\cref{thm:sharp-common-cofactor} by $B_{K,N^\xi}(m)$.
+The unnormalized operator error is $O(N^{-c})$ at every
+sufficiently large even modulus, uniformly also for smaller
+product caps. The other coordinate still carries $\Lambda$.
+\end{theorem}
+
+\begin{proof}
+Every possible pair has $m\ge N/2>K$: the positive difference
+or the sum is at least $N$. The total contribution to $R_K(m)$
+of a fixed prime power $r=p^i\le K$ in the identity
+$\log u=\sum_{r\mid u}\Lambda(r)$ is zero unless $r\mid m$,
+in which case it is
+\[
+ \Lambda(r)\sum_{\substack{d\mid m/r\\d\ge m/K}}\mu(d)
+   =-\Lambda(r)\sum_{\substack{d\mid m/r\\d<m/K}}\mu(d).
+\]
+Indeed $m/r>1$. For $r\le N^\xi$ we show a uniform power saving
+per $r$ before the factor $\Lambda(r)$. The divisibility condition
+is now $rd\mid m$, even when $r$ and $d$ share a prime.
+If $(r,N)>1$ there is no unit sample. On a line of shift $h$
+the unrestricted progression density at $y\asymp W$ is
+\[
+ C_{r,h}(H)=\sum_{\substack{d<H\\(rd,h)=1}}
+                  \frac{\mu(d)}{\varphi(rd)},\qquad H=y/K.
+\]
+It is zero for $(r,h)>1$. Otherwise its Dirichlet series, before
+truncation, is $G_{r,h}(z)/(\varphi(r)\zeta(1+z))$.
+The Euler factors of $G_{r,h}$ are those of $G_h$ in
+\cref{thm:sharp-common-cofactor}, except that at $p\mid r$
+the factor is one: the local series before removing $1/\zeta$
+is $1-p^{-1-z}$. The absolute coefficient moment of order
+$1/2-\epsilon$ is $O_\epsilon(h^\epsilon)$ uniformly in $r$,
+by the same Euler product. The full series vanishes at zero.
+Convolution with the RH tail for $\mu(d)/d$ therefore gives
+\begin{equation}
+ |C_{r,h}(H)|\ll_\epsilon
+      h^\epsilon H^{-1/2+\epsilon}/\varphi(r),\qquad H\ge2.
+ \label{eq:internal-cofactor-density}
+\end{equation}
+
+We give the packet bounds to specify where uniformity in $r$ enters.
+Write $V\le W$ for the two scales. In the critical range
+$VW=N^{2+v}$ with $|v|$ sufficiently small and $V\ge N^{3/4}$,
+sum the smaller Mangoldt variable in its class modulo $rd$ under
+GRH. There are $O(W/K)$ choices of $d$ per line, each cut by
+$m>dK$ and by the cap as in \cref{thm:sharp-common-cofactor}.
+After summing over $O(W/N)$ shifts the progression error per
+$r$ is $O(L^3(W/K)\sqrt W/N)$, where $L=\log N$.
+Its exponent is at most $-1/8+\gamma+O(|v|)$. Unit and diagonal
+corrections have the divisor-bound cost in that proof. The
+integrated principal term costs
+$O_\epsilon(N^\epsilon(\sqrt{VW}/N)(W/K)^{-1/2+\epsilon})$
+by \eqref{eq:internal-cofactor-density}; here
+$W/K\gg N^{\gamma+v/2}$. Both bounds save a fixed power.
+
+For $V<N^{3/4}$ use the reciprocal estimates in the proof of
+\cref{lem:cofactor-multiples}. More explicitly, below
+$d\le N^{-\omega}\sqrt{W/V}$ the two classes modulo $Nrd$
+have equal density, and the bounded-variation error costs
+$O(L^2N^{-\omega})$ after summing $d$ and the small input.
+On a remaining block $d\asymp D$, put $m=rdt$.
+The Poisson variable has scale $M=W/(rD)$ and classes
+$t\equiv\pm n\bar r\bar d\bmod N$. These are exactly the formulas
+of that proof with $g=1$, including the sharp step at $rt=K$;
+in scaled coordinates this step is at $rMt'=K$. The coefficient
+on $d$ is $\mu(d)$ without a coprimality restriction at $r$.
+The cutoff for nonzero frequencies increases by $r$, and its
+product with $M/N$ remains $O(N^{2\omega})$. In the range
+$V\le N^{2/11}$ multiplication by the unit $\bar r$ preserves
+the reduced denominator for a given frequency and small sample;
+\eqref{eq:far-critical-inverse-max} applies with the same strict
+exponent margins for sufficiently small $\xi,\omega,|v|$.
+For $N^{2/11}<V<N^{3/4}$, \eqref{eq:reciprocal-small-first}
+applies to the numerator multiplied by $\bar r$ by the occupancy
+argument of \cref{lem:cofactor-multiples}. The endpoint bump
+for the sharp step has zero-mode size bounded using $DM=W/r\le W$.
+Its nonzero modes use the same bounds with unsigned coefficients
+as in that lemma. Smoothing the physical tests and slicing the
+cap use only the absolute divisor bound. Thus the savings persist
+uniformly for $r\le N^{\xi_0}$ for some $\xi_0>0$. Below the
+critical range the absolute packet bound
+$O_\epsilon(N^\epsilon\sqrt{VW}/N)$ suffices for each $r$.
+Take $\xi\le\xi_0$ smaller than half the resulting saving, and
+sum using $\sum_{r\le N^\xi}\Lambda(r)\ll N^\xi$.
+
+For $p^i>N^\xi$, $i\ge2$, the sample has a square divisor
+$\ell^2$ with $\ell=p^{\lfloor i/2\rfloor}>N^{\xi/3}$.
+All marks and multiplicities at a sample cost $O_\epsilon(N^\epsilon)$.
+The two absolute square-tail estimates in the proof of
+\cref{thm:common-cofactor-sifted} with $Z=N^{\xi/3}$ give a
+power saving after shrinking $\delta$. The $O(L^2)$ packet
+pairs are absorbed by a smaller saving. What remains is exactly
+\eqref{eq:internal-cofactor-prime}.
+\end{proof}
+
+\begin{corollary}[A near-square-root prime on every macroscopic line]
+\label{cor:internal-cofactor-root}
+Assume Dirichlet GRH. Use the line intervals $J$ and $h=jN$ of
+\cref{thm:cofactor-prime-marks}, with the same unit and diagonal
+conventions. Given $A\ge1$, set
+\[
+ H_0=\exp((A+10)(\log L)^2),\qquad K_*=\lfloor N/H_0\rfloor,
+ \qquad Y_*=\frac{\sqrt N}{H_0 L^{A+4}} .
+\]
+For every sufficiently large even $N$, uniformly in $J$,
+\begin{equation}
+ \sum_J^*\Lambda(n)\Lambda(m)-\SSS(h)|J|
+     =\sum_J^*\Lambda(n) B_{K_*,Y_*}(m)+O_{s,R,j,A}(NL^{-A}).
+ \label{eq:internal-cofactor-root}
+\end{equation}
+Thus the retained $m=pa$ have $Y_*<p\le K_*$ and
+$m/K_*\le a\le R\sqrt N H_0 L^{A+4}$. The inner divisor cutoff
+is only $m/K_*\asymp H_0$. In particular, a bound
+$o(N\SSS(h))$ for the signed right-hand sum is equivalent to
+the desired line asymptotic, uniformly in $J$.
+\end{corollary}
+
+\begin{proof}
+We need uniform tails with $H=y/K_*\asymp H_0$.
+Put $\sigma=1/\log L$. Both $G_h$ and $G_{r,h}$ above have
+absolute coefficient moment at $2\sigma$ bounded by
+$(1+\log L)^{O(1)}$ for $h=jN$. Indeed the good-prime factors
+cost $1+O(p^{-2+2\sigma})$, and for primes dividing $h$ split
+at $L^2$. Below the split, $p^{2\sigma}\le e^4$ and Mertens'
+product gives the bound (treat bounded primes separately);
+above it, $\sum_{p\mid h}p^{-1+2\sigma}\ll1$.
+For $\mu(d)/d$ the ordinary and once logarithmically weighted
+tails beyond $T\ge1$ are $O(T^{-1/4})$ by RH and partial
+summation \cite{SoundMobius}. In convolution a shift by $k$
+costs at most $O((1+\log k)(H/k)^{-\sigma})$, also for $k>H$
+where the full inner sums are used. Absorbing $1+\log k$
+by $O(\sigma^{-1}k^\sigma)$ proves uniformly for $y\in[sN,RN]$
+\begin{align*}
+ \sum_{\substack{d<H\\(d,h)=1}}
+       \frac{\mu(d)}{\varphi(d)}\log(y/d)
+ &=\SSS(h)+O\big(L(1+\log L)^{O(1)}H^{-\sigma}\big),\\
+ C_{r,h}(H)&\ll (1+\log L)^{O(1)}H^{-\sigma}/\varphi(r).
+\end{align*}
+The first main term uses the value zero and derivative $\SSS(h)$
+of $G_h(z)/\zeta(1+z)$ at zero. Both estimates allow the strict
+cutoff. Here $H^{-\sigma}\ll L^{-A-10}$.
+
+First subtract $R_{K_*}$ from $\Lambda(m)$. On each $d<H$
+the larger coordinate is a multiple of $d$, the smaller
+Mangoldt coordinate lies in one progression, and $m>dK_*$
+cuts the line in an interval. Under GRH, partial summation
+gives total error $O_{s,R,j}(H_0\sqrt N L^3)$; the first density
+above gives $\SSS(h)|J|$ to the required accuracy.
+Next expand the internal logarithm of $R_{K_*}$. For each
+$r\le Y_*$ the condition $rd\mid m$ gives one progression
+and the same interval cut. The GRH remainder summed with weights
+$\Lambda(r)$ is $O(H_0Y_*\sqrt N L^2)\ll NL^{-A-2}$.
+The integrated principal term is negligible by the second
+density bound and $\sum_{r\le Y_*}\Lambda(r)/\varphi(r)\ll L$.
+Nonunit progression classes contain only prime powers at bases
+dividing the modulus and satisfy the same GRH error bound.
+Restoring the original unit and diagonal conventions costs
+$O_\epsilon(N^\epsilon)$ for each complete divisor expansion
+by the divisor bound and the prime-power support on nonunits.
+Finally the marked proper powers $p^i>Y_*$ require a square
+divisor $\ell^2$ with $\ell>Y_*^{1/3}$. In the macroscopic box
+their multiples number $O_R(N/Y_*^{1/3}+\sqrt N)$, and the
+absolute weight at a sample is $O_\epsilon(N^\epsilon)$.
+This proves \eqref{eq:internal-cofactor-root}.
+\end{proof}
+
+\begin{corollary}[Operator comparison on logarithmically growing windows]
+\label{cor:internal-cofactor-window}
+Assume Dirichlet GRH. Fix $b\ge0$, $A\ge1$, and restrict both
+tests to physical inputs at most $NL^b$. For some fixed $D=D(A,b)$
+use $K_*,Y_*$ of \cref{cor:internal-cofactor-root} with precision
+parameter $D$. On these tests the original form $\B$ differs in
+unnormalized operator norm by $O_{A,b}(L^{-A})$ from its signed
+arithmetic sum with $B_{K_*,Y_*}(m)$ on the larger integer,
+ordinary-prime weight $\mathbf1_{n\ {\rm prime}}\log n$ on the
+smaller one, and no continuous model. This comparison is uniform
+at every sufficiently large even modulus.
+\end{corollary}
+
+\begin{proof}
+Only $m\ge N/2$ is needed after splitting by the ordering.
+In the preceding line calculation allow $n\le NL^b$ and
+$N/2\le m\le NL^b$, with $h\le2NL^b$. The Euler moment
+bound is unchanged since $\log h\ll L$. Now $H=y/K_*$ lies
+between $H_0/2$ and $O(H_0 L^b)$. Counting $d$ costs at most
+an extra $O(L^b)$, the GRH square root at most $L^{b/2}$,
+and the integration length at most $NL^b$. Thus the interval
+error in \eqref{eq:internal-cofactor-root} is
+$O_{D,b}(NL^{-D+2b+1})$ uniformly even for intervals reaching
+$n=1$. On each line the proper powers in $n$ cost
+$O_\epsilon(N^{1/2+\epsilon})$ by the divisor bound.
+
+For unit log packets of scales $1\ll V\le W\ll NL^b$ with
+nonempty contributions, $W\gg N$. The product of the packet
+weights has supremum plus total variation on a line
+$O(1/\sqrt{VW})$ on the packet unit balls, as in
+\cref{thm:all-critical-long-cofactor}. Fix $B>0$.
+For $V\ge NL^{-B}$ partial summation and the $O(L^b)$ shifts
+give packet error $O_{D,b}(L^{-D+3b+1+B/2})$.
+For $V<NL^{-B}$ use $|B_{K_*,Y_*}(m)|\le\tau(m)\log m$.
+The absolute arithmetic sums on the packet are bounded by
+$O_b(L^{C_b}(\sqrt{VW}/N+N^{-1/4}))$ by
+\eqref{eq:cofactor-packet-divisor-moment} with $k=1$ and
+product exponent $2b$ (a fixed enlargement absorbs packet
+endpoints). The absolute continuous model is
+$O(\SSS(N)\sqrt{VW}/N)$ by \eqref{eq:subseries} and the
+$O(V)$ length on each line. Here $\sqrt{VW}/N\ll L^{(b-B)/2}$.
+Choose $B$ first and then $D$ to absorb these logarithms and
+the $O_b(L^2)$ packet pairs. Finally the normalized contribution
+with a physical coordinate below one is $O(N^{-1})$ by the proof
+of \cref{thm:subcritical}, and $\SSS(N)\ll\log\log(3N)$.
+\end{proof}
+
+\subsection{Local densities and a unique large prime}
+
+Keep the parameters of \cref{cor:internal-cofactor-root}, and
+write $M_H(a)=\sum_{d\mid a,\,d<H}\mu(d)$. For even $h$ put
+\[
+ g_h(a)=\mathbf1_{(a,h)=1}\prod_{\substack{\ell\mid a\\\ell>2}}
+             \frac{\ell-1}{\ell-2},
+\]
+where products indexed by $\ell$ run over primes. For the two
+forms $p$ and $n=\pm ap\pm h$, the prime-pair local density in
+the $p$ coordinate is $\SSS(h)g_h(a)$. Indeed at a prime
+outside $ah$ there are two forbidden classes, at a prime
+dividing just one of $a,h$ there is one, and a common prime
+divisor makes $n$ identically zero there. In the $m=ap$
+coordinate this density is divided by $a$.
+
+\begin{theorem}[Cancellation of the local densities at every shift]
+\label{thm:cofactor-local-centering}
+Assume Dirichlet GRH. Let $A\ge1$ be fixed, $h=jN$ with $j$
+fixed, $H\asymp H_0$ as in \cref{cor:internal-cofactor-root},
+and $H^2\le X\le N^2$. At each sufficiently large even $N$,
+uniformly in these cutoffs,
+\begin{equation}
+ \SSS(h)\sum_{H\le a<X}\frac{g_h(a)}a M_H(a)
+                    =O_A(L^{-A}).
+ \label{eq:cofactor-local-centering}
+\end{equation}
+The implied constant may also depend on $j$ and the fixed
+comparison constants for $H$. In \eqref{eq:internal-cofactor-root}
+one may consequently subtract from each $a$-sum its prime-pair
+integral with density $\SSS(h)g_h(a)/a$, the same $p$ endpoints
+and the original signed divisor weight. This changes the formula
+by $O(NL^{-A})$, uniformly in the line interval.
+\end{theorem}
+
+\begin{proof}
+Include $1\le a<H$ temporarily. In this interval
+$M_H(a)=\mathbf1_{a=1}$, so the added term in the normalized
+sum is exactly $\SSS(h)$. Expand the divisors $d<H$; only
+squarefree $d$ coprime to $h$ occur. Writing $a=dk$ gives
+$g_h(dk)=g_h(d)(1*v_d)(k)$, where $v_d$ is multiplicative on
+squarefree integers, zero on nonsquarefree integers, and
+\[
+ v_d(\ell)=
+ \begin{cases}
+ -1 & \ell\mid h,\\
+ 0 & \ell\mid d,\\
+ 1/(\ell-2) & \ell\nmid dh .
+ \end{cases}
+\]
+Set $V_d(z)=\sum_k v_d(k)k^{-1-z}$. With
+$\sigma=1/\log L$, $\sum_k |v_d(k)|k^{-1+2\sigma}
+\ll (1+\log L)^{O(1)}$ uniformly in $d$. The primes dividing
+$h$ are split at $L^2$ as in \cref{cor:internal-cofactor-root};
+the other Euler factors have a convergent absolute product.
+For $U=X/d$ the harmonic sum with strict endpoint gives
+\[
+ \sum_{k<U}\frac{(1*v_d)(k)}k
+  = V_d(0)(\log U+\gamma_{\rm E})+V_d'(0)
+       +O((1+\log L)^{O(1)}U^{-\sigma}),
+\]
+where $\gamma_{\rm E}$ is Euler's constant. Indeed the harmonic
+sum up to $U/t$ has error $O(t/U)$ for $t<U$; for $t\ge U$
+use $1+\log(t/U)\ll \sigma^{-1}(t/U)^\sigma$.
+Since $U\ge H$, the total error after summing over $d$ is
+$O(L^{-A-3})$, even with the outer $\SSS(h)$: the absolute
+divisor mass $\sum_{d<H}g_h(d)/d\ll\log(2H)$ by its Euler product.
+
+The local products give
+\[
+ V_1(0)=1/\SSS(h),\qquad
+ \frac{g_h(d)V_d(0)}d=\frac{1}{\SSS(h)\varphi(d)},\qquad
+ \frac{V_d'(0)}{V_d(0)}=v_h+\sum_{\ell\mid d}
+                       \frac{\log\ell}{(\ell-1)^2},
+\]
+where $v_h=V_1'(0)/V_1(0)=O(1+\log\log N)$. The last
+bound uses $\sum_{\ell\mid h}\log\ell/(\ell-1)$ and an absolutely
+convergent sum away from $h$. Thus the principal expression,
+including $a=1$, is
+\[
+ \sum_{\substack{d<H\\(d,h)=1}}\frac{\mu(d)}{\varphi(d)}
+ \left(\log X+\gamma_{\rm E}+v_h-\log d+
+                  \sum_{\ell\mid d}\frac{\log\ell}{(\ell-1)^2}\right).
+\]
+The unmarked sum has full value zero and the $-\log d$ sum has
+full value $\SSS(h)$; the tails are $O((1+\log L)^{O(1)}H^{-\sigma})$
+by the convolution estimate in \cref{cor:internal-cofactor-root}.
+For the inner prime mark set $d=\ell e$. Its outer absolute
+coefficient is $\log\ell/(\ell-1)^3$. For $\ell\le\sqrt H$
+the unmarked sum with $(e,h\ell)=1$ is
+$O((1+\log L)^{O(1)}(H/\ell)^{-\sigma})$; the proof of the tail
+bound is uniform since $\log(h\ell)\ll L$. These errors sum
+absolutely, including $\ell^\sigma$. Larger $\ell$ cost
+$O(H^{-1+o(1)})$ even with the absolute inner divisor mass.
+This leaves $\SSS(h)+O(L^{-A})$. Removing $a=1$ proves
+\eqref{eq:cofactor-local-centering}. At each physical $y=m$ in
+the model integral the admissible $a$ range is exactly
+$y/K_*\le a<y/Y_*$. Its lower endpoint is $H=y/K_*$ and
+its upper endpoint exceeds $H^2$ for large $N$. Integrating
+\eqref{eq:cofactor-local-centering} proves the last assertion.
+\end{proof}
+
+\begin{proposition}[Cost of a second prime near the square root]
+\label[proposition]{prop:cofactor-second-prime}
+Fix $b\ge0$, use the marked prime form of
+\cref{cor:internal-cofactor-window} on $x,y\le NL^b$, and set
+$T=L^t$, $Z=\sqrt N e^{-T}$ for fixed $0<t<1/2$.
+The terms $m=pa$ with a prime $q\mid a$, $q>Z$, even with
+absolute weights on both signs and tests, have operator norm
+divided by $\SSS(N)$ at most
+\begin{equation}
+ O_{b,D,t}\big(L^{b+2t-1}(1+\log L)^{O(1)}+N^{-c}\big)
+ \label{eq:cofactor-second-prime}
+\end{equation}
+for some $c>0$. The bound on a fixed macroscopic line, before
+operator normalization, is $O(N\SSS(h)L^{2t-1}(1+\log L)^{O(1)})$.
+These upper bounds require no zero hypothesis.
+\end{proposition}
+
+\begin{proof}
+Overcount by all ordered representations $m=pqk$, including $q=p$.
+Since $p>Y_*$, $q>Z$, $m\le NL^b$, we have $k\le e^{2T}$
+and $Y_*<p\le\sqrt N e^{2T}$ for sufficiently large $N$.
+On this window $H=m/K_*\le H_{\max}=2H_0L^b<Z$. Thus
+$M_H(qk)=M_H(k)$, bounded absolutely by
+$\tau_{\le H_{\max}}(k)=\sum_{d\mid k,\,d\le H_{\max}}1$.
+In particular its harmonic cost is at most
+\[
+ \sum_{k\le e^{2T}}\frac{\tau_{\le H_{\max}}(k)}k
+       \ll (1+T)\log(2H_{\max}).
+\]
+
+Take a packet of scales $V\le W$ as in
+\cref{cor:internal-cofactor-window}. For $V<N^{9/10}$ the
+absolute divisor moment \eqref{eq:cofactor-packet-divisor-moment}
+gives a power saving since $W\ll NL^b$. One may bound the discarded
+part before overcounting by $\tau(m)L$ on the larger integer.
+For $V\ge N^{9/10}$, fix a shift $h=jN$ and $p,k$. Sift the
+two linear forms $q$ and $n=\pm pkq\pm h$ in an interval padded
+to length $\asymp V/(pk)\ge N^{1/3}$. Both primes exceed a
+fixed small power of $N$. If $(pk,h)>1$, the prime $n$ divides
+$pk$, impossible since $pk\le N^{1/2+o(1)}$. Otherwise the
+two-residue upper sieve \eqref{eq:uniformsieve} counts
+\[
+ \ll \frac{V}{pk L^2}\,\SSS(h)
+       \prod_{\ell\mid pk,\,\ell>2}\frac{\ell-1}{\ell-2}
+ \ll \frac{V}{pk L^2}\,\SSS(h)(1+\log L)^{O(1)} .
+\]
+This follows from the local counts above and Mertens' bound,
+splitting the primes of $pk$ at $L^2$. The logarithms of $p,n$
+cost $O(L^2)$. Partial summation of the prime number theorem
+gives $\sum_{Y_*<p\le\sqrt N e^{2T}}1/p\ll T/L$
+(the $O(1/L)$ remainder in Mertens' estimate suffices).
+The two harmonic bounds give the claimed estimate per line
+with $V$ in place of $N$. Summing
+$\SSS(jN)$ over the $O(W/N)$ shifts by \eqref{eq:subseries}
+and applying the two physical packet suprema gives the
+coefficient $\SSS(N)(\sqrt{VW}/N)L^{2t-1}(1+\log L)^{O(1)}$.
+Both geometric Schur sums of $\sqrt{VW}/N$ are $O(L^b)$ on
+this window. This proves \eqref{eq:cofactor-second-prime}.
+\end{proof}
+
+\begin{corollary}[A unique separated prime in the window criterion]
+\label{cor:isolated-cofactor-prime}
+Under Dirichlet GRH let $0\le b<1$ and $0<t<(1-b)/2$.
+On $x,y\le NL^b$ one may restrict \eqref{eq:internal-cofactor-prime}
+with $K_*,Y_*$ of \cref{cor:internal-cofactor-window} to
+$P^+(a)\le \sqrt N\exp(-L^t)$ at normalized operator cost $o(1)$
+through all even moduli. Thus $p$ is the unique largest prime
+factor of every retained $m$, occurs to the first power, and
+exceeds each other prime factor by a ratio at least $\exp(L^t/2)$
+for large $N$. Norm decay on this window is equivalent to
+normalized norm decay of the restricted form.
+On a fixed macroscopic line the same restriction is valid in
+the centered formula of \cref{thm:cofactor-local-centering},
+with error $o(N\SSS(h))$. Its remaining summands are discrepancies
+between the weighted prime-pair counts at a given $a$ and the
+corresponding local integrals.
+\end{corollary}
+
+\begin{proof}
+Combine \cref{cor:internal-cofactor-window,prop:cofactor-second-prime}
+and use $Y_*/Z=\exp(T-O_{b,D}((\log L)^2))$.
+In the fixed-line density at $y$, an omitted $a=qk$ has
+$Z<q\le RN/Y_*$, $k\le e^{2T}$ and $M_H(a)=M_H(k)$.
+The harmonic prime sum here is $O(T/L)$ and $g_h(qk)$ is
+polylogarithmic in $L$ by the product bound above. Hence the
+discarded model has the same absolute bound as the discarded
+arithmetic sum after integrating over $y$. Proper powers of
+the Mangoldt coordinate cost $O_\epsilon(N^{1/2+\epsilon})$
+on these lines by the divisor bound.
+\end{proof}
+
+\subsection{Positive prime-pair counts after sifting the cofactor}
+
+Write $\vartheta_1(n)=\mathbf1_{n\ {\rm prime}}\log n$,
+$L=\log N$, and $P^-(1)=\infty$. Fix $0<\nu<1$ and set
+\[
+ z=\exp(L^\nu),\qquad
+ Y=\sqrt N\exp(-C L^\nu\log L),
+\]
+where $C$ is a fixed constant chosen for the required accuracy.
+For even $h=jN$, on an interval $J$ in the physical $m$ coordinate
+of any one of the three lines, define
+\begin{align*}
+ Q_J&=\sum_{\substack{m=pa\in J,\ a>1,\ p>Y\ {\rm prime}\\
+                       P^-(a)>z}}^{*}\vartheta_1(n)\log p,\\
+ I_J&=\SSS(h)\int_J
+       \sum_{\substack{1<a<y/Y\\P^-(a)>z}}\frac{g_h(a)}a\,\ud y .
+\end{align*}
+The star keeps the original unit and diagonal conventions. Each
+factorization has positive arithmetic weight; $g_h$ is the
+two-linear-form density factor of \cref{thm:cofactor-local-centering}.
+
+\begin{theorem}[A positive rough-cofactor discrepancy at each modulus]
+\label{thm:positive-rough-cofactor}
+Fix $b\ge0$, $A\ge1$. For sufficiently large $C=C(A,b,\nu)$
+and all sufficiently large even $N$, uniformly in intervals on
+the lines with $1\le n\le m\le NL^b$ and $0<h\le2NL^b$,
+\begin{equation}
+ \sum_J^*\Lambda(n)\Lambda(m)-\SSS(h)|J|
+      = I_J-Q_J+O_{A,b,\nu}(NL^{-A}).
+ \label{eq:positive-rough-cofactor}
+\end{equation}
+In both $Q_J$ and $I_J$ the cofactor $a$ may be restricted to
+squarefree integers; the arithmetic samples may also require
+$p\nmid a$. The line comparison is unconditional.
+\end{theorem}
+
+\begin{proof}
+Every nonempty line in this ordering has $m\ge N/2$. Both
+Mangoldt coordinates can be replaced by ordinary-prime weights
+at a cost $O(N^{1/2+o(1)})$ per line by counting proper powers.
+When $P^-(m)>z$ use the exact identity
+\[
+ \Lambda(m)=\log m-
+       \sum_{\substack{r\mid m\\r<m}}\Lambda(r).
+\]
+When $P^-(m)\le z$, an ordinary prime $m$ cannot occur.
+In the rough samples a repeated prime gives a square divisor
+$q^2$ with $q>z$. There are $O(NL^b/z+\sqrt{NL^b})$ such
+multiples, each with total absolute logarithmic weight $O_b(L^2)$.
+We may therefore count distinct prime divisors in place of
+prime powers, with arbitrary logarithmic accuracy. Since $Y<N/2$,
+removing the marks $z<p\le Y$ leaves exactly the subtraction
+of $Q_J$ for the marks $p>Y$.
+
+Put
+\[
+ V_h(z)=\prod_{\substack{\ell\le z\\\ell\nmid h}}
+             \left(1-\frac1{\ell-1}\right),\qquad
+ B_h(z,Y)=\sum_{\substack{z<p\le Y\\p\nmid h}}\frac{\log p}{p-1}.
+\]
+The rough count with the $\log m$ weight minus its small-prime
+marks equals, to $O(NL^{-A})$,
+\begin{equation}
+ V_h(z)\int_J(\log y-B_h(z,Y))\,\ud y .
+ \label{eq:rough-mark-base}
+\end{equation}
+Here are the level and error details. Bracket the indicator of
+roughness by inclusion--exclusion up to two successive orders
+$k,k+1$, with $k=\lceil K\log L\rceil$ for a sufficiently
+large fixed $K$. The even order gives the upper bracket, the
+odd order the lower bracket. The finite sign inequality is
+\texttt{rough\_indicator\_brackets} in the Lean index.
+Every divisor $d$ in the brackets is at most
+$D=z^{k+1}$. For a small prime mark the progression modulus
+is $pd$; this representation is unique since $p>z$ and all
+prime factors of $d$ are at most $z$. Choose $C>K+3$, so
+$YD\le\sqrt N\exp(-L^\nu)$ for large $N$. The maximal
+Bombieri--Vinogradov theorem, as used in
+\cref{thm:window-long-divisors}, gives $O(NL^{-A})$ total
+progression error for each bracket, after allowing $O_b(L)$
+for partial summation of $\log y$ or the prime mark. Apply it
+with ceiling $2NL^b$ and a sufficiently large logarithmic
+saving. Divisors sharing a prime with $h$ give only primes
+$n\mid h$, of total weight $O(\log h)$ per modulus, also
+negligible over these levels. On the remaining progressions,
+restoring excluded $n\mid N$ or the diagonal costs at most
+$O_b(L^2)$ per modulus. The reduced class has density
+$1/\varphi(d)$, or $1/((p-1)\varphi(d))$ for a mark.
+The difference of the two bracket densities is bounded by
+$U^{k+1}/(k+1)!$ where $U=\sum_{\ell\le z,\,\ell\nmid h}
+1/(\ell-1)\le \log L+O(1)$. By increasing $K$ this is
+$O(L^{-A-b-4})$; the $y$-length is at most $NL^b$ and
+$B_h(z,Y)\ll L$. This proves \eqref{eq:rough-mark-base}.
+
+It remains to match this base with the local integral for
+the large marks, to absolute logarithmic accuracy. Set
+$G(a)=g_h(a)\mathbf1_{P^-(a)>z}=(1*v)(a)$, where this last
+notation denotes Dirichlet convolution with the constant one
+function. The multiplicative $v$ is supported on squarefree
+integers, with $v(\ell)=-1$ for $\ell\le z$ or $\ell\mid h$,
+and $v(\ell)=1/(\ell-2)$ otherwise. Write
+$V(w)=\sum v(k)k^{-1-w}$ and $\sigma=1/\log z$. Then
+$\sum |v(k)|k^{-1+2\sigma}\ll_b L^{O(1)}$:
+for $\ell\le z$ use $\ell^{2\sigma}\le e^2$, for
+$\ell\mid h$ above $z$ use $\sum_{\ell\mid h}\log\ell\ll_b L$,
+and the remaining Euler factors converge absolutely.
+For $X=y/Y$ one has $\log X\gg L$. The harmonic convolution
+estimate in \cref{thm:cofactor-local-centering} thus gives
+\[
+ \sum_{a<X}\frac{G(a)}a
+ =V(0)(\log X+\gamma_{\rm E})+V'(0)
+     +O_b(L^{O(1)}\exp(-c L^{1-\nu})).
+\]
+The Euler factors give $\SSS(h)V(0)=V_h(z)$ and
+\[
+ \frac{V'(0)}{V(0)}
+ =\sum_{\ell\le z\ {\rm or}\ \ell\mid h}\frac{\log\ell}{\ell-1}
+  -\sum_{\substack{\ell>z\\\ell\nmid h}}\frac{\log\ell}{(\ell-1)^2}.
+\]
+For each fixed $F$, uniformly in our range, this equals
+$\log z-\gamma_{\rm E}+O_{F,b,\nu}(L^{-F})$ and
+$B_h(z,Y)=\log(Y/z)+O_{F,b,\nu}(L^{-F})$.
+Indeed partial summation of the classical prime number theorem
+with its zero-free-region remainder gives
+$\sum_{n\le u}\Lambda(n)/n=\log u-\gamma_{\rm E}
+ +O_M((\log u)^{-M})$ for any fixed $M$; the constant follows
+from $-\zeta'(1+w)/\zeta(1+w)=1/w-\gamma_{\rm E}+O(w)$.
+Completing the powers of primes up to $u$ costs
+$O(u^{-1/2}\log^2(2u))$, and the primes of $h$ above $z$ cost
+$O_b(L/z)$. Consequently $\SSS(h)\sum_{a<X}G(a)/a$
+equals $V_h(z)(\log y-B_h(z,Y))$ to $O(L^{-F})$.
+Removing $a=1$ subtracts precisely $\SSS(h)$.
+Integration and \eqref{eq:rough-mark-base} now prove
+\eqref{eq:positive-rough-cofactor}. For the squarefree option
+in the integral, $g_h(a)\ll(1+\log L)^{O(1)}$ by the Euler
+product, and the harmonic mass of multiples of squares of
+primes $>z$ is $O(L/z)$. The arithmetic option follows from
+the preceding count of square multiples.
+\end{proof}
+
+\begin{corollary}[Wider separation for the positive counts on a whole window]
+\label{cor:positive-rough-window}
+On physical tests $x,y\le NL^b$, with $0\le b<1$, fix
+$0<t<1-b$ and choose
+\[
+           \max(0,b+2t-1)<\nu<t,\qquad Z=\sqrt N e^{-L^t}.
+\]
+In the arithmetic count and local integral of
+\eqref{eq:positive-rough-cofactor} keep only $a$ with
+$z<P^-(a)\le P^+(a)\le Z$. With sufficiently large fixed $C$,
+the signed sum of these restricted local integrals minus
+counts over the original congruence lines differs from $\B$
+by $o(\SSS(N))$ in operator norm at every even modulus
+tending to infinity under Dirichlet GRH. The extracted $p$
+is unique and occurs once with the squarefree restriction.
+In particular window norm decay is equivalent to decay of
+this sum of centered positive counts.
+\end{corollary}
+
+\begin{proof}
+First lift the unrestricted interval comparison to test pairs.
+For packet scales $V\le W$ with $V\ge NL^{-B}$, sum by parts
+on each line as in \cref{cor:internal-cofactor-window};
+$\sqrt{VW}\gg NL^{-B/2}$ and there are $O(L^b)$ shifts.
+The interval error is available with arbitrarily large $A$.
+For smaller $V$ the arithmetic weights cost at most $O(L^2)$
+per sample, since the sum of the marks $\log p$ is at most
+$\log m$. The absolute model density is at most $O_b(L^{O(1)})$
+by the harmonic sum above, also directly by the product bound
+on $g_h$. Summing the $O(W/N)$ lines of length $O(V)$ gives
+an absolute bound $L^{O_b(1)}\sqrt{VW}/N$ for $V\gg1$,
+using the same count with padded integer endpoints. Choose
+$B$ first and $A$ next to absorb the $O_b(L^2)$ packet pairs.
+Below physical scale one, the original continuous term is
+$O(\SSS(N)/N)$ as in \cref{thm:subcritical}; the comparison
+uses the new integrals only on $1\le n\le m$. Transpose the
+construction when the other input is larger.
+
+Put $T=L^t$. For a second prime $q\mid a$ above $Z$ write
+$m=pqk$. Then $P^-(k)>z$, $k\le e^{2T}$ and
+$Y<p\le\sqrt N e^{2T}$ since $L^\nu\log L=o(T)$.
+Relative to \cref{prop:cofactor-second-prime} the harmonic
+cost of the remaining integer has become
+\[
+ \sum_{\substack{k\le e^{2T}\\P^-(k)>z}}\frac1k
+ \le\prod_{z<\ell\le e^{2T}}(1-1/\ell)^{-1}
+ \ll T/\log z .
+\]
+For $V\ge N^{9/10}$ and fixed $p,k$, sieve $q$ and
+$\pm pkq\pm h$ on the padded interval of length
+$\asymp V/(pk)\ge N^{1/3}$ exactly as in that proposition.
+The local correction for primes of $pk$ away from $h$ is
+$O(1)$ uniformly: all exceed $z$, and their number is
+$O(L/\log z)$. The logarithmic weights cost $O(L^2)$;
+the reciprocal prime mass of the $p$ band is $O(T/L)$.
+For the discarded integral, write $a=qk$ and use the same
+rough harmonic sum for $k$ and $O(T/L)$ for the reciprocal
+prime mass on $Z<q\ll NL^b/Y$. Here also $g_h(qk)\ll1$.
+Hence on each line both discarded masses are
+$O(V\SSS(h)T^2/(L\log z))$. For $V<N^{9/10}$ the preceding
+absolute packet bounds save a power before either deletion.
+Sum over shifts by \eqref{eq:subseries} and use the two
+geometric Schur sums of $\sqrt{VW}/N$ as in
+\cref{prop:cofactor-second-prime}. The normalized error is
+$O(L^{b+2t-1-\nu}+o(1))=o(1)$. Finally
+$Y/Z=\exp(T-C L^\nu\log L)>1$ for sufficiently large $N$.
+\end{proof}
+
+\begin{corollary}[A positive count with finitely many factors at fixed precision]
+\label{cor:positive-fixed-factors}
+Fix $R\ge1$ and a sufficiently small constant $\eta>0$. Set
+\[
+ s=\eta^{-1/6},\quad \theta=\tfrac12-2\eta s,\quad
+ \delta=\eta^{2/3},\qquad
+ c_\eta=e^{-\gamma_{\rm E}}\left(1+\frac{1-\theta}{\eta}\right)-1 .
+\]
+On the fixed physical window $x,y\le RN$, use $Q_J$ with
+$p>N^\theta$ and squarefree $a>1$ all of whose prime factors lie in
+$(N^\eta,N^{1/2-\delta}]$. On each original oriented line
+with the larger integer denoted by $m$, form the difference
+$c_\eta\SSS(h)|J|-Q_J$. Use the original congruence signs
+and test weights on these line measures, omitting physical
+coordinates below one. Denote this form by $\mathcal F_{\eta,N}$.
+Under Dirichlet GRH,
+\[
+ \limsup_{2\mid N,\ N\to\infty}
+ \frac{\|\B-\mathcal F_{\eta,N}\|_{x,y\le RN}}{\SSS(N)}
+                   \ll_R \eta^{1/3}.
+\]
+Consequently the fixed-window norm tends to zero precisely when
+\[
+ \limsup_{\eta\downarrow0}\ \limsup_{2\mid N,\,N\to\infty}
+ \frac{\|\mathcal F_{\eta,N}\|_{x,y\le RN}}{\SSS(N)}=0.
+\]
+At fixed $\eta$ the number of prime factors of $a$ is bounded
+independently of $N$, since $a\le RN^{1-\theta}$. The marked
+prime exceeds every prime of $a$ by at least $N^{\delta-2\eta s}$.
+\end{corollary}
+
+\begin{proof}
+Use \eqref{eq:rough-mark-base} with $z=N^\eta$, $Y=N^\theta$
+and sieve level $D=N^{\eta s}$. Replace the elementary brackets
+there by the bounded upper and lower weights of the fundamental
+lemma of the sieve \cite[Lemma~6.11]{OperaCribro}, as in the
+proof of \cref{prop:single-test-presifted-large-factor}.
+The dimension-one product bound is uniform: omitting primes
+of $h$ only decreases the inverse product, and away from $2$
+the ratio to the one-dimensional Mertens product has convergent
+local corrections. The two densities are $V_h(z)(1+O(e^{-c s}))$
+with an absolute $c>0$ for large $s$. In each marked sum $pd$
+still has a unique prime factor above $z$, and
+$YD=N^{1/2-\eta s}$ is within the Bombieri--Vinogradov range.
+For fixed $\eta$ the additive progression remainder is thus
+$O_{\eta,R,F}(NL^{-F})$ for every fixed $F$.
+Also, uniformly for $h=jN$ on the window,
+\[
+ V_h(z)=(1+o_{\eta,R}(1))\frac{e^{-\gamma_{\rm E}}\SSS(h)}{\eta L},
+ \qquad B_h(z,Y)=(\theta-\eta)L+o_{\eta,R}(1).
+\]
+The first equality follows from Mertens' product and
+\eqref{eq:series}; larger primes dividing $h$ cost $O_R(L/z)$.
+Since $\log y=L+O_R(1)$ on these lines, subtraction of the
+original density $\SSS(h)$ leaves $c_\eta\SSS(h)$ with density
+error $O_R(\SSS(h)(\eta^{-1}e^{-cs}+o_{\eta,R}(1)))$.
+This is an interval bound proportional to $|J|$ plus the
+additive progression remainder. The rough square multiples
+cost $O_{\eta,R}(N^{1-\eta}L^2+\sqrt N L^2)$ per line.
+
+For the upper cut on the other factors, write $m=pqk$ with
+$q>N^{1/2-\delta}$. Now $p\le RN^{1/2+\delta}$ and
+$k\le RN^{\delta+2\eta s}\le N^{2\delta}$ for small fixed
+$\eta$ and sufficiently large $N$. The reciprocal prime mass
+of the $p$ range is $O_R(\delta)$; the harmonic cost of
+$N^\eta$-rough $k$ is $O(\delta/\eta)$ by the Mertens product.
+The same two-prime upper sieve as in
+\cref{cor:positive-rough-window} gives absolute cost
+$O_R(V\SSS(h)\delta^2/\eta)$ on each packet line with
+$V\ge N^{9/10}$. The sieve interval has polynomial length
+uniformly for small $\eta$: $pk\le RN^{1/2+3\delta}$.
+The local correction away from $h$ is bounded uniformly as
+$N\to\infty$ at fixed $\eta$, since all prime factors of $pk$
+exceed $N^\eta$. Smaller $V$ costs a power as before.
+
+In lifting the interval errors use partial summation on
+$V\ge NL^{-B}$ and the absolute bounds below that threshold
+as in \cref{cor:positive-rough-window}. The proportional
+interval errors give packet coefficient
+$O_R(\SSS(N)(\sqrt{VW}/N)(\eta^{-1}e^{-cs}+
+o_{\eta,R}(1)+\delta^2/\eta))$ after summing the shifts.
+Its two geometric Schur sums cost only $O_R(1)$ times the
+factor independent of $V,W$; choose $F$ to absorb the additive
+remainders. Taking the $N$ limit first and using
+$\delta^2/\eta=\eta^{1/3}$ proves the bound and the equivalence.
+\end{proof}

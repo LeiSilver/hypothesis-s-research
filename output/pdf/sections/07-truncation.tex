@@ -1,0 +1,268 @@
+\section{A truncation criterion for the full norm}
+\label{sec:cutoff}
+
+Write $L=\log N$ in this section. Given $\kappa\ge1$, set
+\[
+  Z_N=N^{\frac32\log\log N+\kappa},
+  \qquad
+  E_N^{\mathrm{cut}}
+   =\frac{1}{\SSS(N)}
+      \sup_{F,G}
+      \frac{|\B(f,g)|}{\NN(F)\NN(G)}.
+\]
+The supremum is over nonzero tests supported in the physical interval
+$[N^{-1},Z_N]$ in both variables. Here $F(r)=e^{r/2}w(e^r)$,
+$f(u)=\sqrt N\,w(Nu)$ and the same convention relates $G$ and $g$.
+
+\begin{theorem}[Truncation on the singular-series scale]
+\label{thm:cutoff}
+Under $\grh(N)$ and for sufficiently large even $N$, uniformly
+for $\kappa\ge1$,
+\begin{equation}
+ E_N^{\mathrm{cut}}\le\frac{\|T_N\|}{\SSS(N)}
+ \le (1+O(L^{-1})) E_N^{\mathrm{cut}}+O(e^{-\kappa}+N^{-1/2}).
+ \label{eq:cutoff}
+\end{equation}
+Consequently, for every choice $\kappa=\kappa(N)\to\infty$,
+\cref{eq:goal} is equivalent to $E_N^{\mathrm{cut}}\to0$.
+For instance, $\kappa=\varepsilon\log\log N$ yields an error term
+$O_\varepsilon((\log N)^{-\varepsilon})$ in \cref{eq:cutoff}.
+\end{theorem}
+
+\subsection{Density and the character form}
+
+The images of $F\in C_c^\infty(\mathbb R)$ are dense in the Hardy
+space of $T_N$. Indeed, the strip Paley--Wiener representation
+\cite[Theorem~2.1]{MaiQian} writes a Hardy function as
+$h(s)=\int_{\mathbb R} A(r)e^{-sr}\,\ud r$, with
+$\int W_N^{-1}|A|^2<\infty$ by Plancherel on the boundary lines.
+Under this representation the functional for $F$ acts by
+$\int (F-F')A\,\ud r$. This follows from the multiplier $1+s$
+in the defining Mellin functional of~\cite[Proposition~7.4]{LiLiu}.
+An element annihilated by all the test functionals would satisfy
+$A'+A=0$ distributionally. The solution $A(r)=c e^{-r}$ belongs
+to the required weighted space only for $c=0$.
+
+In log coordinates the form in \cref{eq:form} is
+\begin{equation}
+  \mathcal A(F,G)-\mathcal D(F,G)-\mathcal M(F,G),
+  \label{eq:split}
+\end{equation}
+where $\mathcal M$ is the continuous model, $\mathcal D$ is the
+arithmetic diagonal and $\mathcal A$ includes that diagonal.
+Set
+\[
+  \ell_\chi(F)
+    =\sum_{n\ge2}\frac{\Lambda(n)\chi(n)}{\sqrt n}F(\log n),
+  \qquad
+  \|U(F)\|^2=\frac{2}{\varphi(N)}\sum_{\chi\ {\rm odd}}|\ell_\chi(F)|^2.
+\]
+Odd-character orthogonality gives
+$\mathcal A(F,G)=\langle U(F),U(G)\rangle$ with the indicated normalized
+inner product. We use $\|v\|_\chi^2=(2/\varphi(N))\sum_{\chi\ {\rm odd}}
+|v_\chi|^2$ for this character norm.
+For each odd $\chi$ let $\chi^*$ be its inducing primitive character,
+of conductor $q_\chi$, and let $\mathcal Z_\chi$ be the multiset of
+nontrivial zero ordinates under $\grh(N)$. Write
+$\widehat F(t)=\int F(r)e^{itr}\,\ud r$ and
+$Z_\chi(F)=\sum_{\gamma\in\mathcal Z_\chi}\widehat F(\gamma)$.
+Integration by parts in \cref{eq:logenergy} and
+$0<W_N'/W_N\le1/4$ show that $\NN(F)^2$ is uniformly equivalent to
+$\int W_N(|F|^2+|F'|^2)$. In particular, multiplication by a
+smooth $\theta$ with $0\le\theta\le1$ has norm at most
+$1+\|\theta'\|_\infty$ in $\NN$. The product rule gives this bound
+since $(2\pi)^{-1}\int W_N|F|^2\le\NN(F)^2$.
+
+We claim that for $H\ge2$ and $F$ supported in $[H,\infty)$,
+\begin{equation}
+       \|U(F)\|\ll L e^{-H/L}\NN(F).
+       \label{eq:Utail}
+\end{equation}
+We first bound the short-interval zero counts in character mean square:
+\begin{equation}
+ \left\|\#\{\gamma\in\mathcal Z_\chi:|\gamma-t|\le 1/L\}\right\|_\chi
+    \ll 1+\frac{\log(2+|t|)}{L}
+    \qquad(t\in\mathbb R).
+ \label{eq:shortzerocount}
+\end{equation}
+Choose a fixed nonnegative Schwartz function $\vartheta$ with
+$\vartheta\ge1$ on $[-1,1]$ and Fourier transform supported in
+$[-1/4,1/4]$ in the convention above. For example, take a positive
+multiple of the square of the transform of a smooth even nonnegative
+bump supported in $[-1/8,1/8]$. The transform is real on the real
+axis and bounded away from zero on $[-1,1]$.
+Apply the Weil explicit formula to the even majorant
+$\vartheta(L(\gamma-t))+\vartheta(L(\gamma+t))$
+for $\chi^*$ \cite[Section~2]{HughesRudnick}.
+The conductor and gamma terms are $O(1+\log(2+|t|)/L)$, using
+$\log q_\chi\le L$ and the integral of the Schwartz weight
+against $O(1+\log(2+|u|))$ for the gamma term.
+The prime terms have the form of two character polynomials, in
+$\chi^*$ and $\overline{\chi^*}$, with coefficients
+$O(\Lambda(n)/(L\sqrt n))$ supported on $n\le N^{1/4}$.
+Replacing $\chi^*$ by $\chi$ in them has pointwise error
+$O(L^{-1}\sum_{p\mid N}\log p\sum_{a\ge1}p^{-a/2})=O(1)$.
+Odd-character orthogonality leaves only the diagonal in the squared
+norm of each polynomial, since $n,m\le N^{1/4}$ implies $n+m<N$.
+The squared norm is at most
+$O(L^{-2}\sum_{n\le N^{1/4}}\Lambda(n)^2/n)=O(1)$ by Chebyshev's
+bound and partial summation. Nonnegativity on the real zero
+ordinates then proves \cref{eq:shortzerocount}.
+
+For $F$ supported in any interval of length $O(L)$, translate it
+to $b$ supported in $[-CL,CL]$. This leaves $|\widehat F|$ unchanged.
+On the bins $I_m=[m/L,(m+1)/L)$ put $t_m=m/L$ and
+$M_m=\sup_{I_m}|\widehat b|$. The local Sobolev bound
+$\sup_I|v|^2\ll L\int_I|v|^2+L^{-1}\int_I|v'|^2$ and
+Plancherel give
+\begin{equation}
+ \sum_m M_m^2\ll L\|F\|_2^2,\qquad
+ \sum_m(1+t_m^2) M_m^2\ll L\|F\|_{H^1}^2.
+ \label{eq:shortzerosampling}
+\end{equation}
+For the second bound, multiplication of $b(r)$ by $r$ costs
+$O(L)$ in $H^1$ on this support. Apply the triangle inequality in
+the character norm to the zero sums in the bins, and apply
+Cauchy--Schwarz over the bins using \cref{eq:shortzerocount,eq:shortzerosampling}.
+For $T\ge2$ this gives
+\begin{align}
+ \left\|\sum_{|\gamma|\le T}\widehat F(\gamma)\right\|_\chi
+     &\ll L\sqrt T\left(1+\frac{\log(2+T)}{L}\right)\|F\|_2,
+       \label{eq:zeroslow}\\
+ \left\|\sum_{|\gamma|>T}\widehat F(\gamma)\right\|_\chi
+     &\ll \frac{L}{\sqrt T}\left(1+\frac{\log(2+T)}{L}\right)\|F\|_{H^1}.
+       \label{eq:zeroshigh}
+\end{align}
+For the latter estimate, the sum of
+$(1+\log(2+|t_m|)/L)^2/(1+t_m^2)$ over bins meeting
+$\{|t|>T\}$ is $O((L/T)(1+\log(2+T)/L)^2)$.
+
+For a test supported in $r\ge H\ge2$, the smoothed explicit
+formula \cite[Section~16.1]{Helfgott} is
+\begin{equation}
+ \ell_{\chi^*}(F)=-Z_\chi(F)
+       -\sum_{a\ge0}\int F(r)e^{-(3/2+2a)r}\,\ud r .
+ \label{eq:poslogexplicit}
+\end{equation}
+Here the reflected prime sum and the terms at $x=1$ vanish.
+The trivial-zero term is $O(e^{-3H/2}\|F\|_2)$.
+To pass from $\chi^*$ to $\chi$, for each $p\mid N$ the
+geometric sum of $p^{-a/2}$ over $a\log p\ge H$ is
+$O(e^{-H/2})$. The deleted prime terms therefore cost
+$O(L e^{-H/2}\|F\|_\infty)$.
+Using \cref{eq:zeroslow,eq:zeroshigh} with $T=2$ proves
+$\|U(F)\|\ll L\|F\|_{H^1}$ on an interval of length $O(L)$.
+For general support in $[H,\infty)$, use a smooth partition into
+intervals of length $O(L)$ with bounded overlap and derivatives
+$O(L^{-1})$, so the $j$th piece, $j\ge0$, is supported at
+$r\ge H+jL-O(L)$. Their squared $\NN$ norms sum to $O(\NN(F)^2)$.
+Since $W_N(r)\gg e^{2r/L}$ for $r\ge0$, the $j$th piece has
+$H^1$ norm at most $O(e^{-H/L-j})$ times its $\NN$ norm.
+The triangle inequality and Cauchy--Schwarz over the pieces now
+prove \cref{eq:Utail}. The same argument applies directly to
+the zero sums in \cref{eq:zeroshigh}, giving on $r\ge H$
+\begin{equation}
+ \left\|\sum_{|\gamma|>T}\widehat F(\gamma)\right\|_\chi
+     \ll \frac{L e^{-H/L}}{\sqrt T}
+         \left(1+\frac{\log(2+T)}{L}\right)\NN(F).
+ \label{eq:globalzeroshigh}
+\end{equation}
+
+\subsection{Bounds for the diagonal and continuous model}
+
+On log packets supported in $[j-1,j+1]$ and $[k-1,k+1]$ the diagonal
+vanishes unless their supports overlap. In an overlapping pair its
+norm is $O((1+j)e^{-2j/L})$ for $j\ge1$, by the elementary estimate
+$\sum_{e^{j-1}\le n\le e^{j+1}}\Lambda(n)^2/n\ll 1+j$ and Sobolev
+point evaluation. The finitely many packets around $r=0$ have
+bounded diagonal norm, and the diagonal vanishes whenever one
+argument is supported in $r\le0$.
+
+For the model, expand the singular series in \cref{eq:series} as
+\[
+   \frac{\SSS(kN)}{\SSS(N)}
+     =\sum_{d\mid k} a_N(d),\qquad
+   a_N(d)=\prod_{p\mid d}\frac1{p-2}
+\]
+for squarefree $d$ coprime to $2N$, with $a_N(d)=0$ otherwise.
+Uniformly in $N$, $\sum_{d\le D}a_N(d)\ll 1+\log D$ for $D\ge1$.
+To see this, expand each factor as
+$1/p+2/[p(p-2)]$ and use the harmonic sum for the terms in $1/p$.
+The remaining coefficients have bounded sum, by convergence of
+$\prod_{p>2}(1+2/[p(p-2)])$.
+
+Take two packets with $j\le k$, and let $w,z$ be their physical tests.
+For $d$ fixed, write $Q=dN$ and let $z_o$ be the odd extension of $z$.
+The model contribution divided by $\SSS(N)$ is the sum over $d$ of
+$a_N(d)$ times the pairing of $w$ with
+\[
+  \sum_{\ell\in\mathbb Z} z_o(x+\ell Q)-z(x).
+\]
+The $d$-contribution vanishes for $dN>2e^{k+1}$, since there is then
+no nonzero translated term. The full lattice sum is bounded by
+$\int|z_o'|$, by comparing with its zero integral divided by $Q$
+on consecutive intervals of length $Q$. Subtracting $z(x)$ costs
+at most $\|z\|_\infty$. If $s_j=W_N(j)^{-1/2}$, the packet bounds are
+$\|w\|_{L^1}\ll e^{j/2}s_j\NN(F_j)$ and
+$\|z\|_\infty+\int|z_o'|\ll e^{-k/2}s_k\NN(G_k)$.
+These follow from Sobolev's inequality on the log packets and
+the definition of $w,z$. Thus the model block has normalized norm
+at most
+\begin{equation}
+  O\bigl((1+(k-L)_+)s_js_k e^{-(k-j)/2}\bigr),
+  \label{eq:Mpacket}
+\end{equation}
+and vanishes for $2e^{k+1}<N$. Symmetry gives the bound with $j,k$
+interchanged. The logarithmic derivative bound on $W_N$ yields
+$s_j/s_k\le e^{(k-j)/8}$ for $j\le k$. For $k\ge0$ also
+$s_k^2\le2e^{-2k/L}$. The sum of $e^{-3|k-j|/8}$ is bounded
+in either index.
+
+Applying these matrix bounds to the $\ell^2$ sequences of packet
+norms proves the following estimates for unit tests in $\NN$:
+\begin{align}
+ \frac{|\mathcal D(F,G)|+|\mathcal M(F,G)|}{\SSS(N)}
+    &\ll L, \label{eq:DMtotal}\\
+ \frac{|\mathcal D(F,G)|+|\mathcal M(F,G)|}{\SSS(N)}
+    &\ll (1+H)e^{-2H/L}
+       &&\text{if either test is supported in $r\ge H$, $H\ge L$}.
+       \label{eq:DMtail}
+\end{align}
+We used $\SSS(N)\gg1$ for the diagonal. If one test is
+supported in $r\le0$, the model norm is $O(N^{-1/2}\SSS(N))$.
+Indeed, for $j\le1$ the factor $s_j e^{j/2}$ is $O(e^{3j/8})$,
+while the other index satisfies $k\ge L-O(1)$. Formula
+\cref{eq:Mpacket} is then bounded by a product of two summable
+sequences whose product of $\ell^2$ norms is $O(e^{-L/2})$.
+
+\subsection{Comparison of the two norms}
+
+Let $H=\log Z_N-L$. Split any smooth unit test into
+$F=F_0+F_-+F_+$ by smooth multipliers valued in $[0,1]$, with
+derivative $O(1/L)$. The lower transition lies on $[-L,0]$ and the
+upper transition on $[H,H+L]$. Thus $F_0$ is supported in
+$[-L,\log Z_N]$, $F_-$ in $r\le0$ and $F_+$ in $r\ge H$.
+Each has norm at most $1+O(1/L)$. Use the same decomposition
+for $G$. The term with both central pieces has normalized norm
+at most $(1+O(1/L))E_N^{\mathrm{cut}}$. For the other terms
+\cref{eq:DMtail} and the lower-end bound remove the diagonal and
+model, up to $O(N^{-1/2}+(1+H)e^{-2H/L})$.
+
+The character form vanishes on the lower pieces. By
+\cref{eq:split,eq:DMtotal} its positivity gives
+\[
+  \|U(F_0)\|^2\ll \SSS(N)(E_N^{\mathrm{cut}}+L).
+\]
+With \cref{eq:Utail} this bounds each mixed central--upper character
+term divided by $\SSS(N)$ by
+$O(L e^{-H/L}\sqrt{E_N^{\mathrm{cut}}+L})$.
+The upper--upper term is $O(L^2e^{-2H/L})$ on the same scale.
+Since $e^{-H/L}=L^{-3/2}e^{1-\kappa}$, the mixed character bound
+is $O(e^{-\kappa}\sqrt{1+E_N^{\mathrm{cut}}/L})$.
+Use $\sqrt{1+t}\le1+t/2$ for $t\ge0$ to absorb its
+$E_N^{\mathrm{cut}}$ contribution in the factor $1+O(L^{-1})$.
+The upper--upper bound and $(1+H)e^{-2H/L}$ are both $O(e^{-\kappa})$,
+uniformly in $\kappa\ge1$. This gives the upper inequality
+in \cref{eq:cutoff}. Density gives the full
+operator norm on the left of this comparison. The reverse
+inequality follows from the definition of the restriction.

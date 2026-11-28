@@ -1,0 +1,31 @@
+\section*{Reproducibility}
+\phantomsection\addcontentsline{toc}{section}{Reproducibility}
+
+The accompanying scripts were run with Python 3.11.7, NumPy 1.26.4,
+SciPy 1.17.1 and mpmath 1.3.0. Run these commands from the directory
+containing the scripts and the rational witness data.
+
+{\small
+\begin{verbatim}
+python hypothesis_s_balanced_certificate.py 32762 1048576 4194286 4194304 16777216
+python hypothesis_s_critical_certificate.py 4194286
+python hypothesis_s_critical_certificate.py 4194304
+python hypothesis_s_critical_certificate.py 16777216
+python hypothesis_s_witness.py --weight-file hypothesis_s_witness_32762.json
+\end{verbatim}
+}
+
+The derivations, computational code and manuscript were developed
+with OpenAI Codex assistance.
+
+\paragraph{Coverage of the local Lean files.}
+The \href{https://github.com/LeiSilver/hypothesis-s-research/tree/main/formalization}
+{formalization index} identifies the finite result used in each proof.
+Run \texttt{python formalization/check.py} from the repository root
+with Elan installed. For example, \texttt{MacroscopicLines.lean}
+checks congruence isolation in \cref{thm:macroscopiclines};
+\texttt{ComplementaryDivisor.lean} transfers the strict cutoff
+and recovers an integer sign given its product and square.
+The progression estimates and the operator norm comparisons are
+analytic arguments in this manuscript. The external Dirichlet GRH
+development has its own verification record \cite{SutherlandGRH}.

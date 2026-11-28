@@ -1,0 +1,1999 @@
+\subsection{Reduced denominators of the additive frequencies}
+
+Keep the scales, intervals and notation of
+\cref{thm:criticalgridlongmobius}, so in particular
+$X\le Y^{1/2-\eta}$ and $V\gg_Q Y^{3/2+\eta}$.
+For a subset $\mathcal Q$ of the divisors of $N$
+define the signed projection of a weight $w$ by
+\begin{align*}
+ \mathcal F_{N,\mathcal Q}[w](I,J)
+ ={}&\frac1N
+ \sum_{\substack{p\in I\ {\rm prime}\\(p,N)=1}}\log p
+ \sum_{\substack{t\in J\\(t,pN)=1}} w(t)
+ \sum_{q\in\mathcal Q}\bigl(c_q(t-p)-c_q(t+p)\bigr),
+\end{align*}
+where $c_q$ denotes the Ramanujan sum. Indeed the
+frequencies $a/N\bmod 1$ whose reduced denominator
+is $q$ run over the reduced numerators at $q$,
+so their contribution to the discrete Fourier
+projector is $c_q/N$. The projector using all
+divisors of $N$ gives the signed count over the
+two original classes, with the larger argument
+$t$ in $J$.
+
+\begin{theorem}[Long M\"obius factors and large additive denominators]
+\label{thm:criticalgridadditiveorder}
+Fix $D>0$ and $K>0$. With $z=L^K$ and
+$H_0=\exp(Au^2/v)$ for sufficiently large fixed $A$,
+uniformly for $UW\le B/H_0$ one has
+\begin{align}
+ &\sum_{\substack{Y\le N\le2Y\\2\mid N}}
+       \max_{\mathcal Q\subset\{q:q\mid N\}}
+       \left|\mathcal F_{N,\mathcal Q}[\Lambda_{\rm p}](I,J)
+              -\mathcal F_{N,\mathcal Q}[A_{U,W,z}](I,J)\right|^2
+       \ll_{C,Q,\eta,D,K} Y^3L^{-D}.
+ \label{eq:criticalgridprojectedreplacement}
+\end{align}
+This replacement is unconditional. Under Dirichlet
+GRH take $H=\sqrt X\, L^{(D+9)/2}$ and
+$\mathcal Q_N^{\rm hi}=\{q:q\mid N,\ q>N/H\}$.
+Then
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}}
+       \bigl|B_N^{\rm p}(I,J)
+               -\mathcal F_{N,\mathcal Q_N^{\rm hi}}[A_{U,W,z}](I,J)
+       \bigr|^2
+        \ll_{C,Q,\eta,D,K}Y^3 L^{-D}.
+ \label{eq:criticalgridjointfilter}
+\end{equation}
+In particular, $W=1$ and $U=\lfloor B/H_0\rfloor$
+retain the factorization $t=dm$ with weight $\mu(d)\log m$,
+$d>B/H_0$ and $m\ll YH_0$.
+\end{theorem}
+
+\begin{proof}
+Use the divisor expansion
+$c_q(n)=\sum_{e\mid(q,n)}e\mu(q/e)$. For a fixed
+$p$ and $N$ the projection for a single denominator
+$q$ is thus a linear combination of signed sums in
+classes $\pm p\bmod e$, for $e\mid q$, with coefficients
+$e\mu(q/e)/N$. Over any subset $\mathcal Q$ the
+absolute coefficient at $e\mid N$ is bounded by
+$e\tau(N/e)/N$. This bound is independent of the
+subset.
+
+Throughout $J$ one has $s_z(t)\Lambda(t)=\Lambda_{\rm p}(t)$
+and $\Lambda_{\le W}(t)=0$. It suffices to bound the
+projection of the screened Type~I terms. Truncate the
+squarefree and roughness factors at the level
+$D_0=H_0^{1/3}$ with the inclusion--exclusion parameters
+of \cref{eq:criticalgridsubpowerrough}. The Type~I
+error $E(t)$ satisfies $|E(t)|\ll L\tau(t)^4$ on the
+union $\mathcal E$ of the two truncation error sets,
+and vanishes outside $\mathcal E$, as in the proof of
+\cref{thm:criticalgridlongmobius}.
+
+We need the count of $\mathcal E$ in each class
+$a\bmod e$ with $(a,e)=1$ and $e\le2Y$.
+The roughness error has at most
+$O((V/e)\sum_{b\in\mathcal E_{k+1}}b^{-1}+D_0)$
+members, by counting multiples. For the square
+error, sum first over $D_0<r\le V^{1/3}$ with
+$r^2\mid t$. The Chinese remainder theorem gives
+$O(V/(eD_0)+V^{1/3})$ members counted with
+multiplicity. For $r>V^{1/3}$ put $t=r^2 m$.
+Then $m\le2V^{1/3}$ is a unit modulo $e$.
+The congruence $r^2\equiv a\overline m\bmod e$
+has $O_\varepsilon(Y^\varepsilon)$ roots
+by the unit root bound of \cref{sec:subcritical},
+and $r\le\sqrt{2V/m}$. Summing the lifts in
+these classes costs
+$O_\varepsilon(Y^\varepsilon(V^{1/3}+V^{2/3}/e))$.
+Since $D_0=Y^{o(1)}$, the last term is
+$O(V/(eD_0))$ for sufficiently small $\varepsilon$.
+Consequently, for each $p$ and each sign, the
+total over $e\le2Y$ coprime to $p$ is
+\begin{equation}
+ \#\{(e,t):e\le2Y,\ (e,p)=1,\ t\in J\cap\mathcal E,\
+                            t\equiv\pm p\bmod e\}
+       \ll_{C,Q,\eta,J_0,K} V L^{-J_0}
+ \label{eq:criticalgridprojectionbad}
+\end{equation}
+for any prescribed $J_0>0$ by choosing $A$ large.
+To see this, sum the local counts using
+$\sum_{e\le 2Y}e^{-1}\ll L$ and
+$Y/V^{2/3}\ll_Q Y^{-2\eta/3}$, and use
+\cref{eq:criticalgridsubpowerrough} with a log
+saving larger than $J_0+1$.
+
+The projection error from $E$ is bounded in
+absolute value by a weighted sum with weights
+$(\log p)e\tau(N/e)/N$ on the pairs of progression
+sums, after omitting the unit restriction on $t$.
+The total weight for a fixed $N$, including the
+counts of the progression members, is
+$O((XV/N)\sum_{e\mid N}\tau(N/e))=O(Y\tau(N)^2)$.
+By weighted Cauchy--Schwarz, for each sign the
+squared error summed over $N$ is bounded by
+\begin{align*}
+ \ll Y \sum_{p\in I\ {\rm prime}}\log p
+ \sum_{\substack{e\le2Y\\(e,p)=1}}
+ \sum_{k\le2Y/e}\frac{\tau(ek)^2\tau(k)}{k}
+ \sum_{\substack{t\in J\cap\mathcal E\\t\equiv\pm p\bmod e}}
+                               L^2\tau(t)^8 .
+\end{align*}
+Here $k=N/e$ and dropping its lower bound only
+increases the estimate. The sum in $k$ is
+$O(\tau(e)^2L^8)$ since $\tau(ek)\le\tau(e)\tau(k)$
+and $\sum_{k\le2Y}\tau(k)^3/k\ll L^8$ by the
+divisor moments in \cref{lem:criticalmeanmoving}.
+To bound the remaining $e,t$ sum, apply
+Cauchy--Schwarz with \cref{eq:criticalgridprojectionbad}
+and the moment
+\[
+ \sum_{t\in J}\tau(t)^{16}
+            \sum_{e\mid (t\mp p)}\tau(e)^4
+     \le\sum_{t\in J}\tau(t)^{16}\tau(t\mp p)^5
+     \ll V L^{A_4}
+\]
+for an absolute $A_4$. The last inequality follows
+from Cauchy--Schwarz and the same divisor moments.
+Using $\sum_{p\in I}\log p\ll X$, the error is
+$O(YXV L^{A_5-J_0/2})$ for an absolute $A_5$.
+This is $O(Y^3 L^{-D})$ on choosing $J_0$ large
+enough. All upper bounds apply to the maximum
+over the subsets of denominators.
+
+For the truncated Type~I part each divisor
+pattern imposes a joint divisibility condition
+on $t$. Enforce $(t,pN)=1$ by the sum over
+divisors of $pN$ with their M\"obius weights.
+If the joint divisor has a common prime with
+$e$, neither of the unit classes $\pm p\bmod e$
+is possible. Otherwise both have the same density,
+and their counts differ by $O(1)$ on each prefix
+interval. The logarithmic weight $\log(t/a)$,
+with $a$ its Vaughan divisor, is common to both
+signs and costs $O(L)$ by partial summation.
+There are $O(D_0^2UW\tau(N))$ patterns including
+the unit condition. The absolute projection
+coefficients sum to at most
+\[
+ \frac1N\sum_{q\mid N}\sum_{e\mid q}e
+       \le \sigma_{-1}(N)^2\ll L^2 ,
+ \qquad
+ \sigma_{-1}(N)=\sum_{d\mid N}d^{-1}.
+\]
+The pointwise maximum of the truncated signed
+term is therefore $O(XD_0^2 UW\tau(N)L^3)$.
+Using $UW\le B/H_0$, $D_0^3=H_0$, and
+$\sum_{N\le2Y}\tau(N)^2\ll YL^3$, its squared
+sum is $O(Y^3L^9/D_0^2)$. This proves
+\cref{eq:criticalgridprojectedreplacement}.
+
+We now use GRH to delete the denominators
+$q\le N/H$ in the prime projector. For
+$t\asymp V$ the unit restriction in that
+projector is automatic for ordinary primes.
+For each $e\mid q$ the two prime sums on
+$\pm p\bmod e$ have identical progression
+main terms and difference $O(\sqrt V L^2)$
+by the GRH progression bound. Passing from
+von Mangoldt weights to ordinary primes costs
+$O(\sqrt V L^2)$ by counting proper powers.
+Since $\sum_{e\mid q}e=q\sigma_{-1}(q)$,
+the low-denominator projection is bounded by
+\[
+ \ll X\sqrt V L^3
+          \sum_{\substack{k\mid N\\k\ge H}}\frac1k .
+\]
+For real $H\ge1$ the last sum has second moment
+\begin{equation}
+ \sum_{Y\le N\le2Y}
+     \left(\sum_{\substack{k\mid N\\k\ge H}}k^{-1}\right)^2
+   \ll \frac{Y\log(2H)}{H^2}.
+ \label{eq:criticalgridaddivisortail}
+\end{equation}
+Indeed, count multiples of $\operatorname{lcm}(k,l)$
+and use $(k,l)=\sum_{d\mid(k,l)}\varphi(d)$ to bound
+the resulting double sum by
+\[
+ 2Y\sum_{d\ge1}d^{-3}
+      \left(\sum_{a\ge\max(1,H/d)}a^{-2}\right)^2
+ \ll Y\left(H^{-2}\sum_{d\le H}d^{-1}
+                       +\sum_{d>H}d^{-3}\right).
+\]
+The squared sum of the deleted prime projection is
+therefore $O(Y^3X L^6\log(2H)/H^2)$, using $XV\ll CY^2$.
+With the stated $H$ this is $O(Y^3 L^{-D})$.
+Finally, replacing $t=bN\pm p\in J$ by $bN\in J$
+in the full prime projector changes at most a
+bounded number of terms per smaller prime, since
+$p\ll X=o(N)$. Its cost is $O(XL)$ at each modulus
+and is absorbed in mean square. Applying
+\cref{eq:criticalgridprojectedreplacement} to the
+high-denominator part now proves
+\cref{eq:criticalgridjointfilter}.
+\end{proof}
+
+Using \cref{eq:criticalgridjointfilter} with exponent
+$2D+4$ also replaces the second moment of the original
+count by the second moment of the high-denominator
+projection, with error $O(Y^3L^{-D})$. This follows
+by Cauchy--Schwarz and the trivial bound
+$|B_N^{\rm p}(I,J)|\ll YL$. On the boxes of
+\cref{thm:criticalmeangrid}, the cofactor bound
+$N/q<H$ is a fixed power of $\log Y$.
+
+\clearpage
+\subsection{Reduced denominators of frequency sums and differences}
+
+For every integer $w$, write $q_N(w)=N/(w,N)$, with
+$q_N(0)=1$. Fix $D,K>0$ and choose the parameters of
+\cref{thm:criticalgridadditiveorder} with exponent $2D+4$.
+In particular, put
+\[
+ H=\sqrt X\,L^{(2D+13)/2},\qquad A(t)=A_{U,W,z}(t),
+ \qquad
+ \mathcal H_N=\{0\le a<N:q_N(a)>N/H\}.
+\]
+For $a$ modulo $N$ set
+\begin{equation}
+ G_N(a)=
+ \sum_{\substack{p\in I\ {\rm prime}\\(p,N)=1}}
+  \log p\,\bigl(e(-ap/N)-e(ap/N)\bigr)
+  \sum_{\substack{t\in J\\(t,pN)=1}} A(t)e(at/N).
+ \label{eq:criticalgridpaircoefficient}
+\end{equation}
+Then $\mathcal F_{N,\mathcal Q_N^{\rm hi}}[A]
+=N^{-1}\sum_{a\in\mathcal H_N}G_N(a)$.
+
+\begin{theorem}[Deletion by the denominators of sums and differences]
+\label{thm:criticalgridpairorder}
+Put $M=D+6$ and
+\[
+ \mathcal G=\{Y\le N\le2Y:2\mid N,\ \tau(N)\le L^M\},
+ \qquad
+ R=\frac{Y}{XH L^{D+2M+10}} .
+\]
+For all sufficiently large $Y$ one has $R\ge2$ and
+\begin{align}
+ &\sum_{\substack{Y\le N\le2Y\\2\mid N}}|B_N^{\rm p}(I,J)|^2
+ \notag\\[-2pt]
+ &\quad=
+ \sum_{N\in\mathcal G}\frac{1}{N^2}
+ \sum_{\substack{a,b\in\mathcal H_N\\
+             q_N(a-b)>R,\ q_N(a+b)>R}}G_N(a)\overline{G_N(b)}
+ +O_{C,Q,\eta,D,K}(Y^3 L^{-D}).
+ \label{eq:criticalgridpairmoment}
+\end{align}
+This uses Dirichlet GRH through \cref{eq:criticalgridjointfilter}.
+The contribution of the deleted frequency pairs in the square of
+the projection on $\mathcal G$ is bounded absolutely, independently
+of GRH. On the grid of \cref{thm:criticalmeangrid}, all four
+denominators $q_N(a),q_N(b),q_N(a-b),q_N(a+b)$ in the retained sum
+have a common divisor at least $N/L^{C_2}$ for a fixed $C_2$.
+\end{theorem}
+
+\begin{proof}
+First consider any sequence $c_t$ supported in $J$
+with $|c_t|\le\tau(t)\log(2t)$. We claim that
+\begin{equation}
+ \sum_{N\in\mathcal G}\sum_{a\in\mathcal H_N}
+ \left|\sum_{\substack{t\in J\\(t,N)=1}}c_t e(at/N)\right|^2
+ \ll_C H Y^2 V L^{M+9}.
+ \label{eq:criticalgridpairenergy}
+\end{equation}
+Expand $1_{(t,N)=1}=\sum_{d\mid(t,N)}\mu(d)$ and
+apply Cauchy--Schwarz, at a cost of $\tau(N)\le L^M$.
+For the resulting sum with fixed $d\mid N$, write $N=dm$.
+The inner polynomial becomes $\sum_{s:ds\in J}c_{ds}e(as/m)$.
+Each residue modulo $m$ has at most $d$ lifts to residues $a$
+modulo $dm$. A reduced fraction $a/m\bmod 1$ with denominator
+$r$ can occur only for $m$ with $r\mid m$ and $m/r<H$, since
+$(a,m)\le(a,dm)<H$. Thus each distinct reduced fraction occurs
+for at most $H$ choices of $m$, with at most $d$ lifts per choice.
+
+The distinct fractions have denominators at most $2Y/d$,
+and their circular spacing is at least $(2Y/d)^{-2}$.
+The additive large sieve of Montgomery and Vaughan
+\cite{MontgomeryVaughanSieve}, applied on an interval of
+length $O(V/d)$, bounds the fixed-$d$ sum by
+\[
+ \ll dH\bigl((Y/d)^2+V/d\bigr)\sum_{t:d\mid t}|c_t|^2.
+\]
+Here $d\le2Y$ and $V\gg_Q Y^{3/2+\eta}$, so the interval
+length bound also absorbs the endpoint term for large $Y$.
+Summing in $d$ gives
+\[
+ \ll H L^M \sum_t |c_t|^2\bigl(Y^2\sigma_{-1}(t)+V\tau(t)\bigr).
+\]
+Use $\sigma_{-1}(t)=\sum_{d\mid t}d^{-1}\ll_C L$ and
+the elementary bounds $\tau(t)^j\le d_{2^j}(t)$ and
+$\sum_{t\le T}d_k(t)\ll_k T(\log(2T))^{k-1}$.
+Thus $\sum_{t\in J}|c_t|^2\ll_C V L^5$ and
+$\sum_{t\in J}|c_t|^2\tau(t)\ll_C V L^9$. Since $V\ll_C Y^2$,
+this proves \cref{eq:criticalgridpairenergy}.
+
+The sequence $c_t=A(t)1_{(t,p)=1}$ satisfies the required
+divisor bound for every $p$. Cauchy--Schwarz over $p$ in
+\cref{eq:criticalgridpaircoefficient}, using the weights
+$\log p$, gives
+\begin{equation}
+  \sum_{N\in\mathcal G}\sum_{a\in\mathcal H_N}|G_N(a)|^2
+  \ll_C X^2 H Y^2 V L^{M+9}.
+ \label{eq:criticalgridpairsignedenergy}
+\end{equation}
+Indeed, the exponential difference is bounded by $2$, and
+$\sum_{p\in I}\log p\ll X$. After Cauchy--Schwarz the
+restriction $(p,N)=1$ may be dropped in the nonnegative
+sum for each $p$.
+
+For a fixed $a$, each map $b\mapsto a\pm b$ permutes the
+residues modulo $N$. The number of residues of denominator
+at most $R$ is $\sum_{r\mid N,\,r\le R}\varphi(r)\le R\tau(N)$.
+Consequently the excluded pairs form a symmetric set with
+at most $2R\tau(N)$ entries in each row and column.
+By $2|G_N(a)G_N(b)|\le |G_N(a)|^2+|G_N(b)|^2$ and
+\cref{eq:criticalgridpairsignedenergy} the sum of the absolute
+values of their contributions is
+\begin{align*}
+ \sum_{N\in\mathcal G}\frac{1}{N^2}
+ \sum_{\substack{a,b\in\mathcal H_N\\
+               \min(q_N(a-b),q_N(a+b))\le R}}
+       |G_N(a)G_N(b)|
+ &\ll_C R H X^2 V L^{2M+9}\\
+ &\ll_C R H X Y^2 L^{2M+9}.
+\end{align*}
+Here $XV\le CY^2$. Our choice of $R$ makes the last bound
+$O_C(Y^3L^{-D})$. Also $XH\le
+Y^{3/4-3\eta/2} L^{(2D+13)/2}$, so $R\to\infty$.
+
+The elementary estimate $\sum_{N\le2Y}\tau(N)\ll YL$
+shows that $O(YL^{1-M})$ moduli are omitted from $\mathcal G$.
+By $|B_N^{\rm p}(I,J)|\ll YL$, their contribution to the
+original second moment is $O(Y^3L^{3-M})$.
+On $\mathcal G$, \cref{eq:criticalgridjointfilter} and
+Cauchy--Schwarz replace that second moment by the square
+of the high-denominator projection with error
+$O_{C,Q,\eta,D,K}(Y^3L^{-D})$. Expanding the square and applying
+the absolute estimate for the deleted pairs proves
+\cref{eq:criticalgridpairmoment}.
+
+For a retained pair write $h_w=N/q_N(w)=(w,N)$ for
+$w\in\{a,b,a-b,a+b\}$. The greatest common divisor of the
+four denominators is $N/\operatorname{lcm}(h_a,h_b,h_{a-b},h_{a+b})$.
+The latter least common multiple is at most $H^2(N/R)^2$.
+On the grid of \cref{thm:criticalmeangrid} both $H$ and
+$N/R$ are bounded by fixed powers of $L$, proving the last
+assertion.
+\end{proof}
+
+\clearpage
+\subsection{Periodic tests in the modulus variable}
+
+\begin{theorem}[Cancellation against periodic modulus weights]
+\label{thm:criticalgridperiodicmoduli}
+There is an absolute $\kappa>0$ with the following property.
+Suppose $2\le X\le Y^\kappa$ and $Y^2/Q\le XV\le CY^2$,
+and let $I\subset[X,2X)$ and $J\subset[V,2V)$ be intervals.
+Under Dirichlet GRH, for every interval $\mathcal I\subset[Y,2Y]$
+and every complex sequence $w$ of period $m\le Y^\kappa$ with
+$|w|\le1$ one has
+\begin{equation}
+ \left|
+   \sum_{\substack{N\in\mathcal I\\2\mid N}}
+            w(N) B_N^{\rm p}(I,J)
+ \right|\ll_{C,Q} Y^{2-\kappa}.
+ \label{eq:criticalgridperiodicmoduli}
+\end{equation}
+In particular, let
+\[
+ S_{I,J}(\alpha)=\sum_{\substack{Y\le N\le 2Y\\2\mid N}}
+                      B_N^{\rm p}(I,J)e(\alpha N),
+\]
+and let $\mathfrak M_Y\subset\mathbb R/\mathbb Z$ be the union
+of the arcs of radius $Y^{-1+\kappa/4}$ about the reduced
+fractions with denominator at most $Y^{\kappa/4}$.
+Then
+\begin{equation}
+ \sum_{\substack{Y\le N\le 2Y\\2\mid N}} |B_N^{\rm p}(I,J)|^2
+   =\int_{(\mathbb R/\mathbb Z)\setminus\mathfrak M_Y}
+        |S_{I,J}(\alpha)|^2\,\ud\alpha
+      +O_{C,Q}(Y^{3-3\kappa/4}).
+ \label{eq:criticalgridmodulusarcs}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We use the power-saving form of the theorem of Assing, Blomer,
+and Junxian Li~\cite[Theorem~2.1]{AssingBlomerLi} under GRH.
+In the case needed here, there is an absolute $0<\delta<1/10$
+such that for $c,d\le t^\delta$, $d\mid c^\infty$,
+$(u,c)=(a,d)=1$, $0<|a|\le t^\delta$ and $Q_0\le t^{1/2+\delta}$,
+one has
+\begin{equation}
+ \sum_{\substack{q\le Q_0\\q\equiv u\bmod c\\(q,a)=1}}
+ \left(
+  \psi(t;dq,a)
+     -\frac{1}{\varphi(dq)}\sum_{\substack{n\le t\\(n,dq)=1}}\Lambda(n)
+ \right)
+ \ll t^{1-\delta}.
+ \label{eq:criticalgridmodulusabl}
+\end{equation}
+Here $d\mid c^\infty$ means that all prime factors of $d$
+divide $c$. Indeed, $q\equiv u\bmod c$ makes $(q,d)=1$.
+In the cited theorem take $a_1=a$, $a_2=1$ and $d_0=a\bmod d$.
+The two residue conditions on the prime argument then give
+precisely the class $a\bmod dq$. Take $\kappa=\delta/100$.
+
+In the original sum, replacing the center condition $bN\in J$
+by $bN\pm p\in J$ costs $O_C(YX\log Y)$. There are at most a
+bounded number of boundary terms per prime and per modulus,
+because $p\le2X=o(N)$, and $\sum_{p\in I}\log p\ll X$.
+Both resulting progressions cover all the corresponding values
+in $J$, since $t\in J$ is much larger than $p$ and hence the
+recovered integer $b=(t\mp p)/N$ is positive.
+Replacing $\Lambda_{\rm p}$ by $\Lambda$ now costs, for each
+smaller prime $p$, at most
+\[
+ \sum_{\substack{t=\ell^j\in J\\\ell\ {\rm prime},\ j\ge2}}
+       (\log\ell)\bigl(\tau(t-p)+\tau(t+p)\bigr)
+ \ll_C Y^{1/10}\sqrt V\log(2V).
+\]
+Indeed, at fixed $t$ the eligible moduli divide $t-p$ or $t+p$.
+Use $\tau(n)\ll n^{1/20}$ for $n\ll_C Y^2$, and count the
+larger prime powers by their bases. With the smaller prime weights
+this error is $O_C(XY^{11/10}\log Y)$.
+
+Put $c=2m$. For each modulus write $N=dq$ with
+$d\mid c^\infty$ and $(q,c)=1$, putting the entire prime power
+in $d$ for each prime dividing $c$. Then $N$ is even exactly
+when $d$ is even. Write $D=Y^{4\kappa}$.
+The number of moduli with $d>D$ is at most
+\[
+ 2Y\sum_{\substack{d>D\\d\mid c^\infty}}\frac1d
+ \le 2Y D^{-1/2}\prod_{\ell\mid c,\ \ell\ {\rm prime}}
+                            (1-\ell^{-1/2})^{-1}
+ \ll Y D^{-1/2} c^{1/8}
+ \ll Y^{1-15\kappa/8}.
+\]
+The product bound follows since $(1-\ell^{-1/2})^{-1}\le
+\ell^{1/8}$ for all sufficiently large primes. The original
+count is $O_C(Y\log Y)$ at each modulus, by bounding each summand
+by $O(\log Y)$ and counting the $O(V/Y)$ possible centers per
+smaller prime. Thus these moduli cost $O_C(Y^{2-\kappa})$.
+The two weight and endpoint replacements just proved apply
+on the remaining subset with the same errors.
+
+For each remaining $d$, group $q$ by the unit classes $u\bmod c$.
+Because $m\mid c$, the weight $w(dq)$ equals $w(du)$ in such
+a class. Fix $p$ with $(p,d)=1$ and take the difference of
+\cref{eq:criticalgridmodulusabl} for $a=p$ and $a=-p$. The
+principal terms cancel. Use differences of two cutoffs $Q_0$
+to impose $dq\in\mathcal I$ and two cutoffs $t$ to impose
+the interval $J$. All cutoffs $t$ used satisfy $t\asymp V$
+and $t\ge Y^{2-2\kappa}$ for large $Y$. The bounds on
+$Q_0,c,d,|a|$ required in \cref{eq:criticalgridmodulusabl}
+follow from $Q_0\le 2Y$, $c\le 2Y^\kappa$,
+$d\le Y^{4\kappa}$, and $|a|\le2X$.
+Thus the total bound from $O(Dc)$ choices of $(d,u)$, with
+the smaller prime weights, is
+\[
+ \ll X D c V^{1-\delta}
+ \ll_C Y^{2+5\kappa-(2-2\kappa)\delta}
+ \ll Y^{2-\kappa}.
+\]
+Together with the preceding errors this is
+\cref{eq:criticalgridperiodicmoduli}.
+
+For $\alpha=h/m+\beta$ on an arc in $\mathfrak M_Y$, apply
+\cref{eq:criticalgridperiodicmoduli} to the weight $e(hN/m)$
+and use summation by parts over $N$ with the factor $e(\beta N)$.
+It gives $|S_{I,J}(\alpha)|\ll_{C,Q}Y^{2-\kappa}(1+Y|\beta|)
+\ll_{C,Q}Y^{2-3\kappa/4}$. The arcs have total measure
+$O(Y^{-1+3\kappa/4})$, since there are $O(Y^{\kappa/2})$
+candidate fractions. Integrating over them and applying
+Parseval proves \cref{eq:criticalgridmodulusarcs}.
+\end{proof}
+
+For the high-denominator M\"obius projection of
+\cref{thm:criticalgridadditiveorder}, the same arcs can be removed
+with error $O_{C,Q,D,K}(Y^3L^{-D})$ for every fixed $D>0$.
+In fact, applying Parseval to the difference of the two sequences
+in \cref{eq:criticalgridjointfilter} bounds its squared Fourier
+norm by $O(Y^3L^{-D})$. The squared Fourier norm of the prime
+counts on the deleted arcs has the power saving just proved.
+The triangle inequality in $L^2(\mathfrak M_Y)$ gives the claim.
+
+\clearpage
+\subsection{Rational arcs in the larger-prime Fourier variable}
+
+Keep the notation $L=\log Y$ and $B=V/Y$. Take
+\begin{align*}
+ \mathcal B&=\{b\in\mathbb N:B/3\le b\le3B\},\\
+ P_I^-(\theta)&=\sum_{p\in I\,{\rm prime}}\log p
+                       \bigl(e(-p\theta)-e(p\theta)\bigr),
+ \qquad T_J(\theta)=\sum_{t\in J}\Lambda(t)e(t\theta).
+\end{align*}
+For $P\ge2$ let $\mathfrak A(V,P)$ be the arcs
+$|\theta-a/q|\le P/(qV)$, with $(a,q)=1$ and $q\le P$,
+viewed on $\mathbb R/\mathbb Z$. Write $\mathfrak a(V,P)$
+for their complement and use the sampling map
+\[
+ (\mathcal C F)_N=\sum_{b\in\mathcal B}
+         \int_{\mathbb R/\mathbb Z}F(\theta)e(-bN\theta)\,\ud\theta .
+\]
+
+\begin{theorem}[Deletion of larger-prime rational arcs in the second moment]
+\label{thm:criticalgriddualmajor}
+Fix $0<\eta<1/2$ and $0<\xi<1/10$.
+Suppose $2\le X\le Y^{1/2-\eta}$ and $Y^2/Q\le XV\le CY^2$,
+with $I\subset[X,2X)$ and $J\subset[V,2V)$ as before.
+Under Dirichlet GRH, put $P=Y^{1-\xi}/X$. Then
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}}
+    \left|B_N^{\rm p}(I,J)
+      -\bigl(\mathcal C[
+        1_{\mathfrak a(V,P)}P_I^- T_J]\bigr)_N\right|^2
+      \ll_{C,Q,\eta,\xi}Y^{3-\xi}.
+ \label{eq:criticalgriddualmajor}
+\end{equation}
+Every retained $\theta$ has a rational approximation
+$a/q$ with $P<q\le\lceil V/P\rceil$ and
+$|\theta-a/q|\le P/(qV)$. In particular, for log-power
+$X$, the denominator lies between $Y^{1-\xi}/X$ and
+$O_C(Y^{1+\xi})$.
+
+If $X\le Y^\kappa$ with $\kappa$ as in
+\cref{thm:criticalgridperiodicmoduli}, set
+\[
+ D_Y(u)=\sum_{\substack{Y\le N\le2Y\\2\mid N}}e(Nu),\qquad
+ Z_{I,J}(\alpha)
+   =\int_{\mathfrak a(V,P)} P_I^-(\theta)T_J(\theta)
+        \sum_{b\in\mathcal B}D_Y(\alpha-b\theta)\,\ud\theta .
+\]
+Then for some $c=c(\xi,\kappa)>0$,
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}} |B_N^{\rm p}(I,J)|^2
+   =\int_{(\mathbb R/\mathbb Z)\setminus\mathfrak M_Y}
+          |Z_{I,J}(\alpha)|^2\,\ud\alpha
+      +O_{C,Q,\eta,\xi}(Y^{3-c}),
+ \label{eq:criticalgridjointminor}
+\end{equation}
+where $\mathfrak M_Y$ is the modulus arc set of
+\cref{thm:criticalgridperiodicmoduli}.
+\end{theorem}
+
+\begin{proof}
+With $\Lambda_{\rm p}$ in $T_J$, Fourier inversion gives
+the signed count with $bN\pm p\in J$. The condition
+$(p,N)=1$ can be dropped for this count, since when $p\mid N$
+the larger argument is a multiple of $p$ exceeding $p$.
+All its slopes lie in $\mathcal B$, as do those with $bN\in J$.
+Moving the endpoints from $bN\in J$ to $bN\pm p\in J$ costs
+$O(XL)$ at each modulus, since $p\le2X=o(Y)$.
+
+For any square-integrable periodic $F$, Cauchy--Schwarz over
+$b$ followed by the divisor bound gives
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}} |(\mathcal C F)_N|^2
+ \ll_\epsilon B V^\epsilon
+    \sum_{h\in\mathbb Z}|\widehat F(h)|^2
+ = O_\epsilon(B V^\epsilon\|F\|_2^2).
+ \label{eq:criticalgriddualsampling}
+\end{equation}
+In fact, only $h\le6V$ occur, each for at most $\tau(h)$
+pairs $(b,N)$. By $\|P_I^-\|_\infty\ll X$ and Parseval for
+the proper prime powers, replacing $\Lambda_{\rm p}$ by
+$\Lambda$ in $T_J$ costs $O_\epsilon(B X^2 V^{1/2+\epsilon}L^3)$
+in squared norm. Here
+$\sum_{t\in J}|\Lambda(t)-\Lambda_{\rm p}(t)|^2\ll\sqrt V L^3$
+by counting the bases of the proper powers. With $\epsilon=\xi/8$,
+the endpoint and prime-power errors are both $O(Y^{3-\xi})$
+in squared norm, by $XV\le CY^2$ and $X\le Y^{1/2-\eta}$.
+
+The arcs of $\mathfrak A(V,P)$ are disjoint for large $Y$,
+since $2P^2<V$. Write $\Delta_q=P/(qV)$,
+$v_J(\beta)=\int_J e(t\beta)\,\ud t$, and use the major-arc
+model $M(a/q+\beta)=\mu(q)v_J(\beta)/\varphi(q)$.
+We claim the squared approximation bound
+\begin{equation}
+ \int_{\mathfrak A(V,P)}|T_J(\theta)-M(\theta)|^2\,\ud\theta
+       \ll P^2 L^4 .
+ \label{eq:criticalgriddualgrherror}
+\end{equation}
+For each reduced residue $r\bmod q$, let $\nu_r$ be the
+measure on $J$ having von Mangoldt weights in that class
+minus $\varphi(q)^{-1}1_J(t)\,\ud t$. The Fourier transform
+here uses $e(t\beta)$. The transform of
+$x\mapsto\nu_r((x,x+h])$ has absolute value
+$|\widehat\nu_r(\beta)|\,|\sin(\pi h\beta)/(\pi\beta)|$.
+For $h=(2\Delta_q)^{-1}$ this multiplier is $\gg h$
+throughout $|\beta|\le\Delta_q$. Plancherel gives
+\[
+ \sum_{r\bmod q}^{*}\int_{-\Delta_q}^{\Delta_q}
+          |\widehat\nu_r(\beta)|^2\,\ud\beta
+ \ll h^{-2}\int_{\mathbb R}\sum_{r\bmod q}^{*}
+                        |\nu_r((x,x+h])|^2\,\ud x
+ \ll V\Delta_q L^4.
+\]
+Indeed $1\le h\le V/2$. Where $(x,x+h]$ lies inside $J$,
+the integral is $\ll VhL^2$ by Prachar's bound under GRH
+\cite{PracharShort,GoldstonYildirimShort}. The portions crossing
+an endpoint have total length $O(h)$. On these portions
+character orthogonality and
+$\psi(t,\chi)=1_{\chi=\chi_0}t+O(\sqrt V L^2)$ for $t\asymp V$
+give a sum of squared errors over the unit classes of $O(VL^4)$,
+uniformly for the two endpoints of the clipped interval.
+Changing endpoint inclusion affects only the weights at those
+endpoints and obeys the same bound.
+
+By finite additive Parseval, summing
+$|\sum_r^*e(ar/q)\widehat\nu_r(\beta)|^2$ over all $a\bmod q$
+costs $q$ times the sum over $r$. For reduced $a$, the main
+term in this expression for the unit part of $T_J$ is
+$\mu(q)v_J(\beta)/\varphi(q)$. The nonunit part of $T_J$
+has absolute value $O(L^2)$, since its prime-power bases
+divide $q$. Its squared mass over these arcs is
+$O(q\Delta_q L^4)$ for each $q$. Thus the total error for
+each $q$ is $O(qV\Delta_q L^4)=O(PL^4)$, proving
+\cref{eq:criticalgriddualgrherror}. By
+\cref{eq:criticalgriddualsampling}, sampling the error after
+multiplication by $P_I^-$ costs $O_\epsilon(BV^\epsilon X^2P^2L^4)$
+in squared norm.
+
+It remains to bound the sampled model. Put
+\[
+ k_q(u)=\int_{-\Delta_q}^{\Delta_q}v_J(\beta)e(-u\beta)\,\ud\beta .
+\]
+Its supremum is $O(1)$ by the bounded sine integral, and
+$|k_q'(u)|\ll \Delta_q$. In fact, writing $k_q$ as the
+integral of $\sin(2\pi\Delta_q v)/(\pi v)$ between the
+translated endpoints of $J$ shows that its derivative is
+bounded by the sum of
+$O(\min(\Delta_q,|u-j|^{-1}))$ for the two endpoints $j$.
+Hence its total variation for $0\le u\le 6V$ is $O(L)$.
+
+For a fixed $p$ the sampled model at order $q$, before its
+factor $\mu(q)/\varphi(q)$, is
+\[
+ \sum_{b\in\mathcal B}\bigl[
+     c_q(bN+p)k_q(bN+p)-c_q(bN-p)k_q(bN-p)\bigr].
+\]
+Changing both arguments of $k_q$ to $bN$ costs
+$O(\varphi(q)Bp\Delta_q)$. The remaining signed sum is
+$O(L\sigma(q))$, where $\sigma(q)=\sum_{d\mid q}d$.
+To see this, use $c_q(u)=\sum_{d\mid(q,u)}d\mu(q/d)$.
+For each $d\mid q$, the opposite congruences in $b$ are
+both unsolvable or each gives a single class modulo $d/(d,N)$.
+Their counts differ by at most one on any integer interval.
+Thus the signed Ramanujan sums have partial sums bounded
+by $\sigma(q)$, and summation by parts gives the claim.
+Now $\sigma(q)/\varphi(q)\le\tau(q)^2$ and
+$\sum_{q\le P}\tau(q)^2\ll P(\log(2P))^3$. Summing in $q$
+and in $p$ bounds the full sampled model at each modulus by
+\[
+ O(XPL^4 + X^2BP L/V)=O(XP L^4).
+\]
+With $P=Y^{1-\xi}/X$, the squared model and
+\cref{eq:criticalgriddualgrherror} after sampling both give
+$O_{C,Q,\eta,\xi}(Y^{3-\xi})$, using $\epsilon=\xi/8$ in
+\cref{eq:criticalgriddualsampling}. This proves
+\cref{eq:criticalgriddualmajor}.
+
+Dirichlet approximation at cutoff $\lceil V/P\rceil$
+gives the stated rational approximation on the retained arcs.
+The sequence in \cref{eq:criticalgriddualmajor} has Fourier
+transform $Z_{I,J}(\alpha)$ by interchanging the finite sums
+and the integral. By Parseval its difference from $S_{I,J}$
+has squared norm $O(Y^{3-\xi})$. Since
+$|B_N^{\rm p}(I,J)|\ll_C YL$, Cauchy--Schwarz changes the
+integral of the square on $(\mathbb R/\mathbb Z)\setminus\mathfrak M_Y$
+by $O_{C,Q,\eta,\xi}(Y^{3-\xi/3})$. Apply
+\cref{eq:criticalgridmodulusarcs} to obtain
+\cref{eq:criticalgridjointminor}.
+\end{proof}
+
+The kernel in \cref{eq:criticalgridjointminor} can also be
+restricted to pairs with $\|2(\alpha-b\theta)\|\le Y^{-1+2s}$
+for any fixed $0<s<\min(\kappa,\xi)/100$, where $\|\cdot\|$
+is the distance to the nearest integer. Use a smooth weight
+$0\le w_Y\le1$ supported in $[Y,2Y]$ and equal to one beyond
+distance $A=Y^{1-s}$ from both endpoints, with
+$\|w_Y^{(j)}\|_\infty\ll_j A^{-j}$. In $Z_{I,J}$ replace
+$D_Y$ by $D_Y^w(u)=\sum_{2\mid N}w_Y(N)e(Nu)$.
+By Parseval and the trivial bound on $B_N^{\rm p}$ the squared
+cost of smoothing the original sequence is $O(A Y^2 L^2)$,
+and \cref{eq:criticalgriddualmajor} transfers it to the
+sequence sampled on $\mathfrak a(V,P)$, with its stated error.
+For the weighted kernel, summation by parts with $j$ consecutive
+differences of step two gives
+\[
+ |D_Y^w(u)|\ll_j Y(1+A\|2u\|)^{-j}.
+\]
+Off the indicated pairs this is $O_j(Y^{1-js})$. Since
+$|P_I^-T_J|\ll XV$ and $\#\mathcal B\ll B$, the omitted
+integral is $O(Y^{-10})$ uniformly in $\alpha$ on choosing
+$j$ large in terms of $s$. Cauchy--Schwarz now proves
+\cref{eq:criticalgridjointminor} with this restricted weighted
+kernel and a possibly smaller power saving.
+
+\clearpage
+\subsection{Correlations between approximation denominators}
+
+Use the parameters of \cref{thm:criticalgriddualmajor}.
+Partition $\mathfrak a(V,P)$ measurably by assigning each
+$\theta$ to the least denominator $P<q\le\lceil V/P\rceil$
+for which it has an approximation
+$|\theta-a/q|\le\Delta_q=P/(qV)$ with $(a,q)=1$.
+For a fixed $q$ the intervals about its numerators are disjoint.
+Write $F_q$ for $P_I^-T_J$ on the piece assigned to $q$,
+extended by zero on the circle. Define
+\[
+ Z_q(\alpha)=
+   \sum_{\substack{Y\le N\le2Y\\2\mid N}}
+                     (\mathcal C F_q)_N e(\alpha N).
+\]
+Then the $Z_{I,J}$ of \cref{eq:criticalgridjointminor}
+is $\sum_q Z_q$.
+
+For each $q,N,b$, set
+\[
+ d=(N,q),\qquad r=q/d,\qquad e_b=(b,r),\qquad k=r/e_b.
+\]
+Thus $k$ is the reduced denominator of $bN/q$.
+The principal part of the sampling contribution of $b$ is
+obtained by replacing $e(-abN/q)$ by $\mu(k)/\varphi(k)$
+at each $a\bmod q$ with $(a,q)=1$. For $H\ge1$ set
+\begin{align*}
+ C_{q,N}^{\star}
+    &=1_{qr\le PH}\int_{-\Delta_q}^{\Delta_q}
+       \sum_{a\bmod q}^{*} F_q(a/q+\beta)
+       \sum_{b\in\mathcal B}
+          \frac{\mu(k)}{\varphi(k)}e(-\beta bN)\,\ud\beta,\\
+ Z_q^{\star}(\alpha)
+    &=\sum_{\substack{Y\le N\le2Y\\2\mid N}}
+                            C_{q,N}^{\star}e(\alpha N).
+\end{align*}
+
+\begin{theorem}[Pairs with nearby or related denominators]
+\label{thm:criticalgriddenominatorpairs}
+Let $H=Y^\xi$. Let $\Gamma$ be any set of ordered pairs
+of approximation denominators. If its row and column degrees
+are $O(Y^{\xi/4})$, then unconditionally and
+uniformly for measurable $E\subset\mathbb R/\mathbb Z$,
+\begin{align}
+ \int_E\left|\sum_q Z_q(\alpha)\right|^2\,\ud\alpha
+  ={}&\sum_{(q,q')\notin\Gamma}
+             \int_E Z_q(\alpha)\overline{Z_{q'}(\alpha)}\,\ud\alpha
+   \notag\\[-2pt]
+  &+\sum_{(q,q')\in\Gamma}
+            \int_E Z_q^{\star}(\alpha)
+                          \overline{Z_{q'}^{\star}(\alpha)}\,\ud\alpha
+    +O_{C,Q,\eta,\xi}(Y^{3-\xi/8}).
+ \label{eq:criticalgriddenominatorpairs}
+\end{align}
+
+Under Dirichlet GRH, the whole contribution on $\Gamma$
+can be dropped even when its degrees are $O(Y^{\xi/2})$.
+More precisely,
+\begin{equation}
+ \sum_{(q,q')\in\Gamma}
+   \left|\int_E Z_q(\alpha)\overline{Z_{q'}(\alpha)}\,\ud\alpha\right|
+       \ll_{C,Q,\eta,\xi} Y^{3-\xi/4}.
+ \label{eq:criticalgridoffdenominator}
+\end{equation}
+This covers all pairs with $|q-q'|\le Y^{\xi/4}$ or
+$\max(q,q')/(q,q')\le Y^{\xi/4}$. For $X\le Y^\kappa$,
+\cref{eq:criticalgridjointminor} gives the original second
+moment from the surviving pairs on
+$E=(\mathbb R/\mathbb Z)\setminus\mathfrak M_Y$, with a
+power-saving error.
+\end{theorem}
+
+\begin{proof}
+We prove the following bounds for each $q$:
+\begin{equation}
+ \|Z_q-Z_q^\star\|_2^2
+   \ll_\epsilon Y^\epsilon(1+B/H)\|F_q\|_2^2,\qquad
+ \|Z_q^\star\|_2^2
+   \ll_\epsilon Y^\epsilon B\|F_q\|_2^2 .
+ \label{eq:criticalgriddenominatorenergy}
+\end{equation}
+At a fixed $q$ and $\beta$, put $g_a=F_q(a/q+\beta)$
+on the unit classes modulo $q$. Fix a group with
+$(N,q)=d$ and $(b,r)=e_0$, and write $N=dn$, $b=e_0b_0$,
+and $k=r/e_0$. The additive character in this group is
+$e(-a b_0 n/k)$, with $b_0,n$ units modulo $k$.
+Reduce the $g_a$ to coefficients $g_c^{(k)}$ modulo $k$
+by summing in each fiber. Each fiber has at most $q/k$
+elements. Thus for $G(v)=\sum_c^* g_c^{(k)}e(-cv/k)$,
+finite additive Parseval yields
+\[
+ \sum_{v\bmod k}^{*}|G(v)|^2\le q\sum_a^*|g_a|^2 .
+\]
+Its mean over the units is
+$G_0=(\mu(k)/\varphi(k))\sum_a^*g_a$ and hence
+$|G_0|^2\le (q/\varphi(k)^2)\sum_a^*|g_a|^2$.
+
+To treat the nonconstant part of $G$, separate $e(-\beta bN)$
+using its power series in
+$(-2\pi i\,6V\beta)(b/(3B))(N/(2Y))$. Since
+$V|\beta|\le P/q<1$, the resulting scalar coefficients have
+bounded absolute sum, uniformly in $\beta$.
+For each term of degree $j$, the normalized weight in $b_0$
+is $(e_0b_0/(3B))^j\le1$ and monotone on the slope interval.
+The sum of this weight against a nonprincipal character
+modulo $k$ is $O(\sqrt{k}\tau(k)\log(2k))$
+by partial summation and P\'olya--Vinogradov. For an
+imprimitive character, inclusion--exclusion of the primes
+removed from its inducing character costs at most $\tau(k)$.
+This bound also applies to the conjugate characters.
+
+Multiplicative Parseval on the units bounds the squared norm
+of $\sum_{b_0}(e_0b_0/(3B))^j(G(b_0n)-G_0)$ over one set
+of unit residues $n\bmod k$ by
+$O(k\tau(k)^2\log^2(2k))$ times the squared unit norm of
+$G-G_0$. There are at most $1+Y/(dk)$ representatives of
+each such class in the $n$ interval. The $N$ weights have
+absolute value at most one. Summing the power series by
+the triangle inequality in $\ell^2$, and then integrating
+over $\beta$ by Cauchy--Schwarz, gives the bound
+\[
+ \ll \Delta_q q (k+Y/d)\tau(k)^2\log^2(2k)\,\|F_q\|_2^2
+\]
+for the squared norm over $N$ in this group. Here
+$\int_{-\Delta_q}^{\Delta_q}\sum_a^* |g_a|^2\,\ud\beta
+=\|F_q\|_2^2$. Now $\Delta_q q=P/V$,
+$k\le q\le\lceil V/P\rceil$, and $P/B\ll_Q1$.
+Summing over at most $\tau(q)^2$ groups costs $Y^\epsilon$,
+by the divisor bound with a sufficiently small exponent.
+The nonprincipal part therefore has squared norm
+$O_\epsilon(Y^\epsilon\|F_q\|_2^2)$.
+
+For the principal part of the same group, use at most
+$O(B/e_0)$ slopes and $O(Y/d)$ moduli when the group is
+nonempty. The pointwise bound on $G_0$ and Cauchy--Schwarz
+over $\beta$ bound the squared norm by
+\[
+ \ll \Delta_q\,\frac{Y}{d}
+       \left(\frac{B}{e_0}\right)^2
+       \frac{q}{\varphi(k)^2}\|F_q\|_2^2
+ \ll B\,\frac{P}{q}\,\frac1r\,\tau(k)^2\|F_q\|_2^2 ,
+\]
+where $q=d e_0 k$ and $k/\varphi(k)\le\tau(k)$.
+Since $P/q<1$, this is $O_\epsilon(Y^\epsilon B\|F_q\|_2^2)$
+in total and saves $H^{-1}$ when $qr>PH$, after summing
+the divisor groups. This proves
+\cref{eq:criticalgriddenominatorenergy} by Parseval in $N$.
+
+The disjoint partition gives
+$\sum_q\|F_q\|_2^2\le\|P_I^-T_J\|_2^2\ll X^2VL$, using
+$\|P_I^-\|_\infty\ll X$ and
+$\sum_{t\in J}\Lambda(t)^2\ll VL$.
+Restriction to $E$ is a contraction. If $\Gamma$ has maximum
+row and column degree $D$, then for any two collections of
+$L^2(E)$ vectors $U_q,V_q$,
+\[
+ \sum_{(q,q')\in\Gamma}|\langle U_q,V_{q'}\rangle|
+ \le D\left(\sum_q\|U_q\|_2^2\sum_q\|V_q\|_2^2\right)^{1/2}.
+\]
+Apply this with at least one factor $Z_q-Z_q^\star$.
+Since $B\gg_Q Y^{1/2+\eta}>H$, the error after expanding
+the product on $\Gamma$ is
+$O_\epsilon(DY^\epsilon B H^{-1/2}X^2VL)$.
+Using $BX^2V=(XV)^2/Y\ll_C Y^3$, $D\ll Y^{\xi/4}$ and
+$H=Y^\xi$ proves \cref{eq:criticalgriddenominatorpairs}.
+
+Now use GRH. A nonzero $Z_q^\star$ requires $q\le PH=Y/X$.
+All arcs centered at reduced fractions of denominator
+at most $PH$ are pairwise disjoint, since their summed
+radii are smaller than the rational spacing whenever
+$2P^2H<V$, which holds here. Thus for $P<q\le PH$
+the least-denominator rule assigns each whole $q$ arc to
+$q$, up to endpoints. In particular
+\[
+ \sum_{a\bmod q}^{*}g_a
+  =\sum_{p\in I\,{\rm prime}}\log p
+     \sum_{t\in J}\Lambda(t)\left[
+       c_q(t-p)e(\beta(t-p))-c_q(t+p)e(\beta(t+p))\right].
+\]
+Expand $c_q$ by divisors $\ell\mid q$. For $(p,\ell)=1$,
+GRH and partial summation estimate the two progression
+sums of $\Lambda(t)e(\beta t)$ with the same main term
+$v_J(\beta)/\varphi(\ell)$ and error $O(\sqrt V L^2)$,
+since $V|\beta|\le1$. The factors $e(\mp\beta p)$ leave
+a main-term difference of size $O(p)$, which is
+$O(\sqrt V)$. When $(p,\ell)>1$, only powers of $p$ can
+occur and the same bound holds. Summing the divisor
+weights and the smaller-prime weights gives
+\[
+ \left|\sum_{a\bmod q}^{*}g_a\right|
+     \ll X\sigma(q)\sqrt V L^2 .
+\]
+For $r=q/(N,q)$, group the slopes by $e_0\mid r$.
+Each nonempty group has $O(B/e_0)$ slopes and
+$1/\varphi(k)\le\tau(k)/k$ with $k=r/e_0$. This gives
+$\sum_b 1/\varphi(k)\ll_\epsilon Y^\epsilon B/r$.
+Integrating in $\beta$ in the definition of $C_{q,N}^\star$
+now gives $|C_{q,N}^\star|\ll_\epsilon
+Y^\epsilon P X B/(\sqrt V\,r)$. For a given $r\mid q$,
+the number of moduli in this group is $O(Yr/q)$, unless it
+is zero. Hence
+\[
+ \sum_q\|Z_q^\star\|_2^2
+  \ll_\epsilon Y^\epsilon P^2 X^2 B
+       \sum_{P<q\le PH}\frac{\tau(q)}q
+  \ll_\epsilon Y^{3-2\xi+\epsilon},
+\]
+using $P^2X^2=Y^{2-2\xi}$ and $B\ll_C Y$, with the
+divisor factors and logarithms absorbed by starting with
+a smaller $\epsilon$.
+Together with \cref{eq:criticalgriddenominatorenergy}
+this gives $\sum_q\|Z_q\|_2^2\ll_\epsilon
+Y^{3-\xi+\epsilon}$. The degree bound with
+$D\ll Y^{\xi/2}$ proves \cref{eq:criticalgridoffdenominator}.
+The nearby pairs have degree $O(Y^{\xi/4})$. For pairs
+with a large common divisor write $q'=g u$ with $g\mid q$
+and $u\le Y^{\xi/4}$, giving degree $O(\tau(q)Y^{\xi/4})$
+in either orientation. This is $O(Y^{\xi/2})$ by the divisor
+bound.
+\end{proof}
+
+In the principal part of \cref{eq:criticalgriddenominatorpairs},
+each retained modulus satisfies $q\mid rN$ with $r\le H$.
+If both principal parts contribute at the same modulus $N$,
+then the divisors $(N,q)$ and $(N,q')$ are at least $P/H$,
+and their least common multiple divides $N$. In particular
+\[
+ \frac{\max(q,q')}{(q,q')}
+ \le \frac{2YH^2}{P}.
+\]
+
+\clearpage
+\subsection{Summing the character components over denominators}
+
+Use the partition and $F_q$ of
+\cref{thm:criticalgriddenominatorpairs}, and write
+$Q_*=\lceil V/P\rceil$. For $d=(q,N)$, $r=q/d$,
+$e_b=(b,r)$ and $k=r/e_b$, define the multiplicative
+Fourier coefficients
+\[
+ \gamma_{q,k}(\chi;\beta)=
+ \frac1{\varphi(k)}
+ \sum_{v\bmod k}^{*}\overline{\chi(v)}
+ \sum_{a\bmod q}^{*}F_q(a/q+\beta)e(-av/k),
+            \qquad \chi\bmod k.
+\]
+For each $b$ the expansion in \cref{thm:criticalgriddenominatorpairs}
+then substitutes
+$\sum_{\chi\bmod k}\gamma_{q,k}(\chi;\beta)\chi((b/e_b)(N/d))$
+for $\sum_a^*F_q(a/q+\beta)e(-abN/q)$. The phase
+$e(-\beta bN)$ still multiplies this expansion. Let
+$C_{q,N}$ denote the principal part without the mask
+$1_{qr\le PH}$ used for $C_{q,N}^{\star}$.
+
+\begin{theorem}[Global deletion of principal and small character terms]
+\label{thm:criticalgridglobalcharacters}
+Use the hypotheses of \cref{thm:criticalgriddualmajor} and
+suppose additionally that $X\le Y^{\xi/8}$. Set
+\[
+ R_0=Y^{1+\xi/4},\qquad D_0=Y^{2\xi},\qquad H_0=Y^{1-\xi/2}.
+\]
+Let $A_{q,N}$ be obtained from $(\mathcal C F_q)_N$ by
+retaining only
+\begin{equation}
+ q>R_0,\qquad d\le D_0,\qquad \chi\ne\chi_0,\qquad
+ \min\bigl(\operatorname{cond}(\chi),(B/e_b)^2\bigr)
+                      (1+Y e_b/q)>H_0
+ \label{eq:criticalgridglobalcut}
+\end{equation}
+in the expansion just given. Under Dirichlet GRH,
+\begin{equation}
+  \sum_{\substack{Y\le N\le2Y\\2\mid N}}
+       \left|B_N^{\rm p}(I,J)-\sum_q A_{q,N}\right|^2
+       \ll_{C,Q,\eta,\xi}Y^{3-\xi/4}.
+ \label{eq:criticalgridglobalcharacters}
+\end{equation}
+In particular, if $e_b\le Y^{\xi/4}$, the retained
+characters have conductor $\gg Y^{1-\xi/2}$.
+For every retained character,
+$k/\operatorname{cond}(\chi)\ll_C Y^{3\xi/2}$.
+
+Let $\widetilde Z_q(\alpha)=\sum_{Y\le N\le 2Y,\,2\mid N}
+A_{q,N}e(\alpha N)$. For any measurable $E\subset\mathbb R/\mathbb Z$
+and any set $\Gamma$ of denominator pairs with row and
+column degrees $O(Y^{1-\xi/2})$,
+\begin{equation}
+ \sum_{(q,q')\in\Gamma}\left|
+     \int_E\widetilde Z_q(\alpha)
+              \overline{\widetilde Z_{q'}(\alpha)}\,\ud\alpha\right|
+ \ll_{C,Q,\eta,\xi}Y^{3-\xi/4}.
+ \label{eq:criticalgridwidegap}
+\end{equation}
+This includes $|q-q'|\le Y^{1-\xi/2}$ and, if desired,
+$\max(q,q')/(q,q')\le Y^{1-\xi}$.
+On the prime-prefix grid, choose $\xi\ge8\kappa$
+and use $E=(\mathbb R/\mathbb Z)\setminus\mathfrak M_Y$.
+The original second moment equals the sum of the integrals for
+the surviving pairs $(q,q')\notin\Gamma$ with a power-saving error.
+\end{theorem}
+
+\begin{proof}
+First sum the principal parts over all $q$. For $q\le V/(3P)$
+the arcs of order at most $q$ are disjoint, since their
+summed radii are less than their rational spacing.
+The least-denominator assignment therefore leaves every
+$q$ arc intact in this range. The GRH calculation in
+\cref{thm:criticalgriddenominatorpairs} gives
+$|\sum_a^* F_q(a/q+\beta)|\ll X\sigma(q)\sqrt V L^2$
+on each translated interval for $\beta$. Its argument
+only needs $V|\beta|\le1$ and complete $q$ arcs.
+Together with $\sum_b1/\varphi(k)\ll_\epsilon Y^\epsilon B/r$,
+it bounds the full $|C_{q,N}|$ by
+$O_\epsilon(Y^\epsilon PXB/(\sqrt V\,r))$.
+For fixed $N$,
+\[
+ \sum_{q\le Q_*}\frac1r
+ \le \sum_{d\mid N}\sum_{r\le Q_*/d}\frac1r
+ \ll \tau(N)\log(2Y).
+\]
+The sum of the low-$q$ principal parts at each $N$ is therefore
+$O_\epsilon(Y^{1-\xi+\epsilon}/\sqrt X)$.
+
+For $q>V/(3P)$ apply Cauchy--Schwarz over $(a,\beta)$
+instead. Using $\Delta_q q=P/V$ gives
+\[
+ |C_{q,N}|\ll_\epsilon Y^\epsilon (P/V)^{1/2}
+                                     (B/r)\|F_q\|_2 .
+\]
+Use the fixed-$N$ harmonic sum above in Cauchy--Schwarz with
+weights $1/r$. For fixed $q$ the complementary estimate is
+$\sum_{N\sim Y}r^{-1}\ll (Y/q)\tau(q)$, since the group indexed
+by $d=(N,q)$ has $O(Y/d)$ moduli when nonempty and contributes
+$d/q$ per modulus. Summing over $N$ bounds the squared norm of
+the high-$q$ principal sum by
+\[
+ \ll_\epsilon Y^\epsilon (P/V)B^2
+                  (YP/V)\sum_q\|F_q\|_2^2
+ \ll_{C,Q,\epsilon}Y^{3-2\xi+\epsilon}.
+\]
+Here $P^2/V\ll_Q Y^{-2\xi}/X$ and
+$B\sum_q\|F_q\|_2^2\ll_C Y^3L$. Combining the two ranges
+proves the same squared bound for $\sum_q C_{q,N}$.
+
+For nonprincipal characters, fix $q,d,e_0=(b,r)$ and
+use the argument for \cref{eq:criticalgriddenominatorenergy}
+with any selected subset of characters for that group.
+The nonprincipal interval sums against the slope weights
+in the separated power series are
+$O_\epsilon(Y^\epsilon\min(\sqrt{\operatorname{cond}(\chi)},B/e_0))$.
+Indeed the trivial bound is $O(B/e_0)$, while P\'olya--Vinogradov
+applied to the inducing character with inclusion--exclusion
+gives the other bound. The multiplicity of each class
+$N/d\bmod k$ is at most $1+Y/(dk)=1+Y e_0/q$.
+It follows from multiplicative Parseval and the integral
+over $\beta$ that the squared norm for this group is
+\begin{equation}
+ \ll_\epsilon Y^\epsilon (P/V)
+   \max_{\chi}\left[
+      \min\bigl(\operatorname{cond}(\chi),(B/e_0)^2\bigr)
+                              (1+Y e_0/q)\right]\|F_q\|_2^2 ,
+ \label{eq:criticalgridglobalcomponent}
+\end{equation}
+with zero contribution for an empty subset. The
+$O(\tau(q)^2)$ groups can be summed at cost $Y^\epsilon$
+by choosing the starting divisor exponents sufficiently small.
+The bracket is always at most $k+Y/d\le q+Y$.
+
+On $q\le R_0$ use Cauchy--Schwarz over at most $R_0$ denominators.
+The bound for the resulting squared norm is
+\[
+ \ll_\epsilon Y^\epsilon (P/V)R_0(R_0+Y)\sum_q\|F_q\|_2^2
+ \ll_{C,Q,\epsilon} Y^{3-\xi/2+\epsilon}X .
+\]
+For $d>D_0$ the bracket in
+\cref{eq:criticalgridglobalcomponent} is at most
+$(Q_*+Y)/D_0$. Cauchy--Schwarz over at most $Q_*$
+denominators costs $Q_*$ in the square and
+$P Q_*/V\ll1$, giving a bound
+$O_{C,Q,\epsilon}(Y^{3-\xi+\epsilon}X)$.
+For the terms with bracket at most $H_0$ the same
+argument bounds the squared norm by
+$O_{C,Q,\epsilon}(Y^{3-\xi/2+\epsilon}X)$.
+All these costs are $O(Y^{3-\xi/4})$ on using $X\le Y^{\xi/8}$
+and a sufficiently small fixed $\epsilon$.
+Together with \cref{eq:criticalgriddualmajor} this proves
+\cref{eq:criticalgridglobalcharacters}. If $e_b\le Y^{\xi/4}$,
+the retained $q>R_0$ gives $1+Y e_b/q\le2$, proving
+the conductor assertion.
+Also the bracket in \cref{eq:criticalgridglobalcomponent}
+is at most $(\operatorname{cond}(\chi)/k)(k+Y/d)$.
+Comparing with $H_0$ gives the bound on the conductor quotient.
+
+For the surviving part, \cref{eq:criticalgridglobalcomponent}
+with bracket bounded by $q+Y$ and Parseval show
+$\sum_q\|\widetilde Z_q\|_2^2
+\ll_\epsilon Y^\epsilon\sum_q\|F_q\|_2^2
+\ll_{C,\epsilon}Y^{2+\epsilon}X$,
+since $(P/V)(Q_*+Y)\ll_Q1$. Restriction to $E$
+is a contraction, so the degree estimate in
+\cref{thm:criticalgriddenominatorpairs} proves
+\cref{eq:criticalgridwidegap}. The degree of the
+large-common-divisor pairs is $O(\tau(q)Y^{1-\xi})$,
+as in that theorem. Finally Cauchy--Schwarz and Parseval
+transfer \cref{eq:criticalgridglobalcharacters} to the
+integral of the square, with a possibly smaller power saving,
+since $|B_N^{\rm p}|\ll YL$. Apply
+\cref{eq:criticalgridmodulusarcs} for the stated choice of $E$.
+\end{proof}
+
+\clearpage
+\subsection{The primitive conductors of the remaining characters}
+
+Keep the parameters and the expansion of
+\cref{thm:criticalgridglobalcharacters}. Write
+$c=\operatorname{cond}(\chi)$ and $u=k/c$ for a
+nonprincipal character $\chi\bmod k$, so $q=d e_b c u$.
+
+\begin{theorem}[A lower cutoff for primitive conductors]
+\label{thm:criticalgridprimitiveconductors}
+Suppose $X\le Y^{\xi/8}$ as in
+\cref{thm:criticalgridglobalcharacters}.
+In $A_{q,N}$ one can additionally require
+\begin{equation}
+     c>Y^{1-\xi/4},\qquad d u<Y^{5\xi/8}.
+     \label{eq:criticalgridprimitivecut}
+\end{equation}
+Writing $A_{q,N}^{\mathrm{ret}}$ for this restriction, under
+Dirichlet GRH one has
+\begin{equation}
+ \sum_{\substack{Y\le N\le 2Y\\2\mid N}}
+       \left|B_N^{\rm p}(I,J)-\sum_q A_{q,N}^{\mathrm{ret}}\right|^2
+       \ll_{C,Q,\eta,\xi}Y^{3-\xi/16}.
+ \label{eq:criticalgridprimitiveconductors}
+\end{equation}
+The deletion from $\sum_q A_{q,N}$ itself is unconditional.
+The remaining parameters satisfy $d e_b u\ll_C Y^{5\xi/4}$.
+The conclusion \cref{eq:criticalgridwidegap} also holds for
+the Fourier transforms of $A_{q,N}^{\mathrm{ret}}$.
+\end{theorem}
+
+\begin{proof}
+Write $Q_*=\lceil V/P\rceil$, and set $K_0=R_0/(3B)$.
+Whenever the slope set with $e_b=e_0$ is nonempty,
+$e_0\le3B$. The retained condition $q>R_0$ forces
+$dk=q/e_0>K_0$. In particular
+\begin{equation}
+  K_0\gg_C X Y^{\xi/4},\qquad Q_*\ll_C Y^{1+\xi}.
+  \label{eq:criticalgridprimitivegeometry}
+\end{equation}
+
+In the separated power series for $e(-\beta bN)$, fix
+a term of degree $j\ge0$. For $q=d e_0 k$, define
+\[
+ v_{d,e_0,k}(\chi)=
+ \left(
+  \sum_{\substack{b\in\mathcal B\\e_0\mid b}}
+    (b/(3B))^j\,\chi(b/e_0)
+ \right)
+ \int_{-\Delta_q}^{\Delta_q}(V\beta)^j
+                       \gamma_{q,k}(\chi;\beta)\,\ud\beta .
+\]
+Set the coefficient to zero when it does not satisfy
+the conditions being imposed on $(q,d,e_0,\chi)$.
+The slopes with $\chi(b/e_0)\ne0$ lie in the required
+group, since $r=e_0 k$ and $(b/e_0,k)=1$.
+P\'olya--Vinogradov for the inducing character and
+inclusion--exclusion give
+$O(\sqrt c\,\tau(k)\log(2k))$ for the slope sum,
+uniformly in $j$ by partial summation.
+Multiplicative Parseval for $\gamma$ and the bound for
+$G$ in \cref{thm:criticalgriddenominatorpairs} give
+\begin{align}
+ \sum_{\chi\bmod k,\ \chi\ne\chi_0}
+     \frac{k}{\operatorname{cond}(\chi)}
+                  |v_{d,e_0,k}(\chi)|^2
+ &\ll_\epsilon
+       Y^\epsilon\,\Delta_q q\,\frac{k}{\varphi(k)}
+                                  \|F_q\|_2^2 \notag\\
+ &\ll_\epsilon Y^\epsilon (P/V)\|F_q\|_2^2 .
+ \label{eq:criticalgridprimitivecoeff}
+\end{align}
+Here Cauchy--Schwarz is applied in $\beta$, and
+$|V\beta|\le1$. All bounds are uniform in $j$, so
+the summable scalar coefficients $(-12\pi i)^j/j!$
+can be restored at the end. The corresponding
+factor $(N/(2Y))^j$ is bounded by one.
+
+Let $\psi$ be the primitive character inducing $\chi$.
+Writing $N=d n$ imposes $(n,e_0k)=1$. Expand this unit
+condition as $\sum_{\ell\mid(n,e_0k)}\mu(\ell)$ and put
+$n=\ell m$ in each term. The coefficient of $\psi(m)$
+for fixed $d,\ell$ is then
+\begin{equation}
+ a_{d,\ell}(\psi)=\mu(\ell)\psi(\ell)
+       \sum_{\substack{e_0,k\\ d e_0 k\le Q_*\\
+                 \ell\mid e_0k,\ c\mid k}}
+                         v_{d,e_0,k}(\chi),
+ \label{eq:criticalgridprimitivegroup}
+\end{equation}
+where $\chi$ is the character modulo $k$ induced by $\psi$.
+The coefficients vanish unless $dk>K_0$.
+There are at most $\tau(N)^2$ pairs $(d,\ell)$ with
+$d\ell\mid N$, so Cauchy--Schwarz over these pairs costs
+$Y^\epsilon$ after decreasing the starting exponents.
+
+We give the coefficient bound for a set of conductors
+and an additional lower restriction $du\ge U$, where
+$U\ge1$. Weighted Cauchy--Schwarz in
+\cref{eq:criticalgridprimitivegroup} uses the weight $1/k$.
+For fixed $c$ the weight sum is at most
+\begin{align}
+ \sum_{\substack{e_0,k:\ d e_0 k\le Q_*\\
+                   c\mid k,\ dk>K_0,\ d(k/c)\ge U}}\frac1k
+ &\le \frac{Q_*}{d c^2}
+       \sum_{u\ge\max(1,K_0/(dc),U/d)}\frac1{u^2}\notag\\
+ &\ll \frac{Q_*}{d c^2}
+            \min(1,dc/K_0,d/U).
+ \label{eq:criticalgridprimitiverepeats}
+\end{align}
+We have dropped the additional condition $\ell\mid e_0k$
+in this upper bound only. Multiplying by $\sum k|v|^2$
+introduces the weight $(k/c)|v|^2$ from
+\cref{eq:criticalgridprimitivecoeff} and leaves the factor
+$Q_*\min(1/K_0,1/(Uc))$. For a dyadic range $C_1<c\le2C_1$,
+summing over primitive characters gives
+\begin{equation}
+ \sum_{\psi}^{*}|a_{d,\ell}(\psi)|^2
+  \ll_\epsilon Y^\epsilon
+           \min(K_0^{-1},(U C_1)^{-1})
+                \sum_{\substack{q\\d\ell\mid q}}\|F_q\|_2^2 .
+ \label{eq:criticalgridprimitivecompressed}
+\end{equation}
+Indeed $Q_*P/V\ll1$ and, for fixed $d,q$, at most
+$\tau(q)$ pairs $(e_0,k)$ have $d e_0 k=q$. For a fixed
+pair, inducing gives a one-to-one correspondence with
+the corresponding characters modulo $k$. The same estimate
+with factor $K_0^{-1}$ holds for all $c\le T$.
+
+The dual multiplicative large sieve for primitive characters
+\cite[Chapter~19]{MontgomeryVaughanMNTII} bounds the square summed
+over $m\in[Y/(d\ell),2Y/(d\ell)]$ by
+$O(Y/(d\ell)+1+C_1^2)\sum_\psi^*|a_{d,\ell}(\psi)|^2$
+for the dyadic range. The usual weight $\varphi(c)/c$
+on this coefficient sum can be bounded by one.
+Summing over $d,\ell$ costs $Y^\epsilon$, since
+$d\ell\mid q$ in \cref{eq:criticalgridprimitivecompressed}.
+Restoring the separated power series therefore yields
+the squared bound
+\begin{equation}
+ \ll_\epsilon Y^\epsilon(Y+C_1^2)
+           \min(K_0^{-1},(U C_1)^{-1})\sum_q\|F_q\|_2^2
+ \label{eq:criticalgridprimitivedual}
+\end{equation}
+for the sum of terms in this range over all approximation
+denominators. The bound for all $c\le T$ is the same
+with factor $(Y+T^2)/K_0$.
+
+Take $U=1$ for the small-conductor deletion.
+For $c\le\sqrt Y$, \cref{eq:criticalgridprimitivegeometry}
+and $\sum_q\|F_q\|_2^2\ll_C Y^2XL$ give a squared bound
+$O_\epsilon(Y^{3-\xi/4+\epsilon})$.
+For $\sqrt Y<c\le Y^{1-\xi/4}$ the dyadic factors
+$(Y+C_1^2)/C_1$ are $O(Y^{1-\xi/4})$.
+Thus the squared cost of all these ranges is
+$O_\epsilon(Y^{3-\xi/4+\epsilon}X)$, absorbing the
+dyadic partition in $\epsilon$.
+Finally put $U=Y^{5\xi/8}$ and retain $c>Y^{1-\xi/4}$
+while deleting $du\ge U$. Such terms have $c\le Q_*/U$
+because $q=d e_0 c u$. The dyadic factors
+$(Y+C_1^2)/(U C_1)$ are now
+$O(Y^{\xi/4}/U+Q_*/U^2)=O_C(Y^{1-\xi/4})$.
+The same squared cost follows.
+With $X\le Y^{\xi/8}$ and a sufficiently small fixed
+$\epsilon$ these costs prove
+\cref{eq:criticalgridprimitiveconductors} using
+\cref{eq:criticalgridglobalcharacters}. The bound for
+$d e_b u$ follows directly from $q\le Q_*$ and the
+conductor cutoff. Finally the individual-$q$ estimate
+\cref{eq:criticalgridglobalcomponent} holds for any
+subset of characters in a divisor group. It gives
+\cref{eq:criticalgridwidegap} for this smaller selection
+by the same degree bound.
+\end{proof}
+
+\clearpage
+\subsection{Conductor pairs with a common divisor}
+
+Use the parameters and partition of \cref{thm:criticalgriddualmajor}.
+Expand the sampled $F_q$ in characters as in
+\cref{thm:criticalgridglobalcharacters}. For each primitive
+conductor $c$, combine all nonprincipal terms with that
+conductor into a sequence $W_{c,N}$. We write
+$W_c(\alpha)=\sum_{Y\le N\le2Y,\,2\mid N}W_{c,N}e(\alpha N)$.
+This grouping includes all approximation denominators and all
+the divisor groups within each denominator.
+
+\begin{theorem}[Large primitive conductors with small common divisors]
+\label{thm:criticalgridcommonconductors}
+Suppose $2\le X\le Y^{1/2-\eta}$, $Y^2/Q\le XV\le CY^2$,
+and $0<\xi<1/10$. Let $P=Y^{1-\xi}/X$ and
+$Q_*=\lceil V/P\rceil$. Under Dirichlet GRH, one can retain only
+$c>Q_*Y^{-\xi/4}$, with
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}}
+       \left|B_N^{\rm p}(I,J)-
+                     \sum_{c>Q_*Y^{-\xi/4}}W_{c,N}\right|^2
+          \ll_{C,Q,\eta,\xi}Y^{3-\xi/8}.
+ \label{eq:criticalgridtopconductors}
+\end{equation}
+In these terms $d e_b(k/c)=q/c<Y^{\xi/4}$.
+
+In the square of $\sum_{c>Q_*Y^{-\xi/4}}W_c$, integrated on any
+measurable $E\subset\mathbb R/\mathbb Z$, the signed sum of
+the cross terms with $(c,c')\ge Y^{\xi/4}$ is
+$O_{C,Q,\eta,\xi}(Y^{3-\xi/8})$. The same bound holds
+for the sum of the absolute integrals over any set of ordered
+conductor pairs with row and column degrees
+$O(Y^{1+3\xi/4})$. In particular, one can delete both
+$|c-c'|\le Y^{1+3\xi/4}$ and $(c,c')\ge Y^{\xi/4}$,
+with a power saving in the second moment. The product of a
+surviving pair of primitive characters, conjugating the second,
+has conductor $\gg_Q Y^{2+\xi}$.
+
+For $X\le Y^\kappa$ take
+$E=(\mathbb R/\mathbb Z)\setminus\mathfrak M_Y$.
+Then the integrals for the surviving pairs give the original
+prime-prefix second moment up to $O(Y^{3-\min(3\kappa/4,\xi/32)})$.
+\end{theorem}
+
+\begin{proof}
+The global principal-character bound proved in
+\cref{thm:criticalgridglobalcharacters} uses only the larger
+range $X\le Y^{1/2-\eta}$. Indeed, the two principal bounds
+use $p\ll\sqrt V$, the divisor sums for $q/(q,N)$, and
+$P^2/V\ll_Q Y^{-2\xi}/X$. They bound the squared norm of
+the principal sum by $O_\epsilon(Y^{3-2\xi+\epsilon})$.
+It therefore suffices to work with the nonprincipal expansion
+of the output in \cref{eq:criticalgriddualmajor}.
+
+Use $v_{d,e_0,k}(\chi)$ and $a_{d,\ell}(\psi)$ from
+\cref{thm:criticalgridprimitiveconductors}, fixing one term
+of degree $j$ in the separated power series. We apply the GRH
+bound $\sum_{n\le z}\psi(n)\ll_\epsilon c^\epsilon\sqrt z$
+for primitive nonprincipal $\psi\bmod c$
+\cite[Section~1]{GoldmakherMimicry}. Inclusion--exclusion and
+partial summation bound the weighted slope sum for
+$\chi\bmod k$ induced by $\psi$ by
+$O_\epsilon(Y^\epsilon\sqrt{B/e_0})$.
+In a nonempty slope group $e_0\le3B$, so the count of
+integers is compatible with this bound even when $B/e_0<1$.
+Multiplicative Parseval for $\gamma_{q,k}$ and
+Cauchy--Schwarz over $\beta$, as in
+\cref{eq:criticalgridprimitivecoeff}, now give
+\begin{equation}
+ \sum_{\chi\bmod k,\ \chi\ne\chi_0} e_0 k\,|v_{d,e_0,k}(\chi)|^2
+ \ll_\epsilon Y^\epsilon B(P/V)\|F_q\|_2^2 .
+ \label{eq:criticalgridcommoncoeff}
+\end{equation}
+The factors $|V\beta|^j$ and the variation norms of the slope
+weights are bounded uniformly in $j$.
+
+This time use weights $1/(e_0k)$ for Cauchy--Schwarz
+in \cref{eq:criticalgridprimitivegroup}. For $c\mid k$,
+the reciprocal weight sum is at most
+\[
+ \sum_{\substack{e_0,u\ge1\\ d e_0 c u\le Q_*}}
+                          \frac{1}{e_0 c u}
+       \ll \frac{\log^2(2Q_*)}{c}.
+\]
+Thus for a conductor interval $C_1<c\le2C_1$,
+\begin{equation}
+ \sum_\psi^* |a_{d,\ell}(\psi)|^2
+     \ll_\epsilon Y^\epsilon\frac{B P}{V C_1}
+                \sum_{\substack{q\\d\ell\mid q}}\|F_q\|_2^2.
+ \label{eq:criticalgridcommoncompressed}
+\end{equation}
+Here the sum at fixed $q,d$ has at most $\tau(q)$ choices
+of $(e_0,k)$, and for each $k$ induction from a primitive
+character gives at most one character modulo $k$.
+These bounds hold also with any additional conductor
+restriction in the interval.
+
+For a positive integer $g$, the reduced fractions of denominators
+$C_1<c\le2C_1$ divisible by $g$ have circular spacing at least
+$g/(4C_1^2)$. Indeed the cross numerator of the difference,
+including any integer translate, is a multiple of $g$.
+Write each primitive character by its Gauss-sum expansion and
+apply the additive large sieve \cite{MontgomeryVaughanSieve}.
+For such a family of primitive characters this bounds
+the sum over an integer interval of length $M$ by
+\[
+ \sum_m\left|\sum_{\psi:\,g\mid \operatorname{cond}(\psi)}
+                     ^* a_{d,\ell}(\psi)\psi(m)\right|^2
+ \ll (1+M+C_1^2/g)
+      \sum_{\psi:\,g\mid\operatorname{cond}(\psi)}^*
+         \frac{\varphi(c)}{c}|a_{d,\ell}(\psi)|^2 .
+\]
+The weight $\varphi(c)/c$ results from additive orthogonality
+at fixed $c$ and the Gauss-sum modulus $\sqrt c$.
+Apply this on $[Y/(d\ell),2Y/(d\ell)]$, using
+Cauchy--Schwarz over $d\ell\mid N$ before summing over $N$.
+On summing over $g\ge G$ with weight $\tau(g)$, each conductor
+is counted with total weight at most $\sum_{g\mid c}\tau(g)$.
+This costs $Y^\epsilon$ with sufficiently small starting
+divisor exponents. The sum over $d,\ell$ in
+\cref{eq:criticalgridcommoncompressed} also costs $Y^\epsilon$
+since $d\ell\mid q$. Restoring the separated power series
+by the triangle inequality in the squared-norm space over
+$N,g$ gives
+\begin{equation}
+ \sum_{g\ge G}\tau(g)
+       \left\|\sum_{\substack{C_1<c\le2C_1\\g\mid c}}W_c\right\|_2^2
+ \ll_\epsilon
+ Y^\epsilon\frac{BP}{V C_1}(Y+C_1^2/G)\sum_q\|F_q\|_2^2.
+ \label{eq:criticalgridcommonsieve}
+\end{equation}
+The $L^2$ norm here is in $\alpha$ by Parseval. The
+coefficients have the same summable factors in $j$ as
+in \cref{thm:criticalgridprimitiveconductors}.
+
+Take the $g=1$ term and sum over dyadic intervals with
+$c\le Q_*Y^{-\xi/4}$. Since $P/V\asymp Q_*^{-1}$,
+$Q_*\asymp_{C,Q}Y^{1+\xi}$, and $C_1\ge1$, the bound is
+$O_\epsilon(Y^\epsilon B Y^{-\xi/4}\sum_q\|F_q\|_2^2)$,
+absorbing the dyadic costs. The estimate
+$B\sum_q\|F_q\|_2^2\ll_C Y^3L$ gives
+\cref{eq:criticalgridtopconductors}.
+The product bound $d e_b(k/c)<Y^{\xi/4}$ follows from
+$q\le Q_*$.
+
+For a retained interval with $c>C_1$, take $G=C_1$ in
+\cref{eq:criticalgridcommonsieve}. The term $g=c$ then
+contains only $W_c$ in that interval. Since the retained
+$C_1\gg_{C,Q}Y^{1+3\xi/4}$, summation over dyadic
+intervals gives
+\[
+ \sum_{c>Q_*Y^{-\xi/4}}\|W_c\|_2^2
+ \ll_\epsilon Y^\epsilon (BP/V)\sum_q\|F_q\|_2^2
+ \ll_{C,\epsilon}Y^{2-\xi+\epsilon}.
+\]
+The degree bound in \cref{thm:criticalgriddenominatorpairs}
+and contraction to $E$ give the stated absolute estimate.
+
+For the common-divisor deletion, set
+$\lambda_G(g)=\sum_{a\mid g,\ a\ge G}\mu(g/a)$.
+M\"obius inversion gives
+$1_{(c,c')\ge G}=\sum_{g\mid c,\,g\mid c'}\lambda_G(g)$,
+where $\lambda_G$ vanishes for $g<G$ and
+$|\lambda_G(g)|\le\tau(g)$. The corresponding signed
+sum of integrals is
+$\sum_{g\ge G}\lambda_G(g)\|\sum_{c:g\mid c}W_c\|_{L^2(E)}^2$,
+with only retained $c$. By Cauchy--Schwarz over the
+dyadic intervals and \cref{eq:criticalgridcommonsieve},
+its absolute value is at most
+\[
+ O_\epsilon\!\left(
+ Y^\epsilon B
+  \left(\frac{Y}{Q_*(Q_*Y^{-\xi/4})}+\frac1G\right)
+     \sum_q\|F_q\|_2^2\right).
+\]
+For $G=Y^{\xi/4}$ this is $O(Y^{3-\xi/8})$.
+One can then additionally discard the nearby pairs
+on the complement of this deletion by the absolute
+degree estimate.
+
+Finally, at any prime where the two primitive conductor
+exponents differ, the product retains the larger exponent.
+This follows from the local conductor criterion on the
+kernel of reduction by one power of the prime. Therefore
+the product conductor is at least $cc'/(c,c')^2$.
+With $c,c'>Q_*Y^{-\xi/4}$ and $(c,c')<Y^{\xi/4}$
+this is $\gg_Q Y^{2+\xi}$.
+For the last assertion, Parseval and Cauchy--Schwarz
+transfer \cref{eq:criticalgridtopconductors} to the integral
+of the square on $E$, using $|B_N^{\rm p}|\ll YL$.
+Then apply \cref{eq:criticalgridmodulusarcs}.
+\end{proof}
+
+\clearpage
+\subsection{Square divisors and complete sums on the retained arcs}
+
+For a positive integer $n$, let $s(n)=\prod_p p^{\lfloor v_p(n)/2\rfloor}$,
+so that $s(n)^2$ is its largest square divisor.
+Define
+\[
+ \mathcal D=\{c>Q_*Y^{-\xi/4}:s(c)<Y^{\xi/8}\}.
+\]
+
+\begin{theorem}[Removing conductors with large square divisors]
+\label{thm:criticalgridsquarepart}
+Under the hypotheses of \cref{thm:criticalgridcommonconductors},
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}}
+ \left|B_N^{\rm p}(I,J)-\sum_{c\in\mathcal D}W_{c,N}\right|^2
+ \ll_{C,Q,\eta,\xi}Y^{3-\xi/16}.
+ \label{eq:criticalgridsquarepart}
+\end{equation}
+The stated bounds of \cref{thm:criticalgridcommonconductors}
+for pairs with a large common divisor or bounded row and column
+degrees still hold after this restriction. For $X\le Y^\kappa$
+the resulting pair integrals on $(\mathbb R/\mathbb Z)
+\setminus\mathfrak M_Y$ give the original prime-prefix second
+moment up to $O(Y^{3-\min(3\kappa/4,\xi/64)})$.
+
+For every term retained in \cref{eq:criticalgridsquarepart},
+write $q=q_0q_1$ with $q_0=\prod_{p\parallel q,\,p\mid c}p$.
+Then $(q_0,q_1)=1$ and $q_1<Y^{7\xi/8}$.
+The local component of the inducing character at every prime
+dividing $q_0$ is nonprincipal.
+\end{theorem}
+
+\begin{proof}
+Put $A=Y^{\xi/8}$ and restrict to a dyadic interval
+$C_1<c\le2C_1$ of the retained conductors in
+\cref{thm:criticalgridcommonconductors}.
+Fix one degree of the separated power series in that proof.
+For a threshold group $s(c)=s\ge A$, the large-sieve bound
+preceding \cref{eq:criticalgridcommonsieve} applies with
+$g=s^2$ since each conductor in the group is divisible by $s^2$.
+For each $d,\ell$ it gives the factor $O(Y+C_1^2/s^2)$ in the
+squared norm of the sum over $m=N/(d\ell)$, multiplying
+$\sum_{\psi:\,s(c)=s}^*|a_{d,\ell}(\psi)|^2$.
+
+Apply Cauchy--Schwarz over $s\ge A$ with weights $s^{-3/2}$
+and over the pairs $d,\ell$ with $d\ell\mid N$ as in the preceding
+proof. The first weight sum is $O(A^{-1/2})$. Also
+$s\le\sqrt{2C_1}$, so
+\[
+ s^{3/2}(Y+C_1^2/s^2)
+ \ll Y C_1^{3/4}+C_1^2 A^{-1/2}.
+\]
+Each coefficient $a_{d,\ell}(\psi)$ occurs for exactly one
+$s$. Thus \cref{eq:criticalgridcommoncompressed}, summed over
+$d,\ell$, bounds the squared norm on this block by
+\[
+ O_\epsilon\!\left(
+ Y^\epsilon B\left(\frac{Y}{Q_* C_1^{1/4} A^{1/2}}
+                    +\frac{C_1}{Q_* A}\right)\sum_q\|F_q\|_2^2
+ \right).
+\]
+The bound is uniform in the degree of the power series, whose
+scalar coefficients are absolutely summable. Since
+$C_1\le Q_*$ and $Q_*\asymp_{C,Q}Y^{1+\xi}$, the expression
+in parentheses is $O(A^{-1})$. After summing the dyadic
+blocks and using $B\sum_q\|F_q\|_2^2\ll_C Y^3 L$,
+the squared norm of the terms with $s(c)\ge A$ is
+$O_\epsilon(Y^{3+\epsilon}/A)$. Combining with
+\cref{eq:criticalgridtopconductors} proves
+\cref{eq:criticalgridsquarepart}.
+
+The pair bounds of \cref{thm:criticalgridcommonconductors}
+use estimates that hold under any additional conductor
+restriction in \cref{eq:criticalgridcommoncompressed}.
+They therefore hold on $\mathcal D$. Parseval,
+Cauchy--Schwarz and $|B_N^{\rm p}|\ll YL$ transfer
+\cref{eq:criticalgridsquarepart} to the squared integral on the
+modulus minor arcs with an error $O(Y^{3-\xi/64})$.
+\Cref{eq:criticalgridmodulusarcs} gives the asserted bound.
+
+Write $a=v_p(c)$ and $b=v_p(q/c)$. If $a\ge2$ then
+$p^{a+b}$ divides $s(c)^3(q/c)^2$ at $p$, since
+$a\le3\lfloor a/2\rfloor$. If $a\le1$ and $b\ge1$, then
+$a+b\le2b$. Primes with $a=1,b=0$ belong to $q_0$.
+This proves $q_1\le s(c)^3(q/c)^2<Y^{7\xi/8}$.
+Primitivity modulo $c$ makes the indicated local components
+nonprincipal.
+\end{proof}
+
+\clearpage
+Write $K=V/P$ and $Q_0=\lfloor K\rfloor$.
+For $q\le Q_0$ and $0<|\beta|\le1/(Kq)$, define
+$M_{q,\beta}$ on residues $w\bmod q$ as follows.
+Choose $s$ in $(Q_0-q,Q_0]$ with
+$s\equiv-\operatorname{sgn}(\beta)w\pmod q$ and put
+\begin{equation}
+ M_{q,\beta}(w)
+   =1_{\,s\ge q\ \mathrm{or}\ Kq|\beta|s\le K-q}.
+ \label{eq:criticalgridfareymask}
+\end{equation}
+Take $M_{q,0}=1$, and write its Fourier expansion as
+$M_{q,\beta}(w)=\sum_{h\bmod q}\widehat M_{q,\beta}(h)e(hw/q)$.
+For a primitive character $\psi\bmod c$ with $c\mid q$, put
+\[
+ S_\psi(m,h;q)=\sum_{a\bmod q}^{*}
+             \psi(a)e\big((ma+h\bar a)/q\big),
+ \qquad
+ \tau(\chi)=\sum_{v\bmod k}^{*}\chi(v)e(v/k)
+ \quad(\chi\bmod k).
+\]
+Here $\bar a$ denotes the inverse of $a$ modulo $q$.
+
+\begin{proposition}[Fourier expansion of the assigned arc]
+\label[proposition]{prop:criticalgridfarey}
+For almost every $\beta$ on a translated $q$ arc with $q>P$,
+\[
+ F_q(a/q+\beta)=M_{q,\beta}(\bar a)
+                       P_I^-(a/q+\beta)T_J(a/q+\beta).
+\]
+There are no assigned arcs with $q>Q_0$. For $q\le K/2$
+the mask is identically one. For all $q$,
+$|\widehat M_{q,\beta}(h)|\ll (1+|h|_q)^{-1}$, where
+$|h|_q=\min_{n\equiv h\bmod q}|n|$.
+
+For $P<q\le Q_0$ and $k\mid q$, write $c$ for the conductor of $\chi\bmod k$,
+$\psi$ for the inducing primitive character and $u=k/c$. Then
+\begin{align}
+ \gamma_{q,k}(\chi;\beta)
+ &=\frac{\chi(-1)\tau(\bar\chi)}{\varphi(k)}
+   \sum_{\substack{p\in I\\p\ {\rm prime}}}
+         \sum_{t\in J}(\log p)\Lambda(t)
+         \sum_{h\bmod q}\widehat M_{q,\beta}(h)
+         \notag\\
+ &\hspace{3em}\times\sum_{\sigma=\pm1}\sigma\,
+          e\big(\beta(t-\sigma p)\big)
+          S_\psi(t-\sigma p,h;q),
+ \label{eq:criticalgridfareygamma}\\
+ \tau(\bar\chi)&=\mu(u)\bar\psi(u)\tau(\bar\psi).
+ \label{eq:criticalgridinducedgauss}
+\end{align}
+In particular, $u$ must be squarefree and $(u,c)=1$ for a
+nonzero coefficient. The harmonic $h=0$ has the exact form
+\begin{equation}
+ S_\psi(m,0;q)=\tau(\psi)
+     \sum_{\substack{d\mid z,\ (d,c)=1\\z/d\mid m}}
+        \mu(d)\psi(d)\frac{z}{d}\,
+                      \bar\psi\!\left(\frac{m}{z/d}\right),
+       \qquad z=q/c .
+ \label{eq:criticalgridfareyzeroharmonic}
+\end{equation}
+On the selection of
+\cref{thm:criticalgridsquarepart}, uniformly for $m,h$,
+\begin{equation}
+ |S_\psi(m,h;q)|\le 2^{\omega(q_0)}q^{1/2}q_1^{1/2}
+       \ll_\epsilon q^{1/2+\epsilon}Y^{7\xi/16}.
+ \label{eq:criticalgridfareyweil}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Dirichlet approximation of order $Q_0$ covers the circle
+by the reduced arcs of denominators at most $Q_0$, since
+$1/(Q_0+1)<1/K$. Work with periodic lifts to $\mathbb R$.
+For two distinct centers $a/q<a'/s$ with arcs overlapping in
+their interiors, the positive integer $a'q-as$ satisfies
+$K(a'q-as)<q+s\le2K$. It is therefore one, and $q+s>Q_0$.
+If a reduced fraction $m/n$ lies strictly between the centers,
+then
+\[
+ n=s(mq-an)+q(a'n-ms)\ge s+q .
+\]
+Consequently the two centers are neighbors in the Farey
+sequence of order $Q_0$. Conversely the neighbor on the
+side $\operatorname{sgn}\beta$ has denominator $s$ determined
+by the congruence in \cref{eq:criticalgridfareymask}.
+Indeed this congruence gives $a'=(as+\operatorname{sgn}\beta)/q$,
+and the determinant and $s+q>Q_0$ give adjacency by
+the same argument.
+
+No competing arc contains points on the other side of $a/q$:
+the radius of the neighbor is $1/(Ks)\le1/(qs)$, its
+distance from $a/q$. Its nearer endpoint has distance
+$(K-q)/(Kqs)$ and its farther endpoint has distance at least
+$1/(Kq)$. It wins the least-denominator assignment on its side
+of $a/q$ exactly when $s<q$ and $|\beta|$ exceeds that nearer
+distance, up to endpoints. This proves the mask identity.
+If $q\le K/2$, overlap with an arc of smaller denominator
+would require $K<q+s<2q$, which is impossible.
+For $\beta\ne0$, the retained $s$ form a union of at most two
+integer intervals in $(Q_0-q,Q_0]$. A geometric sum on each
+interval proves the claimed coefficient bound.
+
+In the character coefficient preceding
+\cref{thm:criticalgridglobalcharacters}, summing over the
+reduced residues $v\bmod k$ first gives
+\[
+ \sum_{v\bmod k}^{*}\bar\chi(v)e(-av/k)
+                  =\chi(-a)\tau(\bar\chi)
+ \qquad ((a,q)=1).
+\]
+Insert the mask Fourier expansion and the prime sums to obtain
+\cref{eq:criticalgridfareygamma}. To evaluate $\tau(\bar\chi)$,
+expand $\bar\chi(v)=\bar\psi(v)\sum_{d\mid(v,k)}\mu(d)$.
+Terms with $(d,c)>1$ vanish by the zero extension of $\psi$.
+For the others $d\mid u$, and on writing $v=dz$ the inner sum
+over $z\bmod k/d$ vanishes unless $k/d=c$. This follows by
+summing the additive phase over each set of lifts of a residue
+modulo $c$. The term $d=u$ gives \cref{eq:criticalgridinducedgauss},
+with both sides zero when $(u,c)>1$.
+The same argument gives \cref{eq:criticalgridfareyzeroharmonic}
+with additive frequency $m$ and modulus $q$. For each $d\mid z$
+coprime to $c$ the sum over the $z/d$ lifts vanishes unless
+$z/d\mid m$, when the remaining primitive Gauss sum has
+frequency $m/(z/d)$.
+
+Finally the Chinese remainder theorem factors $S_\psi$ into
+prime-power sums, scaling $m,h$ at each factor by the same unit.
+At $p\mid q_0$ use the prime-modulus bound
+\cite[Proposition~9.4]{KnightlyLiKuznetsov}. If both arguments
+vanish modulo $p$, the local sum is zero by nonprincipality.
+Thus every factor at $p\mid q_0$ has modulus at most $2\sqrt p$.
+The factors at the primes dividing $q_1$ cost at most $q_1$
+in total by the triangle inequality. This proves
+\cref{eq:criticalgridfareyweil}.
+\end{proof}
+
+\clearpage
+\subsection{Product characters on the modulus interval}
+
+Use the conductor set $\mathcal D$ of
+\cref{thm:criticalgridsquarepart}. For each degree $j$ in
+the separated series of \cref{thm:criticalgridcommonconductors},
+write $a_{j,d,\ell}(\psi)$ for the coefficient in
+\cref{eq:criticalgridprimitivegroup} and set
+\[
+ A_{j,r}(\psi)=\sum_{d\ell=r}a_{j,d,\ell}(\psi),\qquad
+ \lambda_j=\frac{(-12\pi i)^j}{j!}.
+\]
+We take these coefficients to be zero for conductors outside
+$\mathcal D$. The retained sequence is
+\begin{equation}
+ W_N=\sum_{j\ge0}\lambda_j(N/(2Y))^j
+              \sum_{r\mid N}\sum_\psi^* A_{j,r}(\psi)\psi(N/r).
+ \label{eq:criticalgridpairseparated}
+\end{equation}
+In every nonzero summand of $a_{j,d,\ell}(\psi)$,
+the factor $\psi(\ell)$ forces $(\ell,c)=1$, while $\ell\mid e_0 k$.
+Thus $\ell\mid e_0(k/c)$ and $r\mid q/c$. In particular
+$r<Y^{\xi/4}$ and $rc\le Q_*$.
+
+\begin{theorem}[Deleting characters with low-conductor powers]
+\label{thm:criticalgridproductpowers}
+Under the hypotheses of \cref{thm:criticalgridcommonconductors},
+fix a finite set of positive integers $\mathcal T$. In
+\cref{eq:criticalgridpairseparated}, one may delete all
+primitive characters $\psi$ for which
+\begin{equation}
+ \operatorname{cond}(\psi^t)\le Y^{1/2+\xi/2}
+                 \qquad\text{for some }t\in\mathcal T .
+ \label{eq:criticalgridproductpowercut}
+\end{equation}
+This costs $O_{C,Q,\eta,\xi,\mathcal T}(Y^{3-\xi/16})$
+in the squared norm over even moduli. The conductor-pair
+deletions of \cref{thm:criticalgridcommonconductors} remain
+valid, and each surviving pair satisfies
+\begin{equation}
+ \operatorname{cond}\big((\psi\bar\psi')^t\big)
+                    > Y^{1+\xi/2}\qquad(t\in\mathcal T),
+ \label{eq:criticalgridproductpowerlower}
+\end{equation}
+with the product viewed modulo the least common multiple of
+the two conductors. In particular this excludes product
+characters of any fixed bounded order by a choice of
+$\mathcal T$. On the whole circle the remaining pair sum
+gives the original prime-prefix second moment up to
+$O_{C,Q,\eta,\xi,\mathcal T}(Y^{3-\xi/64})$.
+\end{theorem}
+
+\begin{proof}
+The conductor-pair estimates of
+\cref{thm:criticalgridcommonconductors} hold after any
+selection of primitive characters. Indeed, that selection
+only restricts the sums of squares of the coefficients in
+\cref{eq:criticalgridcommoncompressed} and
+\cref{eq:criticalgridcommonsieve}, where the character
+expansion and the sieves apply to arbitrary coefficients.
+For $r,r'$ in a summand let $D=\operatorname{lcm}(2,r,r')$.
+The even moduli divisible by $r$ and $r'$ are exactly $Dm$.
+For any $j,j'$ the modulus sum in the pairing is therefore
+\begin{equation}
+ \psi(D/r)\overline{\psi'(D/r')}
+ \sum_{Y/D\le m\le 2Y/D}
+    (Dm/(2Y))^{j+j'}(\psi\bar\psi')(m).
+ \label{eq:criticalgridpairgram}
+\end{equation}
+On the surviving conductor pairs, $\psi\bar\psi'$ is
+nonprincipal by \cref{thm:criticalgridcommonconductors}.
+Its modulus is at most $Q_*^2$.
+The GRH short character-sum bound used in
+\cref{eq:criticalgridcommoncoeff}, followed by divisor
+inclusion--exclusion for an imprimitive product and partial
+summation, bounds \cref{eq:criticalgridpairgram} by
+$O_\epsilon(Y^\epsilon\sqrt{Y/D})$ uniformly in $j,j'$.
+Here $D\ll Y^{\xi/2}$ and the power weight is monotone and bounded
+by one. Since $D\ge\sqrt{rr'}$, the absolute pair contribution
+after summing degrees and divisors is at most
+$O_\epsilon(Y^{1/2+\epsilon} U(\psi)U(\psi'))$, where
+\[
+ U(\psi)=\sum_{j\ge0}|\lambda_j|\sum_r r^{-1/4}|A_{j,r}(\psi)|.
+\]
+
+Put $R=Q_*Y^{-\xi/4}$. Cauchy--Schwarz over $d\ell=r$,
+\cref{eq:criticalgridcommoncompressed}, and the divisor count
+for $d\ell\mid q$ give, uniformly in $j$,
+\[
+ \sum_{\psi,r}^*|A_{j,r}(\psi)|^2
+ \ll_\epsilon Y^\epsilon\frac{BP}{V R}\sum_q\|F_q\|_2^2
+ \ll_{C,Q,\epsilon}Y^{1-7\xi/4+\epsilon}.
+\]
+Another Cauchy--Schwarz inequality uses
+$\sum_{r<Y^{\xi/4}}r^{-1/2}\ll Y^{\xi/8}$.
+Summing the scalar coefficients in $j$ yields
+$\sum_\psi^* U(\psi)^2\ll_\epsilon Y^{1-13\xi/8+\epsilon}$.
+Hence any set of ordered primitive-character pairs of row and
+column degrees at most $D_0$ contributes in absolute value
+\begin{equation}
+ O_\epsilon(D_0 Y^{3/2-13\xi/8+\epsilon}).
+ \label{eq:criticalgridpairdegreechars}
+\end{equation}
+
+For fixed $t$ and $c$, the preimage under the $t$-th power map
+of any specified character modulo $c$ has size at most
+$t^{\omega(c)+1}\ll_{t,\epsilon}Y^\epsilon$.
+This follows from the cyclic unit groups at odd prime powers
+and at most two cyclic factors at a power of two.
+For $\operatorname{cond}(\psi^t)=h$, the conductor $c$ is a
+multiple of $h$, and there are at most $\varphi(h)$ choices
+of inducing character modulo $h$. Thus the number of
+primitive $\psi$ with $c\le Q_*$ and
+$\operatorname{cond}(\psi^t)\le H$, summed also over
+$t\in\mathcal T$, is
+\[
+ \ll_{\mathcal T,\epsilon}
+    Y^\epsilon\sum_{h\le H}\varphi(h)\left\lfloor Q_*/h\right\rfloor
+ \ll_{\mathcal T,\epsilon}Y^\epsilon Q_*H.
+\]
+Take $H=Y^{1/2+\xi/2}$. In the square restricted to these
+characters discard the conductor pairs of
+\cref{thm:criticalgridcommonconductors} with its stated error.
+The remaining pairs have degrees at most
+$O_{\mathcal T,\epsilon}(Y^{3/2+3\xi/2+\epsilon})$.
+\Cref{eq:criticalgridpairdegreechars} bounds their absolute
+sum by $O(Y^{3-\xi/16})$ on choosing $\epsilon$ sufficiently
+small. This proves the squared error for deleting the entire
+family.
+
+For a retained pair, write $c_t=\operatorname{cond}(\psi^t)$
+and $c_t'=\operatorname{cond}((\psi')^t)$. Both exceed $H$,
+and $(c_t,c_t')$ divides $(c,c')<Y^{\xi/4}$.
+The local conductor argument of
+\cref{thm:criticalgridcommonconductors} with $c_t,c_t'$
+gives
+$\operatorname{cond}((\psi\bar\psi')^t)
+ \ge c_t c_t'/(c_t,c_t')^2>Y^{1+\xi/2}$.
+The moment approximation follows from Parseval,
+\cref{eq:criticalgridsquarepart}, the squared error just proved,
+and $|B_N^{\rm p}(I,J)|\ll YL$ by Cauchy--Schwarz.
+\end{proof}
+
+\clearpage
+\subsection{Sharpness of the arc estimates for arbitrary coefficients}
+
+The next construction uses arbitrary functions on the assigned
+arcs in place of the actual prime product. It includes a bound
+at each sampled modulus as well as the arc energy bound.
+
+\begin{proposition}[Large second moments on retained prime denominators]
+\label[proposition]{prop:criticalgridarcsharpness}
+Use the scale assumptions of \cref{thm:criticalgriddualmajor}.
+Let $E\subset\mathbb R/\mathbb Z$ have complement of measure
+at most $Y^{-\sigma}$ for some fixed $\sigma>0$.
+For each $\epsilon>0$ and all sufficiently large $Y$,
+there exist functions $F_q$ supported on their assigned arcs,
+with $F_q=0$ except at primes $V/(4P)\le q\le V/(3P)$,
+such that
+\[
+ \sum_q\|F_q\|_2^2\le X^2V,\qquad
+ |F_q(\theta)|\ll_{C,Q} XV,\qquad
+ \max_{\substack{Y\le N\le2Y\\2\mid N}}
+                        |(\mathcal C\sum_qF_q)_N|\le Y .
+\]
+All contributions have primitive conductor $c=q$ and satisfy
+the square-divisor condition of \cref{thm:criticalgridsquarepart}.
+Under Dirichlet GRH the retained pairs with
+$|c-c'|>Y^{1+3\xi/4}$ and $(c,c')<Y^{\xi/4}$ contribute
+$\gg_{C,Q,\eta,\xi,\sigma,\epsilon}Y^{3-\epsilon}$
+in signed sum to the second moment on $E$.
+The same lower bound holds after the character deletion in
+\cref{eq:criticalgridproductpowercut} for any fixed $\mathcal T$.
+\end{proposition}
+
+\begin{proof}
+Put $K=V/P$, and use the primes $K/4\le q\le K/3$. These
+denominators exceed $2Y$ and $3B$ for sufficiently large $Y$.
+They also exceed $P$ since $K/P\asymp_{C,Q}XY^{2\xi}$,
+and their arcs are complete by \cref{prop:criticalgridfarey}.
+Let $\mathcal H$ be the closed subspace of $L^2(\mathbb R/\mathbb Z)$
+supported on these arcs and satisfying
+$\sum_{a\bmod q}^* F(a/q+\beta)=0$ for almost every $\beta$.
+The orthogonal projection to $\mathcal H$ restricts to the arcs
+and subtracts the mean over $a$ on each translated vector.
+Write $T$ for the restriction of $\mathcal C$ to $\mathcal H$,
+with target indexed by the even $N$ in $[Y,2Y]$.
+Since $q$ exceeds $N$ and $b$, the reduced denominator in each
+sample is $q$. The zero-mean condition kills the principal
+coefficient, and all other characters modulo $q$ have conductor
+$q$. In particular these functions give only the specified
+primitive conductors.
+
+Let $M=TT^*$ on the finite target space. By additive Parseval
+and the contraction of the projection,
+\begin{align*}
+ \|T^*z\|_2^2
+ &\le\int_{\mathbb R/\mathbb Z}
+          \left|\sum_{N,b} z_N e(bN\theta)\right|^2\ud\theta\\
+ &\le \bigl(\max_{n\ll V}\tau(n)\bigr)\#\mathcal B
+                     \sum_N |z_N|^2 \ll_\delta B Y^\delta\|z\|_2^2
+                     \qquad(\delta>0).
+\end{align*}
+For the diagonal entry $M_{NN}$, project the kernel
+$\sum_b e(bN\theta)$ on each arc.
+For fixed $\beta$, put $D_N(\beta)=\sum_b e(bN\beta)$.
+Summing its projected square over the $q-1$ unit numerators
+gives exactly
+\begin{equation}
+ q\,\#\mathcal B-\frac{q}{q-1}|D_N(\beta)|^2
+                   \gg q B.
+ \label{eq:criticalgridarcrownorm}
+\end{equation}
+Indeed, additive orthogonality over all $q$ residues gives
+$q\,\#\mathcal B$, since the $bN$ are distinct modulo $q$.
+The zero residue accounts for $|D_N(\beta)|^2$.
+The sum over the other residues is $-D_N(\beta)$, so subtracting
+their mean costs a further $|D_N(\beta)|^2/(q-1)$.
+The last inequality uses $\#\mathcal B=o(q)$.
+Integration over each $\beta$ interval gives $\gg B/K$ per
+prime. The prime number theorem now gives $M_{NN}\gg B/L$.
+
+Choose independent random signs $z_N=\pm1$.
+For $Z_N=(Mz)_N$, the expected squared norm of $Z$ is
+$\operatorname{tr}(M^2)\gg YB^2/L^2$, using the diagonal lower
+bound. At each $\alpha$ the expected square of
+$\sum_N Z_Ne(N\alpha)$ is at most $O(Y\|M\|^2)$, by
+independence and the operator norm. Thus its expected integral
+on $E$ is still $\gg YB^2/L^2$ if $2\delta<\sigma$.
+The random-sign bound
+\[
+ \mathbb P\bigl(|(Mz)_N|>t\|M\|\bigr)\le 4 e^{-t^2/4}
+\]
+follows by applying the exponential moment inequality
+$\cosh x\le e^{x^2/2}$ to the real and imaginary parts.
+For a sufficiently large constant $C_0$ the signs with
+$\max_N |Z_N|>C_0\|M\|\sqrt L$ have probability $O(Y^{-10})$.
+Their contribution to the expected integral is negligible
+since $\|Z\|_2^2\ll Y\|M\|^2$. There is therefore a choice
+of signs with $\max_N |Z_N|\ll_\delta B Y^\delta\sqrt L$
+and integral on $E$ at least a constant times $YB^2/L^2$.
+
+Take $F=(Y/(B Y^{2\delta}))T^*z$, with $F_q$ its restriction
+to the $q$ arcs. Its energy is $O_\delta(Y^{3-3\delta}/B)$,
+which is at most $X^2 V$ for large $Y$ by the product assumptions.
+Before scaling, its pointwise size is $O(BY)$, by projecting
+the sum of the $N$ kernels and bounding the kernel and its mean.
+The stated pointwise bounds now follow from $XV\asymp Y^2$
+and the bound on $\max_N |Z_N|$.
+The scaled second moment on $E$ is $\gg Y^{3-4\delta}/L^2$.
+The proof of \cref{thm:criticalgridproductpowers} gives the
+same $O_{\mathcal T}(Y^{3-\xi/16})$ squared norm for the
+deleted characters of these functions, since it uses only
+the arc energy and GRH. The triangle inequality in $L^2(E)$
+leaves a lower bound of the same order if $4\delta<\xi/16$.
+
+For these functions the individual-conductor estimate in the
+proof of \cref{thm:criticalgridcommonconductors} applies directly:
+\[
+ \sum_q\|W_q\|_2^2
+ \ll_{\epsilon_1}Y^{\epsilon_1}(BP/V)\sum_q\|F_q\|_2^2.
+\]
+The proof of this estimate uses the arc energy and the GRH
+slope bound, both available for these functions.
+The pairs with $|q-q'|\le Y^{1+3\xi/4}$ consequently contribute
+$O(Y^{3-\xi/8})$ in absolute sum on $E$. This includes the
+diagonal, and distinct primes have common divisor one.
+Choose $\delta$ smaller if necessary with
+$4\delta<\min(\epsilon,\xi/16)$ to prove the lower bound.
+\end{proof}
+
+\clearpage

@@ -83,6 +83,7 @@ theorem product_exceeds_threshold_power (w p : Nat) (ps : List Nat)
     _ = p * w ^ ps.length := Nat.mul_comm _ _
     _ ≤ p * ps.prod := Nat.mul_le_mul_left p hTail
 
+#print axioms pair_log_sum
 #print axioms divisor_split_at_prime
 #print axioms divisor_split_branches_disjoint
 #print axioms six_factor_log_weight

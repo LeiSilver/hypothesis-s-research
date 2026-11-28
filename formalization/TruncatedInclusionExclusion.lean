@@ -51,8 +51,26 @@ theorem truncated_inclusion_exclusion_error (n k : Nat) :
   by_cases h : k % 2 = 0 <;>
     simp [alternatingSign, h, selectionCount]
 
+/-- The odd and even truncations used to bracket the roughness indicator
+in the proof of Theorem 12.45, including the case of no excluded primes. -/
+theorem rough_indicator_brackets (n j : Nat) :
+    alternatingPrefix n (2 * j + 1) ≤ (if n = 0 then (1 : Int) else 0) ∧
+      (if n = 0 then (1 : Int) else 0) ≤ alternatingPrefix n (2 * j) := by
+  cases n with
+  | zero => simp [alternatingPrefix_empty]
+  | succ n =>
+    have evenSign : alternatingSign (2 * j) = 1 := by
+      unfold alternatingSign
+      split <;> omega
+    have oddSign : alternatingSign (2 * j + 1) = -1 := by
+      unfold alternatingSign
+      split <;> omega
+    rw [alternatingPrefix_nonempty, alternatingPrefix_nonempty, oddSign, evenSign]
+    simp
+
 #print axioms alternatingPrefix_empty
 #print axioms alternatingPrefix_nonempty
 #print axioms truncated_inclusion_exclusion_error
+#print axioms rough_indicator_brackets
 
 end HypothesisS

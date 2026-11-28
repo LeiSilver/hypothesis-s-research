@@ -1,0 +1,1397 @@
+\section{Norm decay for almost all moduli on growing windows}
+\label{sec:almostall}
+
+For $R>0$ set
+\[
+ E_N(R)=\frac{1}{\SSS(N)}
+     \sup_{\NN(F),\NN(G)\le1}|\B(f,g)|,
+\]
+where both tests have physical support in $(0,R]$. The right-hand
+side of \cref{eq:form} defines this quantity without GRH. When
+$\grh(N)$ holds it is the normalized norm of the corresponding
+restriction of $T_N$.
+
+\begin{theorem}[Mean-square decay of the restricted norm]
+\label{thm:almostall}
+For every fixed $A\ge0$ and $D>0$,
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\N\ {\rm even}}}
+      E_N\bigl(N(\log N)^A\bigr)^2
+     \ll_{A,D}Y(\log Y)^{-D}.
+ \label{eq:almostlog}
+\end{equation}
+Under global Dirichlet GRH, for every fixed $0<\eta<1/3$
+there is $c_\eta>0$ such that
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\N\ {\rm even}}}
+      E_N(N^{1+\eta})^2
+     \ll_\eta Y^{1-c_\eta}.
+ \label{eq:almostpower}
+\end{equation}
+For example, one can take $c_{6/25}=1/2000$.
+\end{theorem}
+
+For $R,S>0$ write $E_N(R,S)$ for the same normalized supremum
+with the first test supported in $x\le R$ and the second in
+$y\le S$.
+
+\begin{theorem}[Mixed supports at and above the critical product]
+\label{thm:mixedpower}
+Assume global Dirichlet GRH. For fixed $0<a\le b$ with
+$b+a/2<2$ and fixed $C_1,C_2>0$, there is $c_{a,b}>0$ with
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\N\ \mathrm{even}}}
+ E_N(C_1N^a,C_2N^b)^2 \ll_{a,b,C_1,C_2}Y^{1-c_{a,b}}.
+ \label{eq:generalrectpowers}
+\end{equation}
+In particular, for $0<a<1$ one can take any fixed $b<2-a/2$
+with $b\ge a$. In the narrower range $b=2-a+\kappa$, with
+$\kappa=\min(a,1-a)/100$, one can take $c_{a,b}=\kappa/2$.
+In this case
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\N\ {\rm even}}}
+    E_N(C_1N^a,C_2N^{2-a+\kappa})^2
+       \ll_{a,C_1,C_2}Y^{1-\kappa/2}.
+ \label{eq:mixedpower}
+\end{equation}
+Thus, for each fixed $a$, the normalized mixed norm is at most
+$Y^{-\kappa/8}$ outside $O_{a,C_1,C_2}(Y^{1-\kappa/4})$
+even moduli in $[Y,2Y]$.
+\end{theorem}
+
+For fixed $B\ge0$, let $E_N^{\le}(B)$ be the normalized
+norm of \cref{eq:form} retaining only pairs with
+\begin{equation}
+  xy\le R_N^*,\qquad R_N^*=N^2(\log N)^B ,
+ \label{eq:productmask}
+\end{equation}
+in both the arithmetic and continuous terms. Here
+$x,y$ are the physical variables. Write $E_{N,\ge M}^{\le}(B)$
+for the restriction to tests supported in $x,y\ge M$.
+
+\begin{theorem}[The product range above polylogarithmic inputs]
+\label{thm:productwindow}
+Assume global Dirichlet GRH. For every fixed $B\ge0$ and $D>0$
+there is $A>0$ such that
+\begin{equation}
+ \sum_{\substack{Y\le N\le 2Y\\N\ \mathrm{even}}}
+ \bigl(E_{N,\ge(\log N)^A}^{\le}(B)\bigr)^2
+       \ll_{B,D}Y(\log Y)^{-D}.
+ \label{eq:productwindow}
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[A power range above the critical product]
+\label{thm:powerproduct}
+Assume global Dirichlet GRH and fix $0<\delta<1$ and
+$0<\gamma<\delta/2$. Let $E_N(\delta,\gamma)$ be the
+normalized norm on tests supported in $x,y\ge N^\delta$
+after multiplying the pair weights in both terms of
+\cref{eq:form} by $\Phi(\log(xy/N^{2+\gamma}))$, with a fixed
+smooth $\Phi\colon\mathbb R\to[0,1]$ equal to one on
+$(-\infty,0]$ and zero on $[1,\infty)$. There is
+$c_{\delta,\gamma}>0$ such that
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\ N\ \mathrm{even}}}
+ E_N(\delta,\gamma)^2
+     \ll_{\delta,\gamma,\Phi}Y^{1-c_{\delta,\gamma}} .
+ \label{eq:powerproduct}
+\end{equation}
+This also bounds the mean square of the supremum of the
+original normalized restriction norms over rectangles lying
+in $x,y\ge N^\delta$ and $xy\le N^{2+\gamma}$.
+The same power-saving mean-square conclusion holds for the
+sharp product cutoff $\mathbf 1_{xy\le N^{2+\gamma}}$ in place
+of the smooth multiplier, with a possibly different exponent.
+\end{theorem}
+
+\subsection{Mean squares of interval-restricted pair counts}
+
+For intervals $I,J\subset[0,P]$, a sign $\sigma\in\{1,-1\}$,
+and an integer $h\ge1$, put
+\[
+ R_\sigma(h;I,J)=
+   \sum_{\substack{n\in I,\ m\in J\\m+\sigma n=h}}
+                  \Lambda(n)\Lambda(m),\qquad
+ L_\sigma(h;I,J)=\int_I\mathbf1_J(h-\sigma x)\,\ud x .
+\]
+The sums are over positive integers. Write
+$\Delta_\sigma(h;I,J)=R_\sigma(h;I,J)-\SSS(h)L_\sigma(h;I,J)$,
+extending $\SSS(h)$ by zero for odd $h$. Without GRH, uniformly
+in $I,J,\sigma$, we have
+\begin{equation}
+ \sum_{1\le h\le2P}|\Delta_\sigma(h;I,J)|^2
+      \ll_D P^3(\log P)^{-D}
+       \qquad\text{for every $D>0$}.
+ \label{eq:pairlog}
+\end{equation}
+
+Write $e(t)=e^{2\pi it}$,
+$S_I(\alpha)=\sum_{n\in I}\Lambda(n)e(n\alpha)$ and
+$v_I(\beta)=\int_I e(x\beta)\,\ud x$. Integrating
+$S_J(\alpha)S_I(\sigma\alpha)e(-h\alpha)$ over a period
+gives $R_\sigma(h;I,J)$. Fourier inversion on the real line
+gives $L_\sigma$ by replacing $S_I,S_J$ with $v_I,v_J$.
+
+Use disjoint major arcs $|\alpha-a/q|\le2Q/(qP)$ for reduced
+$a/q$ and $q\le Q\le\sqrt P/4$. Dirichlet approximation on the
+minor arcs gives $Q<q\le P/Q$ and $|\alpha-a/q|\le q^{-2}$.
+Vaughan's exponential sum bound \cite{VaughanExp}, applied to
+both initial sums defining $S_I$, gives
+\[
+ \sup_{\rm minor}|S_I(\alpha)|
+     \ll (P Q^{-1/2}+P^{4/5})(\log P)^4.
+\]
+For endpoints of an initial sum below $P/\sqrt Q$ the Chebyshev
+bound already suffices. For larger endpoints the approximating
+denominator is at most the endpoint. By Parseval,
+$\int_0^1|S_I(\alpha)|^2\,\ud\alpha\ll P\log P$.
+Bessel's inequality for the product restricted to the minor arcs
+then bounds their contribution to the mean square by
+\begin{equation}
+         O\bigl((P^3/Q+P^{13/5})(\log P)^9\bigr).
+ \label{eq:almostminor}
+\end{equation}
+
+On the major arc at $a/q$ the main term for $S_I(a/q+\beta)$
+is $\mu(q)v_I(\beta)/\varphi(q)$, and likewise for $J$.
+The coefficient of the product of these
+main terms after summing over $a$ is
+$A_q(h)=\mu(q)^2c_q(h)/\varphi(q)^2$ with $c_q$ the Ramanujan
+sum. The series $\sum_q A_q(h)$ is $\SSS(h)$ by its Euler
+product for $h\ne0$. Completing each real integral past
+$|\beta|=2Q/(qP)$ costs at most $O(Pq/Q)$ since
+$|v_I(\beta)|\ll\min(P,|\beta|^{-1})$. Thus the total main-term
+error from completing the integrals and the singular series is
+bounded by
+\begin{equation}
+  C P\sum_{q\ge1}\min(1,q/Q)|A_q(h)|.
+  \label{eq:almosttails}
+\end{equation}
+Here the untruncated sum of $|A_q(h)|$ is $O(h/\varphi(h))$
+by the product over squarefree $q$, and hence $O(\log P)$ on
+$1\le h\le2P$. Also, the squarefree Ramanujan sum satisfies
+$|c_q(h)|\le\sum_{d\mid(q,h)}d$, so
+$\sum_{1\le h\le2P}|c_q(h)|\le2P\tau(q)$, where $\tau$ counts
+divisors. The bound $\tau(q)/\varphi(q)^2\ll_\varepsilon
+q^{-2+\varepsilon}$ follows from the Euler factors. Consequently
+the mean square sum of \cref{eq:almosttails} is
+$O_\varepsilon(P^3(\log P)Q^{-1+\varepsilon})$.
+
+For \cref{eq:pairlog}, set $Q=(\log P)^K$ with $K$ large
+in terms of $D$. Siegel--Walfisz \cite{Walfisz} and partial
+summation give a major-arc error for $S_I$ of
+$O_{K,B}(P(\log P)^{-B})$ for any $B>0$, uniformly in both
+endpoints of $I$. At endpoints below $P^{1/2}$ one may use the
+Chebyshev bound, and above it $q\le (\log P)^K$ is in the
+Siegel--Walfisz range. The absolute error from integrating the two
+products over the major arcs is then $O_D(P(\log P)^{-D})$
+by taking $B$ large, since their total length is $O(Q^2/P)$.
+Together with \cref{eq:almostminor,eq:almosttails} this proves
+\cref{eq:pairlog}.
+
+\subsection{An integrated major-arc error under GRH}
+
+Let $J$ be an interval in $[Z/e,eZ]$, with $2\le Z\le P$,
+and let $q\le Z/(4e)$. As above, for a reduced $a/q$ write
+$E_{J,a}(\beta)=S_J(a/q+\beta)-\mu(q)v_J(\beta)/\varphi(q)$.
+For $0<B\le1/2$ we will use
+\begin{equation}
+ \int_{-B}^B\sum_{a\bmod q}^{*}|E_{J,a}(\beta)|^2\,\ud\beta
+       \ll qZ B(\log(2P))^4 .
+ \label{eq:arcintegrated}
+\end{equation}
+The same bound holds when the interval indicator is replaced
+by a tent weight of height one. In that case $S_J$ and $v_J$
+use the same weight.
+
+To prove the estimate set $M_\chi(t)=\psi(t,\chi)-\delta_\chi t$,
+where $\delta_\chi$ is one for the principal character and zero
+otherwise. On a fixed interval of scales $t\asymp Z$, under GRH,
+the truncated explicit formula writes $M_\chi(t)$ as
+$-\sum_{|\gamma|\le T}t^{1/2+i\gamma}/(1/2+i\gamma)$
+with an $O((\log(2P))^2)$ error for $T=cZ$ and a sufficiently
+small fixed $c>0$. Use the formula for the inducing primitive
+character and account for the prime powers at primes dividing
+$q$ \cite[Lemmas~1--2]{KLM}. For $1\le H\le Z$, split the
+sum at $U=Z/H$. Below $U$, express the difference between
+the values at $t+H$ and $t$ by integrating
+$u^{-1/2}\sum_{|\gamma|\le\min(U,T)}u^{i\gamma}$
+over $[t,t+H]$. Cauchy--Schwarz and $u=e^r$ bound its
+mean square in $t$ by $H^2$ times the integral of the
+squared exponential sum over a log interval of bounded length.
+For that integral, use a nonnegative majorant with bounded
+Fourier support as in \cref{sec:zeros}. The unit-bin zero
+count is $O(\log(2P))$ up to $T$, so the integral is
+$O(U(\log(2P))^2)$. For the part above $U$ use the two
+endpoint sums separately. Their mean square is at most
+$O(Z^2(\log(2P))^2/U)$ by the same bin argument with
+coefficients $(1/2+i\gamma)^{-1}$.
+Together with the truncation error this gives
+\[
+ \int_{t\asymp Z}|M_\chi(t+H)-M_\chi(t)|^2\,\ud t
+       \ll ZH(\log(2P))^4 .
+\]
+The integral is over any fixed range of comparable scales.
+
+Now take $H=1/(2B)$ and let $\mu_\chi$ be the measure
+$\sum_{n\in J}\Lambda(n)\chi(n)\delta_n-\delta_\chi\mathbf1_J\,\ud x$.
+Plancherel after convolution with an interval of length $H$
+bounds $\int_{-B}^B|\widehat\mu_\chi(\beta)|^2\,\ud\beta$
+by a constant times
+$H^{-2}\int_{\mathbb R}|\mu_\chi((t,t+H])|^2\,\ud t$,
+since the Fourier transform of the interval has size
+$\gg H$ on $[-B,B]$. If $H\le Z$, intervals lying strictly
+inside $J$ are covered by the preceding mean square.
+Intervals meeting an endpoint of $J$ cost at most
+$O(ZH(\log(2P))^4)$ by the GRH pointwise bound for
+$M_\chi$ and the length $O(H)$ of the endpoint ranges.
+For $H\ge Z$ this pointwise argument bounds the integral
+on its whole support, which has length $O(H)$.
+Thus the Fourier integral is $O(ZB(\log(2P))^4)$.
+Multiplicative Plancherel gives the sum of the squared
+progression errors on units, and additive Plancherel
+multiplies that sum by $q$. The nonunit prime powers
+have total weight $O((\log(2P))^2)$ and are absorbed.
+The additive transform of the unit main terms at reduced
+$a/q$ is $\mu(q)v_J(\beta)/\varphi(q)$, giving
+\cref{eq:arcintegrated}. A tent is the integral of its
+superlevel interval indicators. Jensen's inequality gives
+the tent version.
+
+\subsection{Pair-count means at unequal scales}
+
+Take $1\le X\le V$, put $P=eV$, and let $\mathcal I,\mathcal J$
+be collections of at most $K$ disjoint subintervals of
+$[X/e,eX]$ and $[V/e,eV]$, respectively. The interval lengths
+are bounded by constant multiples of $W_x=X/K$ and
+$W_y=P/K$ in the respective collections. Write
+\[
+ \mathcal R(X,V;K,Q)=
+   \sum_{\substack{I\in\mathcal I,\ J\in\mathcal J\\
+                   \sigma\in\{1,-1\}}}
+      \sum_{1\le h\le2P}|\Delta_\sigma(h;I,J)|^2 .
+\]
+Assume $2\le Q\le\min(\sqrt P/4,X/(4e))$ and $W_x Q\ge P$.
+Under global
+Dirichlet GRH,
+\begin{equation}
+ \mathcal R(X,V;K,Q)\ll_\varepsilon P^\varepsilon
+       \left(\frac{KX P^2}{Q}+KX P^{8/5}
+            +KXP+K^2 X Q^3\right).
+ \label{eq:pairpower}
+\end{equation}
+The displayed right side is uniform over all such collections.
+
+For the minor arcs, sum the Bessel bound on both families
+before estimating it. Bound $\sum_{J\in\mathcal J}|S_J|^2$
+by its minor-arc supremum $O(K(P^2/Q+P^{8/5})(\log P)^8)$.
+Parseval and disjointness give
+$\int_0^1\sum_{I\in\mathcal I}|S_I|^2\ll X\log P$.
+This proves the first two bounds on the right of
+\cref{eq:pairpower} for the minor-arc contribution.
+
+For completion of the singular integrals, the integral of
+$|v_I(\beta)v_J(\beta)|$ over the real line is
+$O(W_x\log(2P))$, by using $\min(W_x,|\beta|^{-1})$ and
+$\min(W_y,|\beta|^{-1})$ for the respective factors.
+Past $2Q/(qP)$ its integral is $O(Pq/Q)$.
+Thus the completion error is at most
+\[
+ C W_x\log(2P)\sum_q \min(1,qP/(W_x Q))|A_q(h)|.
+\]
+The Ramanujan sum argument for \cref{eq:almosttails} gives
+$O_\varepsilon(P^\varepsilon P^2 W_x/Q)$ in mean square per
+interval pair, since $W_xQ/P\ge1$. Multiplying by $K^2$
+gives the first term of \cref{eq:pairpower}.
+
+For a reduced $a/q$ with $q\le X/(4e)$, put
+$E_{I,a}(\beta)=S_I(a/q+\beta)-\mu(q)v_I(\beta)/\varphi(q)$.
+On the smaller scale we have
+\begin{equation}
+  \sum_{a\bmod q}^{*}|E_{I,a}(\beta)|^2
+       \ll qX(1+W_x|\beta|)^2(\log P)^4 .
+  \label{eq:arcmeansquare}
+\end{equation}
+After subtracting the principal term, each initial portion
+of $I$ has twisted Chebyshev error $O(\sqrt X(\log P)^2)$
+under GRH \cite[Section~4]{LeeGRH}.
+Partial summation introduces $1+W_x|\beta|$.
+Multiplicative Plancherel bounds the sum of squared errors
+in unit progressions by $O(X(1+W_x|\beta|)^2(\log P)^4)$.
+The total weight of the nonunit prime powers is
+$O((\log P)^2)$. Additive Plancherel over the numerators
+multiplies the squared progression norm by $q$.
+For reduced numerators the main term transforms to
+$\mu(q)v_I(\beta)/\varphi(q)$ as required. This argument does
+not require a restriction on $\beta$.
+
+Apply Bessel to the product error on the disjoint major arcs.
+For one main term and one error, use \cref{eq:arcintegrated}
+against $|v_I(\beta)|^2$ or $|v_J(\beta)|^2$ on dyadic
+frequency ranges starting at the reciprocal cell width.
+This costs, up to logarithms, $qP W_x/\varphi(q)^2$ or
+$qX W_y/\varphi(q)^2$ per denominator. In fact an integrated
+error of size $O(qZB)$ on $|\beta|\le B$ with the bound
+$|v(\beta)|\ll W/(1+W|\beta|)$ gives $O(qZW)$ by geometric
+summation. Summing over $q$ and multiplying by $K^2$ gives
+$O_\varepsilon(P^\varepsilon KXP)$.
+For the product of two errors, use \cref{eq:arcmeansquare}
+on the small scale and \cref{eq:arcintegrated} on the large
+scale. On an arc of width $B=2Q/(qP)$ the integrated square
+summed over numerators is, up to logarithms,
+$O(q^2 XP B(1+W_x B)^2)$.
+Since $W_x\ll P/K$, summing over $q\le Q$ bounds this
+by $O(XQ^3\log(2Q))$. Multiplying by $K^2$ proves the last
+term of \cref{eq:pairpower}.
+
+\subsection{The unconditional logarithmic window}
+
+For $Y\le N\le 2Y$ let $NH$ be a common upper bound for the
+desired physical support, with $H\ge1$ depending on $Y$.
+First use a smooth lower cutoff from $N/(2M)$ to $N/M$ with
+$M\ge H$. Multiplication by this cutoff and its complement
+is uniformly bounded in $\NN$ because their transition has
+fixed log width. Terms with one lower-supported test lie
+entirely in $xy\le N^2H/M$. The arithmetic and model bounds
+in \cref{sec:subcritical} apply directly to \cref{eq:form}, with no
+GRH needed for this step. The normalized error of discarding all
+such terms is $O_\varepsilon((H/M)^{1/2}+Y^{-1/2+\varepsilon})$.
+
+Partition $[0,P)$ into equal half-open cells of length
+$1\le W\le Y/4$, where $P$ is the smallest multiple of $W$
+strictly greater than $2YH$. After the lower cutoff, the
+scaled tests $f,g$ in $u=x/N$ have supremum norm
+$O(M^{1/2})$, $L^2$ norm $O(1)$ and derivative norm $O(M)$.
+This follows from $f(u)=u^{-1/2}F(\log(Nu))$, the lower bound
+$u\ge1/(2M)$ and \cref{eq:logenergy}. In the ranges used below
+$N/(2M)>1$, so $W_N(\log(Nu))\gg1$ and the log $H^1$ norms
+of the tests are bounded.
+
+Replace the scaled tests by their cell averages. Poincar\'e's
+inequality gives an $L^2(\ud u)$ error $O(WM/N)$. For the
+arithmetic sum, write $a_I$ for the cell average of $f(x/N)$
+on $I$. The squared pointwise error on the cell is bounded
+by $W\int_I|\frac{\ud}{\ud x}f(x/N)|^2\,\ud x$. Each cell
+contains at most $W+1$ integers, so the error as a sequence
+over integer arguments has $\ell^2$ norm $O(WM/\sqrt N)$.
+The step values have $\ell^2$ norm $O(\sqrt N)$ by contractivity
+of averaging in $L^2$ and the same bound on integers per cell.
+So do the original samples, since we take $WM\le Y$.
+The unsigned arithmetic matrix has row and column sums
+$O(H(\log P)^2)$, since the other integer lies in one of
+two residue classes and occurs at most $O(H)$ times.
+For the continuous model, each translation or reflection has
+$L^2$ pairing norm at most one, and
+$\sum_{b\le 2P/N}\SSS(bN)/\SSS(N)\ll H$ by \cref{eq:subseries}.
+Together with $1/N$ in the arithmetic normalization, these
+bounds give a replacement error $O(HMW Y^{-1}(\log P)^2)$.
+
+The step tests can use the unrestricted counts $R_\sigma$.
+For any one line $h=bN$, the unit condition removes at most
+$O((\log P)^2)$ pairs, since each removed prime power is over a
+prime dividing $N$ and the other integer is determined. This
+also accounts for the equal-integer contributions on the sum
+lines excluded in \cref{eq:form}, since they are nonunits.
+The error after weights and normalization is
+$O(Y^{-1} H M(\log P)^4)$.
+
+Let $\mathcal I$ be the set of cells, $K=\lfloor2P/Y\rfloor$,
+and use $1\le b\le K$ for the possible shifts. Cell averaging
+is contractive in $L^2$, and $\|f\|_{L^2(\ud u)}=\|F\|_{L^2(\ud r)}$.
+Thus the $\ell^2$ norm of the cell values of either unit test is
+$O((N/W)^{1/2})$. For each cell pair and each orientation the
+possible positive shifts lie in an interval of length at most
+$2W<N$. Thus only one $b$ can contribute to that entry per
+orientation. The Frobenius bound for the matrix of cell-pair
+errors now gives a normalized step-form remainder at most
+\[
+ \frac{C}{W}\left(\sum_{\substack{I,J\in\mathcal I,\ 1\le b\le K\\
+                                  \sigma\in\{1,-1\}}}
+                |\Delta_\sigma(bN;I,J)|^2\right)^{1/2}.
+\]
+The other difference orientation interchanges $I$ and $J$.
+In summing over $N$ and $b$, a fixed $h=bN\le2P$ occurs
+at most $K$ times by injectivity for each $b$.
+Writing $\mathcal R_W(P)$ for the sum of squared
+$\Delta_\sigma(h;I,J)$ over the cell pairs, shifts $h$ and signs,
+the step remainder has mean square at most
+\begin{equation}
+ O\bigl(W^{-2}K\,\mathcal R_W(P)\bigr).
+ \label{eq:almostmatrix}
+\end{equation}
+
+For \cref{eq:almostlog}, take $H=(\log(2Y))^A$,
+$M=(\log Y)^B$ and $W=Y(\log Y)^{-C}$. Choose $B$ and then $C$
+large enough in terms of $A,D$ that the deterministic errors
+are $O((\log Y)^{-D})$. Apply \cref{eq:pairlog} to each of the
+$(P/W)^2$ cell pairs with a sufficiently large log saving
+in \cref{eq:almostmatrix}.
+
+\subsection{Separate interpolation meshes for the power window}
+
+Assume global Dirichlet GRH. For $0<\eta<1/4$ we first prove
+\cref{eq:almostpower} with an explicit choice of parameters.
+use the lower cutoff above with $H=(2Y)^\eta$ and
+$M=Y^{\eta+\rho}$ where $\rho>0$. Its normalized error is
+$O(Y^{-\rho/2}+Y^{-2/5})$. Use the unit log packets of
+\cref{sec:cutoff} on the central part. Over $N\in[Y,2Y]$
+one fixed list of $O(\log Y)$ packet indices suffices.
+For a pair with smaller and larger physical scales $X,V$,
+we have
+\begin{equation}
+ X\gg Y^{1-\eta-\rho},\qquad V\ll Y^{1+\eta}.
+ \label{eq:adaptivewindow}
+\end{equation}
+Pairs with $2eV<Y$ contribute zero, because both $x+y$ and
+$|x-y|$ are then below $N$. For the others put $P=eV$,
+so $P\gg Y$.
+
+Subdivide each physical packet $[X/e,eX]$ and $[V/e,eV]$
+into $K=\lceil Y^\omega\rceil$ equal cells, with $\omega>0$.
+For the physical weight $w(x)=x^{-1/2}F(\log x)$ interpolate
+its nodal values linearly in $x$, and set $F_{\rm lin}(r)$
+to be $e^{r/2}$ times that interpolant at $e^r$.
+It stays on the same packet and is bounded in $\NN$ by a
+constant times $\NN(F)$. To see stability, on a cell the
+derivative of the interpolant is the mean of $w'$.
+Here $x\asymp X$ and the $\NN$ norm is equivalent to the
+unweighted $H^1(\ud r)$ norm. In physical coordinates this
+last norm is equivalent to
+$(\|w\|_2^2+\|xw'\|_2^2)^{1/2}$. Cauchy--Schwarz for
+the mean derivative proves the derivative bound, and
+Poincar\'e's inequality for the residual proves the $L^2$
+bound. The same argument works on the other packet.
+
+The log residual $R=F-F_{\rm lin}$ vanishes at each node and
+has $L^2$ and supremum bounds $O(K^{-1}\NN(F))$ and
+$O(K^{-1/2}\NN(F))$, since each cell has log length $O(K^{-1})$.
+Apply \cref{eq:zeroslow,eq:zeroshigh} with $T=K$ on this log
+packet. The bound for the trivial zeros and the imprimitive
+correction in \cref{eq:poslogexplicit} then gives
+$\|U(R)\|\ll L K^{-1/2}\NN(F)$. The other character factor
+has norm $O(L)$ on unit tests by \cref{eq:Utail}.
+The diagonal costs $O(LK^{-1/2})$ by the supremum bound
+on the residual. For the model, use the lattice estimate
+of \cref{eq:Mpacket} with the $L^1$ bound on the physical
+residual, as in the proof of \cref{eq:meshDM}. If the
+log packet centers differ by $d$, the coefficient is bounded
+by $O(L\min(e^{-d/2},K^{-1}e^{d/2}))$ since
+$\log V=O(L)$. This is $O(LK^{-1/2})$.
+Together these bounds give a normalized interpolation error
+$O(L^2 K^{-1/2})$ on unit tests for every packet pair.
+
+Each cell interpolant is a sum of an increasing and a
+decreasing linear ramp times its endpoint values.
+The $\ell^2$ norm of the nodal values of the physical
+interpolant on the smaller packet is $O(W_x^{-1/2})$ on unit
+tests, where $W_x=X/K$. Indeed,
+$\int_0^1|(1-t)a+tb|^2\,\ud t\ge(|a|^2+|b|^2)/6$,
+and the physical $L^2$ norm of the interpolant is bounded by
+stability. On the other packet the bound is $O(W_y^{-1/2})$
+with $W_y=P/K$. The shift range for each cell pair and sign
+has length $O(P/K)$ and meets at most $O(1+P/(YK))$ positive
+multiples $bN$. The two difference orientations interchange
+the cell roles.
+
+The unrestricted pair counts can again be used, since at
+most $O((\log P)^2)$ pairs per line are removed by the unit
+condition, which also excludes the equal-integer sum pairs.
+With physical supremum weights $O(X^{-1/2})$ and
+$O(V^{-1/2})$, the normalized error over the $O(P/Y)$ shifts
+is $O(L^4Y^{-1}\sqrt{V/X})$.
+The weighted $\Delta_\sigma$ for two cell ramps is an average
+of the unweighted $\Delta_\sigma$ over two subintervals of
+the cells. For example the increasing ramp is the integral,
+over $t\in[0,1]$, of the indicator of the part of its cell
+to the right of the fraction $t$. Jensen's inequality thus
+preserves \cref{eq:pairpower} for the sum of squared weighted
+errors of the four ramp choices. Each fixed pair of
+integration parameters gives disjoint collections of
+subintervals, to which that estimate applies directly.
+
+Use the Frobenius bound with the two nodal $\ell^2$ norms
+and Cauchy--Schwarz over the shifts contributing to an entry.
+When the resulting squared error is summed over $N$, a
+shift $h=bN$ occurs at most $\tau(h)\ll_\varepsilon P^\varepsilon$
+times. Hence its mean square on the modulus interval is
+bounded by the right side of \cref{eq:pairpower} times
+$O_\varepsilon(P^\varepsilon(1+P/(YK))/(W_xW_y))$.
+We may use $1+P/(YK)\ll P/Y$ since $P\gg Y$. Up to
+arbitrarily small powers of $P$, the resulting terms are
+\begin{equation}
+ \frac{K^3 P^2}{YQ},\qquad \frac{K^3P^{8/5}}{Y},
+ \qquad \frac{K^3P}{Y},\qquad \frac{K^4Q^3}{Y}.
+ \label{eq:adaptiveterms}
+\end{equation}
+
+For $0<\eta<1/4$ choose $\theta$ with
+\[
+ \frac{2\eta}{1+\eta}<\theta<\tfrac12
+\]
+and take $Q=\lfloor P^\theta\rfloor$.
+Using $P\ll Y^{1+\eta}$, the exponents in
+\cref{eq:adaptiveterms} are bounded above by
+\begin{equation}
+ 3\omega+(2-\theta)(1+\eta)-1,\quad
+ 3\omega+\tfrac85(1+\eta)-1,\quad
+ 3\omega+\eta,\quad 4\omega+3\theta(1+\eta)-1.
+ \label{eq:adaptivexponents}
+\end{equation}
+All are strictly below one for sufficiently small $\omega>0$.
+The bound $Q\le\sqrt P/4$ holds as $\theta<1/2$, and
+$Q\le X/(4e)$ by \cref{eq:adaptivewindow} since
+$\theta(1+\eta)<1-\eta-\rho$ for small $\rho$.
+The condition $W_x Q\ge P$ follows from
+$\theta(1+\eta)>2\eta+\rho+\omega$, again taking $\rho$
+and $\omega$ sufficiently small.
+
+Finally, summing over the $O((\log Y)^2)$ packet pairs and
+using Cauchy--Schwarz costs only a logarithmic factor in
+the mean square. The interpolation and unit-condition
+errors have power savings by their uniform bounds.
+The lower-cutoff error contributes $O(Y^{1-\rho})$ when
+squared and summed over the moduli. This proves
+\cref{eq:almostpower}. At $\eta=6/25$ we may take
+$\omega=\rho=1/1000$ and $\theta=21/50$. The largest
+exponent in \cref{eq:adaptivexponents} is $0.987$.
+The deterministic errors have squared mean
+$O(Y^{1-1/1000}(\log Y)^{O(1)})$, giving
+$c_{6/25}=1/2000$.
+
+\subsection{Signed counts for mixed supports through the critical product}
+
+For the quantitative special case \eqref{eq:mixedpower},
+remove the first support below
+$N^{a-2\kappa}$ with a smooth cutoff of fixed log width
+whose transition ends there. In the discarded terms we have
+$xy\ll N^{2-\kappa}$, so \cref{thm:subcritical} costs
+$O(Y^{-\kappa/2}+Y^{-2/5})$ on the normalized scale.
+The part of the second support below $N/2$ gives no term
+for large $N$, since the first variable is $o(N)$.
+Use unit log packets and the separate linear interpolants
+of the preceding subsection, now with
+$K=\lceil Y^\kappa\rceil$. For each surviving packet pair
+we use scales $X,V$ and $P=eV$ with
+\begin{equation}
+ Y^{a-2\kappa}\ll X\ll Y^a,\qquad
+ Y\ll P\ll Y^{2-a+\kappa}.
+ \label{eq:mixedscales}
+\end{equation}
+The interpolation error is again $O(L^2 K^{-1/2})$ on
+unit tests. Both scales are positive powers of $Y$, and
+the proof uses only the log length and this scale bound.
+The unit restriction can be removed at cost
+$O(L^4Y^{-1}\sqrt{P/X})$, as before.
+The continuous model on the packet pair has normalized
+norm $O(L\sqrt{X/P})$ by \cref{eq:Mpacket}, which has a
+power saving since $a<1$.
+
+Write the two linear interpolants in tent bases
+$u_i,v_j$ on the two grids. The endpoint values vanish,
+and each internal hat has height one and support on two
+cells. There are $O(K)$ tents in each family, of widths
+$O(W_x)$ and $O(W_y)$ for $W_x=X/K$ and $W_y=P/K$.
+Use $S_{u_i},v_{u_i}$ and $S_{v_j},v_{v_j}$ for the
+exponential sums and integrals with these weights. Since
+$m\gg n$ on the two packets, the signed arithmetic count
+at $h>0$ is the coefficient $D_{ij}(h)$ of
+\[
+       \bigl(S_{u_i}(-\alpha)-S_{u_i}(\alpha)\bigr)S_{v_j}(\alpha).
+\]
+The two signs correspond to $m-n=h$ and $m+n=h$.
+Use major arcs at $a'/q$ for $q\le Q=\lfloor Y^{a/10}\rfloor$
+with radius $2Q/(qX)$. They are disjoint since
+$Q\le\sqrt X/4$ for large $Y$. Denote the Fourier coefficient
+of the product of the major-arc main terms by $M_{ij}(h)$.
+
+On the minor arcs, choose a Dirichlet approximation $a/q+\beta$
+with $q\le X/Q$ and $|\beta|\le 2Q/(qX)$. This puts $q>Q$.
+For $Q\ge 4e$ we have $q\le X/(4e)$ and can apply
+\cref{eq:arcmeansquare} at this approximant. Its bound on
+one error is $O(\sqrt{qX}(1+X|\beta|)(\log P)^2)$.
+Since $Q<q\le X/Q$, this is $O(XQ^{-1/2}(\log P)^2)$.
+The main term at this approximant is at most $O(X/\sqrt q)$
+by $\varphi(q)\gg\sqrt q$. Thus the bound
+$O(XQ^{-1/2}(\log P)^2)$ holds for every interval in the
+smaller packet and for its tents by interval superposition.
+Bounded $Q$ can be treated by Chebyshev's estimate.
+Parseval for the larger variable summed over its tents costs
+$O(P\log P)$, since their overlaps have bounded multiplicity.
+The pointwise bound \cref{eq:arcmeansquare} also extends
+to tents by interval superposition. For a single error on
+the major arcs, integrate \cref{eq:arcintegrated} against
+the square of the main term. Splitting $|\beta|$ at the
+reciprocal tent width and then into dyadic ranges costs at
+most $q X W_y/\varphi(q)^2$ or $q P W_x/\varphi(q)^2$ per
+denominator and tent pair, up to logarithms. Since
+$\sum_{q\le Q}q/\varphi(q)^2\ll(\log(2Q))^3$, this gives
+$KXP$ times a fixed power of $\log(2P)$ after summing over
+tent pairs. For two errors, combine
+\cref{eq:arcmeansquare} for the small variable and
+\cref{eq:arcintegrated} for the large one, using
+$B=2Q/(qX)$. On summing over the numerators and integrating,
+the cost for each denominator is, up to logs,
+$O(qP Q(1+Q/(qK))^2)$ per tent pair.
+Bessel over the minor and major arcs therefore gives, for
+an absolute constant $C_0$,
+\begin{equation}
+ \sum_{i,j}\sum_{1\le h\le2P}|D_{ij}(h)-M_{ij}(h)|^2
+ \ll (\log(2P))^{C_0}
+   \left(\frac{KP X^2}{Q}+KXP+K^2P Q^3\right).
+ \label{eq:mixedarcerror}
+\end{equation}
+The proof of \cref{eq:mixedarcerror} also applies to each
+product $S_{u_i}(\alpha)S_{v_j}(\alpha)$,
+$S_{u_i}(-\alpha)S_{v_j}(\alpha)$ and
+$S_{u_i}(\alpha)S_{v_j}(-\alpha)$ separately, for
+$X\le V$, $P=eV$ and $2\le Q\le\sqrt X/4$.
+In each case $D_{ij}(h)$ and $M_{ij}(h)$ are the corresponding
+arithmetic coefficient and the coefficient of the corresponding
+product of major-arc main terms. The minor-arc estimate uses
+the bound on the smaller variable, independent of the signs,
+and the major-arc estimates above hold for either ordering.
+
+In the major-arc main term, the sign produces the factor
+$v_{u_i}(-\beta)-v_{u_i}(\beta)$, of size at most
+$O(W_x\min(1,X|\beta|))$. The Fourier transform of the
+larger tent, being a constant multiple of the transform
+of a convolution of two intervals, is
+$O(W_y(1+W_y|\beta|)^{-2})$. Since $W_y\gg X$ by
+\cref{eq:mixedscales} and $\kappa<1-a$, the integral of
+the product of these bounds is $O(W_x X\log(2P)/W_y)$.
+The reduced numerators give the coefficient $A_q(h)$
+from the earlier major-arc calculation, and
+$\sum_q |A_q(h)|\ll\log(2P)$ for $1\le h\le2P$.
+Consequently,
+\[
+ \sup_{1\le h\le2P}|M_{ij}(h)|
+           \ll (W_x X/W_y)(\log(2P))^2 .
+\]
+The nodal $\ell^1$ norms are $O(K/\sqrt X)$ and
+$O(K/\sqrt P)$ by the earlier $\ell^2$ estimates.
+Summing the major-arc main term over tent pairs and the
+$O(P/Y)$ shifts $h=bN$ therefore costs at most
+$O(K^2 X^{3/2}(\log(2P))^2/(Y\sqrt P))$ on unit tests.
+This too has a power saving throughout \cref{eq:mixedscales}.
+
+For each tent pair, only the shifts that intersect one
+of the two lines through its supports can contribute to
+$D_{ij}$. Restrict to those shifts before splitting off
+$M_{ij}$. The Frobenius and divisor estimates of the
+preceding subsection bound the mean square of the
+remaining form by \cref{eq:mixedarcerror} times
+$O_\varepsilon(P^\varepsilon(P/Y)/(W_xW_y))$.
+Here we have used the bound $O(P/Y)$ for the number of
+shifts per entry. Up to arbitrarily small powers of $P$,
+the resulting terms are
+\[
+ \frac{K^3XP}{YQ},\qquad
+ \frac{K^3P}{Y},\qquad \frac{K^4P Q^3}{XY}.
+\]
+By \cref{eq:mixedscales} their exponents in $Y$ are at most
+$1+4\kappa-a/10$, $1-a+4\kappa$, and
+$1-17a/10+7\kappa$, respectively. Each is below $1-\kappa$
+by the choice of $\kappa$. The uniform deterministic
+errors, including interpolation and the product cutoff,
+have squared mean $O(Y^{1-\kappa}(\log Y)^{O(1)})$.
+Summing over the $O((\log Y)^2)$ packet pairs costs only
+logarithms, proving \cref{eq:mixedpower}.
+
+\subsection{Summation over the product range}
+
+Write $\lambda=\log Y$ and put $\epsilon=(\log N)^{-J}$
+with a fixed $J>B+D+10$. Use an auxiliary weight
+$\Phi(\epsilon^{-1}\log(xy/R_N^*))$, where $\Phi$ is a fixed
+smooth function from $\mathbb R$ to $[0,1]$ equal to one
+on $(-\infty,0]$ and zero on $[1,\infty)$.
+Localize both tests with the bounded-overlap
+partition into unit log packets. On a pair of packets centered at
+$j,k$, the auxiliary weight is a function of
+$t=r+s-j-k$. Multiply that function by a fixed smooth bump equal
+to one on $[-2,2]$ and apply Fourier inversion. The resulting
+Fourier transform has $L^1$ norm $O(\epsilon^{-4})$ with weight
+$(1+|\xi|)^2$, by four integrations by parts for $|\xi|\ge1$.
+On writing the integrand as a scalar times
+$e^{i\xi r}e^{i\xi s}$, the two phase multipliers on the tests
+cost $O((1+|\xi|)^2)$ in $\NN$ by the product rule. Thus the
+norm of the auxiliary form on each packet pair is
+$O(\epsilon^{-4})$ times
+the norm of the ordinary form on the same packet pair.
+
+There are $O(\lambda^2)$ relevant pairs. In fact, both physical
+scales are at least a constant times $\lambda^A$, and the
+product cap requires $XP\ll Y^2\lambda^B$ for the smaller
+scale $X$ and the larger upper endpoint $P=eV$. To compare the
+auxiliary weight with the sharp cutoff, restrict to the band
+$R_N^*\le xy\le e^\epsilon R_N^*$. On a congruence line
+$y=\pm x+c$, the product $xy$ is a quadratic in $x$.
+For $P$ larger than a sufficiently large constant times $X$,
+its derivative has magnitude $\asymp P$ on the packets,
+so the band has length $O(\epsilon X)$ on the line.
+When $P\asymp X$, the preimage of an interval of length
+$O(\epsilon X^2)$ under a quadratic of leading coefficient
+$\pm1$ is a union of at most two intervals with total length
+$O(\sqrt{\epsilon}X)$. Thus each line has at most
+$O(\sqrt{\epsilon}X+1)$ contributing integers in the band.
+Using the physical supremum bounds, the von Mangoldt
+weights $O(\lambda^2)$, and \cref{eq:subseries} for the
+continuous terms, the normalized difference on a packet
+pair is at most
+$O(\lambda^{2+B/2}(\sqrt\epsilon+X^{-1}))$.
+Even after summing the packet bounds this is $O(\lambda^{-D/2})$
+for the choice of $J$ and sufficiently large $A$.
+
+We now bound the ordinary packet norms that enter the
+Fourier estimate. Pairs with
+$2P<Y$ contribute zero. If $X>Y^{9/10}$ then both packet
+supports lie below $N^{1+1/8}$ for large $Y$ and their norms
+are bounded by the norm in \cref{eq:almostpower}. It remains
+to treat
+\begin{equation}
+ \lambda^A\ll X\le Y^{9/10},\qquad
+ Y/2\le P\ll Y^2\lambda^B/X .
+ \label{eq:productscales}
+\end{equation}
+In this range the ordinary interpolation and unit-condition
+errors from the previous subsections are
+$O(\lambda^2 K^{-1/2}+\lambda^{4+B/2}/X)$ for
+$K=\lceil\lambda^k\rceil$. The interpolation proof uses
+$r\ge2$ and $\log P=O(\lambda)$, which hold here. The
+model has size $O(\lambda\sqrt{X/P})$ by \cref{eq:Mpacket}.
+Use the signed tent argument with $Q=\lfloor\lambda^q\rfloor$.
+If $A>2q$, then $Q\le\sqrt X/4$ and the arc bounds apply.
+Also $P/K\gg X$, so the same argument for the main terms
+gives $O(K^2 X^{3/2}\lambda^2/(Y\sqrt P))$. Both this term
+and the model have a power saving in $Y$ on
+\cref{eq:productscales}.
+
+To keep logarithmic losses in the modulus sum, let $\tau(n)$
+count divisors and choose a fixed exponent $m>0$. There are
+$O(Y\lambda^{1-m})$ moduli with $\tau(N)>\lambda^m$, by
+$\sum_{n\le U}\tau(n)\le U(1+\log U)$. On those moduli
+we use the absolute packet bound
+$O(\lambda^2\sqrt{XP}/Y)$, which follows by counting $O(X)$
+integers of weight $O(\lambda^2)$ on each of $O(P/Y)$
+lines, using the physical supremum bounds and
+\cref{eq:subseries} for the continuous lines.
+For the other moduli discard the shifts $h=bN$ with
+$\tau(b)>\lambda^m$ from the interpolated arithmetic
+sum before subtracting the major-arc main term. The same
+divisor estimate gives $O((P/Y)\lambda^{1-m})$ such
+shifts for each $N$. The physical supremum bounds for the
+two interpolants then give a cost of
+$O(\lambda^{3-m}\sqrt{XP}/Y)$. Each remaining shift $h$
+can occur for at most $\tau(h)\le\lambda^{2m}$ moduli,
+since $\tau(bN)\le\tau(b)\tau(N)$.
+
+For the retained shifts, apply the Frobenius bound and
+\cref{eq:mixedarcerror} with the same shift-count factor
+$O((P/Y)/(W_xW_y))$ as in the fixed-power case. The mean
+square of the residual is bounded by $Y\lambda^{C_1+2m+B}$
+times
+\[
+  \lambda^{3k-q}+\lambda^{3k-A}+\lambda^{4k+3q-2A},
+\]
+where $C_1$ is absolute. Here $XP\ll Y^2\lambda^B$ was
+used in each term. Put $D_1=D+8J$. To obtain
+$O(Y\lambda^{-D_1-6})$ per
+packet pair, first choose $k>D_1+12$ and $m>B+D_1+12$
+for the interpolation and divisor errors. Then choose $q$
+large enough to control the first term,
+and finally choose $A>2q$ large enough to control the
+remaining terms and the unit-condition error. These choices
+are independent of the packet indices. The Fourier multiplier
+loss is $O(\lambda^{4J})$ before squaring. Applying the
+triangle inequality in the modulus mean-square norm over the
+$O(\lambda^2)$ pairs and including the sharp boundary error
+now proves \cref{eq:productwindow}.
+
+\subsection{Completing the main terms in the power range}
+
+We bound the ordinary form for a log packet pair at scales
+$X\le V$ with $P=eV\ge Y/2$. We assume that $X$ grows as
+at least a fixed positive power of $Y$ and that $\log P\ll\log Y$.
+Use $K=\lceil Y^\omega\rceil$ cells per packet and
+$Q=\lfloor\sqrt X/8\rfloor$. Linear interpolation and
+removing the unit restriction cost
+$O((\log Y)^2K^{-1/2}+(\log Y)^4Y^{-1}\sqrt{P/X})$ on
+the normalized scale, as in the preceding proofs.
+Write the interpolants in the tent bases and apply
+\cref{eq:mixedarcerror} to each of the three orientations.
+Here we compare each $M_{ij}(h)$ with its full continuous
+term, including the singular series.
+
+Write $J_{ij}(h)$ for the full real integral of the
+product of the two continuous Fourier transforms against
+$e(-h\beta)$, with the signs for the orientation in question.
+By Fourier inversion it is the integral of the two tents
+along that line, so $|J_{ij}(h)|\ll W_x$. For each $q\le Q$
+the integral over $|\beta|>2Q/(qX)$ has absolute value
+$O(W_x Xq/(W_y Q))$. This follows from the bound $O(W_x)$
+on the transform of the smaller tent and the quadratic
+decay $O(W_y(1+W_y|\beta|)^{-2})$ of the larger one.
+
+The coefficient of this integral is
+$A_q(h)=\mu(q)^2c_q(h)/\varphi(q)^2$ with the Ramanujan
+sum $c_q(h)$. For $h\ge1$ and every $\epsilon>0$ we have
+\begin{equation}
+ \sum_{q>Q}|A_q(h)|
+  +\frac1Q\sum_{q\le Q}q|A_q(h)|
+   \ll_\epsilon \frac{P^\epsilon}{Q}
+       \qquad (h\le 2P).
+ \label{eq:ramanujancompletion}
+\end{equation}
+Indeed, for squarefree $q$, $|c_q(h)|\le\gcd(q,h)$.
+Use $q/\varphi(q)\ll_\nu q^\nu$ and
+$\gcd(q,h)\le\sum_{d\mid(q,h)}d$. In the first sum, for
+each $d\mid h$ the sum over multiples $q=d\ell>Q$ is
+$O_\nu(Q^{-1+2\nu})$ for $0<\nu<1/2$, by treating
+$d\le Q$ and $d>Q$ using the convergent power sum.
+In the second sum the inner sum over $\ell$ is bounded
+by $O(Q^{2\nu}(1+\log Q))$ before division by $Q$.
+Now use $\tau(h)\ll_\nu P^\nu$ and choose $\nu$ sufficiently
+small in terms of $\epsilon$.
+
+For an even shift $h$, the full sum of $A_q(h)$ is $\SSS(h)$
+by the Euler product. Thus the difference between the
+truncated and completed main terms is
+\[
+ |M_{ij}(h)-\SSS(h)J_{ij}(h)|
+     \ll_\epsilon W_x(1+X/W_y)P^\epsilon/Q .
+\]
+On using $X\le P$ and $W_x=X/K$, summing this per-line
+bound over the $O(P/Y)$ shifts and applying the nodal
+$\ell^1$ bounds gives a normalized completion error of
+\begin{equation}
+ O_\epsilon\!\left(\frac{K^2\sqrt{XP}}{YQ}P^\epsilon\right).
+ \label{eq:powercompletionerror}
+\end{equation}
+The completed terms sum to the continuous model with the
+original signs. For each tent pair it suffices to sum over
+shifts for which the physical line intersects the two
+supports, since the arithmetic and the completed model
+vanish at the other shifts.
+
+For the remaining error use the Frobenius estimate,
+Cauchy--Schwarz over the $O(P/Y)$ shifts in each entry,
+and $\tau(h)\ll_\epsilon P^\epsilon$ when summing over
+the moduli with $N\mid h$. With \cref{eq:mixedarcerror}
+this costs at most
+\begin{equation}
+ O_\epsilon\left(\frac{P^{1+\epsilon}K^4\sqrt X}{Y}\right)
+ \label{eq:completedpacket}
+\end{equation}
+in mean square, using $Q\asymp\sqrt X$ and resizing
+$\epsilon$ to absorb the logarithms and divisor bound.
+If $P\sqrt X\ll Y^{2-\sigma}$ for fixed $\sigma>0$, then
+\cref{eq:completedpacket} is $O(Y^{1-c})$ for some $c>0$
+by taking $\omega,\epsilon$ small. Since $P\ll Y^{2-\sigma}$,
+\cref{eq:powercompletionerror} and the deterministic
+interpolation and unit-condition errors also have power
+savings with the same choices.
+
+To prove \eqref{eq:generalrectpowers}, smoothly remove
+the parts of each test below $N^{2-b-\rho}$, for a small
+fixed $0<\rho<2-b$. Any pair discarded this way has
+$xy\ll N^{2-\rho}$, so \cref{thm:subcritical} gives a
+power-saving error. On the remaining packet pairs,
+$X\gg Y^{2-b-\rho}$, $X\ll Y^a$, and $P\ll Y^b$.
+Pairs with $2P<Y$ have no term. Thus
+$P\sqrt X\ll Y^{b+a/2}$, and the strict inequality
+$b+a/2<2$ gives the desired saving. Summing over
+$O((\log Y)^2)$ packet pairs costs only logarithms.
+The symmetric case $a=b=1+\eta$ completes the proof of
+\cref{eq:almostpower} for $\eta<1/3$.
+
+For the smooth cutoff in \cref{thm:powerproduct}, use
+Fourier separation on unit log packets as in the preceding
+subsection. The fixed cutoff costs $O_\Phi(1)$ per pair.
+In the remaining $O((\log Y)^2)$ pairs we have
+\begin{equation}
+ X\gg Y^\delta,\qquad P\ge Y/2,\qquad XP\ll Y^{2+\gamma}.
+ \label{eq:powerproductscales}
+\end{equation}
+Hence $P\sqrt X\ll Y^{2+\gamma-\delta/2}$, which gives a
+power saving in the packet bound if $\gamma<\delta/2$.
+This proves \cref{eq:powerproduct} for the smooth cutoff.
+
+\subsection{Maximal interval counts for the sharp power cutoff}
+
+For the sharp cutoff use the same packet range
+\cref{eq:powerproductscales}, now without Fourier separation.
+On a line $y=\pm x+c$, the condition $xy\le N^{2+\gamma}$
+cuts the smaller coordinate into at most two intervals.
+On each such interval the test product
+$w(x)\overline{z(\pm x+c)}$ has supremum and total
+variation $O((XP)^{-1/2})$ on unit tests. This follows
+from the supremum and $L^1$ derivative bounds for the
+physical weights on unit log packets. Partial summation
+therefore reduces the weighted error for each orientation
+to $(XP)^{-1/2}$ times the maximum unweighted discrepancy
+over all subintervals of the smaller packet, with the
+larger interval $J=[V/e,eV]$ fixed. Removal of the unit
+condition again costs $O((\log Y)^4Y^{-1}\sqrt{P/X})$
+after summing over the shifts.
+
+Take $M$ a power of two in
+$[Y^{\gamma/2+\rho},2Y^{\gamma/2+\rho}]$ for a fixed $\rho>0$,
+and use a grid with cell width $X/M$, translated by
+$u\in[0,X)$. Replacing an arbitrary
+subinterval by the union of its full cells leaves at most
+two partial cells. On a shift $h$, these have absolute
+arithmetic weight $O((X/M+1)(\log(2P))^2)$ and absolute
+model weight $O(\SSS(h)X/M)$. Apply the point-evaluation
+normalization and sum over the $O(P/Y)$ shifts $h=bN$.
+Using \cref{eq:subseries}, the total rounding error is
+at most
+\begin{equation}
+ O\!\left((\log Y)^2\frac{\sqrt{XP}}Y
+              \left(\frac1M+\frac1X\right)\right).
+ \label{eq:sharprounding}
+\end{equation}
+
+Use the nested dyadic grids based at the same translation $u$,
+with block lengths $\ell=2^j X/M$, $0\le j\le\log_2 M$.
+Let $\mathcal I_\ell(u)$ be the full blocks of length $\ell$
+lying in the smaller packet. Every consecutive union of
+fine cells in the packet is the disjoint union of
+$O(1+\log M)$ full blocks, using at most two at each
+smaller level and $O(1)$ at the largest level.
+Let $\mathbb E_u$ denote the average over $0\le u<X$.
+For any nonnegative function of the left endpoint, its
+expected sum over $\mathcal I_\ell(u)$ is at most
+$\ell^{-1}$ times its integral over the packet, since
+$X$ is a multiple of $\ell$.
+
+We use the two mean-square bounds for the translated blocks
+\begin{equation}
+ \begin{split}
+ \mathbb E_u\sum_{I\in\mathcal I_\ell(u)}
+    \sum_{a\bmod q}^{*}|E_{I,a}(\beta)|^2
+       &\ll qX(1+\ell|\beta|)^2(\log(2P))^4,\\
+ \mathbb E_u\sum_{I\in\mathcal I_\ell(u)}
+    \int_{-B}^B\sum_{a\bmod q}^{*}|E_{I,a}(\beta)|^2\,\ud\beta
+       &\ll qXB(\log(2P))^4 .
+ \end{split}
+ \label{eq:translatedblocks}
+\end{equation}
+Here $q\le X/(4e)$ and $0<B\le1/2$. To see this, use
+the signed measure
+$\mu_\chi=\sum_n\Lambda(n)\chi(n)\delta_n-\delta_\chi\,\ud t$
+on the packet. The short-interval estimate in the proof
+of \cref{eq:arcintegrated} is
+\[
+ \int_{s\asymp X}|\mu_\chi((s,s+h])|^2\,\ud s
+      \ll Xh(\log(2P))^4,\qquad 0<h\le X,
+\]
+where the measure can first be defined on the full positive
+axis. For $h<1$ this follows by integrating the weight of
+the at most one integer in each interval and adding the
+principal term. Partial summation on $(s,s+\ell]$ gives
+an $L^2(\ud s)$ bound
+$O(\sqrt{X\ell}(1+\ell|\beta|)(\log(2P))^2)$
+for its modulated mass. Indeed, the endpoint term uses
+$h=\ell$, and the integral term is bounded by
+$O(|\beta|(\log(2P))^2\int_0^\ell \sqrt{Xh}\,\ud h)$.
+Divide the squared bound by $\ell$ and use multiplicative
+and additive Plancherel as in \cref{eq:arcmeansquare}.
+
+For the integrated bound put $H=1/(2B)$. Convolve the
+restriction of $\mu_\chi$ to $(s,s+\ell]$ by an interval
+of length $H$, as in the proof of \cref{eq:arcintegrated}.
+After putting $t=s+v$ for the left endpoint of the second
+interval, its intersection with $(s,s+\ell]$ has length
+$h(v)$ depending only on $v$ and left endpoint
+$s+\max(0,v)$. As $v$ ranges from $-H$ to $\ell$,
+$\int h(v)\,\ud v=\ell H$. The short-interval estimate,
+integrated over $v$ and divided by $\ell$, therefore
+bounds the expected sum of squared convolution norms by
+$O(XH(\log(2P))^4)$. Plancherel and the lower bound
+$\gg H$ for the interval transform on $[-B,B]$ give
+$O(XB(\log(2P))^4)$ before the Plancherel factor $q$.
+The total weight of the nonunit prime powers in the
+packet is $O((\log(2P))^2)$. Their squared weights summed
+over disjoint blocks are bounded by the square of that
+total, so they contribute within both bounds.
+
+For one orientation write $D_I(h)$ and $M_I(h)$ for the
+arithmetic and major-arc coefficients of the intervals
+$I,J$. The estimates \eqref{eq:translatedblocks} give,
+at each level and for $Q=\lfloor\sqrt X/8\rfloor$,
+\begin{equation}
+ \mathbb E_u \sum_{I\in\mathcal I_\ell(u)}\sum_{1\le h\le2P}
+       |D_I(h)-M_I(h)|^2
+      \ll P X^{3/2}(\log(2P))^{C_2}.
+ \label{eq:dyadicintervalarc}
+\end{equation}
+For the minor arcs use the rational approximant with
+$Q<q\le X/Q$ and $|\beta|\le 2Q/(qX)$. The first bound
+in \eqref{eq:translatedblocks} and $\varphi(q)\gg\sqrt q$
+give $\mathbb E_u\sum_I |S_I(\alpha)|^2\ll
+(X^2/Q)(\log(2P))^4$. Use Parseval on $J$.
+For one error on the major arcs, combine the integrated
+bounds with the decay of the continuous factors, using
+$\sum_I |v_I(\beta)|^2\ll X\ell(1+\ell|\beta|)^{-2}$
+when the error is on $J$. Summation over the denominators
+costs $O(XP(\log(2P))^{C_2})$. For two errors, use the
+first bound of \eqref{eq:translatedblocks} pointwise on
+the smaller variable and the integrated bound on $J$.
+This costs $O(PQ^3(\log(2P))^{C_2})$ as in
+\cref{eq:mixedarcerror}, since $\ell\le X$.
+Bessel gives \eqref{eq:dyadicintervalarc} because
+$X^2/Q$ and $Q^3$ are both $O(X^{3/2})$.
+
+Write $J_I(h)$ for the continuous line length. Its
+absolute size is $O(X)$, and the tails of the product
+of its two Fourier factors satisfy
+$\int_{|\beta|>2Q/(qX)}|v_I(\pm\beta)v_J(\pm\beta)|\,\ud\beta
+\ll Xq/Q$, by the interval estimate $O(1/|\beta|)$ for
+each factor. Thus \cref{eq:ramanujancompletion} gives
+$|M_I(h)-\SSS(h)J_I(h)|\ll_\epsilon XP^\epsilon/Q$
+for positive even $h$. Summing this uniform error over
+the dyadic decomposition of any consecutive set of cells
+and then over the shifts gives a normalized cost
+$O_\epsilon((1+\log M)\sqrt{XP}P^\epsilon/(YQ))$.
+
+For each translation, Cauchy--Schwarz bounds the square of
+the maximum residual by $1+\log M$ times the sum of
+$|D_I(h)-M_I(h)|^2$ over the levels and their blocks.
+The packet norm being bounded is independent of the grid,
+so we can average this upper bound in $u$. A second
+Cauchy--Schwarz over $O(P/Y)$ shifts per modulus, followed
+by the divisor bound on the number of moduli with $N\mid h$,
+gives a mean square bounded by
+\[
+ O_\epsilon\left(\frac{P^{1+\epsilon}\sqrt X}{Y}\right),
+\]
+using \cref{eq:dyadicintervalarc}, absorbing the logarithms
+from the levels, and applying the normalization factor
+$(XP)^{-1}$ for squared packet norms. Since $\gamma<\delta/2$,
+the last bound is $O(Y^{1-c})$ for sufficiently small
+$\epsilon>0$ by \cref{eq:powerproductscales}. The rounding error
+\eqref{eq:sharprounding}, completion error and unit-condition
+error also have uniform power savings in that range.
+Summing over the three orientations and the
+$O((\log Y)^2)$ packet pairs proves the sharp-cutoff
+assertion of \cref{thm:powerproduct}.
+
+\subsection{Quantitative exceptional sets for the operator norm}
+
+The maximal estimate above also gives quantitative
+exceptional sets. We first keep track of the completed
+main term in mean square. For $2\le X\le V$, put $P=eV$,
+fix $I_0\subset[X/e,eX]$ and $J\subset[V/e,eV]$, and set
+\[
+ D_\sigma(h)=\sup_{I\subset I_0}
+       |\Delta_\sigma(h;I,J)| .
+\]
+The supremum is over intervals with arbitrary endpoint
+inclusion. Use $\SSS(|h|)$ in the definition of
+$\Delta_\sigma$ for negative $h$, and keep the convention
+that the singular series is zero for odd $h$.
+
+\begin{lemma}[Maximal line discrepancies in mean square]
+\label[lemma]{lem:maximalcriticalmeansquare}
+Under Dirichlet GRH, there is an absolute $A_0>0$
+such that, uniformly in the packet intervals and the sign,
+\begin{equation}
+ \sum_{0<|h|\le 2P}D_\sigma(h)^2
+ \ll P X^{3/2}(\log(2P))^{A_0}.
+ \label{eq:maximalcriticalmeansquare}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Bounded $X$ follows from the trivial line count and
+$\SSS(|h|)\ll\log(2P)$. Otherwise use the translated
+dyadic grids in the proof of \cref{eq:dyadicintervalarc},
+with $M$ the largest power of two at most $X$.
+Their finest cells have length between one and two,
+so rounding an interval leaves $O(1)$ points and
+$O(1)$ length on each line and costs $O((\log(2P))^2)$.
+For each translation, decompose the rounded interval
+into $O(\log(2X))$ whole dyadic blocks. Use the same
+arcs as in \cref{eq:dyadicintervalarc}, with
+$Q=\lfloor\sqrt X/8\rfloor$. The arithmetic coefficient
+and the coefficient of the truncated main term are both
+additive over these blocks. Cauchy--Schwarz first over
+the blocks in the decomposition, then averaging over
+the grid translation, gives
+\[
+ \mathbb E_u \sum_{0<|h|\le2P}
+      \sup_{I\in\mathcal C(u)}
+        |R_\sigma(h;I,J)-M_\sigma(h;I,J)|^2
+  \ll P X^{3/2}(\log(2P))^{A_1}
+\]
+for an absolute $A_1$, where $\mathcal C(u)$ consists
+of consecutive unions of whole fine cells within $I_0$
+and $M_\sigma$ is the truncated main-term coefficient.
+The estimate
+\cref{eq:dyadicintervalarc} applies to all the Fourier
+coefficients by Bessel, so both signs of $h$ are included.
+
+To complete the main term on an arbitrary rounded
+interval, the bound from the two Fourier tails is
+\[
+ |M_\sigma(h;I,J)-\SSS(|h|)L_\sigma(h;I,J)|
+ \ll X T_Q(h),\qquad
+ T_Q(h)=\sum_{q\ge1}\min(1,q/Q)|A_q(h)|,
+\]
+where $A_q(h)=\mu(q)^2c_q(h)/\varphi(q)^2$.
+Indeed the full integral has size $O(X)$, and the
+tail past $2Q/(qX)$ has size $O(Xq/Q)$.
+For squarefree $q$ use
+$|c_q(h)|\le\gcd(q,|h|)\le\sum_{d\mid(q,h)}d$
+and $q/\varphi(q)\ll\log(2q)$. If $d\le Q$, its
+contribution to the part $q>Q$ is
+$O((\log(2Q))^2/Q)$ by summing
+$d^{-1}\sum_{k>Q/d}k^{-2}(\log(2dk))^2$.
+For $d>Q$ it is $O((\log(2d))^2/d)$.
+For $q\le Q$, summing over $q=dk$ after inserting $q/Q$
+costs at most $O((\log(2Q))^3/Q)$ per divisor.
+Consequently
+\[
+ T_Q(h)\ll \frac{\tau(|h|)(\log(2P))^3}{Q},
+ \qquad
+ \sum_{0<|h|\le2P}T_Q(h)^2\ll
+          \frac{P(\log(2P))^9}{Q^2}.
+\]
+The last step uses $\tau(n)^2\le d_4(n)$ and
+$\sum_{n\le 2P}d_4(n)\ll P(\log(2P))^3$, by summing
+over three of the four factors. For the divisor inequality
+one can map a pair $(a,b)$ of prime exponents in $[0,k]$
+injectively to
+$(\min(a,b),\,a-\min(a,b),\,b-\min(a,b),\,k-\max(a,b))$,
+a tuple of nonnegative exponents with sum $k$.
+The squared completion cost is therefore
+$O(PX^2(\log(2P))^9/Q^2)$, within
+\cref{eq:maximalcriticalmeansquare}. The rounding error
+also lies within this bound. Since the original interval
+supremum is independent of $u$, averaging the resulting
+upper bounds gives the claim.
+\end{proof}
+
+For the packet estimate, let $Y\le N\le 2Y$, $N$ even,
+and let $r_N$ be the normalized norm on a fixed pair
+of packets at the scales $X,V$, with or without a sharp
+product cutoff. A pair with any contributing line has
+$P\ge Y/2$. Define
+\[
+ m_Y(P)=\max_{0<|h|\le 2P}
+          \#\{N\in[Y,2Y]:2\mid N,\ N\mid h\}.
+\]
+An orientation of the form is a sum over $O(P/Y)$
+nonzero signed multiples $h$ of $N$. On each line the
+product cutoff selects at most two intervals in the
+smaller variable. Partial summation as in the proof
+of \cref{eq:sharprounding} costs $O((XP)^{-1/2})$ on
+unit tests. Removing the unit condition on that line
+costs $O((\log(2P))^4)$ in the unweighted count because
+one coordinate must be a prime power over a prime dividing
+$N$, and that coordinate determines its partner.
+The normalization by $\SSS(N)$ costs a bounded factor.
+Cauchy--Schwarz over the shifts and
+\cref{eq:maximalcriticalmeansquare} give
+\begin{equation}
+ \sum_{\substack{Y\le N\le 2Y\\2\mid N}}r_N^2
+ \ll m_Y(P)\frac{P\sqrt X}{Y}(\log(2P))^{A_2}
+ \label{eq:quantitativepacketavg}
+\end{equation}
+for an absolute $A_2$. Indeed the factor before the sum
+over $h$ is $O(m_Y(P)(P/Y)/(XP))$ from line multiplicity,
+Cauchy--Schwarz, and the test weight, respectively.
+The mean square of the unit-condition errors is
+$O((P/(XY))(\log(2P))^8)$ and is absorbed when there
+are contributing lines. The two difference orientations
+and the reflection satisfy the same estimate.
+
+\begin{theorem}[Quantitative norm estimates over the even moduli]
+\label{thm:quantitativenormexceptions}
+Assume Dirichlet GRH. For every fixed $B\ge0$ there is
+$A_B>0$ such that
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}}
+      E_N\bigl(N(\log N)^B\bigr)^2
+       \ll_B Y^{1/2}(\log Y)^{A_B}.
+ \label{eq:squarerootnormexceptions}
+\end{equation}
+For a fixed $R\ge1$ the same bound holds for $E_N(RN)$
+with an absolute logarithmic exponent and a constant
+depending on $R$. In addition, for fixed $0<\eta<1/3$
+and every $\varepsilon>0$,
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}} E_N(N^{1+\eta})^2
+      \ll_{\eta,\varepsilon} Y^{1/2+3\eta/2+\varepsilon}.
+ \label{eq:quantitativepowerrect}
+\end{equation}
+For fixed $C\ge1$, $0<\delta<1$ and $0\le\gamma<\delta/2$,
+let $E_N^{\rm sh}(\delta,\gamma;C)$ be the normalized
+norm restricted to tests with $x,y\ge N^\delta$ and with
+the sharp multiplier $\mathbf1_{xy\le CN^{2+\gamma}}$.
+Then
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}}
+     E_N^{\rm sh}(\delta,\gamma;C)^2
+       \ll_{\delta,\gamma,C,\varepsilon}
+                   Y^{1+\gamma-\delta/2+\varepsilon}.
+ \label{eq:quantitativepowerproduct}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For the rectangular bounds, let $Y R_Y$ be a common
+upper support bound for this dyadic range of moduli,
+with $R_Y\ll (\log Y)^B$, $R_Y\ll_R1$, or
+$R_Y\ll_\eta Y^\eta$, respectively.
+Cut off either test smoothly below $\sqrt Y$, using
+a transition of fixed logarithmic width.
+On the discarded terms $xy\ll Y^{3/2}R_Y$, so
+\cref{thm:subcritical} gives a uniform norm error
+$O(Y^{-1/4}R_Y^{1/2}+Y^{-1/2+\varepsilon})$.
+Its squared sum is $O(Y^{1/2}R_Y+Y^{2\varepsilon})$.
+The cutoff multipliers have bounded energy norms.
+
+On the remaining packets use \cref{eq:quantitativepacketavg}.
+Here $P\sqrt X/Y\ll Y^{1/2}R_Y^{3/2}$.
+For the logarithmic and fixed windows,
+$m_Y(P)\le 2P/Y\ll R_Y$, since the quotient $h/N$
+determines $N$ for each fixed $h$.
+For the power window use $m_Y(P)\le\max_{0<|h|\le2P}
+\tau(|h|)\ll_\varepsilon Y^\varepsilon$.
+The $O((\log Y)^2)$ packet pairs cost only logarithms
+by the triangle inequality in the modulus mean-square
+norm. This proves \cref{eq:squarerootnormexceptions,eq:quantitativepowerrect}.
+
+With the sharp product multiplier the contributing
+scales satisfy $X\gg Y^\delta$ and $XP\ll_C Y^{2+\gamma}$.
+Thus $P\sqrt X/Y\ll_C Y^{1+\gamma-\delta/2}$.
+Use the divisor bound for $m_Y(P)$ and sum the packet
+bounds as before to obtain \cref{eq:quantitativepowerproduct}.
+\end{proof}
+
+In particular, for fixed $B,D>0$, the number of even
+$N\in[Y,2Y]$ for which $E_N(N(\log N)^B)>(\log Y)^{-D}$
+is $O_{B,D}(Y^{1/2}(\log Y)^{A_B+2D})$.
+By \cref{thm:macroscopiclines}, the bounded-window version
+also controls simultaneous interval discrepancies on the
+individual sum and difference lines of each modulus.
+
+\subsection{The supported norm in every short interval of moduli}
+
+\begin{theorem}[Local mean square on the logarithmic window]
+\label{thm:local-window-norm}
+Fix $A\ge0$, $D>0$ and $0<\varepsilon<1-8/33$. For integers
+$Y^{8/33+\varepsilon}\le H\le Y$, set $L=\log Y$. Then
+\[
+ \sum_{\substack{Y<N\le Y+H\\2\mid N}}
+   E_N\bigl(N(\log N)^A\bigr)^2
+     \ll_{A,D,\varepsilon} H L^{-D}.
+\]
+The estimate holds for the physical form, and under $\grh(N)$
+its summand is the square of the normalized restriction norm.
+In particular, for fixed $B,C>0$, outside $O_{A,B,C,\varepsilon}
+(HL^{-C})$ even moduli in each interval, every pair of unit-energy
+tests supported in this window has normalized pairing $O(L^{-B})$.
+This includes the balanced restriction.
+\end{theorem}
+
+\begin{proof}
+We localize the cell estimate used for \eqref{eq:almostlog}.
+Write $P\asymp YL^A$, with a sufficiently large constant to cover
+the cells of that proof. Uniformly for intervals $I,J\subset[0,P]$,
+either sign, and integers $1\le b\le 2P/Y$, we first show that,
+for every $F>0$,
+\begin{equation}
+ \sum_{\substack{Y<N\le Y+H\\2\mid N}}
+     |\Delta_\sigma(bN;I,J)|^2
+       \ll_{A,F,\varepsilon} HY^2L^{-F}.
+ \label{eq:local-cell-correlation}
+\end{equation}
+Write $\mathbf1_I$ as a difference of prefix indicators, allowing
+endpoint changes of $O(L^2)$ per shift in the count.
+Decompose each prefix $(0,t]$ into blocks $(X,2X]$ by successive
+halving while $X\ge YL^{-F-10}$. In the remaining prefix each
+integer determines the other coordinate. Its count and model
+therefore contribute $O(YL^{-F-8})$ per shift, using
+$\SSS(bN)\ll\log(2P)$ and increasing the cutoff exponent if needed.
+There are $O(\log Y)$ retained blocks, all with $\log X\asymp L$.
+
+For each block apply the minor-arc estimate of
+\cite[Proposition~3.4 and the deduction of Theorem~1.3]{MRTLong}
+to $\Lambda\mathbf1_{(X,2X]}$. Take the major arcs around
+denominators at most $Q=(\log X)^K$ of radius
+$\delta=X^{-1}(\log X)^{K'}$. Given any desired logarithmic
+saving, take $K$ and then $K'$ sufficiently large. The local
+minor-arc $L^2$ bound applies at radius $1/(2bH)$:
+$bH\ge X^{8/33+\varepsilon'}$ for a fixed sufficiently small
+$0<\varepsilon'<\varepsilon$, since $X\ll Y L^A$.
+Larger $bH$ only shrink the integration interval. The other
+factor is $\Lambda\mathbf1_J$, with squared $\ell^2$ norm
+$O(P L^2)$. Reflecting one factor if necessary gives both signs.
+The localized Bessel inequality
+\cite[proof of Corollary~3.2]{MRTLong} at the center of the
+shift interval bounds the sum of squared minor-arc contributions
+over all $bY<h\le b(Y+H)$ by $O(bH P^2 L^{-G})$ for arbitrary
+fixed $G$, on increasing $K,K'$. The inequality permits any
+integer center, so one may round the midpoint and use radius
+$bH+1$. Restricting the sum of squares to $h=bN$ preserves
+this upper bound.
+
+On the major arcs Siegel--Walfisz and partial summation give the
+real interval transforms with factors $\mu(d)/\varphi(d)$ at
+denominator $d$, as in the proof of \eqref{eq:pairlog}. This is
+uniform in the endpoints of $J$: $P/X$ and $P\delta$ are bounded
+by fixed log powers, so the integrated error is $O(YL^{-G})$ for
+any $G$ by choosing the saving in Siegel--Walfisz last.
+The product of the real transforms is bounded by $|\beta|^{-2}$
+off the central arc; its full integral with the shift phase is
+the signed-line overlap length $L_\sigma(h;(X,2X],J)$.
+Completing the integrals and series thus costs
+\[
+ O\left(\delta^{-1}\sum_{d\le Q}|A_d(h)|
+        + P\sum_{d>Q}|A_d(h)|\right)
+ \ll (\delta^{-1}+P Q^{-1/2})\tau(h).
+\]
+Here $A_d$ is as in \eqref{eq:almosttails} and
+$\sum_d\sqrt d\,|A_d(h)|\ll\tau(h)$ by the local factors in
+the proof of \cref{prop:single-test-local-semiprime}.
+On the sampled shifts $\tau(bN)\le\tau(b)\tau(N)$ and
+$\sum_{Y<N\le Y+H}\tau(N)^2\ll_\varepsilon H L^3$ by
+\cite[Theorem~1]{ShiuShort}. The bounded powers of $L$ coming
+from $b,P/Y$ and the number of blocks are absorbed by
+increasing $K,K'$ and the minor-arc saving. Cauchy--Schwarz
+over the blocks now gives \eqref{eq:local-cell-correlation}.
+
+Use the same lower cutoff $N/(2M)$ and cell width $W$ as for
+\eqref{eq:almostlog}, with upper support parameter $(\log(2Y))^A$.
+Choose $M$ a sufficiently large fixed power of $L$, and then
+$W\asymp YL^{-C_1}$ with $C_1$ sufficiently large. The cutoff,
+cell approximation and unit-removal errors from that proof are
+$O(L^{-D-1})$ at every modulus. The squared norm of the remaining
+step form is bounded by $O(W^{-2}\sum_{I,J,b,\sigma}
+|\Delta_\sigma(bN;I,J)|^2)$ before averaging. The number of
+terms is $O((P/W)^2(1+P/Y))$, a fixed power of $L$.
+Apply \eqref{eq:local-cell-correlation} with $F$ large enough
+to absorb it and $Y^2/W^2$. This gives the claimed mean square.
+Chebyshev's inequality with $D\ge 2B+C$ gives the common
+exceptional set after the supremum over both tests.
+\end{proof}
+
+\paragraph{Contribution to the full norm.}
+Put $R=N(\log N)^A$ in physical coordinates and choose a fixed
+smooth cutoff $\theta(t)$ equal to one for $0<t\le1/2$ and
+zero for $t\ge1$. Write $C_R f(u)=\theta(Nu/R)f(u)$.
+Under $\grh(N)$ let $T_N^{\rm rem}$ denote the form operator
+obtained by subtracting $\B(C_R f,C_R g)$ from $\B(f,g)$.
+The multiplier is uniformly bounded in the energy norm:
+its transition has fixed logarithmic width, as in the lower
+cutoff above. By the triangle inequality for the full-space norm,
+\[
+ \frac{\big|\|T_N\|-\|T_N^{\rm rem}\|\big|}{\SSS(N)}
+   \ll E_N(R).
+\]
+Thus in each interval of the theorem this replacement costs
+$O(L^{-B})$ outside the same exceptional set. The residual
+retains mixed pairs with one coordinate above $R/2$ as well as
+pairs with both coordinates above it.

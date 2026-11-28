@@ -1,0 +1,1501 @@
+\section{Progression profiles near the square of the modulus}
+\label{sec:criticalprofiles}
+
+Let $J_N(A;R)$ be the norm in \cref{eq:pprows} with the
+second test supported in $y\le R$. We use the same
+normalization by $\SSS(N)$. The restricted form can be
+defined without GRH. Throughout this section $R_N=N^2(\log N)^B$
+with $B\ge0$ fixed.
+
+\begin{theorem}[Small-input terms through the critical scale]
+\label{thm:criticalprofiles}
+For every fixed $A\ge2$ and $D>0$,
+\begin{equation}
+ \#\{N\in[Y,2Y]: N\ {\rm even},\
+                   J_N(A;R_N)>(\log Y)^{-D}\}=o(Y).
+ \label{eq:fixedprofiledecay}
+\end{equation}
+For growing $A$, let $\mathcal F(Y)$ be the even moduli in
+$[Y,2Y]$ with a prime factor in each of the intervals
+\[
+ (Y^{1/25},Y^{1/25+\nu}],\qquad
+ (Y^{17/100},Y^{17/100+\nu}],\qquad \nu=1/2000.
+\]
+Then $\#\mathcal F(Y)\asymp Y$. For each fixed $C,D>0$,
+uniformly for $2\le A_N\le(\log N)^C$,
+\begin{equation}
+ \sum_{N\in\mathcal F(Y)} J_N(A_N;R_N)^2
+       \ll_{B,C,D}Y(\log Y)^{-D}.
+ \label{eq:factoredprofiledecay}
+\end{equation}
+Both estimates also hold for the original normalized arithmetic
+and model form with supports in $x\le2A_N$ and $y\le R_N$,
+with $A_N=A$ in \cref{eq:fixedprofiledecay}.
+\end{theorem}
+
+\subsection{From progression counts to the profile norm}
+
+Write $\lambda=\log Y$, let $A_*=A$ or $A_*=(\log(2Y))^C$
+respectively, and take a sufficiently large fixed $M$. Set
+$T_-=Y^2\lambda^{-M}$ and $T_+=(2Y)^2(\log(2Y))^B$.
+A smooth log cutoff in $[T_-,2T_-]$ reduces the proof to
+tests on $T_-\le y\le T_+$. The discarded part has
+$xy\le4A_*T_-$. The unsigned arithmetic estimate in
+\cref{sec:subcritical} therefore costs
+$O((A_*\lambda^{-M})^{1/2}+Y^{-2/5})$ on the
+normalized scale, by taking $Q=Y^2/(4A_*T_-)$.
+This bound applies with the second coordinate restricted
+to primes. The cutoffs have bounded $\NN$ multiplier norms.
+
+For $(a,N)=1$, put
+\[
+ D_{N,a}(t)=\pi(t;N,a)-\frac{\pi(t)}{\varphi(N)},
+ \qquad
+ d_N(t)=\max_{\substack{1\le |a|\le2A_*\\(a,N)=1}}
+                  \frac{|D_{N,a}(t)|}{\sqrt t}.
+\]
+On the retained support the lower constraint $p\ge N-2A_N$
+is redundant. The common main term cancels between the
+two residues. Partial summation with
+$w(r)=r e^{-r/2}G(r)$ and Cauchy--Schwarz therefore give
+\[
+ |\mathcal C_{N,n}(G)|
+   \ll \lambda\NN(G)
+          \left(\int_{\log T_-}^{\log T_+} d_N(e^r)^2\,
+                              \ud r\right)^{1/2}.
+\]
+Indeed, $|w'(r)|\ll\lambda e^{-r/2}(|G(r)|+|G'(r)|)$
+on this interval, and the unweighted $H^1$ norm there is
+bounded by $\NN(G)$. Boundary terms vanish for supported
+smooth tests. Summing the first-argument weights in
+\cref{eq:pprows} costs $O(\sqrt{A_*}\,\NN(F))$ by Sobolev
+point evaluation and Chebyshev's bound.
+
+Suppose a family $\mathcal G(Y)\subset[Y,2Y]$ satisfies
+\begin{equation}
+ \sum_{\substack{N\in\mathcal G(Y)\\(a,N)=1}}
+       |D_{N,a}(t)|\ll_U t\lambda^{-U}
+ \label{eq:profiledistribution}
+\end{equation}
+for every fixed $U>0$, uniformly in $T_-\le t\le T_+$
+and $1\le |a|\le 2A_*$. Constants may depend on the fixed
+parameters of the family. The trivial bound
+$|D_{N,a}(t)|\ll \lambda t/Y$ gives
+\[
+ \sum_{N\in\mathcal G(Y)}d_N(t)^2
+       \ll_U A_* \lambda^{1-U}\frac{t}{Y}
+       \ll_{B,U}Y A_*\lambda^{1+B-U}.
+\]
+Here we bound the squared maximum by a sum over the
+admissible residues. Integrating over a log interval of
+length $O_{B,M}(\log\lambda)$ and using $\SSS(N)\gg1$ proves
+the mean-square bound $O(Y\lambda^{-D})$ on $\mathcal G(Y)$.
+Choose $M$ large enough in terms of $C,D$ for the lower
+cutoff and then $U$ large enough to absorb the remaining
+powers of $\lambda$.
+
+\subsection{Families with the required progression estimates}
+
+For fixed $A$, take a small absolute $c>0$ for which the
+sieve bound \cref{eq:uniformsieve} holds. Take
+$0<\delta<c/8$ sufficiently small, and let $\mathcal G_\delta(Y)$
+be the even moduli in $[Y,2Y]$ divisible by some prime
+$p\in(Y^{7\delta},Y^c]$. Maynard's fixed-residue theorem
+\cite[Corollary~1.2]{MaynardI} gives \cref{eq:profiledistribution}
+on this family. In fact $2Y<t^{1/2+\delta}$, and $p$ is a
+divisor in the required interval
+\[
+ t^{3\delta}<p<
+       \min\bigl(t^{1/10-12\delta/5},\,t^{1/2-20\delta}\bigr)
+\]
+when the second parameter of that corollary is $\delta$.
+These inequalities hold for all $T_-\le t\le T_+$, since
+$\log t/\log Y=2+o(1)$. The residue range is fixed, so
+the finitely many constants in Maynard's bound can be
+taken uniformly.
+
+To count the complementary moduli, use
+\cref{eq:uniformsieve} with one forbidden residue $0$
+at each prime in $(Y^{7\delta},Y^c]$. Mertens' product
+formula shows that the number is $O_c(\delta Y)+o_\delta(Y)$.
+On $\mathcal G_\delta(Y)$ the mean-square bound with a
+large enough exponent makes the count exceeding
+$\lambda^{-D}$ equal to $o_\delta(Y)$. Taking the upper
+limit as $Y\to\infty$ and then letting $\delta$ decrease to
+zero proves \cref{eq:fixedprofiledecay}.
+
+For \cref{eq:factoredprofiledecay}, use Maynard's estimate
+with three factors \cite[Theorem~1.2]{MaynardIII}. Take
+$\delta=1/10000$. Group the possible two prime factors into
+dyadic ranges with upper endpoints $Q_2,Q_3$. Their exponents
+relative to $t$ lie, up to $o(1)$, in
+$[0.020,0.02025]$ and $[0.085,0.08525]$ respectively.
+Consequently the conditions
+\[
+ t^{40\delta}<Q_2<t^{1/20-7\delta},\qquad
+ t^{1/10+12\delta}/Q_2<Q_3<t^{1/10-4\delta}/Q_2^{3/5}
+\]
+hold with room in each inequality. Set
+$Q_1=t^{1/2+\delta}/(Q_2Q_3)$. A factorization
+$N=q_1p_2p_3$ in these ranges has $q_1\le Q_1$, since
+$8Y<t^{1/2+\delta}$. For each fixed residue $a$ coprime
+to $N$, choose the class $b=a\bmod q_1p_2$ in Maynard's
+outer supremum. The inner supremum includes $a$ for
+every $p_3$ in the bin. This bounds the sum in
+\cref{eq:profiledistribution} uniformly in $a$ by the sum
+of Maynard's bounds over $O(\lambda^2)$ bins. The power of
+$\lambda$ lost in the bin count is absorbed by choosing
+the saving in Maynard's bound large enough.
+
+Finally, each pair of primes in the specified ranges
+divides $Y/(2p_2p_3)+O(1)$ even integers in $[Y,2Y]$.
+Summing over pairs gives a positive constant times $Y$,
+up to $o(Y)$, by the prime reciprocal sum in each interval
+and the bound $O(Y^{21/100+2\nu})$ on the number of pairs.
+Each even modulus is counted only $O(1)$ times since
+every such prime factor is at least $Y^{1/25}$. This proves
+$\#\mathcal F(Y)\asymp Y$. The comparison
+\cref{eq:ppboundrows} applies with the same second support
+restriction, and its error is a power saving for
+$A_N\le(\log N)^C$. This proves the assertions about the
+original form.
+
+\subsection{Removing proper prime powers through a fixed product cap}
+
+Fix $C\ge1$ and use the measure $\mu_{N,C}$ and norm
+$U_N(C)$ of \cref{thm:criticaldiscrepancy}.
+Write $U_N^{\rm prime}(C)$ for the norm with only ordinary
+primes in both arithmetic coordinates, leaving the model
+unchanged. Let $V_N(C)$ be the norm of the difference of
+the two forms, so it measures the entire deleted arithmetic
+contribution. For a fixed proper prime power $n$ define
+\begin{equation}
+ r_{N,n}(C)=\frac1{N\SSS(N)}
+    \sup_{0\le t\le CN^2/n}
+      \left|\sum_{p\le t}(\log p)
+         \bigl(\mathbf1_{p\equiv n\ (N)}
+                -\mathbf1_{p\equiv -n\ (N)}\bigr)\right|
+ \label{eq:primepowerrow}
+\end{equation}
+if $(n,N)=1$, and set $r_{N,n}(C)=0$ otherwise. The sum
+is over ordinary primes.
+
+\begin{samepage}
+\begin{theorem}[A prime-only reduction at the critical product]
+\label{thm:criticalpowers}
+Uniformly for $A\ge2$, deleting every arithmetic pair
+with a proper prime power at least $A$ in either coordinate
+costs $O_C(A^{-1/2}+N^{-c})$ in the norm through $xy\le CN^2$,
+for some $c>0$. Deleting pairs whose larger coordinate
+is a proper prime power costs $O_C(N^{-c})$.
+
+Along any sequence of even moduli tending to infinity,
+$V_N(C)\to0$ if and only if $r_{N,n}(C)\to0$ for every
+fixed proper prime power $n$. Consequently $U_N(C)\to0$
+is equivalent to $U_N^{\rm prime}(C)\to0$ together with
+these fixed-row limits.
+
+For every $\epsilon>0$, the number of even $N\in[Y,2Y]$
+with $V_N(C)>\epsilon$ is $o_{C,\epsilon}(Y)$. All these
+assertions concern the physical form and hold without GRH.
+In particular,
+\[
+ \frac{1}{Y}\sum_{\substack{Y\le N\le2Y\\ N\ {\rm even}}}
+                         V_N(C)^2 \ \longrightarrow\ 0 .
+\]
+If $p_0(N)$ is the least prime that does not divide $N$,
+then $V_N(C)\ll_C p_0(N)^{-1}+N^{-c}$ at each modulus.
+\end{theorem}
+\end{samepage}
+
+Localize to packet pairs at scales $1\le X\le Y$ as in
+\cref{sec:subcritical}. For a nonzero clipped box we
+have $XY\ll_C N^2$ and $Y\gg N$. We use mass divided
+by $\SSS(N)\sqrt{XY}$ on each such pair.
+Fix $\delta=1/10$. If $X\ge N^\delta$, the whole packet
+with a proper prime power in either coordinate has
+mass $O_C(L^3\sqrt X)$ per line before normalization,
+by the count on intervals of length $O(X)$ in
+\cref{sec:subcritical}. There are $O(Y/N)$ lines, giving
+a normalized coefficient
+$O_C(N^{-c}\sqrt{XY}/N)$ for some $c>0$.
+If $X<N^\delta$ and $Y<N^{1+\delta}$, the whole packet
+costs $O(L\sqrt{XY}/N)$, with $XY\le N^{1+2\delta}$.
+
+In the remaining range $X<N^\delta$, $Y\ge N^{1+\delta}$,
+fix the smaller integer in a reduced residue class.
+In either of its two opposite classes, the larger
+proper powers have total von Mangoldt weight
+$O_C(N^{\delta/2}L^2)$. For each fixed exponent the
+congruence bound used in \cref{sec:subcritical} gives
+$O_{C,k}(N^{\delta/2})$ bases up to $O_C(Y^{1/k})$.
+There are only boundedly many residue periods because
+$Y\ll_C N^2$ and $k\ge2$. For all sufficiently large
+exponents together, the unrestricted base count is
+$O_C(L Y^{1/k_0})$, with fixed $2/k_0<\delta/2$.
+These counts give the claimed weight and hence a bound
+$O_C(N^{-c}Y/N)$ per row. Summing the smaller weights
+by Chebyshev's bound gives the normalized coefficient
+$O_C(N^{-c}\sqrt{XY}/N)$.
+
+For proper powers in the smaller coordinate, its total
+von Mangoldt weight on a packet is $O(\sqrt X)$.
+Indeed Chebyshev's bound gives $O(X^{1/k})$ for exponent
+$k$, and the exponents $k\ge3$ in total contribute
+$O(X^{1/3}\log(2X))$. For each such smaller power, the
+full larger-coordinate weight is $O(Y/\varphi(N))$ by
+the one-class sieve estimate from \cref{sec:subcritical}.
+After normalization this gives
+$O(X^{-1/2}\sqrt{XY}/N)$, using \cref{eq:subseries}.
+If the smaller power is at least $A$, then $X\gg A$,
+so the first factor is $O(A^{-1/2})$.
+The actual larger coordinate can be in the packet at
+scale $X$ only when the scales are comparable. A
+contributing comparable pair has $X\gg N$, and hence
+lies within the case $X\ge N^\delta$ already treated.
+
+The coefficients proportional to $\sqrt{XY}/N$ have
+bounded geometric row and column sums, because
+$XY\ll_C N^2$. In the case $X<N^\delta$,
+$Y<N^{1+\delta}$ the geometric sum is
+$O(LN^{-1/2+\delta})$. Sobolev point evaluation and the
+Schur bound now give the two operator estimates. The
+same absolute mass estimates hold for individual
+rectangles on these packet pairs.
+Every proper power in a reduced residue class has
+base at least $p_0(N)$, so taking $A=p_0(N)^2$ gives
+the stated pointwise bound for $V_N(C)$.
+
+Let $d_N^{\rm del}(C)$ be the discrepancy of the
+arithmetic measure containing exactly the pairs with
+a proper power in either coordinate. The first two
+comparisons of \cref{thm:criticaldiscrepancy} apply to
+this measure and $V_N(C)$. The proof uses absolute
+packet and strip estimates, which apply to any
+subselection of the arithmetic pairs, and the
+continuous component is zero here.
+
+Suppose first $V_N(C)\to0$. In the rectangle
+$\{n\}\times J$, for fixed proper power $n$, all
+arithmetic terms are in the deleted measure. For
+sufficiently large $N$, a contributing larger integer
+is $\gg N$, and the large-coordinate proper-power
+estimate just proved allows it to be restricted to a
+prime. On a dyadic interval at scale $Y$, the resulting
+absolute signed count, including the factor $\Lambda(n)$,
+is bounded by
+\[
+ O_C\bigl(\SSS(N)\sqrt{nY}
+                (d_N^{\rm del}(C)+N^{-c})\bigr).
+\]
+Here one can use the scale $X=n$ for the singleton.
+Split a prefix up to any $t\le CN^2/n$ into these
+dyadic intervals, with a last interval clipped at $t$.
+The geometric sum of $\sqrt{nY}/N$ is $O_C(1)$.
+Since $\Lambda(n)>0$, this proves $r_{N,n}(C)\to0$.
+Nonreduced classes are covered by the convention
+in \cref{eq:primepowerrow}.
+
+Conversely, fix $A,Q\ge2$. The only unsuppressed
+deleted contributions, up to a discrepancy
+$O_C(A^{-1/2}+N^{-c})$, have a proper power $n<A$
+and an ordinary prime in the other coordinate.
+For sufficiently large $N$ the two small-coordinate
+ranges cannot contribute together. Below
+$XY<N^2/Q$ the absolute packet bound gives discrepancy
+$O_C(Q^{-1/2}+N^{-c})$. For the remaining pairs,
+$\sqrt{XY}\ge N/\sqrt Q$. The row sum in any interval
+clipped by the product restriction is a difference of
+two prefixes, with one-sided limits used at endpoints.
+Its absolute value is bounded by
+$2N\SSS(N)r_{N,n}(C)$. Thus
+\begin{equation}
+ d_N^{\rm del}(C)
+  \ll_C A^{-1/2}+Q^{-1/2}+N^{-c}
+       +\sqrt Q\sum_{\substack{n<A\\ n\ {\rm proper\ power}}}
+                    \Lambda(n)r_{N,n}(C).
+ \label{eq:primepowerrowsufficiency}
+\end{equation}
+Take the upper limit in $N$ at fixed $A,Q$ and then
+send $A,Q$ to infinity. This proves $d_N^{\rm del}(C)\to0$
+and hence $V_N(C)\to0$. If $U_N(C)\to0$, the first,
+singleton argument also works with $d_N(C)$ in place
+of $d_N^{\rm del}(C)$, since the continuous line measure
+of $\{n\}\times J$ is zero. Therefore $V_N(C)\to0$ in
+this case as well. The triangle inequality now proves
+the asserted equivalence for $U_N(C)$.
+
+To obtain the density assertion, fix a proper power $n$.
+The portion of a prefix below $N^2/(nQ)$ in
+\cref{eq:primepowerrow} costs $O_C(Q^{-1}+N^{-c})$ on
+its normalized scale. To see this, apply the absolute
+packet bound at $X=n$ and sum it over the dyadic $P$,
+with the conversion factor $\sqrt{nP}/N$.
+The remaining interval has $O_{C,Q}(1)$ dyadic
+packets at scales $P\asymp_{n,C,Q}N^2$. On one
+such packet, approximate the indicator of a clipped
+interval by smooth ramps of width $\eta P$, where
+$0<\eta\le1/10$ is fixed. The smaller test can be
+chosen smooth, supported within $1/4$ of $n$, and
+equal to one at $n$ in the physical coordinate.
+Its energy norm is $O_n(1)$.
+Use the larger smooth indicator divided by $\sqrt P$
+as the physical weight. Its energy norm is
+$O_{n,C,Q}(\eta^{-1/2})$ by \cref{eq:logenergy}.
+The fixed-row sieve estimate in the proof of
+\cref{thm:criticaldiscrepancy} bounds the rounding change
+by $O_{n,C,Q}(\eta+N^{-c})$ after normalization by
+$N\SSS(N)$.
+All smoothed larger weights are supported below
+$R_N=N^2\log N$ for sufficiently large $N$.
+Apply \cref{eq:fixedprofiledecay} with fixed $A>n$ and
+$B=D=1$ to these tests. The equality of the row weight
+at $n$ and its disappearance at every other integer
+give, outside $o(Y)$ moduli in $[Y,2Y]$, an upper bound
+$O_{n,C,Q}(\eta^{-1/2}(\log N)^{-1})$ for the remaining
+smoothed terms on the scale in \cref{eq:primepowerrow}.
+First choose $Q$ large and then $\eta$
+small to conclude $r_{N,n}(C)\to0$ in density among the
+even moduli. Applying \cref{eq:primepowerrowsufficiency}
+with fixed $A,Q$ uses only finitely many such rows.
+The comparison with $V_N(C)$ gives the claimed density
+estimate. Since the first operator estimate with $A=2$
+gives $V_N(C)\ll_C1$, split the mean square at
+$V_N(C)=\epsilon$ and let $\epsilon\downarrow0$.
+
+\subsection{The same-label correction near the square of the modulus}
+
+For each fixed $B\ge0$ and $D>0$, all but $o(Y)$ even
+moduli in $[Y,2Y]$ satisfy
+\begin{equation}
+ |\mathcal P_N(F,G)|\le(\log Y)^{-D}\NN(F)\NN(G)
+ \label{eq:samelabelmean}
+\end{equation}
+uniformly for tests on the high supports of \cref{thm:zeros}
+whose log-coordinate differences are at most $\log R_N$ in
+absolute value. Thus \cref{eq:samelabelcorrection} reduces
+the form to distinct zero labels to this precision,
+with a change of the implied constant, at these moduli
+when $\grh(N)$ holds.
+
+To prove the bound, use $h(v)=S_{F,G}(v)$ as a log test.
+Its supremum and the supremum of its derivative are
+$O(\NN(F)\NN(G))$ by Cauchy--Schwarz in the correlation.
+It is supported in $|v|\le\log R_N$, so
+$\NN(h)\ll_B\sqrt L\,\NN(F)\NN(G)$ using
+$W_N(v)\le e^{2v/L}$. The part of $\mathcal P_N$ on proper
+prime powers is the mean over odd characters of the
+corresponding character vector restricted to $n\ge N-1$.
+By \cref{eq:ppchar} it is bounded by
+$O_B(N^{-1/5}\sqrt L\,\NN(F)\NN(G))$.
+
+Split the prime sum at $T_-$ by the smooth cutoff used
+above. The lower part costs $O(\lambda^{1-M/2}\|h\|_\infty)$
+by summing over $bN\pm1\le2T_-$ as in
+\cref{eq:samelabelcorrection}. On the upper part use the
+partial summation estimate with residues $\pm1$ and the
+bound on $\NN(h)$. The estimate for the integral of
+$d_N(e^r)^2$ on $\mathcal G_\delta(Y)$, with the fixed
+choice $A_*=2$, absorbs the factor $\sqrt L$ and gives an
+arbitrary logarithmic saving in mean square. The same
+exceptional set argument proves \cref{eq:samelabelmean}.
+
+\subsection{The product range on the factored moduli}
+
+\begin{theorem}[The product range with arbitrary inputs]
+\label{thm:productfactored}
+Assume global Dirichlet GRH and let $\mathcal F(Y)$ be the family
+of positive lower density in \cref{thm:criticalprofiles}.
+For every fixed $B\ge0$ and $D>0$,
+\begin{equation}
+ \sum_{N\in\mathcal F(Y)} E_N^{\le}(B)^2
+     \ll_{B,D} Y(\log Y)^{-D}.
+ \label{eq:productfactored}
+\end{equation}
+\end{theorem}
+
+Consequently, for each fixed $B\ge0$ and $D>0$, the normalized
+full operator norm differs by at most $(\log Y)^{-D}$ from the
+normalized norm of the form retaining $xy>R_N^*$, except
+at $O_{B,D}(Y(\log Y)^{-D})$ moduli in $\mathcal F(Y)$.
+This follows from the triangle inequality and
+\cref{eq:productfactored} with exponent $3D$.
+
+Combining this estimate with \cref{thm:upperproduct} gives
+a two-sided product restriction on the same moduli.
+Take $H=L(2\log L+\kappa)$, $\kappa\ge1$, and multiply the
+form by
+\[
+ \mathbf1_{xy>R_N^*}
+       \left(1-\Theta\!\left(\frac{\log(xy)-H}{L}\right)\right).
+\]
+Its normalized norm differs from $\|T_N\|/\SSS(N)$ by
+$O_{B,D,\Theta}((\log Y)^{-D}+e^{-\kappa}+N^{-c})$ outside
+the same exceptional set. The lower and upper deleted terms
+are disjoint for large $Y$, so their operator errors add.
+For example $\kappa=\log\log L$ gives vanishing error with
+a retained upper product $N^{2\log\log N+o(\log\log N)}$.
+
+Use the exponent $A$ of \cref{thm:productwindow} and split
+each test at $M=(\log N)^A$ by a smooth cutoff in log
+coordinates, with the lower piece supported in $x\le2M$
+and the upper one in $x\ge M$. The multiplier norms are
+bounded. The term with two upper pieces is controlled by
+\cref{eq:productwindow}. By symmetry it suffices to bound
+the terms with the first support in $x\le2M$.
+
+For the low-input model, let $I_\pm$ be the indicator of
+$x(bN\pm x)\le R_N^*$. Write the signed larger weight as
+\[
+ I_+\bigl(z(bN+x)-z(bN-x)\bigr)+(I_+-I_-)z(bN-x).
+\]
+The first term has normalized norm $O(M/N)$ by the
+derivative argument for $\min(x,y)\le2M$ in
+\cref{sec:subcritical}. For each fixed $x$ the indicators
+can differ at most once, since then
+$|bN-R_N^*/x|\le x\le2M$. Also
+$\SSS(bN)/\SSS(N)\ll (bN)^{1/4}$ by the product in
+\cref{eq:series}, since each factor at a sufficiently large
+prime is at most $p^{1/4}$. Sobolev point evaluation at
+$y=bN-x$ bounds $|z(y)|$ by $O(y^{-1/2}\NN(G))$.
+Thus this extra term costs at most
+\[
+ O\!\left((R_N^*)^{-1/4}\NN(G)
+             \int_0^{2M}|w(x)|x^{1/4}\,\ud x\right)
+     \ll (R_N^*)^{-1/4}M^{3/4}\NN(F)\NN(G)
+\]
+on the normalized scale. The integral bound follows by
+weighted Cauchy--Schwarz in log coordinates as in
+\cref{sec:subcritical}. This is a power saving.
+
+In the low-input arithmetic form, every contributing
+larger integer satisfies $y\ge N-2M$. Use the auxiliary
+smooth weight from the proof of \cref{thm:productwindow},
+with the same $\epsilon=(\log N)^{-J}$. In a fixed row $n$,
+the two weights differ only for
+$R_N^*/n<y\le e^\epsilon R_N^*/n$. In either residue class
+there are $O(1+\epsilon R_N^*/(nN))$ integers in this
+interval. Each contributes at most
+$O((\log N)^2(R_N^*)^{-1/2})$ on unit tests, by point
+evaluation. Summing over $2\le n\le2M$ gives an error
+\[
+ O\!\left((\log N)^2\left(
+          \frac{M}{\sqrt{R_N^*}}
+           +\frac{\epsilon\sqrt{R_N^*}}N\log(2M)\right)\right).
+\]
+This is $O((\log N)^{-D/2})$ with the chosen $J$.
+For each integer $n$ in the first input, write
+\[
+ G_n(r)=G(r)\Phi\bigl(\epsilon^{-1}(\log n+r-\log R_N^*)\bigr).
+\]
+The signed progression term has test $G_n$, whose norm is
+$O(\epsilon^{-1}\NN(G))$. By odd-character orthogonality and
+\cref{eq:ppchar}, the part of this row from proper prime
+powers $y\ge N-2M$ costs $O(N^{-1/5}\epsilon^{-1}\NN(G))$.
+Summing the first weights costs $O(\sqrt M\,\NN(F))$ as in
+the proof of \cref{thm:criticalprofiles}, so this deletion
+has a power saving.
+
+Write $\lambda=\log Y$. Use a smooth lower cutoff at
+$T_-=Y^2\lambda^{-H}$ with transition on $[T_-,2T_-]$,
+where $H$ is a sufficiently large fixed exponent.
+The discarded part of the arithmetic form has
+$xy\le4M T_-$, so the absolute arithmetic estimate of
+\cref{sec:subcritical} bounds its normalized norm by
+$O(\lambda^{(A-H)/2}+Y^{-2/5})$.
+Every remaining row test is supported below
+$T_+=(2Y)^2(\log(2Y))^{B+1}$ for sufficiently large $Y$,
+since $n\ge2$ and the mask vanishes when
+$ny\ge e^\epsilon R_N^*$. Apply the partial summation bound
+of \cref{sec:criticalprofiles} to each row with this
+modified test, using the multiplier bound uniformly in $n$.
+With $A_*=(\log(2Y))^A$, the norm of the remaining form
+is at most a constant times
+\[
+ \lambda^{1+J}\sqrt{A_*}
+    \left(\int_{\log T_-}^{\log T_+}d_N(e^r)^2\,\ud r\right)^{1/2}.
+\]
+The estimate \eqref{eq:profiledistribution} on $\mathcal F(Y)$
+holds for this $A_*$ and these endpoints, using the same
+factor ranges in Maynard's theorem. Its arbitrary log saving
+absorbs the factors in the displayed bound after squaring and
+summing over $\mathcal F(Y)$. Taking $H>A+D+2$ makes the
+lower cutoff negligible in the claimed mean square. This
+proves \cref{eq:productfactored}.
+
+\subsection{A quantitative mean-square estimate for fixed residues}
+
+For any fixed positive integer $n$, use the right side of
+\cref{eq:primepowerrow} to define $r_{N,n}(C)$, with the same
+convention when $(n,N)>1$. Let $s_N(C)$ be the norm of
+$\mathcal P_N/\SSS(N)$ from \cref{eq:samelabelcorrection} on
+tests on the positive log axis whose two supports have all
+log differences of absolute value at most $\log(CN^2)$.
+
+\begin{theorem}[Fixed-residue cancellation near the critical product]
+\label{thm:fixedrowmeansquare}
+Fix $A\ge2$, $C_0\ge1$, $B\ge0$, $n\ge1$ and $\varepsilon>0$.
+Write $\lambda=\log Y$. Uniformly for choices of
+$1\le C_N\le C_0\lambda^B$ at each modulus in $[Y,2Y]$,
+\begin{align}
+ \sum_{\substack{Y\le N\le2Y\\N\ {\rm even}}}
+     \bigl(R_{N,C_N}(A)^2+s_N(C_N)^2\bigr)
+       &\ll_{A,C_0,B,\varepsilon} Y\lambda^{B-2+\varepsilon},
+ \label{eq:fixedrowmeansquare}
+ \\
+ \sum_{\substack{Y\le N\le2Y\\N\ {\rm even}}}r_{N,n}(C_N)^2
+       &\ll_{C_0,B,n,\varepsilon} Y\lambda^{2B-2+\varepsilon}.
+ \label{eq:fixedrowprefixmeansquare}
+\end{align}
+The same estimate for $R_{N,C_N}(A)$ holds for the original
+critical form restricted to $x\le A$, and for the centered
+form with the larger values restricted to primes.
+There is also an increasing cutoff $A(Y)\to\infty$ for which
+the estimate at $B=0$ for $R_{N,C_N}(A(Y))$ holds for each
+fixed $C_0,\varepsilon$. These are unconditional bounds
+for the physical forms and the progression correction.
+\end{theorem}
+
+\begin{proof}
+Let $P$ range over the dyadic scales
+$Y/4\le P\le 16C_0Y^2\lambda^B$. Put $P_*=Y^2\lambda^{-6}$.
+For any of the finitely many residues used in the theorem,
+including $1$, let
+\[
+ D_{N,n,P}(v)=\frac{N}{P\SSS(N)}
+       \bigl(\psi(v;N,n)-\psi(v;N,-n)\bigr)
+\]
+when $(n,N)=1$, and set it to zero otherwise.
+Here $\psi(v;N,a)$ sums $\Lambda(m)$ up to $v$ in the class
+$a$ modulo $N$. For $P\ge P_*$ and $P/4\le v\le4P$ the
+absolute first-moment theorem of Bombieri, Friedlander
+and Iwaniec~\cite{BFI1987} gives
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\N\ {\rm even}}}|D_{N,n,P}(v)|
+ \ll_{C_0,B,n,\varepsilon}Y\lambda^{-2+\varepsilon}.
+ \label{eq:fixedrowfirstmoment}
+\end{equation}
+Indeed, for fixed $a\ne0$, their sum of
+$|\psi(v;q,a)-v/\varphi(q)|$ on $Q\le q<2Q$, restricted
+to $(q,a)=1$, is
+$O_a(v(\log h/\log v)^2(\log\log v)^{B_0})$
+for $3\le h\le v$ and $Q^2\le vh$, with an absolute
+$B_0$. Apply this with $a=n,-n$, $Q=Y$ and
+$h=\max(3,4Y^2/v)$. The same choice of $h$ allows
+$Q=2Y$ to cover the endpoint if needed. Here
+$\log h=O(\log\lambda)$ and $\log v\asymp\lambda$.
+The two common terms cancel, and multiplication by
+$N/(P\SSS(N))\ll Y/P$ gives
+\cref{eq:fixedrowfirstmoment}.
+
+Write $m_{N,n}(P)=\sup_{P/2\le v\le2P}|D_{N,n,P}(v)|$.
+For $P\ge P_*$ there is a uniform short-interval bound
+\begin{equation}
+ \bigl|D_{N,n,P}(v)-D_{N,n,P}(w)\bigr|
+        \ll_{C_0,B} |v-w|/P+Y^{-1/10},
+       \qquad P/4\le v,w\le4P .
+ \label{eq:fixedrowmoduluscontinuity}
+\end{equation}
+Pad the progression interval to physical length
+$\max(|v-w|,PY^{-1/10})$. Its parameter interval in a
+given class has length $\gg PY^{-1/10}/Y$.
+The one-class sieve from \cref{sec:subcritical} bounds
+the prime weight by a constant times the padded length
+divided by $\varphi(N)$. The logarithms of the parameter
+length and of the prime values are comparable.
+In either unit class the proper prime powers up to
+$64C_0Y^2\lambda^B$ have total weight $O_{C_0,B}(Y^{1/20})$.
+For finitely many fixed exponents use the root bound
+from \cref{sec:subcritical}, with exponent $1/100$ in
+the upper bound for the root count. Their bases cover
+$O_{C_0,B}(1+\lambda^{B/2})$ residue periods. For the larger exponents
+the unrestricted base count gives the bound on choosing
+the fixed exponent threshold large enough.
+This mass is absorbed by the sieve estimate at the
+padded length. Now $\SSS(N)\asymp N/\varphi(N)$ proves
+\cref{eq:fixedrowmoduluscontinuity}.
+
+The whole-prefix sieve bound gives $m_{N,n}(P)\ll_{C_0,B}1$
+for $P>Y^{11/10}$, even if $P<P_*$. For $P\le Y^{11/10}$
+use $O(P/N+1)$ candidate integers in either class to
+obtain $m_{N,n}(P)\ll_{C_0,B}\lambda$.
+In the first bound, sieve on the progression parameter
+interval of length $\asymp P/N$ and remove the primes at
+or below its sifting level by the trivial count. The
+proper-power estimate above applies there as well.
+
+For $P\ge P_*$, if $m_{N,n}(P)$ is larger than a sufficiently
+large constant times $Y^{-1/10}$, take a point in $[P/2,2P]$
+where $|D|$ is at least three quarters of this supremum.
+By \cref{eq:fixedrowmoduluscontinuity}, $|D|$ exceeds a
+quarter of the supremum on a neighboring interval of length
+at least $cP m_{N,n}(P)$ within $[P/4,4P]$. The uniform
+bound on $m_{N,n}(P)$ permits the same choice of $c>0$
+for all the moduli. Consequently
+\[
+ m_{N,n}(P)^2
+      \ll_{C_0,B} P^{-1}\int_{P/4}^{4P}|D_{N,n,P}(v)|\,\ud v
+                       +Y^{-1/5}.
+\]
+Sum over the moduli and apply \cref{eq:fixedrowfirstmoment}.
+This proves $\sum_N m_{N,n}(P)^2
+\ll_{C_0,B,n,\varepsilon}Y\lambda^{-2+\varepsilon}$ uniformly
+for $P\ge P_*$.
+
+The centered prefix on $bN\le v$ differs from
+$\psi(v;N,n)-\psi(v;N,-n)$ by $O_n(\lambda)$ on these
+packets. Moving the endpoint by $n$ alters at most a
+bounded number of integers in each class, and the initial
+value at $n$ contributes at most $\Lambda(n)$. Thus
+\[
+ m'_{N,n}(P)=m_{N,n}(P)+K_nY\lambda/P
+\]
+with a sufficiently large constant $K_n$ bounds the normalized
+centered prefixes. The extra term has a negligible mean
+square for $P\ge P_*$ and preserves the two crude bounds
+for smaller $P$.
+Partition the larger test into smooth dyadic packets
+supported in $[P/2,2P]$. Partial summation, with any
+row-dependent endpoint $C_NN^2/n$ in this packet, bounds
+the normalized contribution in \cref{eq:criticalcenteredform}
+of each fixed $n$ by
+\[
+ \frac{\Lambda(n)}{\sqrt n}|F(\log n)|
+       \sum_P O\bigl((\sqrt P/Y)m'_{N,n}(P)\bigr)\NN(G).
+\]
+Indeed the supremum plus total variation of
+$z(y)$ on a packet at $P$ is $O(P^{-1/2}\NN(G))$.
+The signed prefix bound on the packet gives the same
+estimate for the interval truncated at $C_NN^2/n$, by
+including its endpoint term. By Sobolev point evaluation,
+the finitely many smaller weights cost $O_A(\NN(F))$.
+
+For each residue the sum of the weights $\sqrt P/Y$ is
+$O_{C_0}(\lambda^{B/2})$. Squaring the packet sum by weighted
+Cauchy--Schwarz and applying the maximal bound on
+$P\ge P_*$ gives $O(Y\lambda^{B-2+\varepsilon})$ after
+summing over the moduli. For $P<P_*$ the weights have
+sum $O(\lambda^{-3})$. In the portion $P\le Y^{11/10}$
+they have sum $O(Y^{-9/20})$ and the squared prefix
+bound is $O(\lambda^2)$ there. Thus the discarded part
+also satisfies the claimed estimate.
+
+For $r_{N,n}(C_N)$ the normalized prefix on a packet
+has bound $O((P/Y^2)m_{N,n}(P)+Y^{-c})$, using the
+proper-power count to keep just the primes.
+Below the first retained packet only the fixed initial
+value at $n$ can contribute, at normalized cost $O_n(Y^{-1})$.
+Here the weights $P/Y^2$ sum to $O_{C_0}(\lambda^B)$.
+The same weighted mean-square argument with these
+weights proves \cref{eq:fixedrowprefixmeansquare}.
+For $s_N(C_N)$ apply partial summation to the same packets
+with the residue $1$ and the weight $y^{-1/2}S_{F,G}(\log y)$.
+Both the correlation and its derivative have supremum
+$O(\NN(F)\NN(G))$ on the positive log axis by
+Cauchy--Schwarz. Thus the normalized packet bound again
+has weight $O(\sqrt P/Y)$ times $m_{N,1}(P)$.
+The width of the log support difference cuts the sum off
+at $C_NN^2$. The weights $\sqrt P/Y$ again give
+\cref{eq:fixedrowmeansquare}.
+
+To transfer the estimate to the physical form, use the
+replacement in \cref{thm:criticalcenteredrows} with $A$
+fixed. For each fixed $x\le A$ the product indicators now
+differ for at most one $b$, with $bN$ within $x$ of
+$C_NN^2/x$. In the arithmetic terms this costs
+$O_{A,B,C_0}(L/N)$ in normalized norm by point
+evaluation and the finitely many $n\le A$.
+In the continuous terms use $\SSS(bN)/\SSS(N)\ll(bN)^{1/4}$
+and $|z(bN\pm x)|\ll (bN)^{-1/2}\NN(G)$.
+Integrating $|w(x)|x^{1/4}$ over $[1,A]$ gives a bound
+$O_A(N^{-1/2})$ in normalized norm. With the common
+indicator, sampling at $bN$ costs $O_A(A/N)$ in the
+model by \cref{eq:criticalcenterderivative}.
+For the arithmetic form the same derivative bound and
+$O_{A,B,C_0}(L)$ for the finite smaller weights at
+each $b$ give $O_{A,B,C_0}(L/N)$.
+Finally, the proper-power mass $O_{C_0,B}(Y^{1/20})$
+in each of the finitely many larger classes has weight
+$O(Y^{-1/2}\NN(G))$ per unit of mass, since $y\gg Y$.
+This proves the versions for the original form and for
+prime larger values.
+
+Apply the bound at $B=0$ with $A=C_0=k$ and
+$\varepsilon=1/k$ at consecutive
+integer levels $k\ge2$. Choose increasing thresholds
+$Y_k\ge\exp(\exp k)$ so large that the constant for
+level $k$ is absorbed by $(\log Y)^{1/k}$ for $Y\ge Y_k$.
+Take $A(Y)=k$ on $[Y_k,Y_{k+1})$. The uniformity in
+$C\le C_0$ then proves the growing-cutoff assertion.
+\end{proof}
+
+\subsection{The remaining prime counts for decay in density}
+
+Write $U_{N,\ge M}(C)$ for $U_N(C)$ on tests supported
+in $x,y\ge M$. The maximal line estimate gives a bound
+uniform in the product cap and the lower support.
+
+\begin{lemma}[Critical mean square above a moving lower support]
+\label[lemma]{lem:criticalmeanmoving}
+Assume Dirichlet GRH. Fix $C_0\ge1$, $B\ge0$ and
+$0<\varepsilon<1/2$. For arbitrary
+$1\le C_N\le C_0(\log Y)^B$ and $M\ge2$, one has
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}}
+       U_{N,\ge M}(C_N)^2
+ \ll_{C_0,B,\varepsilon}
+ Y(\log Y)^{B+A_\varepsilon} M^{-1/2+\varepsilon}
+ \label{eq:criticalmeanmoving}
+\end{equation}
+where $A_\varepsilon$ is independent of $B,C_0,M$.
+\end{lemma}
+
+\begin{proof}
+Use the packet scales $X\le V$, $P=eV$ of
+\cref{lem:maximalcriticalmeansquare}. Contributing
+pairs satisfy $X\gg M$, $P\gg Y$ and
+$XP\ll C_0Y^2(\log Y)^B$. Keep the individual
+multiplicities in the proof of \cref{eq:quantitativepacketavg}.
+For each orientation the squared packet norms summed
+over the moduli are bounded by
+\[
+ O\!\left(\frac1{XY}\sum_{0<|h|\le2P}\tau(|h|)
+                   D_\sigma(h)^2
+       +\frac{P(\log(2P))^8}{XY}\right).
+\]
+Here the second term comes from the unit condition.
+The supremum over intervals in $D_\sigma(h)$ permits
+different cutoffs $C_N$. Counting terms on the line
+also gives $D_\sigma(h)\ll X(\log(2P))^2$.
+For bounded $X$ this trivial bound also gives the
+conclusion of \cref{lem:maximalcriticalmeansquare}.
+
+For integral $k\ge1$ one has $\tau(n)^k\le d_{2^k}(n)$.
+At each prime, encode the $k$ divisor exponents by the
+counts of their level subsets. The subset at level $j$
+consists of the exponents at least $j$. The counts of
+all subsets across levels from one to the prime exponent
+of $n$ sum to that exponent, and summing the counts
+containing an index recovers the corresponding divisor
+exponent. This is an injection into the exponent tuples
+counted by $d_{2^k}$. Summing the divisor function gives
+$\sum_{n\le2P}\tau(n)^k\ll_k P(\log(2P))^{2^k-1}$.
+
+Split the shift sum at $\tau(|h|)=T\ge1$. By
+\cref{eq:maximalcriticalmeansquare} the first part
+costs at most $T P X^{3/2}(\log(2P))^{A_0}$.
+The rest costs $O_r(PX^2T^{-r}(\log(2P))^{2^{r+1}+3})$
+by the trivial line bound and the moment of order $r+1$.
+Taking $T=X^{1/(2(r+1))}$ shows that the squared
+packet norms sum to
+\[
+ \ll_r \frac{XP}{Y}\,X^{-r/(2(r+1))}
+                  (\log(2P))^{A_r'}
+\]
+for a constant $A_r'$ depending only on $r$.
+The unit-condition error is smaller. Choose $r$ with
+$r/(2(r+1))\ge1/2-\varepsilon$. Since
+$\log(2P)\ll_{C_0,B}\log Y$, summing the
+$O((\log Y)^2)$ packet pairs costs at most four more
+powers of $\log Y$ in summed squares.
+\end{proof}
+
+Choose an increasing $a(Y)\to\infty$ from
+\cref{thm:fixedrowmeansquare}, with $a(Y)\le\log\log Y$
+and the asserted bounds at $B=0$ for each fixed
+$C_0$. Let $L_Y=(\log Y)^K$ for a sufficiently large
+fixed absolute $K$. For $N\in[Y,2Y]$ and fixed $Q\ge2$
+keep dyadic boxes $[X,2X)\times[V,2V)$ with
+\begin{equation}
+ a(Y)/4\le X\le2L_Y,\qquad N^2/Q\le XV\le CN^2.
+ \label{eq:criticalmeangridscales}
+\end{equation}
+Divide both axes into $M$ equal cells for a fixed
+integer $M\ge2$. Write $P_X(u)=[X,u)$ and
+$P_V(v)=[V,v)$ for the prefixes ending at grid points.
+Put $\Lambda_{\rm p}(t)=\log t$ for ordinary primes
+and zero otherwise. For intervals $I,J$ in a box define
+the count without the product cutoff by
+\[
+ B_N^{\rm p}(I,J)=
+ \sum_{\substack{p\in I\ {\rm prime}\\(p,N)=1}}\log p
+ \sum_{\substack{b\ge1\\bN\in J}}
+       \bigl(\Lambda_{\rm p}(bN+p)-\Lambda_{\rm p}(bN-p)\bigr).
+\]
+Let $g_{N,Y}^{\rm p}(C;Q,M)$ be the maximum of
+$|B_N^{\rm p}(P_X(u),P_V(v))|/(\SSS(N)\sqrt{XV})$
+over these tests, with maximum zero for an empty family.
+
+\begin{theorem}[Prime prefix tests for critical decay in density]
+\label{thm:criticalmeangrid}
+Assume Dirichlet GRH. For fixed $C\ge1$, $Q\ge2$
+and integer $M\ge2$, for sufficiently large $Y$ and
+even $N\in[Y,2Y]$ one has
+\begin{align}
+ U_N(C)&\ll_C M^2\log(2Q)\,g_{N,Y}^{\rm p}(C;Q,M)
+       +Q^{-1/2}+M^{-1}+e_{N,Y}(C), \label{eq:criticalmeangridupper}\\
+ g_{N,Y}^{\rm p}(C;Q,M)&\ll_C U_N(4C)^{1/4}
+       +O_{C,Q}\bigl(a(Y)^{-1/2}+N^{-c}\bigr)
+       \label{eq:criticalmeangridlower}
+\end{align}
+for a constant $c>0$. The error satisfies
+$Y^{-1}\sum_{Y\le N\le2Y,\ 2\mid N}e_{N,Y}(C)^2=o_C(1)$.
+Thus $U_N(C)\to0$ in density for every fixed $C$
+if and only if $g_{N,Y}^{\rm p}(C;Q,M)\to0$ in density
+for every fixed $C,Q,M$. The number of prefix tests
+per modulus is $O_{C,Q,M,K}(\log\log Y)$.
+\end{theorem}
+
+\begin{proof}
+Use smooth cutoffs of fixed logarithmic width to split
+each test into pieces supported in $x\le a(Y)$,
+$a(Y)/2\le x\le2L_Y$, and $x\ge L_Y$. Their energy
+multiplier norms are bounded. Terms with one lower
+piece have vanishing mean-square norm after division
+by $Y$, by \cref{thm:criticalcenteredrows,thm:fixedrowmeansquare}.
+The term with two upper pieces has the same property
+by \cref{lem:criticalmeanmoving}, applied at $L_Y$ with
+$K$ sufficiently large.
+
+Each remaining term has a middle piece, which may be
+taken to be the first by conjugation. Sample the larger
+test at $bN$ and use ordinary primes there by
+\cref{thm:criticalcenteredrows}, with a power-saving
+error since $2L_Y$ is a log power. In this centered
+form the smaller proper powers at scale $X$ have total
+weight $O(\sqrt X)$. For $V\ge N^{11/10}$ the one-class
+sieve bounds the larger weight in either sign by
+$O(V/\varphi(N))$. The normalized packet bound for
+the smaller proper powers is therefore
+$O(X^{-1/2}\sqrt{XV}/N)$, by $\SSS(N)\asymp N/\varphi(N)$.
+At smaller $V\gg N$ the trivial candidate count gives
+a power saving, since $X$ is a log power. The geometric
+row and column sums of $\sqrt{XV}/N$ for $XV\le CN^2$
+are bounded. Deleting the smaller proper powers costs
+$O_C(a(Y)^{-1/2}+N^{-c})$.
+
+With both weights restricted to primes the unsigned
+packet bound is $O(\sqrt{XV}/N)$ for $V\ge N^{11/10}$
+by the same sieve and Chebyshev's bound. At smaller
+$V\gg N$ the trivial bound $O((\log N)\sqrt{XV}/N)$
+still saves a power after summation. Thus the packets
+with $XV<N^2/Q$ cost $O_C(Q^{-1/2}+N^{-c})$ by
+geometric row and column sums. All the remaining
+packets satisfy \cref{eq:criticalmeangridscales}.
+
+Round a rectangle inside a packet to whole cells, and
+impose the cap $pbN\le CN^2$ by retaining cells wholly
+below the hyperbola. The endpoint strips in the smaller
+variable have width $O(X/M)$ and prime weight $O(X/M)$
+by the one-form sieve. This uses fixed $M$ and
+$X\ge a(Y)/4\to\infty$. The endpoint strips in the
+larger variable have width $O(V/M)$. The product
+varies by $O(XV/M)$ within each cell, so for each
+fixed $p$ the cap-boundary cells are contained in an
+interval of length $O(V/M)$ about $CN^2/p$.
+In either unit class an interval of that length has
+prime weight $O(V/(M\varphi(N)))$ by the one-class
+sieve, since $V\ge N^2/(QX)$ and $X$ is a log power.
+This also bounds the larger endpoint strips. Counting
+either sign gives total normalized rounding error
+$O(\sqrt{XV}/(MN))$.
+
+Each whole cell count is an alternating sum of four
+unclipped prefix counts. There are at most $M^2$ cells.
+Two-dimensional partial summation transfers the resulting
+clipped rectangle bound to the weighted packet term.
+The supremum plus total variation of each physical
+test on its packet costs its local $H^1$ log norm
+divided by the square root of its scale. The squares
+of these local norms sum to at most a constant times
+the full squared energy. Geometric summation of the
+rounding bounds costs $O_C(M^{-1})$, and each row and
+column of the packet matrix has $O_C(\log(2Q))$ retained
+partners. This proves \cref{eq:criticalmeangridupper}
+with the discarded norm errors included in $e_{N,Y}(C)$.
+
+For the reverse estimate replace $bN\in J$ by
+$bN\pm p\in J$ in the two branches of each prefix.
+At most a bounded number of $b$ per prime can change
+since $p\le2X=o(N)$ and only the endpoints can be
+crossed. The normalized cost is
+$O(\sqrt{X/V}\log N)$. The resulting physical rectangle
+lies within $xy\le4CN^2$. Its continuous part costs
+$O(\sqrt{X/V}\log(2+V/N))$ by \cref{eq:criticalgridmodel},
+and restoring proper powers costs $O_C(X^{-1/2}+N^{-c})$
+by the absolute packet bounds in the proof of
+\cref{thm:criticalpowers}. Thus the grid maximum is
+$O_C(d_N(4C)+a(Y)^{-1/2})+O_{C,Q}(N^{-c})$.
+\Cref{eq:criticaldiscrepancy} gives
+\cref{eq:criticalmeangridlower}.
+
+At fixed norm tolerance, first choose $Q,M$ large and
+then use the vanishing mean-square error and the prime
+grid decay at these parameters. The reverse density
+implication follows from \cref{eq:criticalmeangridlower}.
+There are $O_K(\log\log Y)$ scales $X$,
+$O_C(\log(2Q))$ scales $V$ for each, and $(M+1)^2$
+prefix counts per box.
+\end{proof}
+
+For example, an averaged estimate on individual signed
+progressions would suffice for this density problem.
+Write $\vartheta(t;N,a)$ for the prime logarithmic sum
+in class $a\bmod N$ up to $t$. If for every fixed $C\ge1$
+\[
+ \sup_{\substack{1\le a\le 4L_Y\\
+                Y^2(\log Y)^{-K-1}\le t\le8CY^2}}
+ \ \sum_{\substack{Y\le N\le2Y\\2\mid N,\ (a,N)=1}}
+ \frac{N}{t\SSS(N)}
+       |\vartheta(t;N,a)-\vartheta(t;N,-a)|
+     = o_C\bigl(Y/\log\log Y\bigr),
+\]
+then $U_N(C)\to0$ in density for every fixed $C$.
+Indeed, for each fixed dyadic box and grid endpoint,
+the two larger endpoints are independent of $N$.
+Replacing the centered bounds by physical endpoints
+costs $O(\sqrt{X/V}\log N)$ as above. The displayed
+estimate, summed against the prime weights at scale $X$,
+bounds the first moment of each normalized prefix
+count by $o_{C,Q,M}(Y/\log\log Y)$, since
+$\sqrt{XV}/Y\ll_C1$ on boxes used for some $N\in[Y,2Y]$.
+There are $O_{C,Q,M,K}(\log\log Y)$ such tests across
+the whole dyadic range. Summing their first moments
+and using Markov's inequality gives the required
+grid convergence. The fixed-residue bound in
+\cref{eq:fixedrowfirstmoment} supplies the needed
+saving for each fixed $a$, with constants depending
+on $a$.
+
+\subsection{Local densities in the prime-count second moment}
+
+Fix $C\ge1$, $Q\ge2$ and $0<\eta<1$. Take
+$2\le X\le Y^{1-\eta}$ and $Y^2/Q\le XV\le CY^2$,
+and fix intervals $I\subset[X,2X)$ and $J\subset[V,2V)$.
+Use the count $B_N^{\rm p}(I,J)$ defined above.
+Write $B=V/Y$, so $B\gg_Q Y^\eta$. For odd primes
+$p,r\in I$ and positive integers $b_1,b_2$, put
+\[
+ \mathcal J(b_1,b_2)=[Y/2,Y]\cap
+   \{u:2b_1u\in J,\ 2b_2u\in J\}.
+\]
+Only $b_1,b_2\asymp B$ can give a nonempty interval.
+For $\boldsymbol\epsilon=(\epsilon_1,\epsilon_2)\in\{1,-1\}^2$,
+consider the forms
+$2b_1u+\epsilon_1p$ and $2b_2u+\epsilon_2r$.
+Let $\mathcal A(p,r)$ consist of the pairs with
+$p\nmid b_1$, $r\nmid b_2$, $p b_2\ne r b_1$ and
+$\mathcal J(b_1,b_2)\ne\varnothing$.
+For these pairs let $\nu_\ell$ count the classes modulo
+the prime $\ell$ where at least one form vanishes, and set
+\[
+ \mathcal S_{\boldsymbol\epsilon}(b_1,b_2;p,r)
+       =\prod_\ell\frac{1-\nu_\ell/\ell}{(1-1/\ell)^2}.
+\]
+Define the line-count discrepancy by
+\begin{align*}
+ D_{\boldsymbol\epsilon}(b_1,b_2;p,r)
+ ={}& \sum_{u\in\mathcal J(b_1,b_2)\cap\mathbb Z}
+      \Lambda_{\rm p}(2b_1u+\epsilon_1p)
+      \Lambda_{\rm p}(2b_2u+\epsilon_2r)\\
+ &-|\mathcal J(b_1,b_2)|\,
+     \mathcal S_{\boldsymbol\epsilon}(b_1,b_2;p,r),
+\end{align*}
+where $|\mathcal J(b_1,b_2)|$ denotes real length.
+
+\begin{theorem}[Cancellation in the local-density part of the second moment]
+\label{thm:criticalgridvariance}
+Under these scale conditions, with $c_\eta=\eta/100$,
+\begin{align}
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}} |B_N^{\rm p}(I,J)|^2
+ ={}& \sum_{\substack{p,r\in I\\p,r\ {\rm odd\ primes}}}
+           \log p\,\log r
+     \sum_{(b_1,b_2)\in\mathcal A(p,r)}
+     \sum_{\boldsymbol\epsilon}
+        \epsilon_1\epsilon_2
+           D_{\boldsymbol\epsilon}(b_1,b_2;p,r)\notag\\
+ &\quad+O_{C,Q,\eta}(Y^{3-c_\eta}).
+ \label{eq:criticalgridvariance}
+\end{align}
+The signed sum of the local-density main terms is
+$O_{C,Q,\eta}(Y^{3-c_\eta})$. Both estimates hold
+unconditionally and are uniform in the endpoints of $I,J$.
+\end{theorem}
+
+\begin{proof}
+Expand the squared count and put $N=2u$.
+All larger prime arguments are $\asymp V$ and exceed
+$2X$ for large $Y$. A smaller prime equal to two
+gives zero on both branches. If $p\mid N$ or $p\mid b_1$,
+the first form is divisible by $p$ and exceeds $p$,
+so its prime weight vanishes. The same holds for $r$.
+Thus one can remove the unit restrictions within the
+prime products and impose $p\nmid b_1$, $r\nmid b_2$.
+The relation $p b_2=r b_1$ selects at most one $b_2$
+per $b_1$ for fixed $p,r$. Its total contribution in
+absolute value is $O(X^2 B Y(\log Y)^2)$ by Chebyshev's
+bound and the trivial estimate on the $u$ sum. Since
+$B\ll_C Y/X$, this is $O_{C,Q,\eta}(Y^{3-\eta/2})$.
+
+To evaluate the local-density contribution, put
+$D=\epsilon_1p b_2-\epsilon_2r b_1$, which is nonzero
+for all signs on admissible pairs. At two the factor
+is four, since $p,r$ are odd. If $\ell>2$ and
+$\ell\nmid b_1b_2 D$, the forms have distinct roots
+and $\nu_\ell=2$. At any odd prime put
+$a_\ell=2-\nu_\ell\in\{0,1,2\}$. Factoring out the
+factors for two distinct roots gives
+\[
+ \mathcal S_{\boldsymbol\epsilon}(b_1,b_2;p,r)
+     =4C_2\sum_{\substack{d\ {\rm odd}\\d\ {\rm squarefree}}}
+            u_d(\boldsymbol\epsilon;b_1,b_2),
+ \qquad
+ u_d(\boldsymbol\epsilon;b_1,b_2)=
+                \prod_{\ell\mid d}\frac{a_\ell}{\ell-2},
+\]
+where $C_2=\prod_{\ell>2}(1-1/(\ell-1)^2)$.
+The sum is supported on divisors of $|b_1b_2 D|$.
+For every $\rho>0$, the tail past $T\ge1$ is
+$O_{C,Q,\rho}(T^{-1/2}Y^\rho)$. Indeed
+$u_d\le 6^{\omega(d)}/d$ and $|b_1b_2 D|\ll_{C,Q}Y^3$
+on the range in question. Multiplying by $d^{1/2}T^{-1/2}$
+and summing gives the bound
+$T^{-1/2}\prod_{\ell\mid b_1b_2 D}(1+6/\sqrt\ell)$.
+Each factor at sufficiently large primes is bounded by
+an arbitrarily small fixed power of $\ell$.
+
+For the truncated sum extend $u_d$ to integer slopes
+$b_1,b_2$ by counting only the roots of the nonconstant
+forms modulo each odd $\ell$. On admissible pairs this
+agrees with the formula, since each form with zero
+slope has nonzero constant term there. The coefficients
+are periodic in $b_2$ modulo $d$, and satisfy
+\begin{equation}
+ u_d(\epsilon_1,\epsilon_2;b_1,b_2)
+      =u_d(\epsilon_1,-\epsilon_2;b_1,-b_2).
+ \label{eq:criticalgridvarianceflip}
+\end{equation}
+Negating both coefficients of the second form preserves
+its roots. The bound
+$\sum_{d\le T}6^{\omega(d)}/d\ll_\rho Y^\rho$
+for $T\le Y$ also controls the extended truncated sum.
+
+Write $|\mathcal J(b_1,b_2)|$ as an integral over
+$u\in[Y/2,Y]$. At fixed $u$ each $b_i$ ranges over
+an interval of length $O(B)$, independently of the
+signs. Keep $p\nmid b_1$. Temporarily include
+$p b_2=r b_1$ in the truncated sum, at cost
+$O_\rho(BY^\rho)$ since at most one $b_2$ per $b_1$
+is added. Take $\xi=\eta/20$ and $T=Y^\xi$.
+If $r\le Y^\xi$, keep $r\nmid b_2$ and use
+\cref{eq:criticalgridvarianceflip} to cancel the
+two choices of $\epsilon_2$ on each complete
+period of length $\operatorname{lcm}(d,r)\le T Y^\xi$.
+The incomplete periods, summed over $d\le T$ and
+over $b_1$, cost $O_\rho(BT Y^{\xi+\rho})$.
+If $r>Y^\xi$, omit $r\nmid b_2$ in the truncated
+calculation. At fixed $b_1$ this adds $O(B/r+1)$
+values, at cost $O_\rho((B/r+1)Y^\rho)$.
+With this restriction omitted, complete periods of
+length $d$ cancel by the same identity.
+
+In either case the signed truncated sum at fixed $u$
+is $O_{C,Q,\eta}(B^2Y^{-c_\eta})$ with
+$\rho=\eta/200$, using $B\gg_Q Y^\eta$.
+The tail $O_\rho(B^2 T^{-1/2}Y^\rho)$ satisfies the
+same estimate. Integration in $u$ and summation with
+the prime weights cost $O(Y X^2)$, and $XB\ll_C Y$.
+This bounds the whole signed main term by
+$O_{C,Q,\eta}(Y^{3-c_\eta})$. Substitution in the
+square expansion proves \cref{eq:criticalgridvariance}.
+\end{proof}
+
+Under Dirichlet GRH, critical decay in density would
+follow if the signed discrepancy sum in
+\cref{eq:criticalgridvariance} were
+$o_{C,Q}(Y^3/\log\log Y)$ uniformly on the boxes of
+\cref{thm:criticalmeangrid}. In fact these boxes
+have $Y^2/Q\le XV\le4CY^2$, so each squared normalized
+count has a denominator $\gg_Q Y^2$. Sum the second
+moments over the $O_{C,Q,M,K}(\log\log Y)$ tests
+that occur across the dyadic range and apply
+\cref{thm:criticalmeangrid}.
+
+\subsection{Coprime Type II factors in the second moment}
+
+Keep the setup of \cref{thm:criticalgridvariance} and
+assume $0<\eta<1/2$ and $2\le X\le Y^{1/2-\eta}$.
+For fixed $0<\kappa<1/2$ and $K>0$ define
+\[
+ R=\lfloor B^{1/2-\kappa}\rfloor,\qquad
+ z=(\log Y)^K,\qquad A(t)=s_z(t)\mathcal L_{R,R}(t).
+\]
+Here $s_z(t)=\mu^2(t)w_z(t)$, as in
+\cref{thm:doublecriticaltypeii}. Define the signed
+count with this weight by
+\[
+ B_N^{\mathrm{II},z}(I,J)=
+ \sum_{\substack{p\in I\ {\rm prime}\\(p,N)=1}}\log p
+ \sum_{\substack{bN\in J\\b\ge1,\ p\nmid b}}
+           \bigl(A(bN+p)-A(bN-p)\bigr).
+\]
+In the expansion of its squared sum over even moduli,
+write $t_1=b_1N+\epsilon_1p$ and
+$t_2=b_2N+\epsilon_2r$ for the two arguments.
+Let $\mathcal T^{\rm cop}$ be this signed expansion
+with the additional restrictions
+\begin{equation}
+ p b_2\ne r b_1,\qquad
+ (t_1,t_2)=1,\qquad (t_1t_2,b_1b_2pr)=1 .
+ \label{eq:criticalgridcoprimeconditions}
+\end{equation}
+Thus each summand retains the weight
+$\epsilon_1\epsilon_2\log p\log r\, A(t_1)A(t_2)$.
+
+\begin{theorem}[Coprime Type II factors for small inputs]
+\label{thm:criticalgridcoprimetypeii}
+Uniformly for the stated scales and endpoints, for each
+fixed $K>0$ and some $c>0$,
+\begin{equation}
+ B_N^{\rm p}(I,J)=B_N^{\mathrm{II},z}(I,J)
+                  +O_{C,Q,\eta,\kappa,K}(Y^{1-c})
+ \label{eq:criticalgridtypeiireplacement}
+\end{equation}
+at every even $N\in[Y,2Y]$. Given $D>0$, one can
+choose $K$ sufficiently large that
+\begin{equation}
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}}
+           |B_N^{\rm p}(I,J)|^2
+     =\mathcal T^{\rm cop}
+        +O_{C,Q,\eta,\kappa,D}(Y^3(\log Y)^{-D}).
+ \label{eq:criticalgridcoprimemoment}
+\end{equation}
+Both estimates are unconditional. On expanding $A(t_i)$
+every term has four pairwise coprime factors
+$d_1,m_1,d_2,m_2>R$, each squarefree and free of primes
+at most $z$. Their product is coprime to
+$N b_1b_2pr(\epsilon_1p b_2-\epsilon_2r b_1)$.
+\end{theorem}
+
+\begin{proof}
+Fix $N$ and a smaller prime $p$ coprime to $N$.
+The interval $bN\in J$ has $O(B)$ candidate integers,
+and the larger arguments are $\asymp V$. They exceed
+$z$ and $R$ for large $Y$. Hence $s_z(t)\Lambda(t)$
+equals $\Lambda_{\rm p}(t)$ there, and the short
+term $\Lambda_{\le R}$ in Vaughan's identity vanishes.
+On the original prime terms one may impose $p\nmid b$,
+since a larger argument divisible by $p$ cannot be prime.
+It remains to estimate the signed row sum of
+$s_z(bN\pm p) I_{R,R}(bN\pm p)$ with this restriction.
+
+Put $L=\log Y$ and take $D_0=Y^{\kappa/64}$. Truncate
+the squarefree divisor sum at $D_0$, and use the
+roughness truncation \cref{eq:truncrough,eq:truncroughrec}
+with the same $D_0$. On either unit progression
+the square tail changes the coefficient only on
+$O_\varepsilon(B/D_0+Y^\varepsilon V^{1/3})$ values,
+by \cref{eq:largesquareprogression}. This has a power
+saving relative to $B$ because
+$Y/V^{2/3}\ll_Q Y^{-2\eta/3}$. For the roughness tail,
+a divisor $a\le D_0$ in the error of \cref{eq:truncrough}
+selects at most $O(B/a+1)$ values by the Chinese
+remainder theorem, and selects none if $(a,N)>1$.
+The weighted count of these errors, including their
+multiplicity, is $O_\varepsilon(Y^\varepsilon
+ (B Y^{-c'}+D_0))$ for some $c'>0$, using
+\cref{eq:truncroughrec} and the divisor bound.
+The truncated sieve factors and both Type~I weights
+are $O_\varepsilon(Y^\varepsilon)$ for every
+$\varepsilon>0$, so both truncations have cost
+$O(BY^{-c''})$ for a suitable $c''>0$.
+
+Each divisor pattern in the truncated Type~I terms
+imposes $d\mid bN\pm p$ for a positive integer $d$.
+If $(d,Np)>1$ there are no admissible solutions.
+Otherwise each sign imposes one residue modulo $d$.
+Among integers in that class, the restriction $p\nmid b$
+removes a class modulo $p d$, by the Chinese remainder
+theorem. On every interval in the $b$ variable the
+two signs have equal density $(1-1/p)/d$, with count
+errors $O(1)$. In the logarithmic Type~I term replace
+$\log((bN\pm p)/a)$ by the common weight $\log(bN/a)$,
+where $a$ is its Vaughan divisor. The pointwise change
+is $O(X/V)$ and the total row error is
+$O_\varepsilon(B(X/V)Y^\varepsilon)$, since the number
+of divisor patterns holding at a point is
+$O_\varepsilon(Y^\varepsilon)$. Partial summation
+with the common weight costs $O(L)$ per pattern.
+The other Type~I coefficients are bounded by $L$.
+There are $O(D_0^2 R^2)$ patterns, so the signed row
+cost is $O(D_0^2 R^2L+BY^{-c''})$, possibly reducing
+$c''$. It saves a power since
+$D_0^2R^2/B\le Y^{\kappa/32} B^{-2\kappa}$ and
+$B\gg_Q Y^{1/2+\eta}$. The prime weights in $I$
+sum to $O(X)$, and $XB\ll_C Y$. This proves
+\cref{eq:criticalgridtypeiireplacement}.
+
+The raw prime count is $O(XBL)$ by the candidate count.
+Squaring \cref{eq:criticalgridtypeiireplacement} and
+summing over the moduli replaces its second moment by
+that of $B_N^{\mathrm{II},z}$ with a power-saving error
+relative to $Y^3$. The contribution of $p b_2=r b_1$
+also saves a power, since for each $b_1$ there is
+at most one $b_2$ and each coefficient $A(t_i)$ is
+$O_\varepsilon(Y^\varepsilon)$.
+
+We bound the other deletions using a divisor moment.
+Fix $p,r$ and both signs. In the domain of even $N$
+and $b_1,b_2$ under consideration, one has
+\begin{equation}
+ \sum_{N,b_1,b_2}|A(t_1)A(t_2)|^2
+                 \ll_{C,Q} YB^2 L^{A_1}
+ \label{eq:criticalgridtypeiimoment}
+\end{equation}
+for an absolute $A_1$. Indeed
+$|\mathcal L_{R,R}(t)|\le\tau(t)\log t$. For the
+first marginal, each value $b_1N=t_1-\epsilon_1p$
+can occur at most $\tau(t_1-\epsilon_1p)$ times.
+Ignoring the other $b$ conditions apart from
+$b_2\ll B$, Cauchy--Schwarz and the divisor moments
+of \cref{lem:criticalmeanmoving} give
+\[
+ \sum_{N,b_1,b_2}\tau(t_1)^4
+ \ll B\sum_{t\asymp V}\tau(t)^4\tau(t-\epsilon_1p)
+ \ll BV L^{A_2}
+\]
+with an absolute $A_2$. Apply the same bound for
+$t_2$ and use Cauchy--Schwarz to deduce
+\cref{eq:criticalgridtypeiimoment}, since $V=YB$.
+
+On the retained nondegenerate pairs, a prime common
+to $t_1,t_2$ divides the nonzero integer
+\[
+ \Delta=\epsilon_1p b_2-\epsilon_2r b_1
+                = b_2t_1-b_1t_2 ,
+\]
+which is $O_C(Y)$. Every such common prime exceeds
+$z$ on the screened support and is coprime to $N$.
+For each such prime $\ell$ and each $N$, the two
+divisibility conditions leave one residue modulo
+$\ell$ for each $b_i$, so there are
+$O((B/\ell+1)^2)$ candidates. Summing over
+$z<\ell\ll_C Y$ gives at most
+$O_{C,Q}(Y(B^2/z+BL+Y))$ triples.
+The same bound covers $\ell\mid(t_1,b_2)$ or
+$\ell\mid(t_2,b_1)$, by using a zero residue for
+the corresponding slope. The factors $(t_1,b_1p)$
+and $(t_2,b_2r)$ are already one, by the restrictions
+on the smaller primes and slopes. A cross divisor
+$r\mid t_1$ on the screened support requires $r>z$
+and contributes $O(YB(B/r+1))$ triples. The same
+holds for $p\mid t_2$.
+
+Thus the discarded subset has cardinality at most
+$O_{C,Q}(YB^2(z^{-1}+L/B+Y/B^2))$ where the weights
+are nonzero. By \cref{eq:criticalgridtypeiimoment}
+and Cauchy--Schwarz its weighted contribution,
+summed over the small primes and signs, is
+\[
+ \ll_{C,Q} Y^3 L^{A_1/2}
+               (z^{-1}+L/B+Y/B^2)^{1/2}.
+\]
+Here $B\gg_Q Y^{1/2+\eta}$. Taking $K$ sufficiently
+large proves \cref{eq:criticalgridcoprimemoment}.
+
+The factor assertions follow from
+\cref{eq:squarefreevaughan} and
+\cref{eq:criticalgridcoprimeconditions}. If a prime
+dividing $t_1$ also divides $\Delta$, it divides
+$b_1t_2$. Since $(t_1,b_1)=1$, it would divide
+$t_2$, which is excluded. The second argument is
+the same. In the factorized sum the congruences
+for $N$ are therefore in one class modulo $d_1d_2$,
+with the two residues $-\epsilon_1p\overline b_1$
+modulo $d_1$ and $-\epsilon_2r\overline b_2$ modulo
+$d_2$. The period $d_1d_2$ exceeds $B^{1-2\kappa}$.
+\end{proof}
+
+\subsection{Long M\"obius divisors in the small-input second moment}
+
+Keep $2\le X\le Y^{1/2-\eta}$ and the critical scale
+conditions of \cref{thm:criticalgridcoprimetypeii}.
+Write $L=\log Y$, $u=\log L$ and $v=\log u$.
+For integers $U,W\ge1$ use
+$A_{U,W,z}(t)=s_z(t)\mathcal L_{U,W}(t)$ in the same
+signed count, and denote it by $B_N^{U,W,z}(I,J)$.
+Write $\mathcal T_{U,W,z}^{\rm cop}$ for its squared
+sum with the restrictions \cref{eq:criticalgridcoprimeconditions}.
+
+\begin{theorem}[Type II cutoffs near the length of the slope interval]
+\label{thm:criticalgridlongmobius}
+Fix $D>0$. For suitable constants $K,A>0$ put
+\[
+ z=L^K,\qquad H=\exp(Au^2/v).
+\]
+For sufficiently large $Y$, uniformly for integers
+$U,W\ge1$ with $UW\le B/H$ and for all the indicated
+endpoints, one has
+\begin{align}
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}}
+       |B_N^{\rm p}(I,J)-B_N^{U,W,z}(I,J)|^2
+       &\ll_{C,Q,\eta,D} Y^3 L^{-D},
+       \label{eq:criticalgridlongmobiuserror}\\
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}} |B_N^{\rm p}(I,J)|^2
+       &=\mathcal T_{U,W,z}^{\rm cop}
+                    +O_{C,Q,\eta,D}(Y^3 L^{-D}).
+       \label{eq:criticalgridlongmobiusmoment}
+\end{align}
+In particular take $W=1$ and $U=\lfloor B/H\rfloor$.
+The two factorizations have weights $\mu(d_i)\log m_i$
+with $d_i>B/H$, $m_i\ll YH$, and the coprimality
+conditions of \cref{thm:criticalgridcoprimetypeii}.
+The corresponding simultaneous congruence for $N$
+has modulus $d_1d_2>(B/H)^2$. All these estimates
+hold unconditionally.
+\end{theorem}
+
+\begin{proof}
+Choose $K$ large enough for the coprimality errors
+of \cref{thm:criticalgridcoprimetypeii}, which used
+only $|A(t)|\le\tau(t)\log t$ after the Type~I
+deletion. We give the signed Type~I estimate with the
+new parameters. The short Vaughan term vanishes since
+$W\le B$ while the larger arguments are $\asymp V$.
+As before $s_z(t)\Lambda(t)=\Lambda_{\rm p}(t)$
+there, and $p\nmid b$ may be imposed in the prime
+count for a smaller prime $p$ coprime to $N$.
+
+Take $D_0=H^{1/3}$ and truncate the squarefree
+expansion at $D_0$. For the roughness expansion use
+\cref{eq:truncrough} with
+$k=\lfloor\log D_0/(2\log(2z))\rfloor$, so that all
+divisors in its error are at most $D_0$.
+Given any fixed $J_0>0$, we can choose $A$ large enough
+that the reciprocal sum in the error satisfies
+\begin{equation}
+ \sum_{a\in\mathcal E_{k+1}}a^{-1}
+    \le \frac{(\sum_{\ell\le z,\ \ell\ {\rm prime}}\ell^{-1})^{k+1}}
+             {(k+1)!}
+       \ll_{K,J_0} L^{-J_0}.
+ \label{eq:criticalgridsubpowerrough}
+\end{equation}
+Indeed $\sum_{\ell\le z}\ell^{-1}\ll\log\log(3z)$
+by Chebyshev's bound and partial summation. Here
+$k\sim (A/(6K))u/v$, and the logarithm of
+$k/(e\sum_{\ell\le z}\ell^{-1})$ is $(1+o(1))v$.
+The factorial bound then gives the claimed log saving.
+
+Fix $p$ and a sign. On $bN\in J$ the unit
+progression $t=bN\pm p$ meets the square-truncation
+error on $O_\varepsilon(B/D_0+Y^\varepsilon V^{1/3})$
+values per modulus by \cref{eq:largesquareprogression}.
+It meets the roughness-truncation error on at most
+$O(B\sum_{a\in\mathcal E_{k+1}}1/a+D_0)$ values
+per modulus, counting multiples in each unit
+progression. Since $B\gg_Q Y^{1/2+\eta}$ and
+$Y/V^{2/3}\ll_Q Y^{-2\eta/3}$, the union of the bad
+sets contains $O_{C,Q,\eta,K,J_0}(YB L^{-J_0})$
+pairs $(N,b)$ for this $p$ and sign. Take $A$ as
+in \cref{eq:criticalgridsubpowerrough}.
+
+The Type~I truncation error $E(t)$ on this set
+has $|E(t)|\ll L\tau(t)^4$. Indeed each sieve
+factor and its truncated sum is bounded by
+$\tau(t)$, and the Type~I weight by
+$O(L\tau(t)^2)$. For any fixed positive integer
+$j$ the moment over $(N,b)$ satisfies
+\[
+ \sum_{N,b}\tau(bN\pm p)^j
+ \ll \sum_{t\asymp V}\tau(t)^j\tau(t\mp p)
+ \ll_{C,Q,j} V L^{A_j}.
+\]
+The first inequality uses the divisor bound on
+the number of representations of $bN=t\mp p$.
+The second is Cauchy--Schwarz and the divisor
+moments of \cref{lem:criticalmeanmoving}.
+Thus Cauchy--Schwarz on the bad set and the moment
+with $j=16$ give
+$\sum_{N,b}|E(bN\pm p)|^2\ll YB L^{A_3-J_0/2}$
+for an absolute $A_3$. To sum over $p,b$ inside the
+signed count, use weighted Cauchy--Schwarz with
+weights $\log p$ and total mass $O(XB)$ for each
+$N$. The sum of the squared errors over $N$ is
+$O(Y^3 L^{A_3-J_0/2})$ because $XB\ll_C Y$.
+This can be made smaller than any fixed log power
+by the choice of $J_0$.
+
+For the truncated Type~I terms, each divisor pattern
+imposes $d\mid bN\pm p$. In the domain $p\nmid b$ one
+has $(d,Np)=1$ whenever there is a solution.
+The difference of the counts for the two signs is
+$O(1)$ on every interval, as in the proof of
+\cref{thm:criticalgridcoprimetypeii}. Replacing the
+two logarithms by a common logarithm at $bN$
+costs $O_\varepsilon(B(X/V)Y^\varepsilon)$ per
+row by the divisor bound. Partial summation costs
+$O(L)$ per pattern, and there are $O(D_0^2 UW)$
+patterns. Their signed contribution is therefore
+$O(BL/D_0)$ per smaller prime apart from the
+logarithm replacement error. This bound is smaller
+than $B$ times any fixed inverse log power.
+Summing the prime weights and including the
+truncation errors proves \cref{eq:criticalgridlongmobiuserror}.
+
+Use that estimate with exponent $2D+4$ and
+Cauchy--Schwarz to replace the original square
+by the Type~II square with error $O(Y^3 L^{-D})$.
+The trivial bound for the original count is
+$O(XBL)$, so its modulus mean-square norm is
+$O(Y^{3/2}L)$. The Type~II count obeys the same
+bound by the replacement estimate.
+The coprimality and nondegeneracy deletions in
+\cref{thm:criticalgridcoprimetypeii} apply to
+$A_{U,W,z}$ with the same divisor bound, proving
+\cref{eq:criticalgridlongmobiusmoment}.
+
+If $W=1$ then $B_1(m)=\log m$. For
+$U=\lfloor B/H\rfloor$, each divisor $d_i>U$
+satisfies $d_i>B/H$ and therefore
+$m_i=t_i/d_i\ll V H/B=YH$. The combined modulus
+assertion follows by the same Chinese remainder
+calculation as before.
+\end{proof}
+
+There is also an individual-modulus version with
+$H=\exp(A L/u)$ in place of $\exp(Au^2/v)$.
+For each fixed $K>0$ choose a sufficiently large
+fixed $A$. The cutoffs $UW\le B/H$ then give
+\[
+ |B_N^{\rm p}(I,J)-B_N^{U,W,z}(I,J)|
+    \ll_{C,Q,\eta,K}Y\exp(-cL/u)
+\]
+at every even modulus, for some $c>0$. In this
+case set $D_0=H^{1/3}$ and use the uniform bound
+$\tau(t)\ll_C\exp(C_1 L/u)$ for $t\ll_C Y^2$.
+For primes at most $\sqrt L$, the contribution
+to $\log\tau(t)$ is $O(\sqrt L\log L)$. Above
+$\sqrt L$, the sum of the prime exponents is
+$O_C(L/u)$ and $\log(a+1)\le a\log 2$ for each
+exponent $a$. The reciprocal roughness tail is
+at most $\exp(-(A/(6K)+o(1))L/u)$ by the same factorial
+bound. The large-square and roughness counting
+errors, multiplied by the uniform divisor bound,
+are therefore $O(B\exp(-cL/u))$ per row on
+choosing $A$ sufficiently large. The truncated
+signed counts cost $O(BL/D_0)$ as before. This
+proves the stated pointwise estimate.
+
+For the choice $W=1$, on a squarefree $t$ free
+of primes at most $z$, the long-divisor weight
+also has the exact expression
+\begin{equation}
+ \mathcal L_{U,1}(t)
+   =\mu(t)\sum_{\substack{m\mid t\\ Um<t}}\mu(m)\log m .
+ \label{eq:criticalgridcomplementarymobius}
+\end{equation}
+The condition $Um<t$ is the original strict
+cutoff $t/m>U$, and $\mu(t/m)=\mu(t)\mu(m)$
+on these factorizations.
+
+\clearpage

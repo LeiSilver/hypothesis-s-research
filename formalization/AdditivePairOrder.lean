@@ -80,6 +80,7 @@ theorem difference_residue_inverse (a b c n : Int)
     have hSub : a - (a - c) = c := by omega
     rw [hSub, Int.emod_eq_of_lt hc₀ hcₙ]
 
+#print axioms common_denominator_bound
 #print axioms four_denominators_common_bound
 #print axioms sum_residue_inverse
 #print axioms difference_residue_inverse

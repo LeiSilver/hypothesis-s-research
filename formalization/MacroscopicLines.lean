@@ -119,6 +119,8 @@ theorem half_cell_translation_isolation {period index shift x x' y : Int}
     rw [hIdentity] at hTotal
     exact hSum hTotal
 
+#print axioms half_cell_sum_not_multiple
+#print axioms half_cell_difference_multiple_iff
 #print axioms half_cell_reflection_isolation
 #print axioms half_cell_translation_isolation
 

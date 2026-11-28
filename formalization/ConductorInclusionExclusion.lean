@@ -70,6 +70,7 @@ theorem threshold_interval_integer_unique {denominator lower upper x y : Int}
   · have hGap := separated h
     omega
 
+#print axioms signedSubsetSum_product
 #print axioms fullConductor_subset_sieve
 #print axioms localConductor_loss_unique
 #print axioms threshold_interval_integer_unique

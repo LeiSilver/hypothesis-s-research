@@ -1,0 +1,25 @@
+\section{A finite-modulus lower bound for the full operator}
+\label{sec:witness}
+
+For $N=32\,762$ we verified a piecewise linear physical weight $w$
+on 257 rational knots. A floating-point generalized eigenvector
+selected the trial, which was then saved with rational node values.
+Let $f(u)=\sqrt N\,w(Nu)$. On each shift line the product
+of the two linear pieces is quadratic, so splitting at their
+breakpoints permits exact Simpson integration. The prime-power sum
+and diagonal are enclosed using scaled integers with outward
+rounding of the logarithms. Monotonicity of the coefficient in
+\cref{eq:energy} gives a cellwise upper bound on the energy.
+Under $\grh(32762)$ the resulting bounds are
+\begin{align*}
+  \B(f,f)&\in[0.2501768904360,\,0.2502592036273],\\
+  \E(f)&\le 1.0064463618199,
+  \qquad \|T_{32762}\|>0.2485744893 .
+\end{align*}
+The comparison uses the original norm. For this modulus the hypothesis
+R threshold
+$\delta_N=(\log N)^{3/2}\sqrt{\SSS(N)/N}$ is below $0.212829603$,
+and the norm threshold for the S window of fixed width parameter
+$1/4$, namely $2\delta_N/\sqrt3$, is below $0.245754457$.
+The certified Rayleigh quotient exceeds both finite-modulus thresholds
+under $\grh(32762)$.

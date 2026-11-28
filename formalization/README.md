@@ -1,0 +1,67 @@
+# What the Lean files prove
+
+Each standalone file imports Lean core. The table gives its use in the [manuscript](../output/pdf/hypothesis_s_paper.pdf) and an example declaration. The Hardy-space operator, the analytic estimates in §12.35–12.47 and the two limits in Theorem 12.2 are outside this formalization.
+
+## Checking the modules
+
+With Elan and Python 3 installed, run `python formalization/check.py` from the repository root. Elan selects the version in [lean-toolchain](../lean-toolchain). The checker discovers every module, treats warnings as errors and reads the axiom report for every public theorem. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. To check one file, run `lean -DwarningAsError=true formalization/LeastPrimeSplit.lean`.
+
+## Congruence lines, finite grids and arithmetic cutoffs
+
+| Module and example declaration | Use in the paper |
+| --- | --- |
+| [MacroscopicLines.lean](MacroscopicLines.lean)<br>`half_cell_sum_not_multiple` | Checks the isolation of the two line types in an open half-modulus cell in Theorem 3.2. |
+| [CriticalCollar.lean](CriticalCollar.lean)<br>`reflection_discriminant` | Verifies the discriminant identity, vertex exclusion and separation inequalities for the line geometry in §9.3. The sieve estimates and the operator comparison are proved analytically in that section. |
+| [CenteredProduct.lean](CenteredProduct.lean)<br>`centered_product_collar` | Checks the boundary collar for shifting the product test in Theorem 9.4. |
+| [CriticalPrefix.lean](CriticalPrefix.lean)<br>`rectangle_eq_four_prefixes` | Verifies the four-prefix identity and the dyadic index counts in §9.4. |
+| [ResidueBlocks.lean](ResidueBlocks.lean)<br>`residue_count_in_blocks` | Checks the two-residue count bound through the incomplete period used in Theorem 9.5. |
+| [ProgressionLocalDensity.lean](ProgressionLocalDensity.lean)<br>`progression_exponent_step` | Checks the exponent changes and compatibility cases in the local progression densities of Theorem 9.9. |
+| [DyadicIntervalBoundary.lean](DyadicIntervalBoundary.lean)<br>`maximal_block_has_boundary` | Checks the endpoint assignment and uniqueness at each scale used in Lemma 9.12. |
+| [SquarefreeFactors.lean](SquarefreeFactors.lean)<br>`square_of_common_divisor_dvd_product` | Checks that the factors of a squarefree value are squarefree and share no nontrivial common divisor in Eq. 9.19. |
+| [TruncatedInclusionExclusion.lean](TruncatedInclusionExclusion.lean)<br>`rough_indicator_brackets` | Gives the error bound by the next binomial coefficient in Eq. 9.24 and the odd lower and even upper bounds for the roughness indicator in Theorem 12.45. |
+| [CriticalFourierWindow.lean](CriticalFourierWindow.lean)<br>`line_inside_window` | Checks that the clipping retains every point on a signed line and that discrete frequency sampling detects exact line membership in Eq. 9.30. |
+
+## Zeros and conductors
+
+| Module and example declaration | Use in the paper |
+| --- | --- |
+| [ConductorMoments.lean](ConductorMoments.lean)<br>`weighted_moment_eq_tail_increments` | Checks the finite tail-increment identity for rational weights and the product support bound used in the proof of Theorem 10.8. |
+| [ConductorInclusionExclusion.lean](ConductorInclusionExclusion.lean)<br>`signedSubsetSum_product` | Checks the signed subset identity, the uniqueness of the local loss, and the lattice bound for the moving threshold in Theorem 10.9. |
+| [ZeroGapBins.lean](ZeroGapBins.lean)<br>`bin_dist_le_scaled_gap` | Checks the bin-index range for short gaps and the elementary quadratic bound for summation at a fixed bin offset in Theorem 10.10. |
+| [ZeroConcentration.lean](ZeroConcentration.lean)<br>`selected_count_le_probe_mass` | Checks the finite lower bound from nonnegative weights and its transfer through a signed error in Theorem 10.11. |
+| [PrimorialModel.lean](PrimorialModel.lean)<br>`twice_trapezoidal_sum_endpoints` | Checks the discrete trapezoidal endpoint identity used in the proof of Theorem 10.13. |
+| [DivisorGrid.lean](DivisorGrid.lean)<br>`shift_bound_above_divisor_cutoff` | Checks the finite shift cutoff and the right-endpoint grid index for rational samples in Theorem 10.15. |
+| [PairHeightSymmetry.lean](PairHeightSymmetry.lean)<br>`finitePairSum_transpose` | Checks the interchange of the two zero-label sums and the height symmetrization used in Eq. 10.47. |
+| [EulerOrthogonality.lean](EulerOrthogonality.lean)<br>`residual_modulus_square_bound` | Checks the size of the residual modulus and the diagonal residue identity used in Eq. 10.59. |
+
+## Averages and fixed-modulus criteria
+
+| Module and example declaration | Use in the paper |
+| --- | --- |
+| [DivisorMoment.lean](DivisorMoment.lean)<br>`divisor_allocation_sums_to_exponent` | Checks the prime-exponent injection for the divisor moment in Lemma 11.5. |
+
+## Progression profiles and divisor identities
+
+| Module and example declaration | Use in the paper |
+| --- | --- |
+| [CriticalArithmetic.lean](CriticalArithmetic.lean)<br>`difference_branch_iff` | Verifies the two congruence branches and the reduced proper-power threshold in Theorem 13.2. |
+| [PrefixPersistence.lean](PrefixPersistence.lean)<br>`peak_times_length_le_twice_sum` | Checks the finite sum version of the large-prefix estimate used in Theorem 13.4. |
+| [ProductGridCell.lean](ProductGridCell.lean)<br>`product_grid_cell_collar` | Checks the product variation in a cell meeting the cap boundary in Theorem 13.6. |
+| [TypeIIDeterminant.lean](TypeIIDeterminant.lean)<br>`common_divisor_of_affine_values` | Checks the common-divisor test and the transfer through an invertible slope in Theorem 13.8. |
+| [AdditiveDenominator.lean](AdditiveDenominator.lean)<br>`additive_denominator_cross_product` | Checks the reduced-fraction identity and the cofactor cutoff in the frequency grid of Theorem 13.10. |
+| [AdditivePairOrder.lean](AdditivePairOrder.lean)<br>`common_denominator_bound` | Checks the common-divisor bound for reduced denominators and the permutation of residues used in Theorem 13.11. |
+| [PeriodicModulus.lean](PeriodicModulus.lean)<br>`periodic_modulus_factorization` | Checks the factorization of the modulus and the congruence used to hold the periodic weight constant in Theorem 13.12. |
+| [ReducedSlopeModulus.lean](ReducedSlopeModulus.lean)<br>`slope_reduced_denominator` | Checks the effective denominator of $bN/q$ and the cofactor divisibility in Theorem 13.14. It also checks that $r=q/(q,N)$ divides every $m$ such that $q\mid Nm$, the divisor grouping used in Theorem 13.15. The same file checks the divisor constraint and conductor bound used in the coefficient grouping of Theorem 13.16, and the circular spacing numerator in Theorem 13.17. |
+| [SignedProgressionLocal.lean](SignedProgressionLocal.lean)<br>`signed_progression_root` | Checks the local root and slope conditions used in Eq. 13.17 and the reflection of slope residues in Theorem 13.13. |
+| [FareyArcPartition.lean](FareyArcPartition.lean)<br>`overlapping_arcs_determinant_one` | Checks the determinant-one overlap criterion for integer $K$, the denominator bound for an intermediate fraction, and the neighbor congruences used in Proposition 13.19. |
+| [ShortTypeIResidues.lean](ShortTypeIResidues.lean)<br>`short_divisor_residue_injective` | Checks the short-divisor residue injection and the combined screening period in Theorem 13.22. |
+| [ComplementaryPoisson.lean](ComplementaryPoisson.lean)<br>`completion_gcd_dvd_screen_multiple` | Checks the common-divisor bound, reduction to a unit multiplier, inverse residue, and determinant divisibility in Theorem 13.23. |
+| [FlatArcCancellation.lean](FlatArcCancellation.lean)<br>`reciprocity_numerator_divisible_each` | Checks the reciprocity divisibilities and the reflection of the two slope weights used in Theorem 13.24. |
+| [ClippedArcCancellation.lean](ClippedArcCancellation.lean)<br>`clipped_inverse_branch_identity` | Checks the branch identity, reflected congruence, and inverse displacement used in Theorem 13.25. |
+| [ComplementaryDivisor.lean](ComplementaryDivisor.lean)<br>`complementary_divisor_cutoff` | Proves the strict cutoff on natural numbers and recovers one integer sign given the product and square-one hypotheses in Eq. 13.25. |
+| [DoubleCompletion.lean](DoubleCompletion.lean)<br>`cleared_double_completion_phase` | Checks the cleared phase identity and the congruence used to change a branch representative in Theorem 13.26. |
+| [DoubleZeroReconstruction.lean](DoubleZeroReconstruction.lean)<br>`reconstructed_divisor_condition` | Verifies the reduced divisibility condition and the divisor regrouping in Theorem 13.27. |
+| [TransitionPeriod.lean](TransitionPeriod.lean)<br>`transition_period_exponent` | Checks the prime-power exponent bound, the scaled inverse congruences and the reflected progression identity used in Theorem 13.29. |
+| [InverseMobius.lean](InverseMobius.lean)<br>`inverse_sum_gives_hyperbola` | Checks the modular and factorization identities for the inverse-sum energy bound and the screen congruence used in Theorem 13.31, Theorem 13.32. |
+| [LeastPrimeSplit.lean](LeastPrimeSplit.lean)<br>`divisor_split_at_prime` | Checks the disjoint splitting of divisors at the extracted prime. It also checks the logarithm multiplicities in the five- and six-prime weights and the product inequality used for the factor count in Proposition 13.35, Proposition 13.36. The pair weights are encoded by integer lists. The manuscript applies the multiplicities to logarithms. |
+| [ConductorPairSampling.lean](ConductorPairSampling.lean)<br>`sampling_factor_dvd_conductor_cofactor` | Checks the cofactor bound and the simultaneous divisibility and quotient identities in Eq. 13.69. |

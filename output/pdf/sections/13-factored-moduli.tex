@@ -1,0 +1,415 @@
+\subsection{Power-sized smaller inputs on moduli with two divisors}
+
+Let $\mathcal G(Y)$ consist of even $N\in[Y,2Y]$ admitting a
+factorization $N=q_1q_2q_3$ with
+\[
+ Y^{0.039}\le q_2\le Y^{0.041},\qquad
+ Y^{0.169}\le q_3\le Y^{0.171}.
+\]
+The factors may be composite. Fix $0<\eta<2/1501$.
+Write $M_N(S)$ for the normalized physical form norm on arbitrary
+tests after restricting both terms of \cref{eq:form} to the pairs
+$x\le N^\eta$, $xy\le S$.
+
+\begin{theorem}[Power-sized smaller inputs on factored moduli]
+\label{thm:power-small-factors}
+For every fixed $B\ge0$ and $D>0$, unconditionally,
+\begin{equation}
+ \sum_{N\in\mathcal G(Y)}
+  \sup_{N^2\le S\le N^2(\log N)^B} M_N(S)^2
+ \ll_{B,D,\eta}Y(\log Y)^{-D}.
+ \label{eq:power-small-factors}
+\end{equation}
+The same bound holds for the pair restriction
+$\min(x,y)\le N^\eta$, $xy\le S$. The set
+$\mathcal G(Y)\setminus\mathcal F(Y)$ contains $\gg Y$
+moduli. Under global Dirichlet GRH, let $E_N^{\rm cap}(S)$ in the
+following display denote the unrestricted normalized norm with
+the sharp pair mask $xy\le S$ in both terms of \cref{eq:form}.
+Then, for every fixed $B\ge0$ and $D>0$,
+\[
+ \sum_{N\in\mathcal G(Y)}\sup_{N^2\le S\le N^2(\log N)^B}
+ E_N^{\rm cap}(S)^2\ll_{B,D}Y(\log Y)^{-D}.
+\]
+This includes the fixed cap of \cref{eq:productfactored}.
+\end{theorem}
+
+\begin{proof}
+Constants in the proof may depend on $\eta$. Write $\lambda=\log Y$,
+fix a large $K$ in terms of $B,D$, and put
+$T=Y^{2-\eta}\lambda^{-K}$. We first record the following bound
+for a single integer $a\ne0$, uniform in $a$. Let $V$ be a dyadic
+scale with $T/2\le V\ll_B Y^2\lambda^B$. For every fixed $U$,
+\begin{equation}
+ \sum_{\substack{N\in\mathcal G(Y)\\(a,N)=1}}
+ \sup_{V\le v\le 2V}|D_{N,a}(v)|^2
+       \ll_{B,K,U} (V^2/Y)\lambda^{-U},
+ \label{eq:power-small-max}
+\end{equation}
+where $D_{N,a}(v)=\pi(v;N,a)-\pi(v)/\varphi(N)$.
+For $V\le v\le2V$ we have
+$2-\eta-o(1)\le\log v/\lambda\le2+o(1)$. Apply Maynard's
+three-factor theorem \cite[Theorem~1.2]{MaynardIII} with
+$\eta/(2(2-\eta))<\delta<1/3000$. Such a fixed $\delta$
+exists precisely when $\eta<2/1501$. Bin $q_2,q_3$ dyadically with upper endpoints
+$Q_2,Q_3$ and take $Q_1=v^{1/2+\delta}/(Q_2Q_3)$.
+Indeed $(2-\eta)(1/2+\delta)>1$, so $8Y<v^{1/2+\delta}$
+eventually. The factor inequalities follow with strict margins from
+\begin{align*}
+ 2(40\delta)&<0.039, &
+ 0.041&<(2-\eta)(1/20-7\delta),\\
+ 2(1/10+12\delta)&<0.208, &
+ 0.171+0.6(0.041)&<(2-\eta)(1/10-4\delta).
+\end{align*}
+For the third inequality the left side is strictly below
+$2(1/10+12/3000)=0.208$. In the other three inequalities
+substitution of the limiting values $\eta=2/1501$ and
+$\delta=1/3000$ still leaves a strict margin.
+As in \cref{eq:profiledistribution}, the outer residue can be
+chosen as $a\bmod q_1q_2$. Summing the nonnegative bounds over
+$O(\lambda^2)$ bins gives $\sum_N |D_{N,a}(v)|\ll_{B,K,J}
+V\lambda^{-J}$ for every fixed $J$, with the coprimality in
+\cref{eq:power-small-max}. At any endpoint $|D_{N,a}(v)|
+\ll \lambda V/Y$ by counting integers. On a grid of spacing
+at most $V\lambda^{-J_1}$ with $O(\lambda^{J_1})$ points,
+the variation from the nearest endpoint is
+$O(1+(V/Y)\lambda^{1-J_1})$, by the same count for each
+progression interval and $\varphi(N)\gg Y/\lambda$ for the
+common term. Sum the squared grid values using the first
+moment and the endpoint bound, then add the squared variation
+over $O(Y)$ moduli. Since $V/Y\gg Y^{1-\eta}\lambda^{-K}$,
+taking first $J_1$ and then $J$ sufficiently large proves
+\cref{eq:power-small-max}.
+
+The signed continuous model on the small support costs
+$O(N^{\eta-1}+S^{-1/4}N^{3\eta/4})$ by the indicator
+difference calculation in the proof of \cref{thm:productfactored},
+with $2M=N^\eta$ there. That calculation differentiates only
+the larger test and integrates the smaller weight in absolute
+value, so the sharp cutoff in $x$ is allowed. The arithmetic terms with $y<T$ cost
+$O(\lambda^{-K/2}+Y^{-2/5})$, since $xy\ll Y^2\lambda^{-K}$
+and the arithmetic bound of \cref{sec:subcritical} is absolute.
+Among the remaining terms, larger proper prime powers have total
+von Mangoldt weight $O_B(Y^{1/20})$ in either unit residue
+class up to $4Y^2(\log(2Y))^B$. This is the root count in the
+proof of \cref{eq:fixedrowmoduluscontinuity}: for each of finitely
+many exponents the number of roots modulo $N$ is $Y^{o(1)}$,
+with at most a logarithmic power of periods for the bases; for
+all sufficiently large exponents count the bases directly.
+This bound is uniform in the unit class. Point evaluation and
+Chebyshev's bound on the smaller weights give a total cost
+$O_B(Y^{\eta/2+1/20}/\sqrt T)$, a power saving.
+
+It remains to pair $X\le n<2X$ with ordinary primes
+$V\le p<2V$, where $X,V$ are dyadic. A nonempty pair of
+blocks has $XV\ll_B Y^2\lambda^B$. For each admissible $n$,
+the constraints $p\ge T$, $np\le S$ clip the prime block to
+an interval. The two opposite residues have the same main
+term. Partial summation on that interval bounds their signed
+row on any unit test by
+\[
+ \frac{O(\lambda)}{\sqrt V}
+ \sum_{\pm}\sup_{V\le v\le2V}|D_{N,\pm n}(v)|.
+\]
+The weight $r e^{-r/2}G(r)$ has supremum and total variation
+$O(\lambda/\sqrt V)$ on the packet by the unweighted $H^1$
+bound. One-sided endpoint limits give the same estimate up to
+$O(\lambda/\sqrt V)$, harmless also in \cref{eq:power-small-max}.
+Thus the estimate is uniform in the sharp endpoint and in
+both tests. Take the $\ell^2$ norm over $N$ \emph{before}
+summing the smaller weights. Minkowski's inequality,
+\cref{eq:power-small-max} for each $a=\pm n$, and
+$\sum_{X\le n<2X}\Lambda(n)/\sqrt n\ll\sqrt X$ bound the
+block by
+\[
+ \ll_{B,K,U} \lambda^{1-U/2}\sqrt{XV/Y}
+ \ll_{B,K,U} \sqrt Y\,\lambda^{1+B/2-U/2}.
+\]
+Here terms with $(n,N)>1$ are set to zero. Summing
+$O_B(\lambda^2)$ blocks, choosing $U$ large and squaring
+proves \cref{eq:power-small-factors}. The transposed mask has
+the same norm. Their intersection contains no line since
+$2N^\eta<N$, so adding the two forms gives the minimum mask.
+
+The original family is contained in $\mathcal G(Y)$. For a
+disjoint subfamily, choose two distinct primes with exponents
+$\log p/\lambda$ in $(0.0198,0.0200]$ and two in
+$(0.0848,0.0850]$. Their pairwise products in the respective
+bands supply $q_2,q_3$. For each product $d$ of the four primes,
+count even multiples of $d$ and exclude multiples of any prime
+in the first required band for $\mathcal F(Y)$. The excluded
+proportion is at most $\log(0.0405/0.0400)+o(1)$ by the
+prime reciprocal sum and the union bound: the endpoint errors
+are $O(Y^{0.0405})$ against a count $\asymp Y/d$, uniformly
+since $d\le Y^{0.21}$. The sum of $1/d$ over the choices is
+bounded below by a positive constant by the same reciprocal
+sum in each band. Each modulus has only boundedly many such
+choices since all four primes exceed $Y^{0.0198}$. This proves
+the density assertion.
+
+Finally take $\eta=1/10000$ for the last assertion and put
+$M=(\log Y)^K$. Use the smooth partition of each test from
+\cref{thm:productfactored}, with low support $x\le2M$ and high
+support $x\ge M$; both multiplier norms are bounded. For the
+high-high term take $C_N=S/N^2$ in \cref{lem:criticalmeanmoving},
+with $\varepsilon=1/4$ and $C_0$ depending only on $B$.
+The bound there is $O_B(Y(\log Y)^{B+A_{1/4}-K/4})$. Choose
+$K$ large enough for the desired $D$. The estimate holds for
+arbitrary choices of $C_N$ independently at each modulus, so
+taking a supremum inside the sum costs no extra factor (take
+near-maximizing choices on the finite set of moduli).
+For each term with a low piece, $2M<N^\eta$ eventually and
+\cref{eq:power-small-factors} applies uniformly in the cap,
+with transposition if needed. The triangle inequality in
+$\ell^2(\mathcal G(Y))$ gives the asserted full-input bound.
+\end{proof}
+
+\subsection{An unconditional upper input range at the critical product}
+
+For $B\ge0$, put $R_N^*=N^2(\log N)^B$ and fix $0<\epsilon<13/17$.
+Let $U_N(S;\epsilon)$ be the normalized norm of the physical
+form on arbitrary tests with both terms restricted to
+\[
+ xy\le S,\qquad \min(x,y)\ge N^{4/17+\epsilon}.
+\]
+\begin{theorem}[Critical products with smaller input above the $4/17$ exponent]
+\label{thm:unconditional-upper-inputs}
+For every fixed $D>0$, unconditionally,
+\[
+ \sum_{\substack{Y\le N\le2Y\\2\mid N}}
+       \sup_{0<S\le R_N^*} U_N(S;\epsilon)^2
+       \ll_{B,D,\epsilon}Y(\log Y)^{-D}.
+\]
+In particular, for each fixed $0<\eta<2/1501$, on
+$\mathcal G(Y)$ through $N^2\le S\le R_N^*$
+the sharp product form differs in normalized form norm from the
+part with $N^\eta<\min(x,y)<N^{4/17+\epsilon}$ by an error
+whose squared sum, even after the supremum over $S$, satisfies
+the same bound with a constant also depending on $\eta$.
+\end{theorem}
+
+\begin{proof}
+We first prove a maximal line estimate at unequal scales. Let
+$V^{2/15+\delta}\le X\le V$ with fixed sufficiently small $\delta>0$,
+$J=[V,2V)$, $\lambda=\log(2V)$, and $\sigma=\pm1$. For
+$0<|h|\le4V$ set
+$d(h)=\sup_{I\subset[X,2X)}|\Delta_\sigma(h;I,J)|$, with interval
+$I$ and either endpoint convention, as in
+\cref{lem:maximalcriticalmeansquare}. For every fixed $F>0$ we have
+\begin{equation}
+ \sum_{0<|h|\le4V} \tau(|h|)d(h)^2
+           \ll_{\delta,F}VX^2\lambda^{-F}.
+ \label{eq:unequal-uncond-max}
+\end{equation}
+First fix $I$ and omit the divisor weight. Use the sums and real
+interval transforms of \cref{eq:pairlog}. Set $Q=\lambda^k$,
+$\beta_0=\lambda^{k'}/V$ and
+$\beta_1=\max(\beta_0,2Q/X)$, choosing $k,k'$ below. The arcs of
+radius $\beta_1$ about reduced $a/q$, $q\le Q$, are disjoint for
+large $V$. Outside them Dirichlet approximation at height
+$\lfloor X/Q\rfloor$ gives $Q<q\le X/Q$ and an approximation
+within $1/q^2$. Vaughan's bound on the smaller interval sum is
+$O((X/\sqrt Q+X^{4/5})\lambda^4)$, as in \cref{eq:almostminor}.
+Parseval on the larger sum gives $O(V\lambda)$ for its squared
+integral. Hence the product on this region has squared integral
+$O(VX^2\lambda^{-G})$ for any prescribed $G$, on choosing $k$
+sufficiently large.
+
+Set $H=V^{2/15+\delta/2}$, with $0<\delta<1/20$. Uniformly for
+$q\le Q$ and every fixed $M$ we have
+\[
+ \sum_{b\bmod q}^{*}\int_V^{2V}|\Delta\pi(u,H,q,b)|^2\,\ud u
+       \ll_{k,\delta,M} H^2V\lambda^{-M}.
+\]
+Here $\Delta\pi$ counts primes in $(u-H,u]$ in the reduced
+class $b$, less $\varphi(q)^{-1}\int_{u-H}^u\ud t/\log t$.
+Choose $A=30/13+\xi$ with $\xi>0$ so small that
+$1-2/A<2/15+\delta/4$. For $T\ge\max(3,q)$ the modulus is
+$T$-smooth. On $1/2<s\le4/5$, \cite[Theorem~1.2]{ChenGuptaLi}
+then gives $\sum_{\chi\bmod q}N(s,T,\chi)\ll_\xi(qT)^{A(1-s)}$.
+Indeed $1-s\ge1/5$ absorbs the subpower loss. Uniformity follows
+by monotonicity on a sufficiently fine fixed mesh in $s$, using
+the total zero count $O(qT\log(qT))$ near $1/2$.
+For $4/5\le s\le1$ the same bound follows from the log-free
+estimate of \cite[Theorem~1, (1.7)]{JutilaLinnik}.
+Thus Condition~1.2 of \cite{HarmShortAP} holds with $g=1$ and
+$T_0=\max(3,q)$. Its Corollary~2.12 for polylogarithmic $q$
+gives the displayed estimate, since $H$ exceeds $V^{1-2/A}$ by
+a fixed power and its exponential saving absorbs $\lambda^M$.
+
+For reduced $a/q$ form the complex measure
+\[
+ \nu=\sum_{n\in J}\Lambda(n)e(an/q)\delta_n
+       -\frac{\mu(q)}{\varphi(q)}{\bf1}_J(t)\,\ud t .
+\]
+For windows contained in $J$, multiply the prime count by $\log u$
+and sum the reduced classes with phase $e(ab/q)$. Replacing
+$\log u$ by $\log p$ for the primes, and by $\log t$ in the
+integral, costs $O(H^2/V)$ per window after summing the classes.
+Every prime in $J$ is coprime to $q$ and the reduced phases sum
+to $\mu(q)$. Cauchy--Schwarz in $b$ costs $\varphi(q)$ in the
+squared bound, absorbed with $\log^2 u$ by increasing $M$.
+The proper prime powers have total weight $O(\sqrt V\lambda^2)$
+in $J$ and weight $O(H\lambda)$ in any window of length $H$.
+Their integrated squared contribution is $O(H^2\sqrt V\lambda^3)$,
+since each power occurs over a set of endpoints of length $H$.
+Windows crossing either endpoint of $J$ contribute $O(H^3\lambda^2)$
+in all. It follows that
+\[
+ \int_{\mathbb R}|\nu((u-H,u])|^2\,\ud u\ll H^2V\lambda^{-M}.
+\]
+The interval indicator has Fourier modulus
+$|\sin(\pi H\beta)/(\pi\beta)|\gg H$ for $|\beta|\le1/(2H)$.
+Plancherel therefore bounds the integral of $|\widehat\nu|^2$
+on this band by $O(V\lambda^{-M})$.
+The annulus $\beta_0<|\beta|\le\beta_1$, when nonempty, lies in
+this band since $2Q/X\le1/(2H)$. The squared integral of the
+real main term there is $O(1/\beta_0)$ by $|v_J(\beta)|\ll|\beta|^{-1}$.
+Consequently the squared integral of $S_J(a/q+\beta)$ over the
+annulus is $O(V(\lambda^{-M}+\lambda^{-k'}))$.
+Since $|S_I|\ll X$ and there are $O(Q^2)$ arcs, choosing
+$M,k'>G+2k+3$ gives the required squared product bound.
+
+On the cores, Siegel--Walfisz and partial summation give the
+main terms
+\[
+ \frac{\mu(q)}{\varphi(q)}v_I(\sigma\beta),\qquad
+ \frac{\mu(q)}{\varphi(q)}v_J(\beta).
+\]
+The errors are $O(X\lambda^{-M})$ and $O(V\lambda^{-M})$ for
+any fixed $M$.
+Here $X$ is a fixed power of $V$ or larger, and
+$V\beta_0=\lambda^{k'}$. The core measure is $O(Q^2\beta_0)$,
+so the integrated squared product error is
+$O(VX^2\lambda^{-G})$ by taking $M$ large enough.
+
+We complete the real transforms in mean square to keep the
+small scale $X$ in this estimate. Write
+$v(\beta)=v_I(\sigma\beta)v_J(\beta)$. On
+$\beta_0<|\beta|\le1/2$ its squared integral is
+$O(X^2/\beta_0)$ by $|v(\beta)|\ll X/|\beta|$.
+On $[-1/2,1/2]$ the sum of the translates $v(\beta+l)$ for
+nonzero integers $l$ is absolutely $O(1)$, since both factors
+are $O(1/|\beta+l|)$. Periodizing $v$ therefore completes the
+core at $L^2$ cost $O(1+X/\sqrt{\beta_0})$ per rational before
+its coefficient. The sum of the absolute coefficients
+$\mu(q)^2/\varphi(q)^2$ over reduced numerators and $q\le Q$
+is at most $Q$. Increasing $k'$ absorbs this loss. The
+periodized transform has Fourier coefficient $L_\sigma(h;I,J)$
+by real Fourier inversion. The rational shifts supply the
+Ramanujan coefficients $A_q(h)$. The tail beyond $Q$ costs
+$O(X\tau(|h|)\lambda^3/Q)$ per shift by the divisor bound in
+the proof of \cref{lem:maximalcriticalmeansquare}. Since
+$\sum_{h\le4V}\tau(h)^2\ll V\lambda^3$, a sufficiently large
+initial choice of $k$ absorbs its mean square. Parseval now gives
+the fixed-interval estimate with arbitrary log saving.
+
+For the supremum in $I$, use a mesh of spacing at most
+$X\lambda^{-j}$ with $O(\lambda^j)$ cells. Rounding the endpoints
+changes the count and model by $O((1+X\lambda^{-j})\lambda^2)$
+uniformly in $h$. Choose $j$ for the desired saving and apply the
+fixed-interval result to the $O(\lambda^{2j})$ mesh intervals
+with a stronger saving. Finally $d(h)\ll X\lambda^2$ pointwise.
+Cauchy--Schwarz, the divisor second moment, and
+$\sum d(h)^4\le(\sup d(h)^2)\sum d(h)^2$ prove
+\cref{eq:unequal-uncond-max}.
+
+For the operator, tile the physical coordinates by dyadic
+intervals, ordering their scales $X\le V$ and transposing when
+needed. Nonempty boxes have $V\gg Y$, $X\gg Y^a$ and
+$XV\ll_B Y^2(\log Y)^B$, where $a=4/17+\epsilon$.
+Since $a/(2-a)>2/15$, every such pair has
+$X\ge V^{2/15+\delta}$ for some fixed sufficiently small
+$\delta=\delta(\epsilon)>0$ and large $Y$.
+On a line with signed shift $h=\pm bN$, each sharp restriction
+cuts out at most a bounded number of intervals in the smaller
+variable: the product along the line is quadratic and the two
+lower bounds are linear. Partial summation costs
+$O((XV)^{-1/2})$ on unit tests, by the packet supremum and
+variation estimates in the proof of \cref{lem:maximalcriticalmeansquare}
+and the packet estimate following it. Imposing coprimality and
+removing equal coordinates costs $O(\lambda^4)$ in the unweighted
+line discrepancy, as there. These estimates are uniform in $S$.
+There are $O(V/Y)$ shifts per modulus in each orientation.
+After Cauchy--Schwarz over those shifts, a given $h$ occurs for
+at most $\tau(|h|)$ moduli. Thus the sum of the squared box norms
+costs at most a constant times
+\[
+ \frac{V/Y}{XV}
+ \sum_{\sigma=\pm1}\sum_{0<|h|\le4V}\tau(|h|)
+       (d_\sigma(h)+\lambda^4)^2
+ \ll_{\delta,F} \frac{XV}{Y}\lambda^{-F},
+\]
+where $d_\sigma$ denotes the respective maximal discrepancy.
+The additive logarithmic term is absorbed since $X$ grows as
+a power of $Y$. The product bound absorbs $(\log Y)^B$, and
+there are $O_B((\log Y)^2)$ box pairs. Minkowski's inequality
+over the moduli with a sufficiently large $F$ proves the first
+assertion. The two complementary masks outside the stated
+intermediate range are disjoint; \cref{eq:power-small-factors}
+and the first assertion bound their sum.
+\end{proof}
+
+\begin{corollary}[Small inputs on squarefree smooth moduli]
+\label[corollary]{cor:smooth-critical-inputs}
+Fix $0<\eta<2/21$. There exists $\kappa=\kappa(\eta)>0$ such
+that the even squarefree $N\in[Y,2Y]$ with all prime factors at
+most $Y^\kappa$ form a set $\mathcal H_\kappa(Y)\subset\mathcal G(Y)$
+of size $\gg_\eta Y$. On this set the unconditional bound
+\cref{eq:power-small-factors} holds with this $\eta$, including
+the restriction $\min(x,y)\le N^\eta$. Thus, for every fixed
+$0<\epsilon<13/17$, the reduction in
+\cref{thm:unconditional-upper-inputs} holds on $\mathcal H_\kappa(Y)$
+with intermediate range $N^\eta<\min(x,y)<N^{4/17+\epsilon}$.
+\end{corollary}
+
+\begin{proof}
+Put $\theta=21/40$. Since $(2-\eta)\theta>1$, choose $\zeta>0$
+so that $(2-\eta)(\theta-\zeta)>1$. Take $\delta>0$ from
+Stadlmann's theorem \cite[Theorem~1]{Stadlmann} for this $\zeta$,
+and fix $0<\kappa<\min(0.001,(2-\eta)\delta)$.
+Use $T=Y^{2-\eta}(\log Y)^{-K}$ as in
+\cref{thm:power-small-factors}. At every endpoint
+$T/2\le v\ll_B Y^2(\log Y)^B$ we have
+$2Y<v^{\theta-\zeta}$ and $Y^\kappa<v^\delta$ for large $Y$.
+Every modulus in $\mathcal H_\kappa(Y)$ then divides the product
+of the primes below $v^\delta$. For each integer $a$ the cited
+theorem gives a first absolute moment $O_{\eta,J}(v(\log Y)^{-J})$
+over these moduli coprime to $a$, uniformly in $a$.
+Its coprime prime-count main term differs from $\pi(v)/\varphi(N)$
+by at most $\omega(N)/\varphi(N)$ per modulus, with $\omega(N)$
+the number of distinct prime factors. The total correction
+is $O((\log Y)^2)$.
+
+The grid argument of \cref{eq:power-small-max} now applies for
+each $a$, and the signed row estimate and the dyadic summation
+in \cref{thm:power-small-factors} use this estimate only for
+$a=\pm n$ before summing the smaller weights. The other errors
+there are uniform on this family: the continuous model costs
+$O(N^{\eta-1}+N^{-1/2+3\eta/4})$, and the larger proper powers
+cost $O_B(Y^{-1+\eta+1/20}(\log Y)^{K/2})$.
+Both are power savings throughout the asserted range. The
+subcritical bound is unchanged since $N^\eta T\ll Y^2(\log Y)^{-K}$.
+This proves the small-input estimate and its transpose. Combining
+their minimum mask with \cref{thm:unconditional-upper-inputs}
+gives the intermediate range.
+
+For the inclusion in $\mathcal G(Y)$, multiply successive prime
+factors until the product first reaches $Y^{0.039}$, and repeat
+with unused factors until reaching $Y^{0.169}$. Each overshoot
+is by a factor at most $Y^\kappa$, so the two products lie in
+the required bands and enough unused factors remain at both steps.
+To see the density directly, choose a fixed integer $m>2/\kappa$
+and put $u=(1-3\kappa/4)/m$, $w=(1-\kappa/2)/m$.
+For each product $d$ of $m$ distinct primes in $(Y^u,Y^w]$,
+count $N=2dr$ with $Y/(2d)\le r\le Y/d$. The interval for $r$
+has length $\gg Y^{\kappa/2}$ and $r\le Y^{3\kappa/4}$.
+A positive proportion of its integers are odd and squarefree,
+by the elementary squarefree count for odd integers on $[z,2z]$.
+Excluding the $m$ primes dividing $d$ removes proportion
+$O_m(Y^{-u}+Y^{-\kappa/2})$. Each resulting $N$ belongs to
+$\mathcal H_\kappa(Y)$. The sum of $1/d$ is bounded below by a
+positive constant by Mertens' prime reciprocal formula (repeated
+prime choices cost $o(1)$). Each $N$ has only $O_u(1)$ prime
+factors above $Y^u$, hence bounded multiplicity in this count.
+\end{proof}

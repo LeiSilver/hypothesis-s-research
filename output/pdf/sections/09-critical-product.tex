@@ -1,0 +1,2161 @@
+\section{Excluding pairs below the product threshold}
+\label{sec:subcritical}
+
+Write $x,y$ for the unscaled physical variables of \cref{sec:rect}.
+For $Q\ge1$, retain in both the arithmetic and continuous terms of
+\cref{eq:form} only pairs with
+\[
+       x,y\ge1,\qquad xy>N^2/Q.
+\]
+Denote the resulting form by $\B^{>Q}$ and, after transfer to the
+Hardy space, the corresponding operator by $T_N^{>Q}$.
+
+\begin{theorem}[Uniform bound below the product threshold]
+\label{thm:subcritical}
+For every fixed $\varepsilon>0$, under $\grh(N)$ and for all
+sufficiently large even $N$, uniformly in $Q\ge1$,
+\begin{equation}
+  \frac{\|T_N-T_N^{>Q}\|}{\SSS(N)}
+      \ll_\varepsilon Q^{-1/2}+N^{-1/2+\varepsilon}.
+  \label{eq:subcritical}
+\end{equation}
+In particular, for any $Q=Q(N)\to\infty$, the full-norm
+condition \cref{eq:goal} is equivalent to
+$\|T_N^{>Q}\|/\SSS(N)\to0$.
+\end{theorem}
+
+\subsection{Uniform arithmetic bounds for the log packets}
+
+We use the following consequence of the Selberg upper-bound
+sieve \cite[Theorem~9.1]{Richert}. On an interval of length $H$,
+suppose that at each prime $p$ the excluded set has cardinality
+$0\le\nu(p)\le2$ with $\nu(p)<p$. The count after sifting by
+primes up to $H^c$, for a sufficiently small fixed $c>0$, is at
+most
+\begin{equation}
+  O\left(H\prod_{p\le H^c}(1-\nu(p)/p)+H^{2/5}\right).
+  \label{eq:uniformsieve}
+\end{equation}
+Indeed, for sieve parameter $z=H^{1/10}$ the Selberg denominator
+is $\sum_{d\le z}\mu^2(d)\prod_{p\mid d}\nu(p)/(p-\nu(p))$, with
+the sum restricted to primes being sifted. Under the probability
+weights obtained by normalizing the product on divisors of
+$\prod_{p\le H^c}p$, the expectation of $\log d$ is
+$\sum_{p\le H^c}(\nu(p)/p)\log p\ll c\log H$.
+Taking $c$ small makes the probability of $d\le z$ at least $1/2$.
+The denominator is therefore bounded below by half the inverse
+local product. The Chinese remainder theorem gives a remainder
+$O(\nu(d))$ at a squarefree modulus $d$, where
+$\nu(d)=\prod_{p\mid d}\nu(p)$. In the Selberg upper bound the
+total remainder is
+$O(\sum_{d\le z^2}3^{\omega(d)}\nu(d))=O(z^4)$.
+Here $\omega(d)$ counts distinct prime divisors and
+$6^{\omega(d)}\ll d$ by separating the primes below seven.
+
+Use the unit log packets in \cref{sec:cutoff}, with indices
+$0\le j\le k$, and write $X=e^j$, $Y=e^k$. From \cref{eq:logenergy}
+and Sobolev point evaluation, the physical weights on their supports
+satisfy
+\begin{equation}
+  |w(x)|\ll X^{-1/2}\NN(F_j),\qquad
+  |z(y)|\ll Y^{-1/2}\NN(G_k).
+  \label{eq:packetpoint}
+\end{equation}
+For terms with $x,y\ge1$ and $xy\le N^2/Q$ in these packets we
+have $XY\le e^2N^2/Q$. Each permissible pair lies on one of the
+three lines $x+y=bN$ or $x-y=\pm bN$ with $b\ge1$.
+Thus $Y\ge N/(2e)$ and $b\ll Y/N$. Also
+\begin{equation}
+ \sum_{b\le B}\SSS(bN)\ll B\SSS(N),\qquad
+ \SSS(N)\asymp N/\varphi(N).
+ \label{eq:subseries}
+\end{equation}
+The first bound follows from the divisor expansion in
+\cref{sec:cutoff}, since
+$\sum_d a_N(d)/d\le\prod_{p>2}(1+1/[p(p-2)])$.
+The second follows by comparing the local factors in \cref{eq:series}.
+Each continuous line has parameter length $O(X)$ in the smaller
+coordinate, so its contribution below the threshold can be bounded
+in absolute value. Equations \eqref{eq:packetpoint} and
+\eqref{eq:subseries} give a normalized coefficient
+$O(\sqrt{XY}/N)$ for the sum of the continuous line contributions.
+
+Fix $\delta=\min(\varepsilon/2,1/8)$ for the arithmetic bounds.
+If $X\ge N^\delta$, sieve along each line using the two linear
+forms in the smaller variable. There is one excluded residue
+when $p\mid bN$ and two otherwise. Both prime values exceed
+the sifting level in \cref{eq:uniformsieve}. The Euler product
+in that bound is $O(\SSS(bN)/(\log X)^2)$ by Mertens' theorem
+and the two-prime local factors. The contribution of two primes
+to the von Mangoldt-weighted count per line is then
+$O_\delta(X\SSS(bN))$ because $\log Y\ll L\ll_\delta\log X$.
+Pairs involving a proper prime power contribute
+$O(\sqrt X\,L^3)$ per line. To see this, each coordinate ranges
+over an interval of length $O(X)$ in its respective packet.
+For each exponent $a\ge2$ the number of powers in such a range
+at scale at least $X$ is $O(\sqrt X+1)$ by the mean value theorem
+applied to $t^{1/a}$. There are $O(L)$ possible exponents and the
+weights are $O(L^2)$. This power contribution can be absorbed
+in $O_\delta(X\SSS(bN))$. Summing over lines and applying
+\cref{eq:packetpoint,eq:subseries} gives a normalized coefficient
+$O_\delta(\sqrt{XY}/N)$.
+
+If $X<N^\delta$ and $Y\ge N^{1+\delta}$, fix the smaller integer
+and sieve the larger one in either of its two reduced classes
+modulo $N$. The progression parameter ranges over a length
+$H\asymp Y/N$. One residue is excluded at each prime not dividing
+$N$, and none at primes dividing $N$. The prime count in each
+class is
+$O((Y/N)(N/\varphi(N))/\log(Y/N))$ by \cref{eq:uniformsieve}.
+After inserting logarithmic weights it is $O_\delta(Y/\varphi(N))$.
+The proper prime powers contribute $O_\delta(Y/N)$ in each class.
+For any fixed exponent $a$, the congruence $t^a=u\bmod N$ with
+$u$ a unit has at most $2a^{\omega(N)}$ roots modulo $N$.
+This follows from the unit groups at prime powers and the Chinese
+remainder theorem. For fixed $a$ this is $O_{\delta,a}(N^{\delta/2})$,
+seen by separating the primes with $p^{\delta/2}<a$.
+As $Y\ll N^2$, the possible bases occupy only boundedly many
+complete residue intervals modulo $N$. For exponents $a\ge A$
+with $A$ a sufficiently large constant depending on $\delta$,
+the total unweighted count even without the residue restriction
+is $O(Y^{1/A}L)$. With logarithmic weights this is $O_\delta(Y/N)$
+by $Y\ge N^{1+\delta}$. The finitely many exponents below $A$
+give the same conclusion from the root bound. Now use
+$\sum_{x\le eX}\Lambda(x)\ll X$ and \cref{eq:subseries,eq:packetpoint}
+to get the normalized coefficient $O_\delta(\sqrt{XY}/N)$.
+
+In the remaining case $X<N^\delta$, $N/(2e)\le Y<N^{1+\delta}$,
+the progression has $O(Y/N)$ possible larger integers for
+each smaller one. With the trivial $\Lambda(y)\ll L$ this gives
+a normalized coefficient $O(L\sqrt{XY}/N)$.
+
+\subsection{Summation of the deleted contributions}
+
+For the first two cases and the model, the coefficient
+$\sqrt{XY}/N=e^{(j+k-2L)/2}$ is summed only over
+$j+k\le 2L-\log Q+2$. Each row and each column has geometric
+sum $O(Q^{-1/2})$. For the remaining arithmetic case, sum
+$L e^{(j+k-2L)/2}$ over $j+k\le(1+2\delta)L$ to get row and
+column sums $O(LN^{-1/2+\delta})$. The same bounds hold with
+$j,k$ interchanged. The Schur bound and the bounded overlap
+of log packets give the desired form norm on the deleted
+region with $x,y\ge1$.
+
+For $x<1$ the arithmetic sum is empty. To bound the model there,
+we use a stronger estimate valid whenever the smaller variable
+is at most $A$ with $1\le A\le N/4$. For $x\le A$, only the
+terms $z(bN+x)$ and $z(bN-x)$ occur, with opposite signs. With
+$I_b=[bN-A,bN+A]$, Cauchy--Schwarz gives
+\[
+ |z(bN+x)-z(bN-x)|
+   \le\frac{\sqrt{2x}}{bN-A}
+       \left(\int_{I_b}y^2|z'(y)|^2\,\ud y\right)^{1/2}.
+\]
+The intervals $I_b$ are disjoint. Their derivative integrals sum
+to $O(\NN(G)^2)$ since $y\ge3N/4$, where $W_N(\log y)\gg1$.
+Also $\sum_{b\ge1}(\SSS(bN)/\SSS(N))^2/b^2\ll1$
+by the convergent Euler product from \cref{eq:series}.
+Summing over $b$ and integrating the low test gives
+\[
+ \int_0^A |w(x)|\sqrt{x}\,\ud x
+  =\int_{-\infty}^{\log A}|F(r)|e^r\,\ud r
+  \ll A\NN(F),
+\]
+using Cauchy--Schwarz and
+$\int_{-\infty}^{\log A}e^{2r}W_N(r)^{-1}\,\ud r\ll A^2$ for $A\ge1$.
+Applying symmetry bounds the full model restricted to
+$\min(x,y)\le A$ in normalized operator norm by $O(A/N)$.
+In particular $A=1$ gives $O(N^{-1})$ for the deleted model
+terms below one.
+Combining these bounds and absorbing $L N^{\delta-\varepsilon}$
+proves \cref{eq:subcritical} on smooth tests. Density from
+\cref{sec:cutoff} gives the operator statement, including the
+bounded extension of the retained form.
+
+In the finite matrix of \cref{thm:mesh}, one may therefore
+apply this pairwise cutoff directly in every entry of $B$.
+The largest absolute generalized eigenvalue changes by at most
+the right-hand side of \cref{eq:subcritical}. For example,
+$Q=(\log\log N)^2$ retains the error scale
+$O(1/\log\log N)$ of the matrix criterion.
+One may also omit the continuous model on $\min(x,y)\le A$
+from this matrix at additional normalized cost
+$O(A/N+Q^{-1/2})$. In fact the full model on this region costs
+$O(A/N)$, and its part with $x,y\ge1$ below the product threshold
+has the absolute bound already proved for continuous lines.
+
+\subsection{Sharp product cutoffs and signed rectangle counts}
+
+Fix $C\ge1$. On $x,y\ge1$, write $\mu_N$ for the signed measure
+of the physical form in \cref{eq:form}, divided by $\SSS(N)$.
+The test weights in its integral are $w(x)\overline{z(y)}$ in
+the physical convention of \cref{sec:cutoff}.
+Write $\mu_{N,C}=\mathbf1_{xy\le CN^2}\mu_N$,
+and let $U_N(C)$ be its form norm for the energy $\NN$.
+For $X,Y\ge1$, take intervals $I\subset [X/e,eX]\cap[1,\infty)$
+and $J\subset[Y/e,eY]\cap[1,\infty)$, allowing all choices of
+endpoint inclusion. Define
+\[
+ d_N(C)=\sup_{X,Y,I,J}\frac{|\mu_{N,C}(I\times J)|}{\sqrt{XY}},
+ \qquad
+ \omega(d)=d(1+\log_+(1/d)),\qquad \omega(0)=0 .
+\]
+
+\begin{theorem}[A rectangle criterion through the critical product]
+\label{thm:criticaldiscrepancy}
+For each fixed $C\ge1$ there is $c>0$ such that, for all sufficiently
+large even $N$,
+\begin{align}
+ U_N(C)&\ll_C \omega(d_N(C))+N^{-c}, \notag\\
+ d_N(C)&\ll_C U_N(C)^{1/4}+N^{-c}.
+ \label{eq:criticaldiscrepancy}
+\end{align}
+These two estimates hold for the physical form without GRH.
+Under $\grh(N)$ one also has
+\begin{equation}
+ U_N(C)\ll_C \left(\frac{\|T_N\|}{\SSS(N)}\right)^{1/3}
+                    +N^{-c}.
+ \label{eq:criticalfullrestriction}
+\end{equation}
+Thus hypothesis S implies decay of the signed rectangle
+discrepancy for every $C$. Conversely, discrepancy decay for a
+given $C$ suffices for decay of the sharp product restriction
+through $CN^2$.
+\end{theorem}
+
+We first give two local bounds for the absolute arithmetic and
+continuous masses. In these bounds the packet intervals at scales
+$1\le X\le Y$ may be enlarged by a fixed multiplicative constant.
+We consider only packet pairs meeting the product region and at
+least one of the congruence lines, so $XY\ll_C N^2$ and $Y\gg N$.
+Write $L=\log N$, fix $\delta=1/10$, and initially assume
+$N^{-1/100}\le\eta\le1/10$. All packet mass bounds below are
+for the singular-series-normalized measure and include a
+further factor $(XY)^{-1/2}$.
+
+First, the upper collar $CN^2<xy\le e^\eta CN^2$ has absolute
+mass $O_C(\eta+N^{-c_1})$ on each packet pair. On the two
+difference lines the derivative of the product with respect
+to $x$ is $x+y\gg Y$. On the reflection line $x+y=bN$ its
+magnitude is $|x-y|\gg Y$ if the scales are sufficiently
+separated. For comparable scales, define
+\[
+ \Delta_C=\min_{\substack{b\in\mathbb N\\ b^2/4>C}}(b^2/4-C)>0
+\]
+and first take $\eta$ small enough that
+$C(e^\eta-1)\le\Delta_C/2$. A reflection line with
+$b^2/4\le C$ has no points in the upper collar. On any other
+reflection line there,
+\[
+ |x-y|^2=(bN)^2-4xy\ge 2\Delta_C N^2.
+\]
+In this range $X\asymp_C Y\asymp_C N$. Splitting at $x=y$,
+each interval in the inverse image of the collar has length
+$O_C(\eta X)$ by the derivative bound. Thus the total length
+per line is $O_C(\eta X)$ in each orientation.
+This proves the continuous bound using
+\cref{eq:subseries}. If $X\ge N^\delta$, the short-interval
+sieve \eqref{eq:uniformsieve} gives a weighted two-prime
+mass $O_C(\eta X\SSS(bN))$ per line. The intervals
+can be padded to length $\asymp_C\eta X$, whose
+logarithm is comparable to $L$. The remainder is absorbed
+by this bound. The proper powers have weight $O_C(\sqrt X L^3)$
+on a whole line as in the proof of \cref{thm:subcritical}.
+Since there are $O(Y/N)$ lines, they cost $O_C(N^{-c_1})$.
+If $X<N^\delta$, the collar forces $Y\gg_C N^{2-\delta}$.
+Fixing an integer in the smaller coordinate, an interval of
+length $O_C(\eta Y)$ in the other coordinate contains
+weighted prime mass $O_C(\eta Y/\varphi(N))$ in either
+reduced residue class. Apply \eqref{eq:uniformsieve} to the
+progression parameter on an interval padded to length
+$\asymp_C\eta Y/N$. The proper powers in each class have
+weighted mass $O_C(N^{-c_1}Y/N)$. This follows from the
+root bound in the proof of \cref{thm:subcritical}, which
+gives $O_C(N^{\delta/2})$ solutions for each fixed exponent.
+For all sufficiently large exponents combined, the unrestricted
+power count at $Y\ll_C N^2$ is $O_C(Y^{1/k_0} L)$ with a
+fixed $k_0$ large enough that $2/k_0<\delta/2$.
+These estimates for a fixed row in fact hold whenever
+$X<N^\delta$ and $Y\ge N^{1+\delta}$. Summing the smaller
+weights by $\sum_{n\le e^2 X}\Lambda(n)\ll X$ proves the
+collar bound in this case as well.
+Only $O_C(1)$ unit log packets per row and column meet the
+collar. Thus its form has normalized norm
+\begin{equation}
+ \ll_C \eta+N^{-c_1}
+ \label{eq:criticalcollar}
+\end{equation}
+by point evaluation and the Schur bound. For larger $\eta$
+up to $1/10$, the absolute packet bounds from
+\cref{sec:subcritical}, with cap $e^{1/10}CN^2$, give a
+bounded collar norm, which is $O_C(\eta)$ in that range.
+For $0<\eta<N^{-1/100}$ use the same bound with the collar
+enlarged to width $N^{-1/100}$, and decrease $c_1$.
+
+The bound is for an upper collar at a fixed $C$. If
+$C=b^2/4$, the reflection line $x+y=bN$ meets the lower
+collar $e^{-\eta}CN^2<xy\le CN^2$ in an interval of length
+$2N\sqrt{C(1-e^{-\eta})}$. Its unsigned continuous
+contribution on comparable packets can therefore be of
+order $\sqrt\eta$.
+
+Second, in a packet box clipped by $xy\le CN^2$, a strip
+of width $O(\eta Y)$ in the larger coordinate has absolute
+mass $O_C(\sqrt\eta\log(2/\eta)+N^{-c_1})$.
+A strip of width $O(\eta X)$ in the smaller coordinate has
+the same bound if $X\ge\eta^{-1}$. To see this for
+$X\ge N^\delta$, use the short-interval sieve as above.
+A smaller-coordinate strip takes length $O(\eta X)$ on
+each line. For a larger-coordinate strip, the length is at
+most $O(\min(X,\eta Y))$, and the shift parameters lie in
+a bounded number of intervals of length $O((X+\eta Y)/N)$.
+On any interval of shift parameters of length $M$ and upper
+endpoint $O(Y/N)$, the divisor expansion in
+\cref{sec:cutoff} gives
+\[
+ \sum_b\frac{\SSS(bN)}{\SSS(N)}
+   \ll M+\log(2+Y/N).
+\]
+For each divisor $d$ there are at most $M/d+1$ multiples on
+the interval, and $\sum_{d\le u}a_N(d)\ll1+\log u$.
+With $r=X/Y$ and $B=Y/N$ the resulting larger-strip bound
+for the prime and continuous masses is
+\[
+ O_C\!\left(\frac{\min(r,\eta)}{\sqrt r}
+                 \big((r+\eta)B+\log(2+B)\big)\right).
+\]
+Here $rB^2\ll_C1$. The first term is $O_C(\eta)$ because
+$\min(r,\eta)(r+\eta)\le2r\eta$.
+For the second use $\min(r,\eta)/\sqrt r\le
+\min(\sqrt\eta,O_C(B^{-1}))$ and split at $B=\eta^{-1/2}$.
+This gives $O_C(\sqrt\eta\log(2/\eta))$.
+The proper powers on full lines still have a power saving.
+The same continuous bounds apply for $X<N^\delta$.
+
+For the arithmetic strips with $X<N^\delta$ and
+$Y\ge N^{1+\delta}$, use the row estimates from the collar
+argument. For larger-coordinate strips they give the
+desired bound on summing the smaller weights. For
+smaller-coordinate strips, take an interval $I'$ of
+length $O(\eta X)$ in the smaller packet. If
+$\eta^{-1}\le X<\eta^{-2}$, it contains $O(\eta X)$ integers,
+each with weight $O(\log(2/\eta))$. If $X\ge\eta^{-2}$,
+apply the one-prime sieve on an interval padded to length
+$\asymp\eta X\ge\sqrt X$.
+Proper powers in this case contribute
+$O((\eta\sqrt X+1)(\log(2X))^2)$ by counting roots in
+the interval for each exponent. Thus
+$\sum_{n\in I'}\Lambda(n)\ll\eta X\log(2/\eta)$
+in both cases. Use this bound for the smaller weights and
+the whole larger packet row bound to obtain
+$O_C(\eta\log(2/\eta)+N^{-c_1})$. The remaining regime
+$X<N^\delta$, $Y<N^{1+\delta}$ has whole packet arithmetic
+mass $O_C(L\sqrt{XY}/N)=O_C(N^{-c_1})$ as in
+\cref{sec:subcritical}. This proves the strip estimates.
+
+For the first inequality of \cref{eq:criticaldiscrepancy},
+use a partition into unit log packets with bounded overlap.
+On a packet at scale $X$, the physical test has supremum
+plus total variation $O(X^{-1/2}\NN(F_j))$. On its packet
+interval $[a,b]$ the test equals $w(b)-\int_x^b w'(t)\,\ud t$.
+Insert this representation in each variable and integrate
+against the measure. Every cumulative mass in the expansion
+is a rectangle mass, giving a packet bound
+$O(d_N(C)\NN(F_j)\NN(G_k))$.
+The absolute estimates of \cref{sec:subcritical} also give
+a coefficient $O_C(\sqrt{XY}/N+N^{-c_1})$ on these packet
+pairs. The same proof applies with the fixed factor $C$
+in the cap, since still $Y\ll_C N^2$.
+In the minimum of the two coefficients put
+$X=e^j$, $Y=e^k$ and sum over $j+k\le 2L+O_C(1)$.
+The row and column sums of $\min(d_N(C),e^{(j+k)/2}/N)$
+are $O_C(\omega(d_N(C)))$ by a geometric sum below
+$e^{(j+k)/2}/N=d_N(C)$ and counting the indices above it.
+Only $O_C(L)$ indices can meet the cap with $x,y\ge1$,
+so the $N^{-c_1}$ term still gives a power saving.
+The Schur bound proves the inequality.
+
+For the reverse inequality take $X\le Y$ by symmetry.
+Approximate each interval indicator by a smooth function
+between zero and one, with transition of relative width
+$\eta$. Use these smooth functions divided by $\sqrt X$
+and $\sqrt Y$ as physical test weights.
+Their energy norms are $O_C(\eta^{-1/2})$ by
+\cref{eq:logenergy}. In fact the log supports have bounded
+length and lie below $2L+O_C(1)$, and the two ramps have
+total log length $O(\eta)$ and derivative $O(\eta^{-1})$.
+If $X\ge\eta^{-1}$, the strip bounds control the absolute
+counting error for each endpoint.
+
+If $X<\eta^{-1}$, replace the smaller indicator by a
+smooth function with the same values on the integers.
+Take a plateau from the first included integer to the last,
+with ramps of width $1/4$, or the zero function if none
+are included. The energy norm now costs $O_C(\sqrt X)
+\ll_C\eta^{-1/2}$, and the larger-coordinate strip still
+controls the arithmetic error.
+For the continuous signed measure in this case, fix $x$
+in the smaller support. Since $x\ll\eta^{-1}\ll N$,
+the continuous terms pair the larger weights at $bN+x$
+and $bN-x$. With the cap, the larger weight is restricted
+to $y\le CN^2/x$. Either the larger indicator or its
+smooth approximation has bounded total variation after
+that restriction. The intervals $[bN-x,bN+x]$ are disjoint,
+so the sum of the absolute differences of these larger
+weights before the factor $Y^{-1/2}$ is $O(1)$.
+Use $\SSS(bN)/\SSS(N)\ll(bN)^{1/4}$, as follows
+from \cref{eq:series}, and $bN\asymp Y$ on the possible
+lines. The normalized signed continuous mass for either
+pair of tests is therefore $O_C(\sqrt X\,Y^{-1/4})$.
+This is $O_C(N^{-c_1})$ since $Y\gg N$ and
+$\eta\ge N^{-1/100}$. We conclude in both cases that
+\[
+ d_N(C)\ll_C
+    \eta^{-1}U_N(C)+\sqrt\eta\log(2/\eta)+N^{-c_1}.
+\]
+Use $\eta=\max(U_N(C)^{2/3},N^{-1/100})$ when it is
+at most $1/10$. The absolute packet bounds give
+$d_N(C),U_N(C)\ll_C1$, which handles larger values of the
+norm. This gives the second inequality of
+\cref{eq:criticaldiscrepancy}, after absorbing logarithms
+and decreasing $c$.
+
+To prove \cref{eq:criticalfullrestriction}, let
+$E=\|T_N\|/\SSS(N)$, $Q\ge2$, and
+$v=\log(xy/N^2)$. Use a smooth mask of $v$ equal to one on
+$[-\log Q,\log C]$, zero off $[-\log Q-1,\log C+\eta]$,
+with the upper transition at scale $\eta$ and the lower
+one of fixed width. Also multiply each argument by a
+fixed smooth cutoff equal to one for $x\ge1$ and zero
+for $x\le1/2$. Write $M$ for the mask. Its first derivative
+has $L^1$ norm $O(1)$ and its fourth derivative has $L^1$
+norm $O(\eta^{-3})$. Its Fourier transform therefore
+satisfies
+\[
+ |\widehat M(\xi)|\ll_C
+      \min(1+\log Q,|\xi|^{-1},\eta^{-3}|\xi|^{-4}).
+\]
+The two phase multipliers in Fourier inversion incur a joint
+energy cost $O((1+|\xi|)^2)$. Integrate the displayed bound
+with this weight, splitting at $|\xi|=1$, $\eta^{-1}$ and,
+below one, at $(1+\log Q)^{-1}$. The resulting normalized
+form norm is $O_C((\eta^{-2}+\log(2+\log Q))E)$.
+On $x,y\ge1$ the difference from the sharp form is
+bounded by \cref{thm:subcritical} at the lower transition
+and by \cref{eq:criticalcollar} at the upper one.
+On $x<1$ or $y<1$ only the continuous terms occur.
+The estimate below one in \cref{sec:subcritical} continues
+to apply with cost $O_C((1+\eta^{-1})/N)$.
+For fixed $x<1$, the derivative in the larger variable
+of the masked larger weight is bounded by a constant
+times $|z'(y)|+(1+\eta^{-1})|z(y)|/y$, and the same
+disjoint-interval argument applies. Thus
+\[
+ U_N(C)\ll_C (\eta^{-2}+\log(2+\log Q))E
+       +Q^{-1/2}+\eta+N^{-c_1}.
+\]
+Choose $\eta=\max(E^{1/3},N^{-1/100})$ and $Q=\eta^{-2}$
+when $\eta\le1/10$, using the uniform bound for $U_N(C)$
+otherwise. This proves \cref{eq:criticalfullrestriction}.
+
+\subsection{Prefix rectangles at the critical product}
+\label{sec:criticalgrid}
+
+Let $B_j=[2^j,2^{j+1})$ for $j\ge0$. Fix $C\ge1$, take
+$Q\ge2$ and an integer $10\le M\le N^{1/100}$, and keep
+only packet pairs at scales $X=2^j$, $Y=2^k$ with
+\begin{equation}
+       N^2/Q\le XY\le CN^2 .
+ \label{eq:criticalgridband}
+\end{equation}
+For each packet with $X\ge M$, use the grid points
+$X(1+i/M)$ for $0\le i\le M$. For $X<M$, use $X$, $2X$,
+and the half-integers strictly between them. For a grid
+point $u$ at scale $X$ write $P_X(u)=[X,u)$.
+Define $g_N(C;Q,M)$ as the maximum over the kept pairs
+and their grid points $u,v$ of
+\[
+   \frac{|\mu_{N,C}(P_X(u)\times P_Y(v))|}{\sqrt{XY}},
+\]
+with the maximum of an empty family set to zero.
+
+\begin{theorem}[A finite prefix test for the critical restriction]
+\label{thm:criticalgrid}
+Uniformly in $Q,M$ in the indicated ranges, for sufficiently
+large even $N$,
+\begin{equation}
+  g_N(C;Q,M)\le d_N(C)
+   \ll_C g_N(C;Q,M)+Q^{-1/2}
+       + M^{-1/2}\log(2M)+N^{-c}
+  \label{eq:criticalgridcomparison}
+\end{equation}
+for some $c>0$. Thus $U_N(C)\to0$ is equivalent to
+$g_N(C;Q,M)\to0$ for each fixed $Q,M$. The test uses
+$O_C(M^2\log(2Q)\log(2N))$ prefix rectangles.
+
+For $K\ge8\sqrt C$, one can use only the signed arithmetic
+component on the pairs with $\max(X,Y)/\min(X,Y)\ge K^2$.
+This changes the maximum by
+$O_C(K^{-1}\log(2K))$. For fixed $C,Q,M,K$ the resulting
+test has at most $O_{C,Q,M,K}(1)$ entries requiring the
+continuous model.
+\end{theorem}
+
+First consider $X\le Y$ and $X\le N/8$. For intervals
+$I\subset B_j$ and $J\subset B_k$, the continuous part of
+the signed rectangle discrepancy satisfies
+\begin{equation}
+ \frac{|\mu_{N,C}^{\rm cont}(I\times J)|}{\sqrt{XY}}
+      \ll \sqrt{X/Y}\,\log(2+Y/N).
+ \label{eq:criticalgridmodel}
+\end{equation}
+For fixed $x\in I$, set $q_x(y)=\mathbf1_J(y)
+\mathbf1_{xy\le CN^2}$. It has bounded total variation,
+including any specified values at the endpoints.
+The model lines contribute the difference
+$q_x(bN+x)-q_x(bN-x)$. The corresponding intervals
+$[bN-x,bN+x]$ are disjoint since $x<2X\le N/4$.
+Hence the sum of the absolute differences before inserting
+the singular-series ratios is $O(1)$. Only $b\ll Y/N$
+can contribute. The divisor expansion in \cref{sec:cutoff}
+gives
+\[
+  \frac{\SSS(bN)}{\SSS(N)}
+       =\sum_{d\mid b}a_N(d)
+       \ll 1+\log(2b).
+\]
+Integrating over $I$ of length at most $X$ and dividing
+by $\sqrt{XY}$ proves \cref{eq:criticalgridmodel}. On
+a kept pair with $Y/X\ge K^2$, put $s=\sqrt{X/Y}$ and
+$B=Y/N$. Then $s\le K^{-1}$, $sB\le\sqrt C$, and
+$X\le\sqrt C\,N/K\le N/8$. The bound
+$s\log(2+B)\ll_C K^{-1}\log(2K)$ follows by splitting
+at $B=K$. Symmetry handles $X>Y$.
+
+Every prefix rectangle is admissible in $d_N(C)$. For
+the reverse bound, each interval in its definition splits
+among a bounded number of dyadic packets at comparable
+scales. The normalized discrepancy is therefore bounded
+by a constant times the supremum for rectangles in individual
+dyadic pairs. If $XY>CN^2$, their measure is zero.
+For $XY<N^2/Q$, the absolute packet estimates from
+\cref{sec:subcritical} give
+$O_C(\sqrt{XY}/N+N^{-c})=O_C(Q^{-1/2}+N^{-c})$.
+
+On a kept pair with $M\le X\le Y$, round each interval
+to a consecutive union of its grid cells, allowing the
+empty interval. The change is confined to strips at
+the two endpoints, of widths at most $2X/M$ and $2Y/M$
+in their respective coordinates. The strip estimates in
+\cref{sec:subcritical} apply with $\eta=M^{-1}$ and bound
+the total change, on the normalized scale, by
+$O_C(M^{-1/2}\log(2M)+N^{-c})$.
+If $X<M\le Y$, choose a consecutive union of the
+half-integer cells at scale $X$ with exactly the same
+integer points as the smaller interval. Each cell contains
+at most one such point. Thus the arithmetic change comes
+only from the strips at scale $Y$. The two continuous
+rectangle masses are individually $O_C(N^{-c})$ by
+\cref{eq:criticalgridmodel}, since $X<M\le N^{1/100}$
+and any contributing pair has $Y\gg N$. When both scales
+are below $M$, no congruence line meets the pair for
+sufficiently large $N$.
+
+A rectangle formed by two consecutive unions of cells
+has measure equal to a signed sum of four prefix
+measures, so its normalized absolute measure is at
+most $4g_N(C;Q,M)$. This also applies to empty intervals
+and to the first or last cells of each packet. The
+estimates above prove \cref{eq:criticalgridcomparison}.
+For the asserted equivalence, take the upper limit as
+$N\to\infty$ at fixed $Q,M$ and then send both to infinity
+in \cref{eq:criticalgridcomparison}, using
+\cref{thm:criticaldiscrepancy}.
+
+The interval of possible $j+k$ in
+\cref{eq:criticalgridband} has length $O_C(\log(2Q))$,
+and each value gives $O_C(\log(2N))$ pairs. Each packet
+has at most $M+1$ grid points. In the modified test
+the model is needed only for $|j-k|\le 2\log_2 K$.
+Together with the bounded interval of possible sums
+at fixed $C,Q$, this places each of $j,k$ in an
+interval of bounded length at fixed $C,Q,K$.
+This proves both counts.
+
+\subsection{Sampling the larger test at multiples of the modulus}
+
+Write $\mathcal B_{N,C}$ for the form of the normalized measure
+$\mu_{N,C}$ in \cref{thm:criticaldiscrepancy}, evaluated against
+$w(x)\overline{z(y)}$ in the physical convention.
+For $1\le A\le N/8$, define the centered arithmetic form
+\begin{equation}
+ \mathcal R_{N,C,A}(F,G)=\frac{1}{\SSS(N)}
+ \sum_{\substack{2\le n\le A\\(n,N)=1}}\frac{\Lambda(n)}{\sqrt n}
+      F(\log n)\!
+ \sum_{\substack{b\ge1\\ n bN\le CN^2}}
+   \bigl(\Lambda(bN+n)-\Lambda(bN-n)\bigr)
+      \frac{\overline{G(\log(bN))}}{\sqrt{bN}} .
+ \label{eq:criticalcenteredform}
+\end{equation}
+Denote its norm, with the first test supported in $x\le A$,
+by $R_{N,C}(A)$. Use the usual energy in both tests.
+
+\begin{theorem}[Centered progression differences at the critical product]
+\label{thm:criticalcenteredrows}
+For fixed $C\ge1$ and $1\le A\le N/8$ one has
+\begin{equation}
+ |\mathcal B_{N,C}(F,G)-\mathcal R_{N,C,A}(F,G)|
+   \ll_C (A/N+N^{-c})\NN(F)\NN(G)
+ \label{eq:criticalcenterederror}
+\end{equation}
+when $F$ is supported in $x\le A$, for some absolute $c>0$.
+The estimate remains valid with $\Lambda(bN\pm n)$ in
+\cref{eq:criticalcenteredform} replaced by the logarithmic
+weight on ordinary primes.
+
+Along a sequence of even moduli tending to infinity, decay
+of $U_N(C)$ for every fixed $C\ge1$ is equivalent to the
+following two conditions:
+\begin{align}
+ &d_N^{\mathrm{line}}(R)\longrightarrow0
+            &&\text{for every fixed }R\ge1, \notag\\
+ &\lim_{K\to\infty}\limsup_{N\to\infty} R_{N,C}(N/K)=0
+            &&\text{for every fixed }C\ge1 .
+ \label{eq:criticalcenteredcriterion}
+\end{align}
+Here $K\ge8$ and the upper limit in $N$ is along the chosen
+sequence. Both assertions concern physical forms and hold
+without GRH.
+\end{theorem}
+
+\begin{proof}
+For $x\le A$ the two larger points on a congruence line are
+$y=bN+x$ and $y=bN-x$, with respective signs plus and minus.
+On either point, replacing the condition $xy\le CN^2$ by
+$xbN\le CN^2$ can change the contribution only in the collar
+$|xy-CN^2|\le A^2$. On the part of these lines with $1\le x\le A$,
+one has $y\ge N-A\ge7N/8$, so the two variables are separated
+by a ratio at least seven. The proof of \cref{eq:criticalcollar}
+therefore applies on both sides of the boundary. In detail,
+on a packet pair at scales $X\le Y$, the derivative of $xy$
+on each line has magnitude $\gg Y$, including on the
+reflection line. The collar on that line has length
+$O_C(\eta X)$ with $\eta=\max((A/N)^2,N^{-1/100})$.
+For $X\ge N^{1/10}$ the two-linear-form sieve at this length
+gives the same collar estimate as in \cref{eq:criticalcollar}.
+For $X<N^{1/10}$, each smaller integer has a larger-coordinate
+interval of length $O_C(\eta Y)$, and the row sieve estimate
+used there applies. The proper-power bounds and geometric
+packet summation are the same. Thus changing both indicators
+costs $O_C((A/N)^2+N^{-c})$ in normalized norm.
+
+Put $I_b=[bN-A,bN+A]$ and
+$D_b^2=\int_{I_b}y^2|z'(y)|^2\,\ud y$.
+The intervals $I_b$ are disjoint. For $0\le x\le A$,
+\begin{equation}
+ |z(bN\pm x)-z(bN)|\ll\frac{\sqrt{x}}{bN}D_b,\qquad
+ \sum_b D_b^2\ll\NN(G)^2 .
+ \label{eq:criticalcenterderivative}
+\end{equation}
+The first inequality is Cauchy--Schwarz on the segment
+from $bN$ to $bN\pm x$. For the second use
+$y^2|z'(y)|^2\,\ud y=|G'(\log y)-G(\log y)/2|^2\,\ud\log y$
+on the positive log axis. In the normalized continuous form,
+replace both larger weights by $z(bN)$ under the common
+indicator $xbN\le CN^2$. They cancel for each $x,b$.
+The error is $O(A/N)$ in norm by
+\cref{eq:criticalcenterderivative}, the bound
+$\int_1^A |w(x)|\sqrt{x}\,\ud x\ll A\NN(F)$ and
+\[
+ \sum_{b\ge1}\frac{1}{b^2}
+           \left(\frac{\SSS(bN)}{\SSS(N)}\right)^2\ll1.
+\]
+The last bound follows from the convergent Euler product
+used for the small-input model in \cref{sec:subcritical}.
+
+For the arithmetic form on the same indicator,
+$b\ll_C N$ since $n\ge2$. In
+\cref{eq:criticalcenterderivative}, the factor $\sqrt n$
+cancels the $n^{-1/2}$ from the smaller test. If
+$A\ge N^{1/10}$, the line count satisfies
+\[
+ \sum_{2\le n\le A}\Lambda(n)\Lambda(bN\pm n)
+          \ll_C A\SSS(bN) .
+\]
+Indeed the two-linear-form sieve on the entire interval
+of length $A$ bounds its two-prime contribution.
+The von Mangoldt weights of prime values are $O_C(L)$
+and $\log A\ge L/10$. Primes at or below the sifting
+threshold $A^{c_1}$ have contribution $O_C(A^{c_1}L^2)$.
+Proper powers have contribution $O_C(\sqrt A L^3)$,
+by the count on intervals of length $A$ at scale at least
+$A$ and the unrestricted count in the smaller input.
+The omitted values and sieve remainder are absorbed by
+the displayed bound. Sobolev point evaluation bounds
+$|F(\log n)|$ by $O(\NN(F))$. Applying
+\cref{eq:criticalcenterderivative} and the convergent
+weighted square sum in $b$ now bounds the arithmetic
+replacement by $O_C(A/N)\NN(F)\NN(G)$.
+For $A<N^{1/10}$ use instead the line bound $O_C(AL)$
+from Chebyshev's estimate and $\Lambda(bN\pm n)\ll_C L$.
+It gives a power saving by the same Cauchy--Schwarz argument.
+This proves \cref{eq:criticalcenterederror}.
+All replacement errors are bounded in absolute value and
+apply also to arithmetic pairs in which the larger input
+is a proper power. \Cref{thm:criticalpowers} bounds that
+part of the original critical form by $O_C(N^{-c})$.
+This proves the version with ordinary primes.
+
+If $U_N(C)\to0$ for all $C$, \cref{eq:criticalcenterederror}
+implies the second limit in \cref{eq:criticalcenteredcriterion}.
+The form on the window $x,y<RN$ is a restriction of the
+form through $xy\le R^2N^2$ on $x,y\ge1$. The model with
+either coordinate below one has norm $O(N^{-1})$ on the
+normalized scale by \cref{sec:subcritical}. Thus $W_N(R)\to0$
+and \cref{thm:macroscopiclines} gives the first limit.
+
+Conversely, at fixed $K\ge8$ split each test by a smooth
+cutoff in log coordinates, supported in $x\le N/K$ and
+equal to one on $x\le N/(2K)$. Its multiplier norm is
+bounded independently of $K,N$. The terms with at least
+one lower piece cost $O_C(R_{N,C}(N/K)+K^{-1}+N^{-c})$
+by \cref{eq:criticalcenterederror} and symmetry.
+For the two upper pieces, $xy\le CN^2$ implies both
+coordinates are at most $2CKN$. Insert bounded smooth
+cutoffs supported in $x,y<RN$ with $R=4CK$.
+Only finitely many lines $y=bN-\sigma x$ meet this region.
+The condition $xy\le CN^2$ cuts the permitted $x$ interval
+on each such line into at most two intervals, since the
+product is a quadratic in $x$. On these intervals the
+product $w(x)\overline{z(bN-\sigma x)}$ has supremum
+plus total variation $O_{C,K}(N^{-1}\NN(F)\NN(G))$.
+This follows from the physical weight bounds on the
+fixed log windows about $L$ and the chain rule on the line.
+Integration by parts using the interval discrepancies
+in \cref{thm:macroscopiclines} therefore bounds the upper
+block by $O_{C,K}(d_N^{\mathrm{line}}(4CK)+N^{-c})$ in
+normalized norm, where the last term covers the unit
+restriction as in the proof of that theorem.
+Take the upper limit in $N$ at fixed $K$, then let $K$
+tend to infinity. This proves the equivalence.
+\end{proof}
+
+\subsection{Cancellation of the Type I progression terms}
+
+For $U,V\ge1$, put
+\[
+ B_V(m)=\sum_{\substack{\ell\mid m\\\ell>V}}\Lambda(\ell),
+ \qquad
+ \mathcal L_{U,V}(t)=\sum_{\substack{dm=t\\d>U,\;m>V}}
+                             \mu(d)B_V(m).
+\]
+Here $\mu(d)$ is the M\"obius function. Let
+$\mathcal R^{\mathrm{II}}_{N,C,A;Q,U,V}$ be the form in
+\cref{eq:criticalcenteredform} with the additional condition
+$nbN>N^2/Q$ and with the difference of von Mangoldt
+weights replaced by
+$\mathcal L_{U,V}(bN+n)-\mathcal L_{U,V}(bN-n)$.
+
+\begin{theorem}[A bilinear form on separated critical inputs]
+\label{thm:criticaltypeii}
+Fix $C\ge1$. Uniformly for $2\le A\le N/8$,
+$Q\ge2$, $AQ\le N$ and $1\le U,V\le N/4$, one has
+\begin{align}
+ &\left|\mathcal B_{N,C}(F,G)
+          -\mathcal R^{\mathrm{II}}_{N,C,A;Q,U,V}(F,G)\right|
+   \notag\\
+ &\qquad\ll_C
+   \left(Q^{-1/2}+\frac{A}{N}
+                   +\frac{A\sqrt Q\,UV\log N}{N}
+                   +N^{-c}\right)\NN(F)\NN(G)
+   \label{eq:criticaltypeii}
+\end{align}
+for $F$ supported in $x\le A$, for some absolute $c>0$.
+In particular, for each fixed $0<\kappa<1$ and any
+$2\le A\le N^{1-\kappa}$ take
+$U=V=\lfloor N^{\kappa/4}\rfloor$ and $Q=N^{\kappa/6}$.
+The error is then $O_{C,\kappa}(N^{-c_\kappa})$ on
+unit tests. Both factors of each larger integer in the
+remaining bilinear form exceed $\lfloor N^{\kappa/4}\rfloor$.
+The estimates hold for the physical form without GRH.
+\end{theorem}
+
+\begin{proof}
+Use \cref{thm:criticalcenteredrows} to sample at $bN$.
+For the original von Mangoldt weights the terms
+$nbN\le N^2/Q$ cost $O_C(Q^{-1/2}+N^{-c})$ in norm.
+Indeed, on unit log packets with scales $X,P$ for
+$n,bN$ respectively, the values $bN\pm n$ lie at
+scale comparable to $P$, since $n\le A\le N/8$.
+Their physical product with $n$ is at most $2N^2/Q$.
+The unsigned packet estimates in the proof of
+\cref{thm:subcritical} apply to these two arithmetic
+branches. Those estimates use only the supremum of the
+larger weight, which here is at most
+$O(P^{-1/2}\NN(G_k))$ for a larger packet $G_k$.
+The same geometric row and column sums give the stated
+bound for the centered terms.
+
+Use Vaughan's identity \cite{VaughanElementary},
+with $*$ denoting Dirichlet convolution and
+$f_{\le R}(n)=f(n)\mathbf1_{n\le R}$:
+\[
+ \Lambda=\Lambda_{\le V}+\mu_{\le U}*\log
+       -\mu_{\le U}*\Lambda_{\le V}*\mathbf1
+       +\mu_{>U}*\Lambda_{>V}*\mathbf1 .
+\]
+It follows by inserting $\log=\Lambda*\mathbf1$ and
+$\mu*\mathbf1=\mathbf1_{\{1\}}$. The last term equals
+$\mathcal L_{U,V}$, since $B_V(m)$ vanishes for $m\le V$.
+On the retained band $bN>N^2/(AQ)\ge N$. Consequently
+$bN\pm n>V$ and the first term vanishes.
+The middle terms are the two Type~I forms.
+
+Fix a larger packet at scale $P$ and fix a smaller
+integer $n$ coprime to $N$. For a divisor $d$ coprime
+to $N$, the conditions $d\mid bN+n$ and $d\mid bN-n$
+each select one residue of $b$ modulo $d$.
+On every interval of consecutive integers the counts in
+two residues differ by at most one, by dividing the
+length by $d$ and counting the final incomplete block.
+Divisors with $(d,N)>1$ contribute to neither branch.
+The band $N^2/Q<nbN\le CN^2$ clips the $b$ interval
+and leaves the same count bound on each prefix.
+Partial summation thus bounds the signed divisor sum
+against the larger weight by $O(P^{-1/2}\NN(G_k))$ for
+each $d$, using the supremum and total variation of
+$z$ on the larger packet.
+
+In $\mu_{\le U}*\log$ the divisor weights include
+$\log((bN\pm n)/d)$. Replace these by $\log(bN/d)$.
+The error in each logarithm is $O(n/P)$.
+For each $d\le U$, the number of sampled integers on
+the packet is $O(1+P/N)$ in either branch. Therefore
+the error from the logarithms for that divisor is
+$O(P^{-1/2}\NN(G_k))$, since
+$(n/P)(1+P/N)\ll1$ on the retained packets.
+The common weight $z(y)\log(y/d)$ has supremum and
+total variation $O_C(P^{-1/2}(\log N)\NN(G_k))$ there.
+Indeed $P\ll_C N^2$ and $1\le d\le U\le N/4$,
+and the derivative of $\log(y/d)$ is $1/y$.
+The signed progression count gives this bound per
+divisor, and summing costs $O_C(ULP^{-1/2}\NN(G_k))$
+with $L=\log N$.
+
+For the other Type~I term set
+$\alpha(d)=\sum_{a\ell=d,\;a\le U,\;\ell\le V}\mu(a)\Lambda(\ell)$.
+Its divisor coefficient satisfies
+$|\alpha(d)|\le\sum_{\ell\mid d}\Lambda(\ell)=\log d$.
+With $d\le UV$, the sum of the absolute coefficients
+is $O(UV L)$. The same progression count bounds
+this Type~I term by $O(UV L P^{-1/2}\NN(G_k))$
+for the fixed $n$.
+
+The first-argument weights sum in absolute value to
+$O(\sqrt A\,\NN(F))$ by Sobolev point evaluation and
+Chebyshev's estimate. The singular series is bounded
+below by an absolute positive constant. The retained
+larger packets have $P\gg N^2/(AQ)$, so
+$\sum_P P^{-1/2}\ll \sqrt{AQ}/N$.
+Summing the Type~I errors, using the bounded packet
+multiplier norms, costs $O_C(A\sqrt Q\, UV L/N)$.
+This and the model and subcritical errors give
+\cref{eq:criticaltypeii}. For the stated parameters
+all the range conditions hold for sufficiently large
+$N$ and each error is a power saving.
+\end{proof}
+
+\subsection{The Type I main term on all critical packets}
+
+Fix $0<\theta<1/6$ and keep $U=V=\lfloor N^\theta\rfloor$.
+For tests supported in $x,y\ge N^{2/3}$, localize them to the unit log packets
+of \cref{sec:cutoff}. Define $\mathcal H^{\mathrm{II}}_{N,C}$
+on each packet pair from the normalized arithmetic
+part of $\mathcal B_{N,C}$ by replacing the von Mangoldt
+weight in the coordinate with larger packet center by
+$\mathcal L_{U,V}$. If the centers coincide, average the two
+choices. Sum over the packets using their original test
+weights, including the cutoff $xy\le CN^2$.
+
+Fix a smooth cutoff in $\log x$ that equals one for
+$x\le N^{2/3}$ and vanishes for $x\ge 2N^{2/3}$,
+with a fixed profile on the transition after translation.
+Write $F_-$ for the corresponding lower piece, and
+$F_+=F-F_-$, with the analogous convention for $G$.
+With $A=2N^{2/3}$ and $Q=N^{1/3-2\theta}$, put
+\begin{align*}
+ \mathcal K_{N,C}(F,G)={}&
+  \mathcal R^{\mathrm{II}}_{N,C,A;Q,U,V}(F_-,G)
+ +\overline{\mathcal R^{\mathrm{II}}_{N,C,A;Q,U,V}(G_-,F_+)}\\
+ &+\mathcal H^{\mathrm{II}}_{N,C}(F_+,G_+).
+\end{align*}
+
+\begin{theorem}[A Type II approximation to the full critical restriction]
+\label{thm:fullcriticaltypeii}
+Under global Dirichlet GRH, for each fixed $C\ge1$ and
+sufficiently large even $N$,
+\begin{equation}
+ |\mathcal B_{N,C}(F,G)-\mathcal K_{N,C}(F,G)|
+     \ll_{C,\theta} N^{-c_\theta}\NN(F)\NN(G)
+ \label{eq:fullcriticaltypeii}
+\end{equation}
+for some $c_\theta>0$. In particular, decay of $U_N(C)$
+is equivalent to decay of the norm of $\mathcal K_{N,C}$.
+Every replacement weight $\mathcal L_{U,V}(t)$ uses only
+factorizations with both factors above $\lfloor N^\theta\rfloor$.
+\end{theorem}
+
+\begin{proof}
+We first calculate the expected Type~I weight on a line
+of shift $h=bN$. For a positive integer $\ell$ coprime to
+$h$ define the Dirichlet series
+\[
+ D_{h,\ell}(s)=
+ \sum_{\substack{d\ge1\\(d,h)=1}}
+    \frac{\mu(d)\varphi(\ell)}{\varphi(d\ell)}d^{-s}
+     =\zeta(1+s)^{-1}E_{h,\ell}(s)
+     \qquad(\Re s>0).
+\]
+At $p\nmid h\ell$ the local factor of $D_{h,\ell}$
+is $1-p^{-s}/(p-1)$. At $p\mid\ell$ it is $1-p^{-1-s}$,
+and at $p\mid h$ it is one. The absolute sum of the
+Dirichlet coefficients $e_{h,\ell}(k)$ of $E_{h,\ell}$
+against $k^{1/4}$ is $O_\nu(h^\nu)$ for every $\nu>0$,
+uniformly in $\ell$. Indeed at $p\nmid h\ell$ the
+coefficient of $p^{-js}$ for $j\ge1$ is $-p^{-j}/(p-1)$,
+so the absolute local sum is $1+O(p^{-7/4})$.
+At $p\mid \ell$ the factor is one. At $p\mid h$
+the absolute local sum is $(1-p^{-3/4})^{-1}$.
+For all sufficiently large primes this is at most
+$p^\nu$, and the finitely many small factors are bounded
+in terms of $\nu$.
+
+Under the Riemann hypothesis for $\zeta$,
+$\sum_{m\le t}\mu(m)=O(t^{3/4})$ by the classical
+M\"obius sum estimate~\cite{SoundararajanMobius}.
+Partial summation gives
+$\sum_{m\le t}\mu(m)/m=O(t^{-1/4})$, since the full
+sum equals $1/\zeta(1)=0$ by Abel's theorem.
+Convolving with $e_{h,\ell}$ shows that
+\begin{equation}
+ \sum_{\substack{d\le U\\(d,h)=1}}
+       \frac{\mu(d)\varphi(\ell)}{\varphi(d\ell)}
+      \ll_\nu h^\nu U^{-1/4}.
+ \label{eq:typeimoebius}
+\end{equation}
+Indeed the sum over $k\le U$ of the convolution is
+bounded by $U^{-1/4}\sum_k |e_{h,\ell}(k)|k^{1/4}$.
+In the case $\ell=1$, partial summation of
+\cref{eq:typeimoebius} also gives
+\[
+ -\sum_{\substack{d\le U\\(d,h)=1}}
+      \frac{\mu(d)\log d}{\varphi(d)}
+ =D'_{h,1}(0)+O_\nu(h^\nu U^{-1/4}\log(2U)).
+\]
+The decay of the partial sums justifies the derivative
+at zero. The simple pole of $\zeta(1+s)$ gives
+$D'_{h,1}(0)=E_{h,1}(0)=\SSS(h)$, by comparing the local
+factors in \cref{eq:series} at even $h$.
+
+Suppose now the packet scales are $X\le Y$, with $X$
+the scale of the coordinate that keeps its von Mangoldt
+weight. On a line of shift $h$, the Type~I main weight
+for the larger value $y$ is
+\begin{equation}
+ \sum_{\substack{d\le U\\(d,h)=1}}
+       \frac{\mu(d)}{\varphi(d)}\log(y/d)
+ -
+ \sum_{\substack{d\le U,\;\ell\le V\\(d\ell,h)=1}}
+        \frac{\mu(d)\Lambda(\ell)}{\varphi(d\ell)} .
+ \label{eq:typeimain}
+\end{equation}
+This is $\SSS(h)+O_\nu(h^\nu U^{-1/4}L)$, where
+$L=\log N$. For the second sum use
+\cref{eq:typeimoebius} with each $\ell$, then use
+$\sum_{\ell\le V}\Lambda(\ell)/\varphi(\ell)\ll\log(2V)$
+by Chebyshev's bound and $\varphi(p^k)\ge p^k/2$.
+The first sum uses \cref{eq:typeimoebius} at $\ell=1$
+and the evaluated derivative. The logarithms of all
+positive physical arguments are $O_C(L)$.
+
+To justify \cref{eq:typeimain}, apply the Dirichlet GRH
+progression estimate
+$\psi(t;d,a)=t/\varphi(d)+O(\sqrt t\log^2(2dt))$
+for reduced residues, from the explicit formula and
+character orthogonality. In each Type~I divisor term
+the constraint $d\mid y$ selects one residue for the
+smaller integer, reduced exactly when $(d,h)=1$.
+If it is nonreduced, the smaller prime powers have
+base dividing $d$ and total weight $O_C(L^2)$.
+Enforcing the unit condition modulo $N$ on the reduced
+terms also removes smaller prime powers of weight
+$O_C(L^2)$. On the reflection line the possible equality
+of the two coordinates is already excluded by this unit
+condition for $N\ge4$.
+
+On each line the product cutoff leaves at most two
+intervals in the smaller variable. Partial summation
+uses the supremum and total variation of the product
+of the physical tests, bounded by
+$O((XY)^{-1/2}\NN(F_j)\NN(G_k))$. Multiplication by
+$\log(y/d)$ in the first Type~I term costs at most
+$O_C(L)$, including variation, since $y$ is in a packet
+of fixed logarithmic width. The second Type~I term has
+coefficient of absolute value at most $\log d$ on
+$d\le UV$, as in \cref{thm:criticaltypeii}. Thus the
+total progression error per line is
+\[
+ O_C\bigl((XY)^{-1/2} UV\sqrt X L^3
+                         \NN(F_j)\NN(G_k)\bigr).
+\]
+The short term $\Lambda_{\le V}$ of Vaughan's identity
+vanishes here. There are $O(Y/N)$ relevant lines on
+a packet with nonzero form, since $Y\gg N$.
+The product cap implies $XY\ll_C N^2$. Hence the
+normalized progression errors on this packet are
+$O_C(UV L^3/\sqrt X)$ times its energy product.
+
+The error in replacing \cref{eq:typeimain} by
+$\SSS(h)$ costs at most
+$O_{C,\nu}(N^{2\nu}U^{-1/4}L\sqrt{XY}/N)$ times the
+energy product. Here $h\ll_C Y\ll_C N^2$, and the
+length of each clipped line is $O(X)$ in the smaller
+coordinate. The main weight $\SSS(h)$ gives precisely
+the continuous integral of that line with its sign.
+Thus it cancels the corresponding part of
+$\mathcal B_{N,C}$. Since $X\gg N^{2/3}$ and
+$U=V=\lfloor N^\theta\rfloor$ with $\theta<1/6$, both errors save a power
+of $N$ on taking $\nu>0$ small. There are $O_C(L^2)$
+relevant packet pairs. This proves the claimed
+approximation by $\mathcal H^{\mathrm{II}}_{N,C}$ on
+the two upper test pieces. Apply \cref{thm:criticaltypeii}
+to the other two terms of the cutoff decomposition,
+using symmetry for the case with a lower second piece.
+With $A=2N^{2/3}$ and $Q=N^{1/3-2\theta}$ all of those errors
+also save a power of $N$.
+\end{proof}
+
+\subsection{Squarefree values in the Type II form}
+
+Let $\mathcal K^{\mathrm{sf}}_{N,C}$ be the form
+$\mathcal K_{N,C}$ of \cref{thm:fullcriticaltypeii},
+with every occurrence of $\mathcal L_{U,V}(t)$ replaced by
+\begin{equation}
+ \mu^2(t)\mathcal L_{U,V}(t)
+  =\sum_{\substack{dm=t\\d>U,\ m>V\\(d,m)=1}}
+        \mu(d)\mu^2(m)\sum_{\substack{p\mid m\\p>V}}\log p .
+ \label{eq:squarefreevaughan}
+\end{equation}
+In this expression $p$ is prime. For an integer $r\ge2$,
+write $\mathcal K^{(r)}_{N,C}$ for the form instead using
+$\mathbf1_{r^2\mid t}\mathcal L_{U,V}(t)$.
+
+\begin{theorem}[Squarefree Type II weights at every modulus]
+\label{thm:squarefreecriticaltypeii}
+Fix $C\ge1$ and $0<\theta<1/6$ and use the parameters
+of \cref{thm:fullcriticaltypeii}. Under global Dirichlet GRH,
+for sufficiently large even $N$,
+\begin{equation}
+ \|\mathcal B_{N,C}-\mathcal K^{\mathrm{sf}}_{N,C}\|
+  +\|\mathcal K_{N,C}-\mathcal K^{\mathrm{sf}}_{N,C}\|
+  +\sup_{r\ge2}\|\mathcal K^{(r)}_{N,C}\|
+          \ll_{C,\theta} N^{-c_\theta}
+ \label{eq:squarefreecriticaltypeii}
+\end{equation}
+for some $c_\theta>0$, with the normalization of
+\cref{thm:fullcriticaltypeii}. Thus the norm through each
+fixed critical cap decays if and only if the form using
+only squarefree expanded values and coprime factors decays.
+\end{theorem}
+
+We use two square-divisor counts. For $Y\ge2$, an interval
+$I\subset[Y/c,cY]$ of length $H$, and $D\ge1$, with $c$
+fixed, one has
+\begin{equation}
+ \#\{t\in I:\text{some }r>D\text{ has }r^2\mid t\}
+      \ll_c (H+1)/D+Y^{19/60}.
+ \label{eq:largesquareinterval}
+\end{equation}
+Here and below the counts are over positive integers.
+First sum $(H+1)/r^2+O(1)$ for $r\le Y^{19/60}$.
+For $r>Y^{21/60}$ write $t=r^2m$ and sum over
+$m\ll_c Y^{18/60}$. For each $m$ the interval of
+possible $r$ has length $O_c((H+1)/\sqrt{Ym})$.
+Starting at $\max(D,Y^{21/60})$ gives a total
+$O_c((H+1)/D+Y^{18/60})$ in this range.
+
+For the intervening $r$, use dyadic blocks at scale $R$,
+allowing a last partial block. The number of multiples is
+an interval main term of size $O((H+1)\sum r^{-2})$
+plus two sums of the centered fractional part of $v/r^2$
+at the interval endpoints $v\asymp_c Y$.
+For either sum the Erd\H{o}s--Tur\'an inequality gives
+\[
+ O\!\left(\frac{R}{K}
+       +\sum_{1\le j\le K}\frac1j
+          \left|\sum_{r\ {\rm in\ block}}
+                   \exp(2\pi i jv/r^2)\right|\right).
+\]
+This follows by integrating the discrepancy bound for
+intervals $[u,1)$ over $0\le u\le1$
+\cite[pp.~112--113]{KuipersNiederreiter}.
+The second derivative estimate
+\cite[Theorem~2.2]{GrahamKolesnik}, with second derivative
+of order $jY/R^4$, bounds this expression by
+$O_c(R/K+\sqrt{KY}/R+R^2/\sqrt Y)$.
+At $K=\lceil Y^{1/12}\rceil$ every term is
+$O_c(Y^{4/15})$, uniformly for these $R$.
+The number of blocks is $O(\log(2Y))$, so adding the
+main term and both outer ranges proves
+\cref{eq:largesquareinterval}. To cover arbitrary
+endpoint inclusion, enlarge $I$ by at most one at each end.
+
+For a unit residue $a$ modulo $N$ and $Y\ll_C N^2$,
+the second count is
+\begin{equation}
+ \#\{t\le cY:t\equiv a\bmod N,\
+                      \text{some }r>D\text{ has }r^2\mid t\}
+       \ll_{C,c,\varepsilon}\frac{Y}{ND}
+                               +N^\varepsilon Y^{1/3}.
+ \label{eq:largesquareprogression}
+\end{equation}
+For $r\le Y^{1/3}$ the Chinese remainder theorem gives
+$O_c(Y/(Nr^2)+1)$, since $r$ is a unit. Above this
+threshold write $t=r^2m$, with $m\ll_c Y^{1/3}$.
+For each unit $m$, the congruence
+$r^2\equiv a\overline m\bmod N$ has $O_\varepsilon(N^\varepsilon)$
+unit roots by the prime-power root bound of
+\cref{sec:subcritical}. Since $r\ll_{C,c}N$, each root
+has only boundedly many lifts. This gives
+\cref{eq:largesquareprogression}.
+
+\begin{proof}[Proof of \cref{thm:squarefreecriticaltypeii}]
+First consider terms on the critical product whose expanded
+value $t$ has a square divisor $r^2$ with $r>D=N^\xi$,
+for any fixed $\xi>0$. This part of a form is a power
+saving in norm whenever its pair coefficients before the
+physical test weights are $O_\varepsilon(N^\varepsilon)$
+for every $\varepsilon>0$. This assertion applies both to
+the physical packets and to the separated terms sampled at
+$bN$ in \cref{thm:criticaltypeii}. To prove it take a pair
+of packets at scales $X\le Y$ with $Y$ the expanded scale.
+Then $XY\ll_C N^2$. On the sampled terms $t=bN\pm n$
+is comparable to the scale of $bN$. The congruence lines
+in the physical variables still have $O_C(Y/N)$ shifts
+whenever the packet is nonzero. Each line has an
+interval for the expanded value of length $O(X)$.
+If $Y\le N^{151/100}$, its count is
+$O_C(X/D+\min(X,Y^{19/60}))$ by
+\cref{eq:largesquareinterval} and the trivial count.
+Use the physical supremum bounds and the lower bound
+for $\SSS(N)$ to obtain the normalized packet bound
+\[
+ O_{C,\varepsilon}\left(
+    N^\varepsilon\left(\frac{\sqrt{XY}}{ND}
+                        +\frac{Y^{79/120}}{N}\right)\right)
+\]
+on unit packet tests. If $Y>N^{151/100}$, apply
+\cref{eq:largesquareprogression} for each of the $O(X)$
+smaller integers. This gives the normalized bound
+\[
+ O_{C,\varepsilon}\left(
+    \frac{\sqrt{XY}}N N^\varepsilon
+       \left(D^{-1}+\frac{N^{1+\varepsilon}}{Y^{2/3}}\right)\right).
+\]
+Both bounds save a power on taking $\varepsilon$
+small in terms of $\xi$. There are $O_C(L^2)$
+nonzero packet pairs, so the power saving persists.
+
+We can start the proof of the approximation with
+$\Lambda(t)$ replaced by $\mu^2(t)\Lambda(t)$.
+For the lower test pieces use the prime version of
+\cref{thm:criticalcenteredrows}, then delete the lower
+product band as in \cref{thm:criticaltypeii}. For the
+two upper pieces this change deletes only proper
+prime powers from the expanded coordinate. On each
+clipped line there are $O((X/\sqrt Y+1)L)$ such values,
+by counting possible bases for each exponent at
+scale $Y$. The two von Mangoldt weights cost $O_C(L^2)$,
+and after summing $O_C(Y/N)$ lines, the normalized
+block is
+$O_C((\sqrt{XY}/N)(Y^{-1/2}+X^{-1})L^3)$.
+It is a power saving because $X\gg N^{2/3}$.
+
+Use Vaughan's identity on $\mu^2(t)\Lambda(t)$.
+The short term still vanishes. In both Type~I terms,
+replace $\mu^2(t)$ by
+$\sum_{r\le D,\ r^2\mid t}\mu(r)$.
+The difference is supported on the large-square set
+just estimated. Each Type~I weight and the difference
+of the squarefree cutoffs are bounded by
+$O_C((\log N)\tau(t)^2)$ in product, hence by
+$O_\varepsilon(N^\varepsilon)$ for every $\varepsilon>0$.
+The large-square estimate therefore applies.
+In the Type~II terms keep $\mu^2(t)$ exactly.
+
+On the separated packets repeat the proof of
+\cref{thm:criticaltypeii} for each square divisor
+$r\le D$. For a divisor $d$ in the Type~I terms the
+condition on $b$ is now $\operatorname{lcm}(d,r^2)
+\mid bN\pm n$. The two residue counts still differ by
+at most one on any prefix, or both vanish if the
+divisor modulus is nonunit. The logarithmic shift
+estimate is unchanged. Summing over $r$ bounds the
+result by $O_C(DA\sqrt Q\,UVL/N)$.
+
+For the two upper pieces, on a shift $h$ apply the
+same progression argument as in \cref{thm:fullcriticaltypeii}.
+Only replace the modulus for a divisor $d$ by
+$\operatorname{lcm}(d,r^2)$ and sum over $r\le D$.
+The normalized progression errors on the packet are
+$O_C(DUV L^3/\sqrt X)$.
+We calculate the main terms for each $r$.
+If $(r,h)>1$ there is no reduced class in either
+Type~I sum. Otherwise for $(\ell,h)=1$ put
+$M=\operatorname{lcm}(r^2,\ell)$ and set
+\[
+ D_{h,r,\ell}(s)
+ =\sum_{(d,h)=1}
+    \frac{\mu(d)\varphi(M)}{\varphi(\operatorname{lcm}(r^2,d\ell))}
+      d^{-s}
+ =\zeta(1+s)^{-1}E_{h,r,\ell}(s).
+\]
+Here $\ell=1$ is used for the logarithmic Type~I term.
+As in \cref{eq:typeimoebius}, the absolute sum of
+the coefficients of $E_{h,r,\ell}$ against $k^{1/4}$
+is $O_\nu(h^\nu r)$ uniformly in $\ell$.
+Indeed, at primes outside $r$ the local factors are
+those of the preceding proof. At $p\mid r$, the local
+factor of $D_{h,r,\ell}$ is $1-p^{-s}$ if
+$v_p(\ell)<2v_p(r)$, since multiplying $\ell$ by $p$
+does not change the least common multiple. Otherwise
+it is $1-p^{-1-s}$. After removing $1-p^{-1-s}$,
+these factors have absolute local sum $O(p^{1/4})$ at
+exponent $1/4$. Their product is $O(r)$, by absorbing
+the absolute constant into $p^{3/4}$ at all large
+primes and bounding the finitely many small factors.
+
+The truncated sum of the coefficients of
+$D_{h,r,\ell}$ is consequently $O_\nu(h^\nu r U^{-1/4})$
+by the M\"obius sum argument in \cref{eq:typeimoebius}.
+The logarithmic sum for $\ell=1$ differs from
+$D'_{h,r,1}(0)$, with the minus sign from
+\cref{eq:typeimain}, by
+$O_\nu(h^\nu r U^{-1/4}\log(2U))$.
+For $r>1$ this derivative is zero: at each $p\mid r$
+the local factor contains $1-p^{-s}$ in addition
+to the common simple zero of $\zeta(1+s)^{-1}$.
+For $r=1$ the derivative is $\SSS(h)$ as before.
+In the second Type~I term the summation in $\ell$
+costs $O(\log(2V))$ since $\varphi(M)\ge\varphi(\ell)$.
+Thus summing over $r\le D$ contributes the original
+main weight $\SSS(h)$ and an error
+$O_\nu(h^\nu D^2 U^{-1/4}L)$.
+The main weight cancels the model. The packet norm
+of the error has the additional factor
+$O_C(\sqrt{XY}/N)$, from the line integrals as in
+\cref{thm:fullcriticaltypeii}.
+
+Choose $0<\xi<\min(\theta/32,(1/3-2\theta)/4)$ and
+then choose $\nu$ sufficiently small in terms of $\theta$.
+All three Type~I errors are power savings, since
+$U=V=\lfloor N^\theta\rfloor$, $A=2N^{2/3}$,
+$Q=N^{1/3-2\theta}$ and the two upper scales are
+at least a fixed multiple of $N^{2/3}$.
+Adding the square-divisor truncation and the previous
+sampling and product errors proves the first
+bound of \cref{eq:squarefreecriticaltypeii}.
+The second follows by \cref{thm:fullcriticaltypeii}.
+The identity \cref{eq:squarefreevaughan} follows
+because a squarefree product has squarefree coprime
+factors and its divisors contributing to $\Lambda$
+are primes.
+
+For a fixed restriction $r^2\mid t$ with $2\le r\le D$,
+apply the same Type~I estimates with just that $r$.
+Its model main weight is zero by the derivative
+calculation. The original $\Lambda(t)$ with $r^2\mid t$
+contributes only proper prime powers. The larger-power
+estimate of \cref{thm:criticalpowers}, or the upper
+packet count above, bounds it by a power saving.
+For the separated sampled terms the same absolute
+packet estimate applies with cap $2CN^2$, because $bN$
+and the physical larger coordinate are comparable.
+When $r>D$ the large-square count applies directly
+to $\mathcal L_{U,V}$. These bounds are uniform in
+$r$ and prove the last assertion.
+\end{proof}
+
+\subsection{Removing small prime factors from the expanded value}
+
+For $z\ge2$ write $w_z(t)$ for the indicator that $t$ has no
+prime factor at most $z$. Define $\mathcal K^{\mathrm{sf},z}_{N,C}$
+by replacing each $\mathcal L_{U,V}(t)$ of
+\cref{thm:fullcriticaltypeii} by
+$w_z(t)\mu^2(t)\mathcal L_{U,V}(t)$.
+
+\begin{theorem}[Type II weights with no small prime factors]
+\label{thm:roughcriticaltypeii}
+Fix $C\ge1$, $0<\theta<1/6$ and $B>0$.
+Take $z=(\log N)^B$ and keep the parameters of
+\cref{thm:fullcriticaltypeii}. Under global Dirichlet GRH,
+there is $c_{\theta,B}>0$ such that, for sufficiently large
+even $N$,
+\begin{equation}
+ \|\mathcal B_{N,C}-\mathcal K^{\mathrm{sf},z}_{N,C}\|
+   +\|\mathcal K^{\mathrm{sf}}_{N,C}
+                         -\mathcal K^{\mathrm{sf},z}_{N,C}\|
+        \ll_{C,\theta,B} N^{-c_{\theta,B}} .
+ \label{eq:roughcriticaltypeii}
+\end{equation}
+Thus both factors of every expanded value in the remaining
+form are squarefree and coprime, exceed $\lfloor N^\theta\rfloor$,
+and have no prime factor at most $(\log N)^B$.
+\end{theorem}
+
+\begin{proof}
+Let $L=\log N$ and put $D=N^\xi$, where
+$0<\xi<\min(\theta/64,(1/3-2\theta)/8,1/16)$.
+Take $k=\lfloor \xi L/(2\log(2z))\rfloor$.
+For sufficiently large $N$ one has $z^{k+1}\le D$.
+For $j\ge0$ let $\mathcal E_j$ be the set of products of
+$j$ distinct primes at most $z$, with $\mathcal E_0=\{1\}$.
+The truncated inclusion--exclusion identity gives
+\begin{equation}
+ \left|w_z(t)-\sum_{j=0}^{k}(-1)^j
+                        \sum_{\substack{a\in\mathcal E_j\\a\mid t}}1\right|
+       \le \sum_{\substack{a\in\mathcal E_{k+1}\\a\mid t}}1 .
+ \label{eq:truncrough}
+\end{equation}
+If $b$ is the number of distinct primes at most $z$ that divide
+$t$, the signed sum for $b\ge1$ is $(-1)^k\binom{b-1}{k}$
+by Pascal's identity, and its magnitude is at most
+$\binom{b}{k+1}$. For $b=0$ the signed sum equals $w_z(t)$.
+Also
+\begin{equation}
+ \sum_{a\in\mathcal E_{k+1}}\frac{1}{a}
+    \le \frac{1}{(k+1)!}
+               \left(\sum_{p\le z}\frac1p\right)^{k+1}
+    \ll_{\xi,B} N^{-c_{\xi,B}}
+ \label{eq:truncroughrec}
+\end{equation}
+for some $c_{\xi,B}>0$. Indeed the inner sum is
+$O(\log(2z))$ by harmonic summation,
+$k+1\asymp_{\xi,B}L/\log L$, and
+$(k+1)!\ge((k+1)/e)^{k+1}$.
+
+The right side of \cref{eq:truncrough} contributes a power
+saving on the critical product when multiplied by pair
+coefficients $O_\varepsilon(N^\varepsilon)$ for every
+$\varepsilon>0$, before multiplying by the test weights.
+We check this for the physical and sampled terms at once,
+with packet scales $X\le Y$ as in the proof of
+\cref{thm:squarefreecriticaltypeii}. If $Y\le N^{3/2}$,
+each of the $O_C(Y/N)$ lines has at most $O_C(X/a+1)$
+multiples of $a$ in the expanded coordinate. The normalized
+packet bound on unit tests is therefore
+\[
+ O_{C,\varepsilon}\left(N^\varepsilon
+  \left(\frac{\sqrt{XY}}N\sum_{a\in\mathcal E_{k+1}}\frac1a
+                         +\frac{D\sqrt Y}{N\sqrt X}\right)\right),
+\]
+since all $a\in\mathcal E_{k+1}$ are at most $D$.
+The last term in parentheses is $O(N^{\xi-1/4})$.
+If $Y>N^{3/2}$, fix the smaller integer and count
+multiples of $a$ in its two opposite unit classes modulo
+$N$. If $(a,N)>1$ there are none. Otherwise the Chinese
+remainder theorem bounds the count by $O_C(Y/(Na)+1)$.
+Summing over the smaller integers gives the same reciprocal
+sum contribution, with endpoint error
+$O_{C,\varepsilon}(N^\varepsilon D\sqrt{X/Y})$.
+Here $\sqrt{X/Y}\ll_C N/Y$ by the product cap, so this
+also saves a power. Equation~\eqref{eq:truncroughrec} and
+the $O_C(L^2)$ packet count give the asserted norm saving.
+
+The prime in the expanded coordinate has size $\gg N^{2/3}$,
+so the prime version of the starting arithmetic forms in
+\cref{thm:squarefreecriticaltypeii} is unchanged by $w_z(t)$.
+Apply Vaughan's identity to $w_z(t)\mu^2(t)\Lambda(t)$.
+In the Type~I part replace $w_z$ by its truncated sum
+in \cref{eq:truncrough}. Then replace $\mu^2(t)$ by its
+sum over $r\le D$, $r^2\mid t$. For the first replacement
+use the preceding bound. For the second use the
+large-square bound of \cref{thm:squarefreecriticaltypeii},
+since the truncated $w_z$ has magnitude at most $\tau(t)$.
+All weights for those errors, including the von Mangoldt
+weight in the unexpanded coordinate, are
+$O_\varepsilon(N^\varepsilon)$. Keep both indicators
+exactly in the Type~II part.
+
+In each remaining Type~I term the joint divisibility
+condition on $t$ becomes $\operatorname{lcm}(d,r^2,a)\mid t$,
+where $d$ denotes the Type~I divisor, $r\le D$, and
+$a\in\bigcup_{j\le k}\mathcal E_j$. There are at most $D^2$
+choices for $(r,a)$. The residue count on the separated
+packets and the GRH progression estimate on the two
+upper pieces apply as in \cref{thm:squarefreecriticaltypeii}.
+They give errors
+$O_C(D^2A\sqrt Q\,UVL/N)$ and $O_C(D^2 UVL^3/\sqrt X)$
+respectively, prior to summing the upper packets.
+
+For the upper main terms, in the series $D_{h,r,\ell}(s)$
+of the preceding proof replace $r^2$ by
+$M_0=\operatorname{lcm}(r^2,a)$, and put
+$M=\operatorname{lcm}(M_0,\ell)$.
+There is a reduced residue only if $(M_0\ell,h)=1$.
+The Euler factor at $p\mid M_0$ is $1-p^{-s}$ when
+$v_p(\ell)<v_p(M_0)$ and $1-p^{-1-s}$ otherwise.
+The previous coefficient estimate therefore holds with
+$O_\nu(h^\nu r a)$, since the product of the distinct
+primes dividing $M_0$ is at most $r a$.
+For the logarithmic Type~I term the derivative at zero
+vanishes when $M_0>1$, as $\ell=1$. For $M_0=1$, which
+requires $r=a=1$, the derivative is $\SSS(h)$.
+The Type~I main weight is thus $\SSS(h)$, with error
+$O_\nu(h^\nu D^4 U^{-1/4}L)$, by summing the factor $r a$
+over $r,a\le D$ and using $\varphi(M)\ge\varphi(\ell)$
+in the other Type~I term.
+This leaves the model cancellation and adds at most
+$O_{C,\nu}(N^{2\nu}D^4U^{-1/4}L\sqrt{XY}/N)$ per packet.
+The choice of $\xi$ and sufficiently small $\nu>0$ makes
+this and the two progression errors power savings.
+Summation over the packets proves the first comparison
+in \cref{eq:roughcriticaltypeii}. The other follows from
+\cref{thm:squarefreecriticaltypeii}.
+\end{proof}
+
+\subsection{Type II weights in both coordinates}
+
+Write $s_z(t)=\mu^2(t)w_z(t)$ and let $I_{U,V}$ denote the
+sum of the two Type~I terms of Vaughan's identity, with their
+signs as in the proof of \cref{thm:criticaltypeii}. Thus
+$\Lambda(t)=I_{U,V}(t)+\mathcal L_{U,V}(t)$ for $t>V$.
+Fix $0<\eta<1/2$, put $\sigma=\min(\theta,\eta,1/32)/200$
+and let $U_0=V_0=\lfloor N^\sigma\rfloor$.
+Let $\mathcal K^{\mathrm{both},z}_{N,C}$ be the form
+$\mathcal K^{\mathrm{sf},z}_{N,C}$ of
+\cref{thm:roughcriticaltypeii} with the unexpanded weight
+$\Lambda(n)$ replaced by $s_z(n)\mathcal L_{U_0,V_0}(n)$.
+In the equal-packet case make this replacement in both
+terms of the prescribed average.
+
+\begin{theorem}[A Type II approximation in both coordinates]
+\label{thm:doublecriticaltypeii}
+Fix $C\ge1$, $0<\theta<1/6$, $B>0$ and $0<\eta<1/2$.
+Under global Dirichlet GRH, for tests supported in
+$x,y\ge N^{1/2+\eta}$, one has
+\begin{equation}
+ \left|\mathcal B_{N,C}(F,G)
+       -\mathcal K^{\mathrm{both},z}_{N,C}(F,G)\right|
+  \ll_{C,\theta,B,\eta} N^{-c_{\theta,B,\eta}}\NN(F)\NN(G)
+  \label{eq:doublecriticaltypeii}
+\end{equation}
+with $z=(\log N)^B$ and some $c_{\theta,B,\eta}>0$.
+Both Type~II weights are supported on squarefree values with
+no prime factor at most $z$. The lower bounds for the two
+factors are $\lfloor N^\theta\rfloor$ in the originally
+expanded coordinate and $\lfloor N^\sigma\rfloor$ in the
+other coordinate. The norm comparison is uniform over the
+even moduli.
+\end{theorem}
+
+We use a sum of progression errors over the lines of
+one packet pair. Write $X\le Y$ for its scales, with $X$
+the scale of the unexpanded coordinate, so that
+$XY\ll_C N^2$ and $Y\gg N$ on contributing pairs.
+Suppose $X\gg N^{1/2+\eta}$ and $q\le N^{5\sigma}$.
+On each line of shift $h=bN$, consider all subintervals
+of the permitted range in the expanded variable $t$.
+For a reduced residue $a_h\bmod q$, let $M_h$ be the
+supremum on those subintervals $J$ of
+\[
+ \left|\sum_{\substack{t\in J\\t\equiv a_h\bmod q}}\Lambda(t)
+                               -\frac{|J|}{\varphi(q)}\right|.
+\]
+The residue is allowed to depend on $h$. For nonreduced
+residues use the same definition with main term zero.
+Then on either the physical or the sampled pairs, for
+each orientation separately,
+\begin{equation}
+ \frac1{\sqrt{XY}}\sum_h M_h
+       \ll_{C,\eta} L^2(N^{-\eta/4}+N^{-1/8}).
+ \label{eq:sampledshortprogressions}
+\end{equation}
+
+For $X\ge N^{3/4}$ the pointwise GRH progression estimate
+used in \cref{thm:fullcriticaltypeii} gives this bound,
+since $\sum_h M_h/\sqrt{XY}\ll_C
+ YL^2/(N\sqrt X)\ll_C NL^2/X^{3/2}$.
+Nonreduced residues contribute only prime powers over
+primes dividing $q$, with mass $O_C(L^2)$ per line.
+For $X<N^{3/4}$ the expanded value lies within $O(X)$
+of $h$, and the shifts are spaced by $N$. Put
+$\varepsilon_0=N^{-\eta/4}$ and $H=\varepsilon_0 X$.
+For each interval $J$ within $O(X)$ of $h$, use inner
+and outer intervals with endpoints on the grid
+$h+jH$, padded by one extra cell in each direction.
+After any common translation by $u\in[0,H]$, the outer
+interval still contains $J$ and the inner interval is
+still contained in $J$. The two lengths differ from
+$|J|$ by $O(H)$. If the inner interval is empty, its
+error is bounded by $O(H)$ in the lower comparison.
+Because the counting measure is nonnegative, averaging
+these comparisons over $u$ and applying Cauchy--Schwarz
+gives
+\[
+ M_h^2\ll H^2+
+ \frac1H\sum_{j,k}\int_0^H
+ \left|\psi(h+(j+k)H+u;q,a_h)
+       -\psi(h+jH+u;q,a_h)-\frac{kH}{\varphi(q)}\right|^2
+       \,\ud u
+\]
+for reduced residues. Here $|j|\ll \varepsilon_0^{-1}$,
+$1\le k\ll \varepsilon_0^{-1}$ covers all the padded
+intervals. One may use half-open intervals in the
+comparison and include endpoints at cost $O_C(L)$.
+
+For fixed $j,k$, the starting-point intervals on summing
+over $h$ are disjoint because $H<N$. They lie in a
+fixed multiplicative range about $Y$. Prachar's mean-square
+bound under GRH \cite{PracharShort,GoldstonYildirimShort}
+gives
+\[
+ \int_T^{2T}\sum_{a\bmod q}^{*}
+ \left|\psi(v+\ell;q,a)-\psi(v;q,a)-\ell/\varphi(q)\right|^2
+        \ud v\ll T\ell\log^2(2qT)
+         \qquad (q\le T,\ 1\le\ell\le T).
+\]
+Use $\ell=kH\ll X\ll Y$, with finitely many dyadic ranges
+for the starting points. Summing over the reduced residues
+bounds the integral with the varying $a_h$. Thus
+$\sum_h M_h^2\ll_C (Y/N)H^2+Y\varepsilon_0^{-3}L^2$
+on the reduced lines. Cauchy--Schwarz over $O_C(Y/N)$
+lines, then division by $\sqrt{XY}$, gives
+\[
+ \ll_C \frac{\sqrt{XY}}N
+          \left(\varepsilon_0+
+             \frac{\sqrt N\,\varepsilon_0^{-3/2}L}{X}\right).
+\]
+The $O_C(L^2)$ errors on the nonreduced lines and the
+endpoint errors satisfy a smaller bound. This proves
+\cref{eq:sampledshortprogressions}.
+
+\begin{proof}[Proof of \cref{thm:doublecriticaltypeii}]
+It suffices by \cref{thm:roughcriticaltypeii} to replace
+the remaining $\Lambda(n)$ in $\mathcal K^{\mathrm{sf},z}_{N,C}$.
+Use the same unit log packets for each physical or sampled
+term, with $X$ the unexpanded scale and $Y$ the originally
+expanded scale. On the sampled terms $t=bN\pm n$ is
+comparable to the sampling point $bN$.
+Replacing $\Lambda(n)$ by $s_z(n)\Lambda(n)$ only removes
+proper powers, since a prime at the scale $X$ exceeds $z$.
+There are $O(\sqrt X L)$ such powers and, for each, there
+are $O_C(Y/N)$ candidates for $t$ in its two unit classes.
+The pair weights are $O_\varepsilon(N^\varepsilon)$
+for every $\varepsilon>0$, before multiplying by the
+physical tests, by the divisor bound. The normalized
+error on unit packet tests is
+$O_{C,\varepsilon}(N^\varepsilon L\sqrt Y/N)$, a power saving
+since $\sqrt Y/N\ll_C X^{-1/2}$.
+
+Expand $\Lambda(n)$ by Vaughan's identity at $U_0,V_0$.
+The short term vanishes on the supports. We need only
+show that the resulting cross term
+$s_z(n)I_{U_0,V_0}(n)\,s_z(t)\mathcal L_{U,V}(t)$
+is small in the critical norm.
+In the expanded variable write $\mathcal L_{U,V}(t)$ as
+$\Lambda(t)-I_{U,V}(t)$. The product $s_z(t)\Lambda(t)$ in
+this difference may be replaced by $\Lambda(t)$.
+Indeed only proper powers change, with at most
+$O((X/\sqrt Y+1)L)$ per line as in
+\cref{thm:squarefreecriticaltypeii}, and the other
+weights are $O_\varepsilon(N^\varepsilon)$.
+The resulting normalized error is bounded by
+$O_{C,\varepsilon}(N^\varepsilon L(\sqrt{XY}/N)
+ (Y^{-1/2}+X^{-1}))$.
+
+Put $D=N^\sigma$ and use the truncated squarefree sum and
+the truncated inclusion--exclusion of \cref{eq:truncrough},
+with $\xi=\sigma$, for $s_z(n)$ and for $s_z(t)$ in the
+remaining Type~I weight. In the expanded coordinate the
+discarded weights have power-saving norm by the
+large-square and small-prime bounds in
+\cref{thm:squarefreecriticaltypeii,thm:roughcriticaltypeii}.
+For the unexpanded coordinate, count over $n\ll X$.
+The large-square count is $O(X/D)$ by summing $X/r^2$
+for $r>D$. The error count of the small-prime truncation,
+with multiplicity, is
+$O(X\sum_{a\in\mathcal E_{k+1}}a^{-1})$ by counting multiples.
+Both bounds are multiplied by $O_C(Y/N)$ candidates
+in the other coordinate. This again gives power savings
+by \cref{eq:truncroughrec} and the product cap. The
+truncation coefficients and other arithmetic weights
+cost only $O_\varepsilon(N^\varepsilon)$.
+
+Each of the at most $D^2U_0V_0$ divisor patterns of the
+unexpanded Type~I weight imposes $q\mid n$ with
+$q=\operatorname{lcm}(r_0^2,a_0,d_0)\le D^3U_0V_0\le N^{5\sigma}$.
+Here $d_0\le U_0V_0$ is a divisor from the two Vaughan
+terms. Keep their individual coefficient weights, bounded
+by $O_C(L)$, including total variation on each line.
+On a congruence line of shift $h$, the condition $q\mid n$
+is one progression $t\equiv \pm h\bmod q$. Both original
+unit conditions modulo $N$ reduce to $(t,N)=1$ on this line.
+For $\Lambda(t)$ the unit condition costs only prime powers
+of weight $O_C(L^2)$ per line, which are absorbed in
+\cref{eq:sampledshortprogressions}. The main density is
+$\mathbf1_{(q,h)=1}/\varphi(q)$.
+Partial summation uses the supremum plus total variation
+of the test weight, of size $O_C(L/\sqrt{XY})$ on unit
+packet tests including the unexpanded Type~I coefficient.
+The product cutoff leaves at most two intervals on each
+physical line, and the centered cutoffs leave an interval
+on each sampled line. Thus the normalized sum of the
+$\Lambda(t)$ errors for all the patterns is
+$O_{C,\eta}(D^2U_0V_0 L^3(N^{-\eta/4}+N^{-1/8}))$.
+
+It remains to match this main density for the Type~I part
+in $t$. To enforce $(t,N)=1$, use
+$\sum_{j\mid(t,N)}\mu(j)$. For a fixed such squarefree $j$,
+the two sieve divisors $r,a\le D$ in the expanded coordinate
+and the unit divisor together require
+$M_0=\operatorname{lcm}(r^2,a,j)\mid t$.
+In the first Vaughan term put $\ell=1$; in the second
+take $\ell\le V$ with weight $\Lambda(\ell)$.
+Before the divisor $d\le U$ is imposed, the congruences
+are compatible exactly when
+$(q,\operatorname{lcm}(M_0,\ell))\mid h$.
+If compatible, put $M=\operatorname{lcm}(q,M_0,\ell)$.
+On imposing $d\ell\mid t$ the density is
+$1/\operatorname{lcm}(q,M_0,d\ell)$ if the updated
+congruences are compatible, and zero otherwise.
+The Chinese remainder theorem counts each progression
+with an additive error $O(1)$ on every interval.
+The resulting normalized error after partial summation,
+summing over shifts and all divisor patterns, is
+\[
+ O_{C,\varepsilon}\left(
+     \frac{D^4 U_0 V_0 UV\,L^3 N^\varepsilon}{X}\right).
+\]
+Indeed the line weights cost $O_C(L^2/\sqrt{XY})$,
+the unit inclusion has $\tau(N)\ll_\varepsilon N^\varepsilon$
+terms, and $(Y/N)/\sqrt{XY}\ll_C1/X$.
+
+For compatible base congruences, multiply the new density
+by $M$ and denote the result by $g(d)$, including the
+value zero when compatibility is lost. On squarefree $d$
+this is multiplicative by the prime-power congruences.
+For one prime $p$, $g(p)$ is $0$, $1$, or $1/p$.
+Outside $qM_0$ it equals $1/p$. Consequently
+$\sum_{d\ge1}\mu(d)g(d)d^{-s}=\zeta(1+s)^{-1}E(s)$,
+where the coefficients of $E$ have absolute sum with
+weight $k^{1/4}$ at most $O_\nu(qra\,j^{1/4+\nu})$ for
+$0<\nu<1/4$. Indeed, after division by $1-p^{-1-s}$,
+the exceptional local absolute sums are $O(p^{1/4})$.
+The product over primes dividing $qra j$ is
+$O_\nu((qra j)^{1/4+\nu})$ by absorbing the absolute
+constant at large primes. The factors outside this set
+are one.
+
+The M\"obius sum argument of \cref{eq:typeimoebius}
+therefore bounds the truncated sum in $d\le U$ by
+$O_\nu(qra\,j^{1/4+\nu}U^{-1/4})$. The corresponding
+logarithmic sum, with a minus sign, equals $E(0)$
+up to the same error times $\log(2U)$.
+For $\ell=1$, if $M_0>1$ then any prime dividing $M_0$
+has $g(p)=1$, so $E(0)=0$. If $M_0=1$ but
+$(q,h)>1$, the same is true at any prime dividing
+$(q,h)$. The only other case has $M_0=1$ and $(q,h)=1$.
+There $M=q$, and at $p\mid q$ one has $g(p)=0$.
+Thus $E(0)/M=\prod_{p\mid q}(1-1/p)^{-1}/q
+=1/\varphi(q)$. This is exactly the density of the
+$\Lambda(t)$ term. It arises only at $r=a=j=1$,
+whose sieve coefficients are all one.
+
+For the errors with $\ell\le V$, use
+\[
+ \sum_{\ell\le V}\frac{\Lambda(\ell)}{M}
+   \le \frac1j\sum_{\ell\le V}
+                  \frac{\Lambda(\ell)(j,\ell)}{\ell}
+   \ll \frac{L}{j}.
+\]
+For prime powers over $p\mid j$ the last sum is
+$O(\sum_{p\mid j}\log p)$ because $j$ is squarefree.
+The other prime powers have the usual harmonic sum
+$O(\log(2V))$. For $\ell=1$ one also has $1/M\le1/j$.
+After summing over $j\mid N$,
+$\sum_{j\mid N,\ \mu^2(j)=1} j^{-3/4+\nu}\ll_\nu N^\nu$
+by the Euler product. Then the sum over $r,a\le D$
+gives a Type~I density error
+$O_\nu(q D^4 U^{-1/4} L N^\nu)$ per unexpanded
+pattern. Each line has length $O(X)$ and there
+are $O_C(Y/N)$ lines. Including the test weights and
+the $D^2U_0V_0$ patterns, the normalized error is at most
+\[
+ O_{C,\nu}\bigl(N^{13\sigma+\nu}U^{-1/4}L^2\bigr).
+\]
+Taking $\nu=\sigma$, the exponent is negative by
+the choice of $\sigma$. The progression and sampling
+errors also save powers since $2\theta<1/3$ and
+$X\gg N^{1/2+\eta}$. Summing the $O_C(L^2)$ packet
+pairs preserves a power saving, proving the replacement
+and \cref{eq:doublecriticaltypeii}.
+\end{proof}
+
+\subsection{Removing rational arcs from the critical forms}
+
+For $0<\rho<1/6$ write
+$A_\rho(t)=s_z(t)\mathcal L_{R,R}(t)$, where
+$R=\lfloor N^\rho\rfloor$ and $z=(\log N)^B$.
+The following estimate uses intervals up to the scale of
+the variable, including arbitrary subintervals of a packet.
+
+\begin{lemma}[Progression cancellation for a screened Type II weight]
+\label[lemma]{lem:criticalfourierprogressions}
+Fix $0<\rho<1/6$, $B>0$ and $c_0>1$.
+Under Dirichlet GRH there is $\delta=\delta(\rho,B)>0$
+such that if $N^{1/2}\le W\le c_0N^2$, $q\le N^{\rho/32}$,
+and $I\subset[W/c_0,c_0W]$ is an interval, then
+\begin{equation}
+ \sup_{a\bmod q}
+ \left|\sum_{\substack{t\in I\cap\mathbb N\\t\equiv a\bmod q\\(t,N)=1}}
+        A_\rho(t)\right|\ll_{\rho,B,c_0} WN^{-\delta}.
+ \label{eq:criticalfourierprog}
+\end{equation}
+The bound includes nonreduced residues and is uniform
+over the endpoints of $I$.
+\end{lemma}
+
+\begin{proof}
+On the given range $t>R,z$ for large $N$, so
+$A_\rho(t)=s_z(t)(\Lambda(t)-I_{R,R}(t))$.
+Replacing $s_z(t)\Lambda(t)$ by $\Lambda(t)$ costs
+$O_{c_0}(\sqrt W L^2)$, where $L=\log N$, by counting
+proper prime powers. Removing the restriction $(t,N)=1$
+in this prime term costs $O_{c_0}(L^2)$, since the prime
+bases involved divide $N$. The pointwise GRH progression
+estimate of \cref{thm:fullcriticaltypeii}, applied at the
+two endpoints, gives the main term
+$|I|\mathbf1_{(a,q)=1}/\varphi(q)$ with error
+$O_{c_0}(\sqrt W L^2)$. For $(a,q)>1$, only prime powers
+over primes dividing $q$ occur, which satisfy the same
+error bound with main term zero.
+
+Put $D=N^\xi$ with $\xi=\rho/128$. In the Type~I term
+truncate the squarefree sum at $D$ and use
+\cref{eq:truncrough,eq:truncroughrec} for $w_z$ with
+the same $D$. The square tail has total multiplicity
+$O_{c_0}(W\sum_{r>D}r^{-2})=O_{c_0}(W/D)$ over all
+$t$ in the ambient interval. The analogous bound for
+the roughness error is $O_{c_0}(W\sum_{b\in\mathcal E_{k+1}}b^{-1})$.
+The truncated sieve factors and the Type~I weight
+are $O_\varepsilon(N^\varepsilon)$ for every
+$\varepsilon>0$, by the divisor bound. Hence the error
+in their product saves a power of $N$ relative to $W$.
+
+Keep the two sieve divisors $r,b\le D$ and enforce
+$(t,N)=1$ using the squarefree divisors $j\mid N$.
+For the first Vaughan term take $\ell=1$ and for the
+second take $\ell\le R$ with coefficient $\Lambda(\ell)$.
+With $M_0=\operatorname{lcm}(r^2,b,j)$, count
+$t\equiv a\bmod q$ and $\operatorname{lcm}(M_0,d\ell)\mid t$
+by the Chinese remainder theorem. When compatible, the
+density is $1/\operatorname{lcm}(q,M_0,d\ell)$ with
+an $O(1)$ interval error. In the first term, the weighted
+error is $O_{c_0}(L)$ by partial summation against
+$\log(t/d)$. The same bound holds per term in the
+second sum since $\Lambda(\ell)\le L$.
+Summing the errors costs
+$O_{c_0,\varepsilon}(D^2R^2 L N^\varepsilon)$.
+
+The local progression calculation in the proof of
+\cref{thm:doublecriticaltypeii} applies with the residue
+$a$ in place of $\pm h$. For clarity, if the base
+congruences at $d=1$ are compatible, let
+$M=\operatorname{lcm}(q,M_0,\ell)$. The ratio of the
+updated density to $1/M$ after imposing $p\ell\mid t$
+is $0$, $1$ or $1/p$, and is $1/p$ for $p\nmid qM_0$.
+The ratios multiply on squarefree $d$.
+The Euler product divided by $\zeta(1+s)^{-1}$ has
+coefficient norm with weight $k^{1/4}$ at most
+$O_\nu(qrb j^{1/4+\nu})$.
+Thus the truncated signed sum in $d$ is
+$O_\nu(qrb j^{1/4+\nu}R^{-1/4})$ by the convolution
+argument of \cref{eq:typeimoebius}. The negative log
+moment gives the derivative at zero with the same error
+times $\log(2R)$. When $\ell=1$, a prime dividing $M_0$
+or $(a,q)$ gives local ratio one, so the derivative
+vanishes. For $M_0=1$ and $(a,q)=1$ the local ratio
+is zero at $p\mid q$ and the derivative divided by
+$M=q$ is $1/\varphi(q)$. This case occurs precisely
+at $r=b=j=1$, whose sieve coefficients are one.
+The Type~I density therefore has the same integrated
+main term $|I|\mathbf1_{(a,q)=1}/\varphi(q)$ as the
+prime term. In the second Vaughan term, the signed
+sum in $d$ has main term zero also for $\ell>1$.
+As in the proof of \cref{thm:doublecriticaltypeii},
+$\sum_{\ell\le R}\Lambda(\ell)/M\ll L/j$ and
+$\sum_{j\mid N,\ \mu^2(j)=1}j^{-3/4+\nu}\ll_\nu N^\nu$.
+These bounds give error
+$O_{c_0,\nu}(W q D^4 R^{-1/4} L N^\nu)$ after integration.
+With $\nu=\xi$, $q\le N^{\rho/32}$ and $W\ge N^{1/2}$,
+both Type~I errors save powers relative to $W$ for small
+enough $\varepsilon$. This proves \cref{eq:criticalfourierprog}.
+\end{proof}
+
+Write $e(v)=\exp(2\pi i v)$. For scale $W$ and $P\ge1$,
+define the rational arcs on $\mathbb R/\mathbb Z$ by
+\[
+ \mathfrak M(W,P)=
+ \bigcup_{\substack{1\le q\le P\\a\bmod q,\ (a,q)=1}}
+ \{\alpha:\|\alpha-a/q\|_{\mathbb R/\mathbb Z}\le P/(qW)\}.
+\]
+Their measure is at most $2P^2/W$, since $\varphi(q)\le q$.
+For a test weight $w$ supported on $[W/c_0,c_0W]$
+with supremum plus total variation at most $H/\sqrt W$,
+split into residues and apply partial summation to
+\cref{eq:criticalfourierprog}. For $\alpha=a/q+\beta$,
+with $q\le P\le N^{\rho/32}$ and $|\beta|\le P/(qW)$,
+this gives
+\begin{equation}
+ \left|\sum_{(t,N)=1} A_\rho(t)w(t)e(\alpha t)\right|
+ \ll_{\rho,B,c_0} H\sqrt W\, N^{-\delta}P.
+ \label{eq:criticalfourierexp}
+\end{equation}
+Indeed the bound before restricting $\beta$ is
+$H\sqrt W\,N^{-\delta}q(1+|\beta|W)$.
+The estimate holds upon restricting $w$ to any interval,
+at the cost of a constant for the two endpoint jumps.
+
+For the packet pairs of \cref{thm:roughcriticaltypeii,thm:doublecriticaltypeii},
+write $X\le Y$ for the scales as before. Split into the
+congruence lines using the fixed geometric packet intervals
+and the product cutoffs. For a line $t=\epsilon n+v$ with
+$\epsilon\in\{-1,1\}$ and $v$ a nonzero signed multiple
+of $N$, let $f(n)$ and $g(t)$ include the arithmetic
+weights, unit restrictions and packet tests, with the
+appropriate conjugate on one test. In the sampled terms
+the larger test is constant on the line, evaluated at
+$|v|$. Impose the sharp product restrictions by selecting
+the smaller values $n$ in their permitted intervals $I_v$.
+There are at most two such intervals per physical line
+and one per sampled line. In the expanded coordinate
+keep the original packet in the physical terms and use
+a fixed multiplicative enlargement of the $|v|$-packet
+in the sampled terms. In both cases further restrict $t$
+to $|t-v|\le c_2 X$, for a fixed $c_2$ large enough to
+cover the entire smaller packet. This restriction retains
+every line term, since $|t-v|=n$ on the line. Then the
+sum on the line, with its original sign and normalization,
+uses the exact integral
+\begin{equation}
+ \int_{\mathbb R/\mathbb Z}
+  \left(\sum_{n\in I_v} f(n)e(-\epsilon n\alpha)\right)
+  \left(\sum_t g(t)e(t\alpha)\right)e(-v\alpha)\,\ud\alpha .
+ \label{eq:criticalfourierline}
+\end{equation}
+This follows from orthogonality for the integer
+$t-\epsilon n-v$. A union of intervals in $I_v$ uses
+disjoint endpoint conventions. The signs and the average
+over coincident packet centers are those of the original
+forms. The line set, the intervals $I_v$, and the frequency
+cutoffs depend only on the packet indices and the geometric
+cutoffs, so the resulting forms are sesquilinear.
+The full integral also equals the average over $\alpha=k/M$
+for $0\le k<M$ and any integer $M>2c_2X$. The geometric
+sum selects frequencies divisible by $M$, and the clipping
+ensures $|t-\epsilon n-v|\le2c_2X<M$, so only frequency
+zero is selected.
+
+Define $\mathcal K^{\mathrm{sf},z;\mathrm{minor}}_{N,C}$
+by taking \cref{eq:criticalfourierline} in the singly
+expanded form over the complement of $\mathfrak M(Y,P)$.
+Define $\mathcal K^{\mathrm{both},z;\mathrm{minor}}_{N,C}$
+in the doubly expanded form using the complement of
+$\mathfrak M(X,P)$ instead.
+
+\begin{theorem}[The critical form on the complementary arcs]
+\label{thm:criticalminorarc}
+Fix $C\ge1$, $0<\theta<1/6$, $B>0$ and $0<\eta<1/2$.
+Under Dirichlet GRH there are $\lambda,c>0$ such that
+for $P=N^\lambda$ and sufficiently large even $N$,
+\begin{align*}
+ \left|\mathcal B_{N,C}(F,G)
+       -\mathcal K^{\mathrm{sf},z;\mathrm{minor}}_{N,C}(F,G)\right|
+     &\ll_{C,\theta,B,\eta} N^{-c}\NN(F)\NN(G),\\
+ \left|\mathcal B_{N,C}(F,G)
+       -\mathcal K^{\mathrm{both},z;\mathrm{minor}}_{N,C}(F,G)\right|
+     &\ll_{C,\theta,B,\eta} N^{-c}\NN(F)\NN(G)
+\end{align*}
+where the second estimate is for tests supported in
+$x,y\ge N^{1/2+\eta}$. The first estimate holds for
+arbitrary test supports. Both estimates retain the sharp
+critical product cutoffs in their line integrands.
+\end{theorem}
+
+\begin{proof}
+On a contributing packet pair there are $O_C(Y/N)$
+lines, $XY\ll_C N^2$, and $Y\gg N$.
+Each test in physical coordinates, with its factor
+$t^{-1/2}$ or $n^{-1/2}$, has supremum plus total
+variation bounded by its log packet energy times
+$O(Y^{-1/2})$ or $O(X^{-1/2})$, respectively. This is
+Sobolev point evaluation and Cauchy--Schwarz for the
+derivative on a bounded log interval. The sampled
+larger weight is constant on its permitted interval,
+of size $O(Y^{-1/2}\NN(G_k))$ when $G_k$ is that packet.
+The extra interval restrictions alter the variation
+bound by at most a constant. The singular-series
+normalizer has bounded reciprocal.
+
+In the singly expanded case apply \cref{eq:criticalfourierexp}
+to the expanded factor, with $(W,\rho)=(Y,\theta)$.
+The smaller-variable sum is $O(\sqrt X)$ times its
+packet energy, by Chebyshev's bound for $\Lambda$.
+The integral over $\mathfrak M(Y,P)$, summed over the
+lines, is consequently
+\[
+ \ll_C (Y/N)(P^2/Y)\sqrt{XY}\,P N^{-\delta(\theta,B)}
+       \NN(F_j)\NN(G_k).
+\]
+In the doubly expanded case apply \cref{eq:criticalfourierexp}
+to the smaller factor, with $(W,\rho)=(X,\sigma)$.
+Here $X\gg N^{1/2+\eta}$ and the rational arcs are
+invariant under $\alpha\mapsto-\alpha$. The expanded
+variable has only $O(X)$ candidates in the clipped
+interval for $t$, so its sum is
+$O_\varepsilon(XN^\varepsilon/\sqrt Y)$ times its packet
+energy by the divisor bound. Summing its integrals
+over $\mathfrak M(X,P)$ and the lines gives
+\[
+ \ll_{C,\varepsilon} (Y/N)(P^2/X)(X/\sqrt Y)\sqrt X\,
+       P N^{-\delta(\sigma,B)+\varepsilon}\NN(F_j)\NN(G_k).
+\]
+Both bounds are $O(N^{-c_1})$ times the packet energy
+product for some $c_1>0$ by the product cap, on choosing
+$\lambda$ and $\varepsilon$ small enough in terms of the
+two progression savings, and $\lambda<\sigma/32$.
+Summing the $O_C(L^2)$ packet pairs preserves a power
+saving. Now apply \cref{thm:roughcriticaltypeii,thm:doublecriticaltypeii}
+to obtain the stated estimates.
+\end{proof}
+
+\subsection{Rational arcs at the shorter scale with one Type II weight}
+
+For a pair of packets in the singly expanded form, keep
+the notation and clipped intervals of \cref{eq:criticalfourierline}.
+Write $J_v$ for the intersection of the expanded packet
+interval with $|t-v|\le c_2X$, using the enlarged packet
+interval in the sampled terms. For a vector indexed by
+$a\bmod q$ use its Euclidean norm. Define the maximal
+short-interval progression sum by
+\[
+ E_v(q)=\sup_{J\subset J_v}
+ \left(\sum_{a\bmod q}
+  \left|\sum_{\substack{t\in J,\ (t,N)=1\\t\equiv a\bmod q}}
+        A_\theta(t)\right|^2\right)^{1/2},
+\]
+where the supremum is over intervals. A dyadic decomposition
+of the intervals permits a bound for the full residue vector
+at every sampled shift.
+
+\begin{lemma}[Progression cancellation on the sampled windows]
+\label[lemma]{lem:sampledshorttypeii}
+Fix $C,\theta,B$ as in \cref{thm:roughcriticaltypeii}.
+There are $\lambda_0,c_0>0$ such that, under Dirichlet GRH,
+for $\sqrt N\le X\le Y$, $q\le N^{\lambda_0}$ and
+$2\le S\le X/2$, one has
+\begin{equation}
+ \frac{1}{\sqrt{XY}}\sum_v E_v(q)
+ \ll_{C,\theta,B}\frac{\sqrt{XY}}{N}
+   \left(\frac1S+\frac{\sqrt{NS}}{X}L\log(2S)+N^{-c_0}\right),
+ \qquad L=\log N .
+ \label{eq:sampledshorttypeii}
+\end{equation}
+The sum may use any of the line orientations in
+\cref{eq:criticalfourierline}.
+\end{lemma}
+
+\begin{proof}
+As before, the geometric packet conditions give
+$XY\ll_C N^2$, $Y\gg N$ and $O_C(Y/N)$ shifts.
+For an interval $J$ write
+$D(J)_a=\sum_{t\in J,\,t\equiv a\bmod q}\Lambda(t)
+       -|J|/\varphi(q)$ on the reduced classes.
+We first bound $M_v=\sup_{J\subset J_v}\|D(J)\|_2$.
+For $X\ge N^{3/4}$, the pointwise GRH estimate of
+\cref{thm:fullcriticaltypeii} gives
+$M_v\ll_C \sqrt{qY}L^2$. Since
+$\sqrt{qY}/X\ll_C \sqrt q\,N/X^{3/2}$, this is
+$O_C(X N^{-c})$ for small fixed $\lambda_0>0$.
+
+For $X<N^{3/4}$, the clipped windows have length $O(X)$
+and lie within $O(X)$ of positive shifts $v\asymp Y$.
+Let $H=X/S$. For each $u\in[0,H]$ use grid cells of
+length $H$ in a block beginning at $v-kH+u$ and containing
+$2^m$ cells, with $k\asymp S$ and $2^m\asymp S$ chosen
+to cover $[v-c_2 X,v+c_2 X]$ with a margin of at least
+one cell for every $u$. Use half-open grid intervals.
+Each $J$ in this window admits inner and outer grid
+intervals, with endpoint differences at most $2H$.
+The inner interval may be empty. By positivity of the
+prime measure, for each class the absolute discrepancy
+on $J$ is bounded by the sum of those on the enclosing
+and enclosed intervals plus $O(H/\varphi(q))$.
+This comparison also covers endpoints of $J$ by extending
+the enclosing interval or shortening the enclosed one
+by a cell. Thus $M_v$ is bounded by
+$O(H)$ plus twice the maximum discrepancy norm on
+grid intervals.
+
+Decompose a grid interval into its maximal contained
+dyadic blocks of cells. The blocks are disjoint. At
+each length there are at most two, since a maximal
+block's parent must cross one of the two endpoints
+unless the block is the whole grid, and at most one
+contained child can come from each crossing parent.
+If $\mathcal D_v(u)$ is the family of all the dyadic
+blocks of this grid, Cauchy--Schwarz gives
+\[
+ M_v^2 \ll H^2+\frac{\log(2S)}{H}\int_0^H
+       \sum_{I\in\mathcal D_v(u)}\|D(I)\|_2^2\,\ud u .
+\]
+At a fixed block length and index, the starting-point
+intervals over the shifts are disjoint, as $H<N$.
+They lie in a fixed multiplicative range about $Y$.
+Prachar's GRH bound as in \cref{eq:sampledshortprogressions}
+therefore bounds the sum of the integrals for this block
+by $O_C(Y |I| L^2)$, using $2\le H\le |I|\ll X$.
+The total length of the blocks at each level is $O(X)$
+and the number of levels is $O(\log(2S))$. Consequently
+\[
+ \sum_v M_v^2\ll_C (Y/N)H^2+YS L^2\log^2(2S).
+\]
+Cauchy--Schwarz over the shifts supplies the first
+two terms of \cref{eq:sampledshorttypeii}.
+
+We now replace the prime discrepancy by the screened
+Type~II weight. Work in the full residue vector, using
+zero prime density for nonreduced residues. The combined
+prime-power mass on nonreduced classes, or removed by the
+unit condition modulo $N$, is $O_C(L^2)$ per line.
+The additional proper powers removed by $s_z(t)$ have
+mass $O_C((X/\sqrt Y+1)L^2)$ per line, by counting
+integer bases for every exponent on an interval of
+length $O(X)$ at scale $Y$. These bounds control the
+norm of the error vector since they bound its absolute
+sum over the classes.
+
+Write $R=\lfloor N^\theta\rfloor$ and truncate the two
+sieve factors in $s_z(t)I_{R,R}(t)$ at $D_0=N^{\theta/128}$
+as in the proof of \cref{lem:criticalfourierprogressions}.
+On each clipped interval the square truncation error
+is at most
+$O_{C,\varepsilon}(N^\varepsilon(X/D_0+Y^{19/60}))$
+by \cref{eq:largesquareinterval} and the divisor bound.
+Here $Y^{19/60}/X\ll_C N^{-1/40}$ since
+$X\ge\sqrt N$ and $Y\ll_C N^2/X$.
+For the roughness truncation, counting multiples of
+each $b\in\mathcal E_{k+1}$ in the interval gives
+$O_{C,\varepsilon}(N^\varepsilon(XN^{-c'}+D_0))$ for
+some $c'>0$ by \cref{eq:truncroughrec}. Both bounds
+control the absolute sum over the classes and save a
+power of $N$ relative to $X$.
+
+The local Type~I density calculation of
+\cref{lem:criticalfourierprogressions}, with $D_0$ as
+truncation parameter, applies on each $J$ at scale $Y$.
+Its integrated error now has length $O(X)$ and the
+counting remainders have the same bound on every
+interval. More explicitly, the main term in class $a$
+is $|J|\mathbf1_{(a,q)=1}/\varphi(q)$ and the error in
+that class is
+\[
+ O_{C,\nu,\varepsilon}\!\left(
+ XqD_0^4 R^{-1/4} L N^\nu
+     + D_0^2 R^2 L N^\varepsilon\right).
+\]
+This estimate includes the condition $(t,N)=1$.
+Multiplying by $\sqrt q$ bounds the Euclidean norm of
+these errors. With $\nu=\theta/128$ and
+$\lambda_0\le\theta/64$, both terms save a power relative
+to $X$ on choosing $\varepsilon$ small. Vaughan's
+identity now gives $E_v(q)\le M_v+O_{C,\theta,B}(X N^{-c_0})$
+uniformly over the shifts. Together with their count,
+this proves \cref{eq:sampledshorttypeii}.
+\end{proof}
+
+\begin{theorem}[Shorter-scale rational arcs in the singly expanded form]
+\label{thm:shortscalecriticalarcs}
+Fix $C,\theta,B$ as in \cref{thm:roughcriticaltypeii}
+and put $L=\log N$. In the singly expanded form,
+replace the full line integrals of
+\cref{eq:criticalfourierline} by their integrals over
+the complement of $\mathfrak M(W,P)$. Under Dirichlet
+GRH the resulting form approximates $\mathcal B_{N,C}$
+in operator norm with the following choices.
+\begin{enumerate}
+\item For each fixed $0<\eta<1/2$, there exist
+      $\lambda,c>0$ such that $P=N^\lambda$ and
+      $W=X$ on packets with $X\ge N^{1/2+\eta}$,
+      $W=Y$ elsewhere, give error $O_{C,\theta,B,\eta}(N^{-c})$.
+\item For each fixed $K,D>0$, take $P=L^K$ and
+      $W=X$ on packets with $X\ge\sqrt N L^{3K+2D+10}$,
+      $W=Y$ elsewhere. The error is
+      $O_{C,\theta,B,K,D}(L^{-D})$.
+\end{enumerate}
+Both statements apply to arbitrary test supports with
+the original sharp product cutoffs.
+\end{theorem}
+
+\begin{proof}
+For a packet with $W=X$, let $P\le N^{\lambda_0}$.
+Fix $q\le P$ and $\beta$ with $|\beta|\le P/(qX)$.
+By vector-valued partial summation, the residue vector
+of the expanded Fourier polynomial before multiplication
+by $e(at/q)$ has norm at most
+\[
+ \ll_C Y^{-1/2}\NN(G_k)(1+|\beta|X)E_v(q),
+\]
+where $G_k$ denotes the expanded packet test. Indeed
+the geometric support has length $O(X)$ and its test
+weight has supremum plus variation $O(Y^{-1/2}\NN(G_k))$.
+The derivative from $e(\beta t)$ costs $O(|\beta|X)$
+times the supremum of the test weight. By finite
+Fourier orthogonality modulo $q$, summing the absolute
+values over all numerators $a\bmod q$ costs at most
+$q$ times the norm of this residue vector. The
+smaller Fourier polynomial is bounded by
+$O(\sqrt X\NN(F_j))$ by Chebyshev's bound, uniformly
+over the lines and frequencies. Integrate in $\beta$
+and sum over $v$ and $q$. Overlapping arcs only
+increase the resulting upper bound for the absolute
+integral. In units of $\NN(F_j)\NN(G_k)$ the bound is
+\[
+ \ll_C P\sum_{q\le P}\left(1+\frac{P}{q}\right)
+      \frac{\sum_v E_v(q)}{\sqrt{XY}}
+ \ll_{C,\theta,B}
+  P^2\log(2P)\left(\frac1S+
+          \frac{\sqrt{NS}}{X}L\log(2S)+N^{-c_0}\right)
+\]
+by \cref{eq:sampledshorttypeii} and the product cap.
+
+In the first case take $S=\lceil N^{\eta/2}\rceil$
+and choose $\lambda$ sufficiently small in terms of
+$\eta,\lambda_0,c_0$. Each displayed term saves a
+power of $N$. In the second case take
+$S=\lceil P^2 L^{D+4}\rceil$. Then the first term is
+$O_{K,D}(L^{-D-4}\log(2L))$, the second is
+$O_{K,D}(L^{-D-7}\log^2(2L))$ by the lower bound on
+$X$, and the third saves a power of $N$. In both cases
+the choice satisfies $2\le S\le X/2$ on the indicated
+packets for large $N$.
+
+On the remaining packets use the singly expanded
+estimate over $\mathfrak M(Y,P)$ in the proof of
+\cref{thm:criticalminorarc}, choosing $\lambda$ still
+smaller in the power case if needed. The $O_C(L^2)$
+packet pairs preserve the required errors. Finally,
+\cref{thm:roughcriticaltypeii} gives the approximation
+to $\mathcal B_{N,C}$.
+\end{proof}

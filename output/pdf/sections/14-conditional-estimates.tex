@@ -1,0 +1,75 @@
+\section{Conditional bounds from uniform prime-pair discrepancies}
+\label{sec:pairconditional}
+
+Uniform quantitative prime-pair estimates would give norm
+decay at each modulus through a much larger support range.
+The distinction between the shorter and longer variable in
+such estimates matters for separated supports. Difference-line
+estimates with square-root errors are also used in conditional
+results on the smooth Hooley variance \cite[Theorem~4]{TZLiu}.
+The signed form here uses both difference and reflection lines.
+
+\begin{theorem}[A conditional support range]
+\label{thm:pairconditional}
+Fix $0\le\theta\le1/2$. Suppose that for every $\epsilon>0$,
+uniformly for $2\le X\le V$, intervals
+$I\subset[X/e,eX]$, $J\subset[V/e,eV]$, signs $\sigma=\pm1$,
+and positive even $h\le2eV$, the discrepancy of
+\cref{sec:almostall} satisfies
+\begin{equation}
+ |\Delta_\sigma(h;I,J)|
+       \ll_\epsilon X^\theta V^{1/2-\theta+\epsilon}.
+ \label{eq:uniformhyp}
+\end{equation}
+Then for each fixed
+\[
+       1\le\beta<\frac{2-2\theta}{3/2-2\theta}
+\]
+there is $c>0$ such that $E_N(N^\beta)\ll_{\beta,\theta} N^{-c}$
+for every sufficiently large even $N$. Under $\grh(N)$ this
+is a bound on the corresponding operator restriction.
+The larger-scale square-root error ($\theta=0$) gives the
+range $\beta<4/3$, and the shorter-scale square-root error
+($\theta=1/2$) gives $\beta<2$.
+\end{theorem}
+
+Choose $\rho>0$ with $2-\beta-\rho>0$. Use a smooth lower
+cutoff from $N^{2-\beta-\rho}/2$ to $N^{2-\beta-\rho}$.
+Every pair discarded by it has $xy\le N^{2-\rho}$.
+\Cref{thm:subcritical} bounds the normalized error by
+$O(N^{-\rho/2}+N^{-2/5})$. Its physical-form estimate
+applies without GRH. Localize the retained tests to unit
+log packets at scales $X\le V$ as before. Then
+$X\gg N^{2-\beta-\rho}$ and $V\ll N^\beta$.
+
+On a single line $m+\sigma n=h$, the physical product
+weight $w(n)\overline{z(h-\sigma n)}$ has supremum and total
+variation $O((XV)^{-1/2})$ on unit tests. This follows by
+bounding each physical weight and the $L^1$ norm of its
+derivative by the reciprocal square root of its scale,
+as in the proof of \cref{eq:Mpacket}. Partial summation
+with \cref{eq:uniformhyp} therefore bounds the weighted
+discrepancy on that line by
+$O_\epsilon(X^{\theta-1/2}V^{-\theta+\epsilon})$.
+The pairs removed by $(mn,N)=1$ have total von Mangoldt
+weight $O((\log N)^4)$ per line before the physical weights
+are inserted. This error is absorbed in \cref{eq:uniformhyp}
+in the retained range because $X,V$ grow as positive powers
+of $N$. The equal-integer sum pairs are included in that
+removal. Lines with $h=0$ are excluded by construction
+from the difference terms.
+
+Nonzero packet pairs have $V\gg N$ and use $O(V/N)$ shifts
+$h=bN$. Thus the normalized packet norm is
+$O_\epsilon(N^{-1}X^{\theta-1/2}V^{1-\theta+\epsilon})$.
+The bounds on $X,V$ give the exponent
+\[
+ -2+2\theta+(3/2-2\theta)\beta
+            +(1/2-\theta)\rho+\beta\epsilon
+\]
+in $N$. It is strictly negative for small enough $\rho$
+and $\epsilon$ in the stated range. The $O((\log N)^2)$
+packet pairs and the lower-cutoff error preserve a power
+saving. This proves \cref{thm:pairconditional}.
+
+\clearpage

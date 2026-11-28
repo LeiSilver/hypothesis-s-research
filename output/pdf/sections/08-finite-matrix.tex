@@ -1,0 +1,782 @@
+\section{A finite matrix criterion}
+\label{sec:mesh}
+
+We keep $L=\log N$ and take $3\le \tau\le L$. Use the cutoff in
+\cref{thm:cutoff} with $\kappa=\log\tau$, and set
+\begin{equation}
+ r_-=-L,\qquad r_+=L(\tfrac32\log L+\log\tau),
+ \qquad h=L^{-3}\tau^{-2}.
+ \label{eq:grid}
+\end{equation}
+Partition $[r_-,0]$ into equal cells of length at most $h$ using
+the smallest possible number of cells. On each interval
+$[qL,\min\{(q+1)L,r_+\}]$ with $q\ge0$ an integer and $qL<r_+$,
+do the same with maximum cell length $he^q$. In particular, the
+mesh can be coarser at larger positive $r$. All cell lengths are
+less than one, since $he^{r_+/L}=L^{-3/2}\tau^{-1}$.
+
+For each $F\in H^1_0([r_-,r_+])$, write $F(r)=e^r V(\xi(r))$ with
+\begin{equation}
+ \xi(r)=\int_{r_-}^r W_N(t)^{-1}e^{-2t}\,\ud t.
+ \label{eq:exactcoord}
+\end{equation}
+The integrand is $e^{-(2+2\alpha)t}+e^{-9t/4}$, and
+\cref{eq:logenergy} becomes exactly
+\begin{equation}
+ \NN(F)^2=\frac1{2\pi}\int_0^{\xi(r_+)} |V'(\xi)|^2\,\ud\xi.
+ \label{eq:exactdirichlet}
+\end{equation}
+Let $P_hF$ be $e^r$ times the piecewise linear interpolant of $V$
+on the transformed nodes $\xi(r_i)$. This is an orthogonal projection
+in $\NN$. On each cell the interpolant has constant derivative with
+respect to $\xi$, and the residual vanishes at both endpoints.
+Thus $\NN(P_hF)$ and $\NN(F-P_hF)$ are each bounded by $\NN(F)$.
+Define
+\[
+ E_N^{\mathrm{mesh}}(\tau)
+ =\sup_{F,G\in\operatorname{ran}P_h\setminus\{0\}}
+   \frac{|\B(f,g)|}{\SSS(N)\NN(F)\NN(G)}.
+\]
+
+\begin{theorem}[Finite matrix criterion]
+\label{thm:mesh}
+Assume $\grh(N)$ and let $N$ be sufficiently large and even.
+Uniformly for $3\le \tau\le L$,
+\begin{equation}
+ E_N^{\mathrm{mesh}}(\tau)
+ \le \frac{\|T_N\|}{\SSS(N)}
+ \le (1+O(L^{-1}))E_N^{\mathrm{mesh}}(\tau)+O(\tau^{-1}).
+ \label{eq:mesh}
+\end{equation}
+The dimension is $O(L^4\tau^2)$. In particular, taking
+$\tau=\log L$ makes \cref{eq:goal} equivalent to
+$E_N^{\mathrm{mesh}}(\log L)\to0$ on matrices of dimension
+$O(L^4(\log L)^2)$.
+\end{theorem}
+
+\subsection{Control of the interpolation residual}
+
+Let $R=F-P_hF$. Each smooth localization $R_*$ of $R$ still
+vanishes at the mesh nodes and the endpoints of the retained
+interval. If the cells meeting its support have length at most
+$h_*$, the fundamental theorem of calculus and Poincar\'e's
+inequality on each cell give
+\begin{equation}
+ \|R_*\|_{L^\infty}\ll h_*^{1/2}\|R_*'\|_{L^2},
+ \qquad
+ \|R_*\|_{L^2}\ll h_*\|R_*'\|_{L^2}.
+ \label{eq:meshPoincare}
+\end{equation}
+The same zero conditions hold when a packet crosses a boundary of
+the retained interval, since all functions are extended by zero.
+
+To bound $\|U(R)\|$, first split off the part with $r\le3$
+by a smooth cutoff with transition on $[2,3]$. This part
+contributes $O(h^{1/2}\NN(R))$ by direct point evaluation at
+the finitely many positive prime powers with log at most three.
+Partition the rest into packets of length $O(L)$ as in the
+proof of \cref{eq:Utail}. For a packet $R_*$ near $r=jL$, $j\ge0$,
+take $h_*$ to be the largest length allowed by the mesh on any
+cell meeting the packet, so $h\le h_*\ll h e^j$.
+Apply \cref{eq:zeroslow,eq:zeroshigh} with $T=1/h_*$.
+By \cref{eq:meshPoincare} and $\log(1/h)\ll\log L$,
+the whole zero sum is $O(L h_*^{1/2}\|R_*\|_{H^1})$ in
+character norm. The trivial-zero and imprimitive terms in
+\cref{eq:poslogexplicit} obey the same estimate, since their
+bounds use $\|R_*\|_2$ and $L\|R_*\|_\infty$. These arguments
+extend from smooth to $H^1$ packets by continuity.
+As $\|R_*\|_{H^1}\ll e^{-j}\NN(R_*)$, summing with
+Cauchy--Schwarz over the bounded-overlap packets gives
+\begin{equation}
+ \|U(R)\|\ll L\sqrt h\,\NN(F).
+ \label{eq:meshU}
+\end{equation}
+Here $\sum_{j\ge0}e^{-j}\ll1$ and the squared packet norms
+sum to $O(\NN(R)^2)$.
+
+For the diagonal and the model, use the unit log packets of
+\cref{sec:cutoff}, with cell length bound $h_j=h\exp((j+1)_+/L)$
+on the packet $[j-1,j+1]$. For the diagonal,
+\cref{eq:meshPoincare} adds $h_j^{1/2}$ to one
+point-evaluation factor in the proof of \cref{eq:DMtotal}. Since
+$(1+j)e^{-2j/L}h_j^{1/2}\ll Lh^{1/2}$ for $j\ge0$, we have
+$|\mathcal D(R,G)|\ll Lh^{1/2}\NN(F)\NN(G)$. For the model,
+take two packets indexed by $j\le k$, at least one of which is a
+residual piece. In the estimate leading to \cref{eq:Mpacket},
+the physical $L^1$ norm of either residual packet has a factor at most $h_k$
+by \cref{eq:meshPoincare}. We can apply the lattice quadrature
+bound to either packet by the symmetry of $\mathcal M$. Thus
+the packet coefficient in \cref{eq:Mpacket} can use
+\[
+     \min\{ e^{-(k-j)/2},\ h_k e^{(k-j)/2}\}
+\]
+in place of $e^{-(k-j)/2}$. If the residual is in the lower packet,
+one can use the factor $h_k e^{-(k-j)/2}$ directly.
+For nonzero blocks $k\ge L-O(1)$ and
+$(1+(k-L)_+)s_k^2\ll L e^{-k/L}$.
+If $j\ge0$, then $s_j/s_k\ll e^{(k-j)/L}$, so the
+coefficient is at most
+\[
+ C L\min\{e^{-(1/2-1/L)(k-j)},\ h e^{(1/2+1/L)(k-j)}\},
+\]
+using $e^{-k/L}h_k\ll h$. Its sum in either index is
+$O(Lh^{1/2-1/L})=O(L\sqrt h)$ by splitting at $k-j=\log(1/h)$.
+If $j<0$, use $s_j/s_k\le e^{(k-j)/8}$ and $k-j\ge L-O(1)$
+to obtain row and column sums $O(L e^{-3L/8})$.
+Consequently,
+\begin{equation}
+ \frac{|\mathcal D(R,G)|+|\mathcal M(R,G)|}{\SSS(N)}
+         \ll L\sqrt h\,\NN(F)\NN(G).
+ \label{eq:meshDM}
+\end{equation}
+
+\subsection{Norm comparison and matrix entries}
+
+For two unit tests in the retained interval, split each into its
+projection and residual. Positivity of the character form
+and \cref{eq:DMtotal} give
+\[
+ \|U(P_hF)\|^2\ll\SSS(N)(L+E_N^{\mathrm{mesh}}(\tau)).
+\]
+For the mesh in \cref{eq:grid}, \cref{eq:meshU} is $O(L^{-1/2}\tau^{-1})$
+on unit tests. Each mixed character contribution, normalized
+by $\SSS(N)$, therefore has size
+$O(\tau^{-1}\sqrt{1+E_N^{\mathrm{mesh}}(\tau)/L})$.
+The contribution with two residuals is $O(L^{-1}\tau^{-2})$.
+Equation \eqref{eq:meshDM} adds $O(L\sqrt h)=O(L^{-1/2}\tau^{-1})$.
+The term with both projected tests is bounded
+by $E_N^{\mathrm{mesh}}(\tau)$ because $P_h$ has norm one.
+Using $\sqrt{1+t}\le1+t/2$ and applying \cref{thm:cutoff}
+gives the upper bound in \cref{eq:mesh}. The lower bound follows
+by restriction. The number of cells is
+$O(L/h+\sum_{q\ge0}(L/h)e^{-q}+\log L)=O(L/h)$, proving the
+dimension bound.
+
+For an explicit matrix, let $\ell_i$ be the linear hat function at
+the interior node $\xi_i=\xi(r_i)$ and let
+$F_i(r)=e^r\ell_i(\xi(r))$. Define $f_i$ from $F_i$ as in
+\cref{sec:cutoff}, and let
+$B_{ij}=\B(f_j,f_i)/\SSS(N)$ using \cref{eq:form}.
+The Gram matrix $G$ in \cref{eq:exactdirichlet} is tridiagonal with
+\[
+ G_{ii}=\frac{1}{2\pi}
+       \left(\frac{1}{\xi_i-\xi_{i-1}}
+                  +\frac{1}{\xi_{i+1}-\xi_i}\right),
+ \qquad
+ G_{i,i+1}=G_{i+1,i}=-\frac{1}{2\pi(\xi_{i+1}-\xi_i)}.
+\]
+Then $E_N^{\mathrm{mesh}}(\tau)$ is the largest absolute
+generalized eigenvalue of $Bv=\lambda Gv$. The small number of
+rows is a statement about the test space. Evaluating its entries
+still involves prime-power sums and model integrals at scales up
+to the cutoff.
+
+\subsection{Trace norm and spectral compression}
+
+Use $\|\cdot\|_{S_1}$ for the trace norm, the sum of singular
+values. We view the forms in \cref{eq:split} as operators on
+the Hilbert space with norm $\NN$, identified with the Hardy
+space by the dense test vectors in \cref{sec:cutoff}.
+
+\begin{theorem}[Trace norm at a fixed modulus]
+\label{thm:tracecompression}
+Assume $\grh(N)$ and write $L=\log N$. Then
+\begin{equation}
+ \|\mathcal A\|_{S_1}+\|\mathcal D\|_{S_1}
+       +\|\mathcal M\|_{S_1}/\SSS(N)\ll L^2.
+ \label{eq:traceterms}
+\end{equation}
+In particular, $T_N/\SSS(N)$ is trace class, with trace norm
+$O(L^2)$. For $3\le\tau\le L$, the finite matrix criterion
+in \cref{thm:mesh} admits a compression of dimension
+$O(L^2\tau)$. If $E_N^{\rm comp}(\tau)$ is the normalized
+norm on this compressed space, then
+\begin{equation}
+ E_N^{\rm comp}(\tau)\le \frac{\|T_N\|}{\SSS(N)}
+  \le (1+O(L^{-1}))E_N^{\rm comp}(\tau)+O(\tau^{-1}).
+ \label{eq:compressedmesh}
+\end{equation}
+The space is chosen from the separate matrices of
+$\mathcal A$ and $\mathcal D+\mathcal M$.
+\end{theorem}
+
+For the character term,
+$\|\mathcal A\|_{S_1}= (2/\varphi(N))\sum_{\chi\ {\rm odd}}
+\|\ell_\chi\|_{\NN^*}^2$ by positivity and the finite sum
+of rank-one operators. We estimate the mean of these
+squared dual norms. First separate the part of the test
+with $r\le3$ by a fixed smooth cutoff, leaving a part
+$F_+$ supported in $r\ge2$. The omitted evaluations at
+prime powers with $\log n\le3$ have bounded dual norm.
+In \cref{eq:poslogexplicit}, the trivial-zero and
+imprimitive terms cost $O(L)$ in each dual norm, by
+the estimates following that equation.
+
+Put $\rho(v)=1/\cosh v$ and write $F_+(r)=\rho(r/L)b(r)$.
+Since $W_N(r)\asymp e^{2r/L}$ on $r\ge0$ and
+$|\rho'/\rho|\le1$, the product rule gives
+$\|b\|_{H^1}\ll\NN(F)$. The dual norm of the truncated
+zero functional is therefore bounded by a constant
+times the $H^{-1}(\mathbb R)$ norm of
+\[
+ g_{\chi,T}(r)=\rho(r/L)
+       \sum_{\substack{\gamma\in\mathcal Z_\chi\\|\gamma|\le T}}
+             e^{ir\gamma}.
+\]
+Its Fourier transform is
+$L\sum_{|\gamma|\le T}\widehat\rho(L(t+\gamma))$ in the
+convention above. On bins
+$\gamma+t\in[m/L,(m+1)/L)$, the Fourier weight is
+$O((1+|m|)^{-3})$. The short zero count
+\cref{eq:shortzerocount} and the triangle inequality in
+character mean square give
+\[
+ \|\widehat g_{\chi,T}(t)\|_\chi\ll L+\log(2+|t|)
+\]
+uniformly in $T$. Indeed the bin-count bound is
+$O(1+L^{-1}\log(2+|-t+m/L|))$ and the bin weights
+are summable against this bound. Plancherel with the
+$H^{-1}$ weight $(1+t^2)^{-1}$ now gives
+\[
+ \frac2{\varphi(N)}\sum_{\chi\ {\rm odd}}
+         \|g_{\chi,T}\|_{H^{-1}}^2
+  \ll \int_{\mathbb R}\frac{(L+\log(2+|t|))^2}{1+t^2}\,\ud t
+  \ll L^2.
+\]
+The truncated functionals converge on compact smooth
+tests by the ordinary zero count and rapid Fourier
+decay. Their dual norms are lower semicontinuous under
+this convergence. With the two error terms this proves
+the trace estimate for $\mathcal A$.
+
+The diagonal is a positive sum of point evaluations.
+At $r\ge0$ the squared dual evaluation norm is
+$O(e^{-2r/L})$ by local Sobolev embedding. On an interval
+$[j,j+1]$, $j\ge0$, Chebyshev's bound gives
+$\sum_{\log n\in[j,j+1]}\Lambda(n)^2/n\ll 1+j$.
+Its trace is thus bounded by
+$O(\sum_{j\ge0}(1+j)e^{-2j/L})=O(L^2)$.
+
+For the continuous term, use the expansion in
+\cref{sec:cutoff}. For $d\ge1$ put $D=dN$ and let
+$\mathcal C_D$ be the form of odd periodization on compact
+tests, before subtracting the zero translate:
+\[
+ \mathcal C_D(F,G)=
+   \int_0^\infty w(x)\overline{\sum_{\ell\in\mathbb Z}
+                                 z_o(x+\ell D)}\,\ud x .
+\]
+Then $\mathcal M/\SSS(N)=\sum_{d\ge1}a_N(d)
+(\mathcal C_{dN}-\mathcal I)$, where
+$\mathcal I(F,G)=\int F(r)\overline{G(r)}\,\ud r$.
+The periodic bilinear form is half the $L^2(0,D)$ pairing
+of the two periodized odd extensions. Its sine expansion
+therefore gives
+\begin{equation}
+ \mathcal C_D(F,G)=\frac4D\sum_{m\ge1} u_{m,D}(F)
+                                  \overline{u_{m,D}(G)},
+ \qquad
+ u_{m,D}(F)=\int_0^\infty w(x)\sin(2\pi mx/D)\,\ud x .
+ \label{eq:periodtr}
+\end{equation}
+
+Localize both tests to unit log packets with centers $j,k$.
+On the $j$th packet, set $X=e^j$ and $s_j=W_N(j)^{-1/2}$.
+The $L^1$ bounds for the physical weight and its derivative
+are $O(s_j\sqrt X\,\NN(F))$ and
+$O(s_jX^{-1/2}\NN(F))$. Integration by parts in
+\cref{eq:periodtr} thus gives the packet dual bound
+\[
+ \|u_{m,D}\|\ll s_j\sqrt X\min(1,D/(mX)).
+\]
+If $j\le k$ and $V=e^k$, summing the trace norms of the
+rank-one terms across the two packets gives at most
+\[
+ \frac{Cs_js_k\sqrt{XV}}{D}
+ \sum_{m\ge1}\min(1,D/(mX))\min(1,D/(mV))
+    \ll s_js_k(1+k-j)e^{-(k-j)/2}.
+\]
+The last bound follows by replacing the decreasing summand
+with its integral and splitting at $D/V$ and $D/X$.
+The $\mathcal I$ term is zero for disjoint packets.
+On either packet the inclusion into unweighted $L^2$
+has Hilbert--Schmidt norm $O(s_j)$, by integrating
+the squared dual evaluation norm over the packet.
+The trace norm of the product of two Hilbert--Schmidt
+maps is bounded by the product of their norms.
+Thus for overlapping packets the $\mathcal I$ term
+obeys the same displayed bound up to a constant.
+
+The difference $\mathcal C_D-\mathcal I$ is zero when
+$D>2e^{k+1}$ on these packets, since all nonzero translates
+and reflections then miss the two supports.
+The localization maps have bounded operator norms, so the
+same block trace bounds hold after localization on the full
+space. Now $s_j/s_k\le e^{(k-j)/8}$ for $j\le k$.
+Summing first over $j\le k$ and then over
+$k\ge\log(D/2)-1$ gives $O(LD^{-2/L})$, since
+$s_k^2\ll e^{-2k/L}$ there. The opposite ordering is
+identical by adjunction. In particular the blocks converge
+in trace norm, even though $\mathcal C_D$ and $\mathcal I$
+were defined separately on compact tests only.
+Finally $\sum_{d\le u}a_N(d)\ll1+\log u$ implies
+$\sum_{d\ge1}a_N(d)d^{-2/L}\ll L$ by partial summation.
+The series for $\mathcal M/\SSS(N)$ thus has trace norm
+$O(L^2)$ and agrees with the original form on compact
+tests. This proves \cref{eq:traceterms}.
+
+To get the compressed matrix, use the mesh in
+\cref{thm:mesh} and form the two self-adjoint matrices
+of $\mathcal A/\SSS(N)$ and
+$(\mathcal D+\mathcal M)/\SSS(N)$ separately in an
+orthonormal basis for its energy norm. Their trace bounds
+persist after compression. Select the span of the
+eigenvectors of these two matrices with absolute eigenvalue
+greater than $\tau^{-1}$. The span has dimension
+$O(L^2\tau)$ by \cref{eq:traceterms}. For its orthogonal
+projection $P$, each matrix has norm at most
+$\tau^{-1}$ when restricted to the complement in one
+argument. Thus their difference changes by at most
+$4\tau^{-1}$ in operator norm when compressed to $P$.
+Apply \cref{thm:mesh} to get \cref{eq:compressedmesh}.
+For example, $\tau=\log L$ gives an additive $o(1)$
+error and dimension $O(L^2\log L)$. This construction
+starts with the explicit mesh matrices of \cref{sec:mesh}.
+
+The trace bound also gives a scalar criterion. Put
+$S_N=T_N/\SSS(N)$ and $m_N=2\lceil\log L\rceil$.
+Then \cref{eq:goal} is equivalent to
+\begin{equation}
+       \bigl(\operatorname{Tr} S_N^{m_N}\bigr)^{1/m_N}
+              \longrightarrow 0.
+ \label{eq:tracemoment}
+\end{equation}
+Indeed, for even $m$ the trace is the sum of the $m$th
+powers of absolute eigenvalues. Its $m$th root lies between
+$\|S_N\|$ and $(C L^2)^{1/m}\|S_N\|^{1-1/m}$ by
+\cref{eq:traceterms}, with $(C L^2)^{1/m_N}=O(1)$.
+
+\subsection{The signed trace and a logarithmic-derivative mean}
+
+For $a>0$ define
+\[
+ \mathcal L_N(a)=\frac2{\varphi(N)}
+    \sum_{\chi\ {\rm odd}}\int_{\mathbb R}
+       \frac{|(L'/L)(1/2+a+it,\chi)|^2}{(1+a)^2+t^2}\,\ud t .
+\]
+The $L$-functions are for the characters modulo $N$, including
+their imprimitive Euler factors when applicable.
+
+\begin{theorem}[A necessary scalar mean-square law]
+\label{thm:signedtrace}
+Under $\grh(N)$, uniformly as $N$ tends to infinity through
+even moduli, with $L=\log N$,
+\begin{equation}
+ \operatorname{Tr} T_N
+   =\mathcal L_N(1/L)-\frac{\pi}{4}(1-e^{-2})L^2+O(L\log L).
+ \label{eq:signedtrace}
+\end{equation}
+Moreover, with $S_N=T_N/\SSS(N)$,
+\begin{equation}
+ |\operatorname{Tr} S_N|
+    \ll L^{3/2}\bigl(1+(\log L)\|S_N\|\bigr).
+ \label{eq:signedtracenorm}
+\end{equation}
+Consequently, along any sequence on which
+\cref{eq:goal} holds, one has
+\begin{equation}
+ \frac{\mathcal L_N(1/L)}{L^2}\longrightarrow
+               \frac{\pi}{4}(1-e^{-2}).
+ \label{eq:necessaryderivativelaw}
+\end{equation}
+\end{theorem}
+
+The evaluation kernel for \cref{eq:logenergy} can be calculated
+on the full line. With $F(r)=e^r V(\xi(r))$, use
+$\xi(r)=\int_r^\infty W_N(t)^{-1}e^{-2t}\,\ud t$.
+This maps the energy to $(2\pi)^{-1}\int_0^\infty|V'|^2$.
+The evaluation kernel in $\xi$ is $2\pi\min(\xi,\xi')$,
+since evaluation at $\xi$ is integration of the derivative
+from zero to $\xi$. Derivatives of compactly supported tests
+are dense in $L^2(0,\infty)$: the integral of a compact
+derivative candidate can be adjusted by a bump of arbitrarily
+small $L^2$ norm spread over a distant interval.
+Transforming back gives
+\begin{equation}
+ K_N(r,s)=
+ \sum_{a\in\{\alpha,1/8\}}\frac{\pi}{1+a}
+               e^{-a(r+s)} e^{-(1+a)|r-s|}.
+ \label{eq:fullenergykernel}
+\end{equation}
+The individual summand is also the kernel for the energy
+with weight $e^{2ar}$ in \cref{eq:logenergy}.
+
+For a finite prime-power sum in $\ell_\chi$, contracting
+with \cref{eq:fullenergykernel} and applying the Fourier
+transform of $(\lambda^2+t^2)^{-1}$, $\lambda=1+a$,
+gives a sum of two weighted integrals of squared Dirichlet
+polynomials, one for each $a$. Smooth truncations in
+$r$ converge in $\NN^*$ by \cref{eq:Utail}. Since the
+kernel is a sum of two positive kernels, the polynomial
+limits exist in both weighted $L^2$ spaces. Under GRH,
+partial summation using $\psi(x,\chi)\ll \sqrt x\log^2(Nx)$
+for odd $\chi$ identifies the pointwise limits with
+$-L'/L$ on the respective lines \cite[Section~4]{LeeGRH}.
+Thus $\operatorname{Tr}\mathcal A=\mathcal L_N(\alpha)+
+\mathcal L_N(1/8)$.
+
+The second term is $O(1)$. To see this, split at
+$r=(1/2)L$ with a smooth transition of width one.
+The short Dirichlet polynomial has bounded character
+mean square for each $t$ by odd orthogonality, since its
+indices are below $e\sqrt N$ and no two have sum divisible
+by $N$ for large $N$. The diagonal series on this line
+is bounded by $\sum_n\Lambda(n)^2 n^{-5/4}<\infty$.
+For the long part, the energy with weight $e^{r/4}$
+dominates $\NN^2$ by a factor $\gg e^{2(1/8-\alpha)L/2}$
+on its support. The character dual bound averaged in
+\cref{eq:traceterms} therefore gives a power saving in the
+mean squared dual norm in this stronger energy. Its kernel
+is the $a=1/8$ summand of \cref{eq:fullenergykernel}, so
+this controls the long part of the indicated integral.
+
+For the diagonal, contraction at $r=s=\log n$ gives
+\[
+ \operatorname{Tr}\mathcal D
+    =\sum_{a\in\{\alpha,1/8\}}\frac{\pi}{1+a}
+        \sum_{(n,N)=1}\frac{\Lambda(n)^2}{n^{1+2a}}
+    =\frac{\pi}{4}L^2+O(L).
+\]
+Indeed the prime number theorem under RH and partial
+summation give $\sum_n\Lambda(n)^2 n^{-1-2a}
+=(2a)^{-2}+O(1)$ uniformly for $0<a\le1/8$. Removing
+primes dividing $N$ costs $O((\log L)^2)$:
+$\sum_{p\mid N}(\log p)^2/(p-1)\ll(\log L)^2$ by
+splitting at $p=L$ and using $\sum_{p\mid N}\log p\le L$
+on the large primes.
+
+To take the trace of the periodized model
+$\mathcal C_D-\mathcal I$ from \cref{eq:periodtr},
+write the physical kernel of the $a$ summand as
+\[
+ k_a(x,y)=\frac{\pi}{1+a}
+        \frac{\min(x,y)^{1/2}}{\max(x,y)^{3/2+2a}} .
+\]
+Its trace contribution is
+\begin{equation}
+ \int_0^\infty \sum_{\ell\ne0}
+        \operatorname{sgn}(x+\ell D)k_a(x,|x+\ell D|)
+                   \,\ud x .
+ \label{eq:periodtrintegral}
+\end{equation}
+To justify this integral, multiply both test arguments
+by smooth log cutoffs that tend to one and have bounded
+derivatives, with compact support at every stage. The
+multipliers and their adjoints tend strongly to the identity.
+For the adjoints this follows first on the dense span of
+evaluation vectors, where they act by the cutoff values.
+Convergence of the traces follows from the trace-norm
+bound proved for the periodized model. With cutoffs, the
+trace is an integral of the kernel by the rank-one
+evaluation formula on the finitely many retained lines.
+For large $x$, odd lattice summation in $y$ is bounded
+by the total variation of the odd extension of $k_a(x,y)$
+with the cutoff. This is $O(x^{-1-2\Re a})$, as is the
+zero translate being subtracted. The kernel and the
+cutoff times the kernel have the same variation bound,
+since a derivative of a log cutoff contributes $O(1/y)$.
+For $x<D/2$, pair the two signs at $mD\pm x$ for each
+$m\ge1$. Differentiation in $y$ gives
+$O(x^{3/2}(mD)^{-5/2-2\Re a})$ for the difference.
+These estimates justify the removal of the cutoffs and
+give a holomorphic integral on $\Re a>0$.
+
+For $\Re a>1/2$ the individual line integrals in
+\cref{eq:periodtrintegral} are absolutely summable. Scaling
+a positive shift to one, the two difference terms integrate
+to $2\mathrm B(3/2,2a)$ after extracting the factor
+$\pi/(1+a)$. In the reflection integral the substitution
+$u=x/(1-x)$ on $0<x<1/2$ gives
+$2\int_0^1 u^{1/2}(1+u)^{2a-1}\,\ud u$.
+Thus by analytic continuation \cref{eq:periodtrintegral}
+equals $(\pi/(1+a))D^{-2a}\zeta(2a)J(a)$, where
+\[
+ J(a)=2\mathrm B(3/2,2a)-2\int_0^1 u^{1/2}(1+u)^{2a-1}\,\ud u.
+\]
+The pole at $a=1/2$ is removable because $J(1/2)=0$.
+Summing the traces over $d$ using the absolute
+trace-norm convergence gives
+\begin{equation}
+ \operatorname{Tr}\mathcal M
+  =\sum_{a\in\{\alpha,1/8\}}\frac{\pi}{1+a}
+      N^{-2a}\zeta(2a)J(a)\SSS(N)\zeta(1+2a)H_N(2a),
+ \label{eq:modeltraceexact}
+\end{equation}
+with the Euler factor $H_N$ of \cref{sec:zeros}.
+By \cref{eq:condconstant}, $\SSS(N)H_N(0)=1$. On
+$0\le s\le2/L$, logarithmic differentiation of the Euler
+product gives $H_N'/H_N=O(1+\sum_{p\mid N}\log p/(p-1))
+=O(\log L)$, splitting at $p=L$ as above. The primes
+not dividing $N$ have summable derivative bounds
+$O((\log p)/p^2)$ after their linear terms cancel.
+It follows that $\SSS(N)H_N(2/L)=1+O((\log L)/L)$.
+Since $J(a)=1/a+O(1)$ as $a\downarrow0$ and $\zeta(0)=-1/2$,
+the $a=\alpha$ term in \cref{eq:modeltraceexact} is
+$-\pi e^{-2}L^2/4+O(L\log L)$. The fixed $a=1/8$
+term is $o(1)$ by the $N^{-1/4}$ factor and the bounded
+Euler factors at $1/4$. Combining the three trace evaluations
+proves \cref{eq:signedtrace}.
+
+For \cref{eq:signedtracenorm}, let $H=L\log L$ and
+$h=L^{-1/2}$. Take a uniform mesh of maximum step $h$
+on $[0,H]$ and let $P$ be the orthogonal projection
+onto the span of its evaluation vectors. For $Q=1-P$,
+each residual $QF$ vanishes at the nodes. Its parts on
+compact log packets in $[0,H]$ have weighted $L^2$ norm
+$O(h\NN(F))$ and weighted supremum norm
+$O(h^{1/2}\NN(F))$ by the cell estimates from
+\cref{sec:mesh}. Use smooth cutoffs with transition
+width one to split off the regions $r\le1$ and
+$r\ge H-1$.
+
+For the character trace of the residual on the core
+$2\le r\le H$, use the function $g_{\chi,T}$ from
+the proof of \cref{eq:traceterms}. The residual
+factored as $\rho(r/L)b(r)$ has
+$\|b\|_{H^1}\ll\NN(F)$ and $\|b\|_2\ll h\NN(F)$.
+The squared dual bound for its pairing with the zero
+sum uses $\|b\|_2^2$ at frequencies $|t|\le1/h$ and
+$\|b\|_{H^1}^2$ with weight $(1+t^2)^{-1}$ above
+$1/h$. Averaging the bounds
+$\|\widehat g_{\chi,T}(t)\|_\chi\ll L+\log(2+|t|)$
+gives $O(L^2h)$ independently of $T$.
+The prime evaluations at $r\le3$ cost $O(h)$ in the
+mean squared dual norm. The explicit-formula remainders
+on the core cost $O(L^2 h)$ by the residual $L^2$
+and point-evaluation bounds. On $r\ge H-1$, the same
+$H^{-1}$ estimate with $\rho((r-H+1)/L)$ instead gives
+$O(L^2e^{-2H/L})$: the translated Fourier weights
+have the same magnitudes, and the factored test now
+has $H^1$ norm $O(e^{-H/L}\NN(F))$.
+It follows that
+$\|Q\mathcal A Q\|_{S_1}\ll L^2(h+e^{-2H/L})$.
+The diagonal point evaluations give
+$\|Q\mathcal D Q\|_{S_1}\ll L^2h+L(H+L)e^{-2H/L}$
+by the same split.
+
+For the continuous term, the sine functional bound on
+the core residual packet now contains
+$\min(h,D/(mX))$ instead of $\min(1,D/(mX))$.
+In the trace-norm estimate of \cref{eq:periodtr} both
+arguments are residuals. The product integral for the
+two sine bounds gains a factor $h$ by rescaling its
+integration variable by $h$. The zero translate also
+gains $h$ from the two residual point evaluations.
+This gives $O(h L^2)$ on the normalized trace scale
+after summing over packets and periods. If either test
+is supported in $r\ge H-1$, the previous packet sum
+starts at larger index $\max(H,\log D)-O(1)$, so its
+sum over $d$ is $O(L(H+L)e^{-2H/L})$. Here one splits
+the sum at $d=e^H/N$ and uses
+$\sum_{d\le u}a_N(d)\ll1+\log u$.
+If either test is supported in $r\le1$, the packet
+separation for $D=dN$ gives $O(D^{-1/4})$ in trace
+norm for that period, by summing
+$(1+k-j)e^{-3(k-j)/8}$ for $j\le2$ and
+$k\ge\log D-O(1)$. This gives $O(N^{-1/4})$ on the
+normalized scale. All these bounds hold after composing
+with $Q$ and with the smooth cutoffs, which are bounded
+operators. We have therefore shown
+\[
+ \|Q S_N Q\|_{S_1}\ll L^2h+L(H+L)e^{-2H/L}+N^{-1/4}.
+\]
+The trace on $P$ is at most $\operatorname{rank}(P)\|S_N\|$
+in absolute value, and $\operatorname{rank}(P)\ll H/h+1$.
+The cross terms have zero trace. Substitution gives
+\cref{eq:signedtracenorm}. Finally $\SSS(N)\ll\log L$
+by \cref{eq:subseries} and Mertens' bound applied to the
+primes up to $L$, with the contribution of larger
+prime divisors bounded by an absolute factor. If
+\cref{eq:goal} holds, then \cref{eq:signedtracenorm}
+gives $\operatorname{Tr}T_N=o(L^2)$, and
+\cref{eq:signedtrace} proves \cref{eq:necessaryderivativelaw}.
+
+\subsection{Local logarithmic-derivative means}
+
+Put $c(b)=(1-e^{-2b})/(4b^2)$ for $b>0$. In this subsection
+$a=b/L$, $\sigma=1/2+a$, and $D_\chi(t)=(L'/L)(\sigma+it,\chi)$.
+Use $\mathbf E_N$ for the average over odd characters,
+with weight $2/\varphi(N)$.
+
+\begin{theorem}[A necessary local mean-square law]
+\label{thm:localderivative}
+Assume $\grh(N)$ and let $N$ tend to infinity along a sequence
+on which $\|S_N\|\ll L^{1-\varepsilon}$ for some fixed
+$0<\varepsilon\le1$. This holds in particular under
+\cref{eq:goal}. For every fixed $b>0$,
+\begin{equation}
+ \frac{\mathbf E_N |D_\chi(t)|^2}{L^2}\,\ud t
+           \ \longrightarrow\ c(b)\,\ud t
+ \label{eq:localderivativelaw}
+\end{equation}
+against continuous compactly supported tests in $t$ and
+on every bounded interval. The corresponding measures
+with densities $\mathbf E_N D_\chi(t)/L$ and
+$\mathbf E_N D_\chi(t)^2/L^2$ converge to zero already
+under $\grh(N)$ against compactly supported continuous
+tests. In particular the limit in
+\cref{eq:localderivativelaw} is halved if $|D_\chi|^2$
+is replaced by $(\Re D_\chi)^2$.
+\end{theorem}
+
+Use the pure exponential energy
+$(2\pi)^{-1}\int e^{2ar}|F-F'|^2$ and let $T_{a,v}$
+be the form of $T_N$ after multiplication of both tests
+by $e^{-iv r}$, where $v\in\mathbb R$. Its evaluation
+kernel is the $a$ term of \cref{eq:fullenergykernel}.
+The arithmetic trace is therefore
+\begin{equation}
+ \operatorname{Tr}\mathcal A_{a,v}
+     =\int_{\mathbb R}\frac{\mathbf E_N|D_\chi(t)|^2}
+                             {(1+a)^2+(t-v)^2}\,\ud t .
+ \label{eq:shiftedtracearith}
+\end{equation}
+The argument proving \cref{eq:traceterms} applies with
+$\rho(ar)$ in the zero functional and with the phase
+$e^{-iv r}$ placed in that functional. Binning the
+transformed damping factor in intervals of length $1/L$
+still gives the bound $O_b(L+\log(2+|t-v|))$ in the
+character norm. The prime-power and trivial-zero terms
+use the modulus of the phase only. Hence
+\begin{equation}
+ \operatorname{Tr}\mathcal A_{a,v}
+                  \ll_b (L+\log(2+|v|))^2 .
+ \label{eq:localderivativeupper}
+\end{equation}
+For example, the Fourier proof bounds the arithmetic
+dual norm by the $H^{-1}$ norm of the shifted zero sum,
+whose mean square integrates
+$(L+\log(2+|t-v|))^2/(1+t^2)$.
+With either character input restricted to $r\ge H$,
+the squared dual bound for that input gains $e^{-2aH}$
+by using $\rho(a(r-H))$ instead. The trace norm of the
+resulting bilinear form then gains $e^{-aH}$ by the
+Hilbert--Schmidt product bound. These estimates also
+justify the polynomial limits in \cref{eq:shiftedtracearith},
+as in the proof of \cref{eq:signedtrace}.
+
+The diagonal trace is unaffected by the phase. Its
+main term in the new energy is $\pi L^2/(4b^2)$ with
+error $O_b(L)$. The preceding model trace calculation uses
+$k_a(x,y)(x/y)^{-iv}$ in place of $k_a(x,y)$.
+The variation and small-$x$ bounds in the proof of
+\cref{eq:periodtrintegral} continue to hold with constants
+depending on $v$. The resulting factor $J(a)$ in
+\cref{eq:modeltraceexact} is replaced by
+\[
+ \mathrm B(3/2-iv,2a)+\mathrm B(3/2+iv,2a)
+  -\int_0^1 (u^{1/2-iv}+u^{1/2+iv})(1+u)^{2a-1}\,\ud u .
+\]
+It again vanishes at $a=1/2$ and is $1/a+O_v(1)$
+at zero. Thus for fixed $b,v$ the deterministic trace is
+\begin{equation}
+ \operatorname{Tr}(\mathcal D_{a,v}+\mathcal M_{a,v})
+        =\pi c(b)L^2+O_{b,v}(L\log L).
+ \label{eq:shiftedtracedet}
+\end{equation}
+Here the estimates for $\SSS(N)H_N(2a)$ from
+\cref{eq:modeltraceexact} hold with $b$ fixed, giving
+$1+O_b((\log L)/L)$.
+
+For completeness we compare the signed trace in this
+energy with the original norm, including when $b<1$.
+Take $H=(\varepsilon/8)L\log L$ and $h=L^{-\varepsilon/4}$,
+and cut the
+test arguments smoothly above $H$ with a transition of
+width one. The trace-norm cost for the discarded
+character terms is $O_{b,v}(L^2 e^{-aH})$ by the
+dual bounds above. For the diagonal it is
+$O_b(L(H+L)e^{-2aH})$ by the atom count in
+\cref{sec:mesh}. For the model, the packet estimate
+following \cref{eq:periodtr} now uses $s_j=e^{-aj}$.
+Summing the packets with larger index
+$k\ge\max(H,\log(dN))-O(1)$ and then over $d$
+costs $O_{b,v}(\SSS(N)L(H+L)e^{-2aH})$.
+In particular the discarded trace norms total $o_{b,v}(L^2)$,
+since $\SSS(N)\ll\log L$. The same estimates on the full
+space with $k\ge\log(dN)-O(1)$ prove trace convergence
+of the continuous form in the new energy.
+
+On the retained part, take the orthogonal projection onto
+the evaluation vectors at a mesh of maximum step $h$
+on $[0,H+1]$ in the pure energy. As in the proof of
+\cref{eq:signedtracenorm}, residuals vanish at the mesh
+points. In the character trace the low Fourier frequencies
+use the residual $L^2$ gain $h$ and the high frequencies
+use the $H^{-1}$ weight, split at $1/h$. In the model
+trace the two residual sine bounds contain $\min(h,D/(mX))$,
+so the product integral gains $h$. The diagonal gains
+$h$ by residual point evaluation. These arguments give
+$O_{b,v}(\SSS(N)L^2h)$ in trace norm on the complement
+of the mesh projection, plus $O_{b,v}(\SSS(N)N^{-1/4})$
+for the low model region $r\le1$. The latter is the same
+separated-packet estimate as in the proof of
+\cref{eq:signedtracenorm}, since $a\le1/8$ for large $N$.
+
+The projected trace has at most $O(H/h+1)$ dimensions.
+On the retained supports the old energy norm of each
+cutoff and modulated test is at most a constant times
+$e^{(\alpha-a)_+H}$ times its pure exponential norm.
+Indeed $W_N(r)\le e^{2\alpha r}$ for $r\ge0$ and
+$W_N(r)\le e^{r/4}\le e^{2ar}$ for $r\le0$.
+The cutoff and phase derivatives are bounded for fixed
+$v$. Consequently the projected trace has absolute value
+at most
+\[
+ O_{b,v}\bigl((H/h+1)\SSS(N)\|S_N\|
+                       e^{2(\alpha-a)_+H}\bigr)=o(L^2)
+\]
+along the sequence of the theorem. In fact
+$e^{2(\alpha-a)_+H}\le L^{\varepsilon/4}$, so with the
+norm bound the power of $L$ before logarithms is at most
+$2-\varepsilon/2$.
+Together with the residual and discarded traces this
+shows $\operatorname{Tr}T_{a,v}=o(L^2)$.
+\Cref{eq:shiftedtracearith,eq:shiftedtracedet} give
+\[
+ \frac1{L^2}\int_{\mathbb R}
+     \frac{\mathbf E_N|D_\chi(t)|^2}{(1+a)^2+(t-v)^2}\,\ud t
+                        \longrightarrow \pi c(b)
+ \qquad(v\in\mathbb R\ \text{fixed}).
+\]
+
+The limit of the Poisson integrals determines the local
+limit. By \cref{eq:localderivativeupper}, the mass of a
+unit interval at height $v$ is
+$O_b((1+L^{-1}\log(2+|v|))^2)$ for the measures in
+\cref{eq:localderivativelaw}. This makes the weighted
+tails uniformly negligible and permits passage to any
+vague subsequential limit in the Poisson integrals.
+Every such limit is translation bounded and has
+convolution with the Poisson kernel at height one
+equal to $c(b)$. To see uniqueness, subtract $c(b)\,\ud t$.
+The Poisson semigroup makes the convolution vanish at
+every height greater than one. Harmonic uniqueness
+then gives vanishing at all positive heights, and the
+approximate identity recovers the zero measure.
+
+The analogous convolutions for $D_\chi(t)$ and $D_\chi(t)^2$
+are particularly simple. With $\lambda=1+a$, the integral
+of either power against $((t-v)^2+\lambda^2)^{-1}$ is
+$\pi/\lambda$ times that power of
+$(L'/L)(\sigma+\lambda+iv,\chi)$. This follows first for
+finite Dirichlet polynomials by the Fourier transform
+of the Poisson kernel and then by the weighted $L^2$
+limit in \cref{eq:shiftedtracearith}. The right side is
+$O(1)$ since $\sigma+\lambda>3/2$. For the normalized
+measures of $D_\chi$ or $D_\chi^2$, the same unit-interval
+bounds hold for total variation, by Cauchy--Schwarz for
+the first power and by \cref{eq:localderivativeupper}
+for the second. Thus uniqueness gives their zero local limits.
+Finally $2(\Re D_\chi)^2=|D_\chi|^2+\Re(D_\chi^2)$.
+This finishes the proof of \cref{thm:localderivative}.

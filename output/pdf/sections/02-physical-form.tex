@@ -1,0 +1,79 @@
+\section{The form in physical coordinates}
+\label{sec:form}
+
+Let $N>e^{10}$ be even, put $\alpha=1/\log N$, and write $\Lambda$ for the
+von Mangoldt function. For a positive even integer $h$, define
+\begin{equation}
+  \SSS(h)=2\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right)
+     \prod_{\substack{p\mid h\\p>2}}\frac{p-1}{p-2}.
+  \label{eq:series}
+\end{equation}
+For $f,g\in C_c^\infty(0,\infty)$, the variables of $f$ and $g$ are scaled
+by $N$. The Hardy vectors of Li and Liu~\cite[Proposition~7.4]{LiLiu} have
+squared norm
+\begin{equation}
+  \E(f)=\|v_N(f)\|^2
+    =\frac{1}{2\pi}\int_0^\infty
+      \frac{|f(u)/2-uf'(u)|^2}{(Nu)^{-2\alpha}+(Nu)^{-1/4}}\,\ud u.
+  \label{eq:energy}
+\end{equation}
+In particular, on any fixed compact interval of $(0,\infty)$,
+$\E(f)^{1/2}$ is uniformly equivalent to the $H^1_0$ norm of a supported
+test. To see this, write
+\begin{equation}
+\begin{split}
+  a(u)&=\bigl[2\pi((Nu)^{-2\alpha}+(Nu)^{-1/4})\bigr]^{-1},
+  \qquad q(u)=\frac{u a'(u)}{a(u)},\\
+  p(u)&=u^2a(u),\qquad d(u)=a(u)\left(\frac34+\frac{q(u)}2\right).
+\end{split}
+  \label{eq:coeff}
+\end{equation}
+Integration by parts for zero boundary values gives
+\begin{equation}
+  \E(f)=\int_0^\infty \bigl[p(u)|f'(u)|^2+d(u)|f(u)|^2\bigr]\,\ud u.
+  \label{eq:sturm}
+\end{equation}
+The function $q$ is a weighted mean of $2\alpha$ and $1/4$. Its derivative
+with respect to $\log u$ is the negative weighted variance of these two
+numbers. Thus $a$ and $p$ are increasing, and $q$ is decreasing.
+
+We use the convention $\B(f,g)=\langle T_N v_N(f),v_N(g)\rangle$,
+with the inner product linear in its first argument. In the following
+identity a test is extended by zero outside $(0,\infty)$:
+\begin{align}
+ \B(f,g)
+  &=\frac1N
+    \sum_{\substack{m,n\ge1,\ (mn,N)=1\\m\ne n}}
+      \Lambda(m)\Lambda(n)f(m/N)\overline{g(n/N)}
+      \bigl(\mathbf 1_{m\equiv n\ (N)}-\mathbf 1_{m\equiv -n\ (N)}\bigr)
+    \notag\\
+  &\quad-\sum_{k\ge1}\SSS(kN)J_{f,g}(k),
+  \label{eq:form}\\
+ J_{f,g}(y)
+  &=\int_0^\infty \bigl[
+      f(u)\overline{g(u+y)}
+      +f(u+y)\overline{g(u)}
+      -f(u)\overline{g(y-u)}
+      \bigr]\,\ud u.
+  \label{eq:model}
+\end{align}
+For completeness, the character part follows by shifting the contours for
+the two logarithmic derivatives to absolute convergence and applying
+Mellin inversion. The odd-character average distinguishes equal from
+opposite unit residues, and the exact diagonal is removed. For the model,
+the three beta integrals of Li and Liu~\cite[Lemma~7.2]{LiLiu} give the
+Mellin transform of $J_{f,g}$. The first two terms of \cref{eq:model}
+partition the double integral of $f(u)\overline{g(v)}$ when integrated
+over $y>0$. The third term has the same double integral. Consequently
+$\int_0^\infty J_{f,g}(y)\,\ud y=0$, cancelling the pole of
+$\sum_{k\ge1}\SSS(kN)k^{-s}$ at $s=1$ before shifting the model contour.
+This gives the last sum in \cref{eq:form}, which is finite for compact
+supports. Compare the two-shift evaluation in~\cite[Lemma~2.1]{YLiu}.
+Here $\grh(N)$ is the hypothesis used in the contour shift for the
+character part.
+
+On bounded support intervals in $(0,\infty)$, \cref{eq:form,eq:energy}
+extend to $H^1_0$ by density and continuity of point evaluation. A
+restriction norm is the supremum of $|\B(f,g)|/(\E(f)\E(g))^{1/2}$
+over nonzero tests in its two support spaces and is bounded above by
+the full norm $\|T_N\|$.

@@ -167,6 +167,14 @@ theorem difference_band_width {h a b lower upper margin : R}
 
 end
 
+#print axioms reflection_discriminant
+#print axioms reflection_excluded_above_cutoff
+#print axioms reflection_left_slope
+#print axioms reflection_right_slope
+#print axioms reflection_left_separation
+#print axioms reflection_right_separation
+#print axioms reflection_band_separation
+#print axioms difference_band_separation
 #print axioms scaled_reflection_excluded_above_cutoff
 #print axioms reflection_band_width
 #print axioms difference_band_width

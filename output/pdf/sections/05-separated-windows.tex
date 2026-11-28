@@ -1,0 +1,122 @@
+\section{Separated windows}
+\label{sec:rect}
+
+To study a different part of the same operator, take supports in
+$[X,2X]$ and $[Y,2Y]$ in the unscaled variable $x$, where
+$2\le X<N/4$ and $Y>4X$. Denote the norm of this rectangular
+restriction by $\|\Trect\|$. For a physical weight $w(x)$ write
+$F(r)=e^{r/2}w(e^r)$, where $r=\log x$, and set
+\[
+  W_N(r)=\bigl(e^{-2\alpha r}+e^{-r/4}\bigr)^{-1}.
+\]
+Substituting $f(u)=\sqrt N\,w(Nu)$ in \cref{eq:energy} yields
+\begin{equation}
+  \NN(F)^2=\frac1{2\pi}\int W_N(r)|F(r)-F'(r)|^2\,\ud r.
+  \label{eq:logenergy}
+\end{equation}
+The derivative energy $\NNzero(F)^2=(2\pi)^{-1}\int W_N|F'|^2$
+is a lower bound on \cref{eq:logenergy}, since integration by parts
+adds the nonnegative term $(2\pi)^{-1}\int(W_N+W_N')|F|^2$.
+On a log-window $[a,b]=[\log Z,\log(2Z)]$, Poincar\'e's inequality
+also gives
+\begin{equation}
+  \NN(F)^2\le R_Z\,\NNzero(F)^2,\qquad
+  R_Z=1+\left(1+2\alpha+\tfrac14\right)
+        \frac{W_N(b)}{W_N(a)}\left(\frac{\log 2}{\pi}\right)^2.
+  \label{eq:ratio}
+\end{equation}
+
+For the derivative energy, the Dirichlet Green kernel on $[a,b]$ is
+\begin{equation}
+ K(r,s)=\frac{2\pi}{L}\,
+          \xi(\min(r,s))\bigl[L-\xi(\max(r,s))\bigr],
+ \quad \xi(r)=\int_a^r W_N(t)^{-1}\,\ud t,\quad L=\xi(b).
+ \label{eq:green}
+\end{equation}
+This is the usual Dirichlet kernel for the energy
+$(2\pi)^{-1}\int|\partial_\xi F|^2\,\ud\xi$ in the coordinate $\xi$.
+As $2X<N/2$, the arithmetic part of the form is a finite sum over
+low-window prime powers $n$. For each $n$ the left functional
+is the weighted evaluation at $n$ and the right functional is
+the difference of the weighted sums over $m\equiv n$ and
+$m\equiv -n\bmod N$ in the high window. The weight at an integer
+$t$ in either log-window is $\Lambda(t)/\sqrt t$.
+
+Let $G_X,G_Y$ be the Gram matrices of these two lists of
+functionals, evaluated by \cref{eq:green} in the derivative
+energies. The eigenvalues $\lambda_j$ of $G_XG_Y$ are the squared
+singular values of the arithmetic rectangle, with zeros included
+as needed, since the nonzero spectrum agrees with that of the
+corresponding positive Gram compression. With $P_j=\tr((G_XG_Y)^j)$
+and $P_2>0$, its norm $A_0$ satisfies
+\begin{equation}
+   \left(\frac{P_4}{P_2}\right)^{1/4}
+          \le A_0\le P_4^{1/8}.
+   \label{eq:traces}
+\end{equation}
+The left inequality is $P_4\le(\max\lambda_j)^2P_2$ and the right
+inequality is $P_4\ge(\max\lambda_j)^4$. The case $P_2=0$ gives zero
+arithmetic norm. Both traces can be evaluated with enclosing intervals
+using integer fixed-point products of Gram entries.
+
+The continuous rectangle pairs the two shifts $kN+x$ and $kN-x$. Write
+$\rho_k=\SSS(kN)/\SSS(N)$ and let $\mathcal K$ be the set of integers
+$k\ge1$ for which $[kN-2X,kN+2X]$ meets $[Y,2Y]$. Its normalized norm
+is bounded above by
+\begin{equation}
+  C_{X,Y}=2\sqrt3\,X\log 2
+    \left(W_N(\log X)^{-1}W_N(\log Y)^{-1}
+                 \sum_{k\in\mathcal K}\frac{\rho_k^2}{(kN-2X)^2}\right)^{1/2}.
+  \label{eq:contrect}
+\end{equation}
+In fact, for the high-window physical test $z$ extended by zero,
+\[
+ |z(kN+x)-z(kN-x)|
+  \le\frac{\sqrt{2x}}{kN-2X}
+       \left(\int_{kN-2X}^{kN+2X}t^2|z'(t)|^2\,\ud t\right)^{1/2}.
+\]
+The integration intervals are disjoint because $4X<N$. Sum by
+Cauchy--Schwarz over $k$. Integrating against
+$|F(\log x)|/\sqrt{x}$ uses
+$\int_X^{2X}|F(\log x)|\,\ud x\le\sqrt{3/2}\,X\|F\|_{L^2(\ud r)}$,
+followed by Poincar\'e's inequality. For the high-window transform
+$G(r)=e^{r/2}z(e^r)$,
+$\int t^2|z'(t)|^2\,\ud t=\int |G'-G/2|^2\,\ud r
+\le\int |G'-G|^2\,\ud r$ by the zero boundary values.
+These estimates with \cref{eq:logenergy} give \cref{eq:contrect}.
+
+If $[L_0,U_0]$ encloses $A_0$, \cref{eq:ratio,eq:contrect} give
+\begin{equation}
+  \max\left(0,\frac{L_0}{\SSS(N)\sqrt{R_XR_Y}}-C_{X,Y}\right)
+  \le\frac{\|\Trect\|}{\SSS(N)}
+  \le\frac{U_0}{\SSS(N)}+C_{X,Y}.
+  \label{eq:rectbounds}
+\end{equation}
+For \cref{tab:rect}, $X=\lfloor\sqrt N\rfloor$ and $Y$ is the
+nearest integer to $N^2/X$. The arithmetic terms are enumerated
+by sieving the required progressions. The Green calculation uses
+45 decimal digits of interval precision and integer enclosures at
+scale $2^{70}$. The singular-series cutoff is $P=10^5$.
+
+\begin{table}[htbp]
+\centering
+\caption{Certified normalized norms of the rectangular restrictions
+from $[X,2X]$ to $[Y,2Y]$, conditional on $\grh(N)$.
+Endpoints are rounded outward.}
+\label{tab:rect}
+\small
+\begin{tabular}{@{}r r r l@{}}
+\toprule
+$N$ & $X$ & $Y$ & Interval for $\|\Trect\|/\SSS(N)$\\
+\midrule
+$4\,194\,286$  & $2\,047$ & $8\,594\,057\,181$  & $[4.8569,\,5.3947]\times10^{-4}$\\
+$4\,194\,304$  & $2\,048$ & $8\,589\,934\,592$  & $[4.7177,\,5.2008]\times10^{-4}$\\
+$16\,777\,216$ & $4\,096$ & $68\,719\,476\,736$ & $[2.3338,\,2.5592]\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $N=4\,194\,286$ and $N=16\,777\,216$, the lower bounds in
+\cref{tab:rect} exceed the corresponding balanced upper bounds in
+\cref{tab:balanced}. The full norm is therefore strictly larger
+than the balanced norm at both moduli.
