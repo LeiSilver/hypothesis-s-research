@@ -39,40 +39,27 @@ For $L=\log N$ and $A=L^2(\log L)^4$, \cref{thm:small-input-gram}
 reduces the unrestricted goal \eqref{eq:goal} to the vanishing
 of both the ordinary-prime form norm $P_N(A)$ and the mixed
 matrix quantity $j_k$ as $N$ runs through all even moduli.
-The first permits arbitrarily large inputs above $A$. The second
-measures the signed progression rows \eqref{eq:pprows}.
-Both limits remain open. On each fixed window $x,y\le RN$,
+The prime inputs may extend arbitrarily far above $A$, and the mixed
+matrix measures the signed progression rows in \eqref{eq:pprows}.
+Both pointwise estimates remain open.
+
+On the middle-third window the only off-diagonal line is the
+reflection $m+n=N$. There the restricted norm can be tested by
+counting Goldbach pairs on subintervals (\cref{thm:disc}).
+On a general fixed window, \cref{thm:macroscopiclines} also requires
+prime-difference asymptotics for individual shifts. The long-divisor
+reductions in \cref{thm:full-far-long-divisor,thm:sharp-common-cofactor}
+lead to a positive count of prime pairs with a rough cofactor
+(\cref{thm:positive-rough-cofactor,cor:positive-fixed-factors}).
+Its discrepancy from the reference density still needs a pointwise bound.
+
+The mean-square bounds of
 \cref{thm:quantitativenormexceptions,thm:window-probe-variance}
-give a mean-square estimate with a possible exceptional set.
-For the sharp critical product range on the factored family
-$\mathcal G(Y)$, \cref{thm:power-small-factors} already covers
-all input sizes in mean square using GRH. The intermediate
-range in \cref{thm:unconditional-upper-inputs} concerns the
-estimates obtained independently of GRH. Neither averaged
-statement supplies the two limits above through all even moduli.
-
-The norm in \cref{eq:goal} is a supremum over test functions whose supports
-may move with $N$. When both supports lie in $(N/3,2N/3)$, the only
-off-diagonal congruence contribution is the reflection $m+n=N$. This
-restriction makes it possible to compare operator norm with subinterval
-counting discrepancy. It also reduces the computation to an interval
-problem on a line. The full norm can sample other regions, including a
-pair of windows with respective scales $\sqrt N$ and $N^{3/2}$.
-
-For the unrestricted problem, read the physical identity
-\eqref{eq:form} and the equivalence in \cref{thm:small-input-gram}
-first. On a fixed window, \cref{thm:macroscopiclines} requires
-an estimate for each shift at each modulus. The mean-square
-estimate of \cref{thm:quantitativenormexceptions} bounds the
-sum of the squared window norms and allows exceptional moduli.
-For the long-divisor argument, follow
-\cref{thm:full-far-long-divisor,thm:sharp-common-cofactor} to
-\cref{thm:positive-rough-cofactor,cor:positive-fixed-factors}.
-The latter results express the window error using a count of
-prime pairs with a rough cofactor. The reference density is
-explicit; the discrepancy still needs a pointwise bound.
-\Cref{sec:certificate,sec:rect,sec:witness} give numerical
-certificates at individual moduli.
+allow exceptional moduli. On the factored family $\mathcal G(Y)$,
+\cref{thm:power-small-factors} covers all input sizes in the sharp
+critical product range in mean square under GRH.
+\Cref{thm:unconditional-upper-inputs} treats an intermediate input
+range independently of GRH.
 
 \setcounter{tocdepth}{1}
 \begingroup
