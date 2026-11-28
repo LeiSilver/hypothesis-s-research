@@ -1249,3 +1249,120 @@ The original pair and model obey the same absolute packet bounds.
 There are $O_b(L^2)$ packet pairs above scale one. Choose $B$ and
 then the line precision to obtain the claimed norm error.
 \end{proof}
+
+\begin{theorem}[Two large factors in the full mixed progression test]
+\label{thm:mixed-long-prime}
+Fix $0<\epsilon<1/8$, put $D=N^{1/2-\epsilon}$, and set
+$z=(\epsilon/100)(\log N)\log\log N$. For $W\ge N^{2-\epsilon/2}$
+put $Y=\sqrt W\,N^{-1/2+\epsilon/2}$. On $[W,2W)$ define
+\[
+ B_W(m)=-\mathbf1_{P^-(m)>z}\,
+  \mathbf1_{\forall\,q>Y\ {\rm prime},\ q^2\nmid m}
+   \sum_{\substack{pa=m,\ p>Y\ {\rm prime}\\ a>D}}
+       (\log p)\,U_D(a),\qquad
+ U_D(a)=\sum_{\substack{d\mid a\\d\le D}}\mu(d).
+\]
+For each sufficiently large even $N$, every two unit classes $u,v$
+modulo $N$, and every interval $I\subset[W,2W)$, unconditionally,
+\begin{equation}
+ \left|\sum_{m\in I}(\mathbf1_{m\equiv u\ (N)}-\mathbf1_{m\equiv v\ (N)})
+             \big(\vartheta_1(m)-B_W(m)\big)\right|
+ \ll_\epsilon N^{-\epsilon/8}\sqrt W\,\log(2W).
+ \label{eq:mixed-long-prime-rows}
+\end{equation}
+In the mixed test $j_k$ of \cref{thm:small-input-gram}, replace
+the ordinary-prime weight on each dyadic upper interval $[W,2W)$
+by $B_W$. Denote the resulting projected form norm, with the same
+normalization, by $\widetilde j_k$. For the parameters of that
+theorem, $|j_k-\widetilde j_k|\ll_\epsilon N^{-\epsilon/16}$.
+Thus under Dirichlet GRH the full norm criterion is equivalently
+$P_N(A)\to0$ and $\widetilde j_k\to0$. The estimate
+\eqref{eq:mixed-long-prime-rows} imposes no upper bound on $W$.
+
+Every retained cofactor exceeds $N^{1/2-\epsilon}$ and every
+marked prime exceeds $N^{1/2+\epsilon/4}$ (with the strict mark
+cutoff). At most three prime factors can exceed $Y$; a nonzero
+term with three consists of precisely their product.
+\end{theorem}
+
+\begin{proof}
+Use the divisor identity underlying Vaughan's decomposition
+\cite{VaughanElementary}, allowing all prime powers $r$:
+\[
+ \sum_{d\mid m,\,d\le D}\mu(d)\log(m/d)
+      =\sum_{ra=m}\Lambda(r)U_D(a).
+\]
+It follows by expanding $\log(m/d)=\sum_{r\mid m/d}\Lambda(r)$.
+Multiply by $\mathbf1_{P^-(m)>z}$. In the right side first take all
+$r=p^i$ with \emph{base} $p\le Y$, including powers $r>Y$.
+After expanding $U_D$, each pair $r,d$ imposes $rd\mid m$,
+including when $p\mid d$.
+
+We bound the class difference of the left side and of these
+short-base marks. Expand the roughness indicator exactly over
+the divisors $e$ of the product of primes up to $z$. By the prime
+number theorem their number $2^{\pi(z)}$ is at most
+$N^{\epsilon/8}$ eventually. For any divisibility modulus $s$
+arising as $[e,d]$ or $[e,rd]$ (least common multiple), both unit
+classes are empty if $(s,N)>1$. Otherwise each selects one class
+modulo $sN$ and their counts on any interval differ by at most one.
+Partial summation permits the weight $\log(m/d)$ at cost
+$O(\log(2W))$. For the short-base terms
+$\sum_{p\le Y}\sum_{p^i\le2W}\log p\le Y\log(2W)$.
+The total class difference of both expressions is therefore
+$\ll 2^{\pi(z)}DY\log(2W)$, which is
+$\ll N^{-3\epsilon/8}\sqrt W\log(2W)$. In particular this
+bound for the short-base terms also holds after taking the absolute
+class difference for each prime power and choosing its interval
+independently, before summing over the powers.
+
+It remains to remove the exceptional integers carrying $q^2$ for
+a prime $q>Y$. In a single unit class, write $m=q^2t$. Each
+$t\le2W/Y^2$ coprime to $N$ allows $O_\delta(N^\delta)$ square
+roots of the prescribed unit modulo $N$ for every $\delta>0$,
+by the prime-power root count and the Chinese remainder theorem.
+Each root class contains $O(1+\sqrt{W/t}/N)$ possible $q$.
+Summing gives
+\[
+ O_\delta\!\left(N^\delta
+          \left(W/Y^2+W/(NY)\right)\right).
+\]
+The sum of absolute long-base weights at each $m$ is at most
+$\min(D,\tau(m))\log(2W)$, since $\sum_{r\mid m}\Lambda(r)=\log m$.
+After division by $\sqrt W\log(2W)$ the two terms inside the last
+parentheses become $N^{1-\epsilon}/\sqrt W$ and
+$N^{-1/2-\epsilon/2}$. For $W\le N^4$ use
+$\tau(m)\ll_\delta N^\delta$ and $\sqrt W\ge N^{1-\epsilon/4}$.
+For $W>N^4$ use $D=N^{1/2-\epsilon}$ and $\sqrt W>N^2$.
+Taking $\delta=\epsilon/16$ proves a bound $O_\epsilon(N^{-\epsilon/8})$
+in both ranges. This split keeps the estimate uniform at arbitrarily
+large heights.
+
+Off these exceptional integers every long-base mark is an ordinary
+prime. The term $a=1$ is precisely $\vartheta_1(m)$; a prime in our
+interval exceeds both $Y$ and $z$. All $1<a\le D$ have $U_D(a)=0$.
+Consequently the long-base sum on the remaining integers is
+$\vartheta_1(m)-B_W(m)$, giving \eqref{eq:mixed-long-prime-rows}.
+For the factor count, $Y^4/(2W)\ge N^{3\epsilon/2}/2$. If three
+large primes occur, their remaining cofactor is at most
+$2W/Y^3\le2N^{1/2-5\epsilon/4}<D$. Since $Y>D$, deletion of any
+one of the marked primes leaves the same short divisor sum as
+on this remaining cofactor. It vanishes unless that cofactor is one.
+
+Finally the window in \eqref{eq:ppwindow} starts at
+$Y_-=N^2/(2AQ^2)=N^{2-o(1)}$, so every dyadic interval meeting
+it satisfies the lower bound on $W$ for large $N$. Apply
+\eqref{eq:mixed-long-prime-rows} with $u=n$, $v=-n$ by partial
+summation on each dyadic interval intersecting a unit log packet
+at height $l$. The physical test there has supremum plus total
+variation $\ll W^{-1/2} e^{-l/L}\NN(G_l)$, as in
+\cref{thm:full-far-long-divisor}. Each packet meets $O(1)$ dyadic
+intervals. Cauchy--Schwarz and
+$\sum_{l\ge0}(1+l)^2 e^{-2l/L}\ll L^3$ bound the single row
+error by $O_\epsilon(N^{-\epsilon/8}L^{3/2}\NN(G))$.
+On the small side $\sup_{r\ge0}|F(r)|\ll\NN(F)$ and
+$\sum_{n\le2A}\Lambda(n)/\sqrt n\ll\sqrt A$ by Chebyshev's estimate.
+Projection is an energy contraction and $\SSS(N)\gg1$.
+The total normalized error is $O_\epsilon(N^{-\epsilon/16})$.
+Taking norms and using \cref{thm:small-input-gram} proves the claim.
+\end{proof}
