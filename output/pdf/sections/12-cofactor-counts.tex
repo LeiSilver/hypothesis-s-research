@@ -1104,3 +1104,148 @@ factor independent of $V,W$; choose $F$ to absorb the additive
 remainders. Taking the $N$ limit first and using
 $\delta^2/\eta=\eta^{1/3}$ proves the bound and the equivalence.
 \end{proof}
+
+\begin{theorem}[Cancellation of short prime marks on rough composites]
+\label{thm:rough-mark-cancellation}
+Fix $b\ge0$, $A\ge1$ and $0<\nu<1$, set
+$z=\exp(L^\nu)$, $H=\exp(C L^\nu\log L)$, and take
+\[
+             H\le D\le Y,\qquad DY\le\sqrt N/H .
+\]
+Here $C=C(A,b,\nu)$ is sufficiently large. On the oriented lines
+of \cref{thm:positive-rough-cofactor} put
+$U_D(a)=\sum_{d\mid a,\,d\le D}\mu(d)$ and restrict the larger
+integer $m$ to squarefree values with $P^-(m)>z$. For every
+sufficiently large even $N$ and each admissible shift $h$, one has
+\begin{equation}
+ \sum_{z<p\le Y}\log p\ \sup_J
+ \left|\sum_{\substack{m=pa\in J\\m\ {\rm restricted}}}^{*}
+             \vartheta_1(n) U_D(a)\right|\ll NL^{-A}.
+ \label{eq:rough-small-mark-cancellation}
+\end{equation}
+Here and below $p$ is prime. Uniformly in line intervals $J$,
+\begin{equation}
+ \sum_J^*\Lambda(n)\Lambda(m)-\SSS(h)|J|
+ =-\!\!\sum_{\substack{m=pa\in J,\ m\ {\rm restricted}\\p>Y,\ a>D}}^{*}
+           \vartheta_1(n)(\log p) U_D(a)+O(NL^{-A}).
+ \label{eq:rough-balanced-long-mark}
+\end{equation}
+The two line estimates are unconditional. Under Dirichlet GRH and
+with sufficiently large $C$, the signed sum of the right-hand
+arithmetic measures, with the original line signs and test weights,
+approximates $\B$ on $x,y\le NL^b$ to $O_{A,b,\nu}(L^{-A})$
+in unnormalized operator norm. In particular one can take
+$D=Y=N^{1/4}/\sqrt H$. Both factors then exceed $N^{1/4-o(1)}$.
+One can instead take $D=H$, $Y=\sqrt N/H^2$ to retain a near-square-root
+lower cutoff on the marked prime.
+\end{theorem}
+
+\begin{proof}
+Write $X=2NL^b$. For squarefree $m$ interchange its prime and
+divisor sums to obtain
+\[
+ \sum_{p\mid m}(\log p)U_D(m/p)
+      =\sum_{\substack{d\mid m\\d\le D}}\mu(d)\log(m/d).
+\]
+We evaluate the right side on rough $m$ and show that the marks
+$p\le Y$ have negligible total discrepancy even when the intervals
+are chosen separately. In both evaluations removing squarefreeness
+from the rough sample costs $O_F(NL^{-F})$ for any fixed $F$,
+keeping $(p,d)=1$ in the expanded short-mark sum. Indeed at most
+$O(X/z+\sqrt X)$ possible $m$ have a square divisor $q^2$ with
+$q>z$ prime. Their aggregate weight is bounded by Cauchy--Schwarz
+using $O(L^2\tau(m))$ per integer, including all marks, and
+$\sum_{m\le X}\tau(m)^2\ll X(1+\log X)^3$. The last inequality
+follows from the coefficient bound by the fourfold divisor function.
+We may require $(n,h)=1$: the excluded prime $n$ divides $h$, giving
+$O(X^\epsilon)$ total cost for any fixed $\epsilon>0$ by the divisor
+bound. This also deals with nonunits and the possible diagonal.
+
+For $t=h$ or $hp$ define
+\[
+ b_t(d)=\frac{\mu(d)}{\varphi(d)}
+        \mathbf1_{(d,t)=1,\ P^-(d)>z},\qquad
+ F_t(w)=\sum_d b_t(d)d^{-w}=\frac{G_t(w)}{\zeta(1+w)} .
+\]
+Write $\sigma=1/\log z$. The absolute coefficient moment of $G_t$
+at $-2\sigma$ is $O(L^{O(1)})$ uniformly for $t\le XY$.
+Indeed at primes $\ell\le z$ or $\ell\mid t$ the factor is
+$(1-\ell^{-1-w})^{-1}$. Use Mertens' product below $z$ and
+$\sum_{\ell\mid t}\log\ell=O_b(L)$ above $z$. At all other
+primes the ratio $(1-\ell^{-w}/(\ell-1))/(1-\ell^{-1-w})$
+has absolutely summable nonconstant coefficients at $-2\sigma$.
+The classical unconditional Mertens bound, for example
+\cite{LeeLeongMertens}, gives tails $O_B((\log T)^{-B})$ past
+$T\ge2$ for $\mu(d)/d$ and $\mu(d)\log d/d$ by partial summation.
+Consequently, for any fixed $F$ and sufficiently large $C$,
+\[
+ \sum_{d\le D} b_t(d)=O(L^{-F}),\qquad
+ \sum_{d\le D} b_t(d)\log d=-G_t(0)+O(L^{-F}).
+\]
+Indeed $F_t(0)=0$ and $F_t'(0)=G_t(0)$. In the convolution
+with the coefficients of $G_t$, split their index $u$ at
+$\sqrt D$. Below the split the inner tail starts at $D/u\ge\sqrt D$;
+choose $B$ large since $\log D\ge L^\nu$. Above it the two inner
+tails are bounded, even for $D/u<1$. The absolute moment absorbs
+$1+\log u$ at cost $O(\sigma^{-1})$ and gives
+$O(L^{O(1)}D^{-\sigma/2})$ on this range.
+The factors from the small primes give
+$V_h(z)G_h(0)=\SSS(h)$, with $V_h(z)$ as in
+\cref{thm:positive-rough-cofactor}.
+
+For clarity, impose roughness on each progression by the two
+Bonferroni brackets of orders $k,k+1$, $k=\lceil K\log L\rceil$.
+As in \eqref{eq:rough-mark-base} their densities differ from
+$V_h(z)$ by $O(L^{-F})$ for sufficiently large $K=K(F,b)$.
+Their divisors $e\le z^{k+1}$ are coprime to $d$ and to the marked
+$p$, since $d$ is rough and $p>z$; primes dividing $h$ can be
+omitted. For the divisor sum the progression modulus is $de$.
+For the $p$ mark it is $pde$ with $(p,d)=1$, $p\nmid h$.
+Every such modulus is at most $DY z^{k+1}\le\sqrt X/(\log X)^B$
+for any fixed $B$ when $C>K+3$ and $N$ is large. In a given modulus
+the part composed of primes at most $z$ uniquely specifies $e$.
+In $de$ this also specifies $d$. In $pde$ there are at most
+$\omega(pde)\ll L$ choices of $p$, each determining $d$. Thus
+the maximal Bombieri--Vinogradov estimate used in
+\cref{thm:window-long-divisors} bounds the total absolute
+progression error by $O(NL^{-F})$, allowing logarithmic factors
+for this multiplicity, the prime mark, and partial summation in
+$\log(m/d)$. Removing primes $n\mid h$ costs $O(\log h)$ in each
+progression, negligible over this level even with multiplicities.
+The modulus being averaged is $de$ or $pde$; $N$ and $h$ stay fixed.
+The bracket-density errors multiply at most powers of $L$, since
+$\sum_{d\le D}1/\varphi(d)\ll L$ and
+$\sum_{p\le Y}(\log p)/(p-1)\ll L$. Apply the brackets before
+summing the signed $\mu(d)$, bounding each error absolutely.
+
+Thus the divisor sum against $\vartheta_1(n)$ has density
+$V_h(z)\sum_{d\le D}b_h(d)\log(y/d)=\SSS(h)+O(L^{1-F})$.
+For each mark its density before multiplication by $\log p$
+is $V_h(z)\sum_{d\le D}b_{hp}(d)/(p-1)$ if $p\nmid h$, and
+zero on the unit samples otherwise. The absolute densities summed
+with $\log p$ are $O(L^{1-F})$. The preceding progression and
+square-divisor errors also bound the sum of the suprema, since
+they were estimated absolutely with arbitrary intervals for each
+$p$. Taking $F>A+b+4$ gives \eqref{eq:rough-small-mark-cancellation}.
+Among the remaining marks $a=1$ contributes the ordinary prime pair
+with its original weight, since $m\ge N/2>Y$. For $1<a\le D$ the
+complete divisor sum vanishes. Proper prime powers in the original
+pair cost $O(N^{1/2+o(1)})$ on a line. Subtraction now gives the
+sign and the error in \eqref{eq:rough-balanced-long-mark}.
+
+For the operator estimate use the packet lifting of
+\cref{cor:internal-cofactor-window}, with scales $V\le W\ll NL^b$.
+On $V\ge NL^{-B}$ the interval estimate can be used with arbitrarily
+large $F$ after fixing $B$. On $N^{9/10}\le V<NL^{-B}$ the sum of
+absolute marked weights on a packet line is $O_b(V L^3)$, since
+$\sum_{m\in J}\tau(m)\ll V\log X+\sqrt X$ for $|J|\ll V$
+by counting the smaller divisor. After the packet suprema and
+the $O(1+W/N)$ shifts this costs $L^{O_b(1)}\sqrt{VW}/N$
+on nonempty lines, where $W\gg N$. For $1\ll V<N^{9/10}$ the
+pointwise divisor bound costs $N^\epsilon\sqrt{VW}/N$ and saves
+a power. The same padded count covers $V\asymp1$; below one use
+the continuous-term bound of \cref{cor:positive-rough-window}.
+The original pair and model obey the same absolute packet bounds.
+There are $O_b(L^2)$ packet pairs above scale one. Choose $B$ and
+then the line precision to obtain the claimed norm error.
+\end{proof}
