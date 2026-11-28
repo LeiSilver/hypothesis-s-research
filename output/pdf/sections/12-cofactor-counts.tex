@@ -1366,3 +1366,192 @@ Projection is an energy contraction and $\SSS(N)\gg1$.
 The total normalized error is $O_\epsilon(N^{-\epsilon/16})$.
 Taking norms and using \cref{thm:small-input-gram} proves the claim.
 \end{proof}
+
+\begin{theorem}[A unique large prime throughout the mixed test]
+\label{thm:mixed-unique-mark}
+Let $\delta=1/1000$, $\eta=1/100000$, $z=\eta\log N/4$,
+$1\le D\le N^\eta$, and $W\ge N^{2-\delta}$. Set
+$S=\max(1,W/N^{2+\delta})$ and $P=N^\eta\sqrt W\,S^{1/8}$. On $[W,2W]$ define
+\[
+ K_W(m)=-\mathbf1_{P^-(m)>z}
+     \sum_{\substack{pa=m,\ p>P\ {\rm prime}\\a>D}}
+                   (\log p)U_D(a).
+\]
+For every sufficiently large even $N$, every pair of unit classes
+$u,v\bmod N$, and $g\in H^1_0(1,2)$,
+\begin{equation}
+ \frac1{\sqrt W}\left|
+ \sum_m(\mathbf1_{m\equiv u\ (N)}-\mathbf1_{m\equiv v\ (N)})
+          g(m/W)(\vartheta_1(m)-K_W(m))\right|
+             \ll N^{-c}\|g\|_{H^1}
+ \label{eq:mixed-unique-mark}
+\end{equation}
+for some absolute $c>0$, unconditionally. Every retained $m$ has
+a unique marked prime, with $p/a>N^{2\eta}S^{1/4}/2$.
+Within this surviving range define $T_d$ as the $W^{-1/2}$-normalized
+class difference against $g(m/W)$ with weight
+\[
+ \mathbf1_{P^-(m)>z}\sum_{\substack{pa=m,\ p>P\ {\rm prime}\\d\mid a}}\log p .
+\]
+Then $\sum_{2\le d\le N^\eta}|T_d|\ll N^{-c}\|g\|_{H^1}$.
+
+Use a smooth bounded-overlap partition on the upper input of $j_k$,
+with intervals $[W,2W]$, and replace its prime weight by $K_W$ on
+each piece. The new projected norm differs from $j_k$ by $O(N^{-c'})$
+for some $c'>0$. In particular $D=1$ gives the full mixed test using
+only differences of positive counts of composites with one large prime
+(up to the overall minus sign). Taking $D=N^\eta$ instead requires
+$a>N^\eta$ and retains the signed cofactor weight. Either choice
+can be used together with $P_N(A)$ in \cref{thm:small-input-gram}.
+\end{theorem}
+
+\begin{proof}
+Normalize $\|g\|_{H^1}\le1$ and write $E=\prod_{\ell\le z}\ell$
+over primes, so $E\le N^\eta$ for large $N$. In the proof of
+\cref{thm:mixed-long-prime} take $Y_0=\sqrt W N^{-3\eta}$ for
+the first prime-base cutoff. The CRT bound for the short-base
+terms, divided by $\sqrt W$, is $O(2^{\pi(z)}D Y_0/\sqrt W)$:
+indeed $\sum_{p\le Y_0}\sum_{p^i\le2W}\log p\ll Y_0$.
+The terms $i=1,2$ satisfy Chebyshev's estimate, and $i\ge3$ cost
+$O(W^{1/3}\log^2(2W))=o(Y_0)$ uniformly in our range.
+The separate term $2^{\pi(z)}D\log(2W)/\sqrt W$ is power saving.
+All sharp prefix estimates apply to $g(m/W)$ by partial summation.
+
+Marks of base $p>Y_0$ and exponent at least two can be discarded
+at power-saving cost. Indeed the unit-class square count from
+\cref{thm:mixed-long-prime}, weighted by $D\log(2W)/\sqrt W$,
+is $\ll_\alpha N^\alpha D\log(2W)(N^{6\eta}/\sqrt W+
+N^{3\eta}/N)$. For $W\le N^8$ this suffices. For larger $W$
+there are no such exponents except two, since $Y_0^3>2W$.
+In that case the cofactor $t=m/p^2$ satisfies $t\le2N^{6\eta}$.
+For each $t$ the prime $p$ in each root class is at most
+$T=\sqrt{2W/t}$, with $T>N^3$. Brun--Titchmarsh
+\cite{MontgomeryVaughanSieve} gives
+$\sum_{p\le T,\,p\equiv r\ (N)}\log p\ll T/\varphi(N)$ in a
+unit root class, since $\log T/\log(T/N)\ll1$.
+The normalized cost is
+$\ll_\alpha D N^\alpha N^{3\eta}/\varphi(N)$ after summing
+$t^{-1/2}$. This saves a power uniformly as $W$ increases.
+
+The only ordinary-prime band still to delete is $Y_0<p\le P$.
+Throughout this band $m/p>D$. On expanding the roughness indicator
+and $U_D(m/p)$ the divisibility modulus is $bp$, where
+$b=[e,d]\le ED$, $e\mid E$, $d\le D$. Indeed $p>D,z$. The
+number of $(e,d)$ is at most $N^{2\eta}$. We prove the band
+estimate first in the critical range $N^{2-\delta}\le W\le N^{2+\delta}$.
+
+We need a prime inverse sum, uniformly for $q\mid N$, $q\ge N^{.98}$,
+$(a,q)=1$, $N^{.999}\le R\le N^{1.001}$ and intervals
+$J\subset[R,2R]$:
+\[
+ \left|\sum_{\substack{p\in J\\(p,N)=1}}\log p\,e_q(a\bar p)\right|
+       \ll N^{.97}.
+\]
+To see this, apply Vaughan's identity \cite{VaughanElementary} to
+$\Lambda$ at both cutoffs $N^{1/5}$; proper powers cost
+$O(R^{1/2}\log^2 R)$. In the two Type~I terms completion in the
+free variable costs $O_\alpha(N^\alpha(\sqrt q+R/q))$ per fixed
+product of short variables, by the incomplete inverse-sum bound in
+\cref{thm:far-critical-inverse-band}. The factors of $N$ outside
+$q$ are removed by inclusion--exclusion, and a logarithm on the
+free variable costs $O(\log N)$ by partial summation. The total
+is $O(N^{.91})$ since the short product has at most $N^{2/5}$
+choices up to divisor multiplicity. In Type~II both scales are
+$\gg N^{1/5}$ and $\ll N^{.802}$, with product $\asymp R$.
+The right side in \eqref{eq:criticalgridinversebilinear} is
+$O(N^{-.29})$ for sufficiently small divisor-bound losses:
+the middle term is $\ll N^{1/2-.999/2-3/10}$. The sharp product
+interval costs $O(\log N)$ by the separated Fourier cutoff in
+\cref{thm:far-critical-inverse-band}. After the eighth root
+and the dyadic decompositions the bound is $O(N^{.97})$.
+
+Smooth the zero extension of $g$ at width $N^{-\omega}$,
+$\omega=1/200$. The uniform change is $O(N^{-\omega/2})$ by
+Cauchy--Schwarz. Before expansion the band weight per integer is
+$\ll\tau(m)\log(2W)$, so the normalized smoothing error in the two
+classes is $O_\alpha(N^{-\omega/2+\delta/2+\alpha})$. Retain the
+same divisibility sum on the slightly extended support. For each
+$b$ coprime to $N$ and each dyadic prime block $[R,2R]$ use Poisson
+summation on $m=bpt$ exactly as in \cref{thm:far-critical-inverse-band},
+with $M=W/(bR)$. The zero frequency cancels. The other frequencies
+satisfy $0<|h|\le N^{2\omega}N/M$ up to an arbitrarily small
+power error by repeated integration by parts. Here
+$|h|\ll N^{2\omega+3\eta+\delta/2}$, so $q=N/(h,N)\ge N^{.98}$.
+Each phase in $p$ has unit numerator modulo $q$, since $b$ and the
+two classes are units. Use blocks starting at $Y_0$ and doubling,
+clipped at $P$; their scales lie in the stated range for $R$.
+The Fourier weight has supremum plus variation in $p/R$ of
+$O(N^\omega)$ by differentiating its rescaled test under the
+integral. Partial summation, the prime inverse bound, and the
+factor $M/N$ times the number of frequencies give
+$O(N^{3\omega+.97}/\sqrt W)$ per block and pair $(e,d)$.
+The $O(\log W)$ blocks and $N^{2\eta}$ pairs still save a power.
+
+For $W>N^{2+\delta}$, group the expanded band by modulus $s=bp\le
+Q=EDP\le\sqrt W N^{3\eta}S^{1/8}$. Its coefficient $c_s$ satisfies
+$|c_s|\le\tau(s)^3\log(2W)$ by choosing divisors $p,e,d$ of $s$.
+We give the spacing estimate used here. For any coefficients
+supported on $s\le Q$, $(s,N)=1$, the normalized smooth class
+difference for $\sum_{s\mid m}c_s$ is bounded by
+\[
+ \ll W^{-1/2}(1+NQ^2/W)^{1/2}\log(2Q)
+                    \left(\sum_{s\le Q}|c_s|^2\right)^{1/2}.
+\]
+In the variable $t=m/N$ a primitive of each class difference is
+the difference of two translated period-$s$ sawtooth functions,
+with zero mean. Its harmonic of index $h\ne0$ has coefficient
+$O(1/|h|)$. After grouping at a reduced frequency $r/j$, the
+absolute coefficient is at most
+$O(|r|^{-1}\sum_{k\le Q/j}|c_{jk}|/k)$. Summing squares over
+$r,j$ gives $O(\log^2(2Q)\sum|c_s|^2)$ by Cauchy--Schwarz and
+$\sum_{k\mid s}1/k\ll\log(2Q)$. Distinct reduced frequencies
+are separated by $Q^{-2}$. On an interval of length $W/N$
+their exponential sum has squared integral at most a constant
+times $(W/N+Q^2)$ times its coefficient energy: majorize the
+interval by a translated multiple of a squared sinc function of
+width $2(W/N+Q^2)$ whose Fourier support has radius $<Q^{-2}$.
+Finite Fourier truncations suffice, followed by local $L^2$
+convergence of the sawtooth series. Integration by parts against
+$W^{-1/2}g(Nt/W)$ proves the estimate, since its derivative has
+$L^2$ norm $O(\sqrt N/W)$. This use of the zero endpoint traces
+is why the conclusion is for energy tests.
+
+The divisor moment bound $\sum_{s\le Q}\tau(s)^6\ll Q\log^{63}(2Q)$
+follows from $\tau(s)^6\le\tau_{64}(s)$ and summation of the
+divisor convolution. The band therefore costs at most
+\[
+ (\log(2W))^{O(1)}
+ \left(W^{-1/4}N^{3\eta/2}S^{1/16}+N^{1/2+9\eta/2}W^{-1/4}S^{3/16}\right).
+\]
+At $W=N^{2+\delta}$ the larger exponent of $N$ is
+$9\eta/2-\delta/4<0$, and both terms decay at least as $S^{-1/16}$ thereafter.
+This absorbs the logarithms uniformly for larger $W$.
+Finally $a=1$ in the all-mark identity gives the original prime
+weight after removing the proper powers with base $>Y_0$.
+For $1<a\le D$ the complete divisor sum vanishes. All remaining
+marks satisfy $p>P$; there can be only one since $P^2>2W$.
+This proves \eqref{eq:mixed-unique-mark}, including the sign.
+For the assertion about $T_d$, use the same all-mark identity with
+arbitrary coefficients $|\xi_d|\le1$ supported on $2\le d\le N^\eta$
+in place of the truncated $\mu(d)$. Every error above is uniform in
+these coefficients: the inverse-prime estimate was applied before the
+sum over $d$, and the spacing estimate used only the divisor bound for
+$|c_s|$. The $a=1$ term now vanishes since $\xi_1=0$. Keeping all
+$a$ in the long-base term therefore bounds $|\sum_d\xi_d T_d|$.
+Choosing the phase separately for each $d$ proves the absolute sum.
+
+For example one can take a partition with $W=2^{i/2}$, obtained
+from translates of a smooth partition in $\log m$. Each unit log
+packet meets $O(1)$ pieces, and the rescaled physical tests after
+multiplication by the partition have $H^1$ norms
+$O(e^{-l/L}\NN(G_l))$ after extracting $W^{-1/2}$, by
+\cref{eq:logenergy}. Extend the window test by zero at its endpoints.
+All pieces meeting $[Y_-,Y_+]$ have $W\ge N^{2-\delta}$ since
+$Y_-=N^{2-o(1)}$. Summing as in \cref{thm:mixed-long-prime}
+costs $O(\sqrt{AL})$ on the two unit energy balls. This proves the
+projected norm assertion. More generally the same replacement
+on the arithmetic part of $P_N(A)$ costs $O(N^{-c/2})$ if the
+smaller prime input is at most $N^{c/2}$ and the larger input
+is at least $2N^{2-\delta}$: the absolute small-side sum is
+$O(N^{c/4})$ and the upper packet sum costs $O(\sqrt L)$.
+\end{proof}
