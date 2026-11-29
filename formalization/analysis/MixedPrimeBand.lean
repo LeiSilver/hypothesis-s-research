@@ -147,27 +147,27 @@ theorem two_grid_prime_rows (g v : ℝ → ℂ) (hv : MemLp v 2 volume)
 
 /-- At W = N²X the squared frequency contribution is controlled by
 max (6TsQ) (sQ³); only the second term grows with the sieve divisor. -/
-private lemma variable_band_cost {n x z s t q c v m : ℝ}
+private lemma variable_band_cost {n x z s t q c v m b : ℝ}
     (hn : 1 ≤ n) (hx : 1 ≤ x) (hz : 1 ≤ z) (hs : 0 ≤ s) (ht : t*s ≤ 3)
-    (hsn : s ≤ z/(n*x)) (hq : 0 ≤ q) (hqn : q ≤ n*x^((13:ℝ)/20))
+    (hsn : s ≤ z/(n*x)) (hq : 0 ≤ q) (hb : 1/2 ≤ b) (hqn : q ≤ n*x^b)
     (hc : 0 ≤ c) (hv : v ≤ q*c^2) (hm0 : 0 ≤ m) (hm : m ≤ q*c/Real.sqrt x) :
     2*Real.sqrt (s*(4*max (6*t) (q^2)*v)) + Real.sqrt (t*s)*m ≤
-      20*c*n*Real.sqrt z*x^((19:ℝ)/40) := by
+      20*c*n*Real.sqrt z*x^((3*b-1)/2) := by
   have np : 0 < n := by linarith
   have xp : 0 < x := by linarith
   have zp : 0 < z := by linarith
   have z1 : 1 ≤ Real.sqrt z := Real.one_le_sqrt.mpr hz
-  have pwr : x^((13:ℝ)/20) ≤ x^((19:ℝ)/20) :=
-    Real.rpow_le_rpow_of_exponent_le hx (by norm_num)
-  have sq : (x^((19:ℝ)/40))^2 = x^((19:ℝ)/20) := by
-    rw [← Real.rpow_mul_natCast xp.le]; norm_num
-  have cube : (x^((13:ℝ)/20))^3/x = x^((19:ℝ)/20) := by
-    rw [← Real.rpow_mul_natCast xp.le, show x^((19:ℝ)/20) = x^(((13:ℝ)/20)*3-1) by norm_num,
+  have pwr : x^b ≤ x^(3*b-1) :=
+    Real.rpow_le_rpow_of_exponent_le hx (by linarith)
+  have sq : (x^((3*b-1)/2))^2 = x^(3*b-1) := by
+    rw [← Real.rpow_mul_natCast xp.le]; congr 1; push_cast; ring
+  have cube : (x^b)^3/x = x^(3*b-1) := by
+    rw [← Real.rpow_mul_natCast xp.le, show x^(3*b-1) = x^(b*3-1) by ring_nf,
       Real.rpow_sub xp, Real.rpow_one]
     norm_num
-  have small : s*(6*t)*q ≤ 18*(z*n^2*x^((19:ℝ)/20)) := calc
+  have small : s*(6*t)*q ≤ 18*(z*n^2*x^(3*b-1)) := calc
     _ = 6*(t*s)*q := by ring
-    _ ≤ 6*3*(n*x^((13:ℝ)/20)) := by
+    _ ≤ 6*3*(n*x^b) := by
       exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ht (by norm_num)) hq).trans
         (mul_le_mul_of_nonneg_left hqn (by norm_num))
     _ ≤ _ := by
@@ -175,17 +175,17 @@ private lemma variable_band_cost {n x z s t q c v m : ℝ}
         nlinarith [mul_nonneg (sub_nonneg.mpr hz) (sq_nonneg n), mul_nonneg (sub_nonneg.mpr hn) np.le]
       norm_num only [show (6:ℝ)*3=18 by norm_num]
       exact mul_le_mul_of_nonneg_left (mul_le_mul n2 pwr (by positivity) (by positivity)) (by norm_num)
-  have large : s*q^2*q ≤ z*n^2*x^((19:ℝ)/20) := calc
+  have large : s*q^2*q ≤ z*n^2*x^(3*b-1) := calc
     _ = s*q^3 := by ring
-    _ ≤ (z/(n*x))*(n*x^((13:ℝ)/20))^3 := by gcongr
-    _ = z*n^2*((x^((13:ℝ)/20))^3/x) := by field_simp
+    _ ≤ (z/(n*x))*(n*x^b)^3 := by gcongr
+    _ = z*n^2*((x^b)^3/x) := by field_simp
     _ = _ := by rw [cube]
-  have maxbound : s*max (6*t) (q^2)*q ≤ 18*(z*n^2*x^((19:ℝ)/20)) := by
+  have maxbound : s*max (6*t) (q^2)*q ≤ 18*(z*n^2*x^(3*b-1)) := by
     rcases le_total (6*t) (q^2) with h | h
     · rw [max_eq_right h]
-      linarith [show 0 ≤ z*n^2*x^((19:ℝ)/20) by positivity]
+      linarith [show 0 ≤ z*n^2*x^(3*b-1) by positivity]
     · simpa only [max_eq_left h] using small
-  have root : Real.sqrt (s*(4*max (6*t) (q^2)*v)) ≤ 9*c*n*Real.sqrt z*x^((19:ℝ)/40) := by
+  have root : Real.sqrt (s*(4*max (6*t) (q^2)*v)) ≤ 9*c*n*Real.sqrt z*x^((3*b-1)/2) := by
     apply Real.sqrt_le_iff.mpr
     refine ⟨by positivity, ?_⟩
     calc
@@ -193,19 +193,19 @@ private lemma variable_band_cost {n x z s t q c v m : ℝ}
         have hpos := (sq_nonneg q).trans (le_max_right (6*t) (q^2))
         gcongr
       _ = 4*c^2*(s*max (6*t) (q^2)*q) := by ring
-      _ ≤ 4*c^2*(18*(z*n^2*x^((19:ℝ)/20))) := by gcongr
+      _ ≤ 4*c^2*(18*(z*n^2*x^(3*b-1))) := by gcongr
       _ ≤ _ := by
         simp only [mul_pow, sq, Real.sq_sqrt zp.le]
-        nlinarith [show 0 ≤ c^2*n^2*z*x^((19:ℝ)/20) by positivity]
-  have drift : q/Real.sqrt x ≤ n*Real.sqrt z*x^((19:ℝ)/40) := calc
-    _ ≤ (n*x^((13:ℝ)/20))/Real.sqrt x := by gcongr
-    _ = n*x^((13:ℝ)/20-1/2) := by rw [Real.sqrt_eq_rpow, Real.rpow_sub xp]; ring
+        nlinarith [show 0 ≤ c^2*n^2*z*x^(3*b-1) by positivity]
+  have drift : q/Real.sqrt x ≤ n*Real.sqrt z*x^((3*b-1)/2) := calc
+    _ ≤ (n*x^b)/Real.sqrt x := by gcongr
+    _ = n*x^(b-1/2) := by rw [Real.sqrt_eq_rpow, Real.rpow_sub xp]; ring
     _ ≤ _ := by
       have hscale : n ≤ n*Real.sqrt z := by nlinarith [mul_nonneg np.le (sub_nonneg.mpr z1)]
-      exact mul_le_mul hscale (Real.rpow_le_rpow_of_exponent_le hx (by norm_num))
+      exact mul_le_mul hscale (Real.rpow_le_rpow_of_exponent_le hx (by linarith))
         (by positivity) (by positivity)
   have root' : Real.sqrt (t*s) ≤ 2 := Real.sqrt_le_iff.mpr ⟨by norm_num, by linarith⟩
-  have m' : m ≤ c*n*Real.sqrt z*x^((19:ℝ)/40) := calc
+  have m' : m ≤ c*n*Real.sqrt z*x^((3*b-1)/2) := calc
     _ ≤ _ := hm
     _ = c*(q/Real.sqrt x) := by ring
     _ ≤ _ := (mul_le_mul_of_nonneg_left drift hc).trans_eq (by ring)
@@ -214,9 +214,9 @@ private lemma variable_band_cost {n x z s t q c v m : ℝ}
 @[expose] noncomputable def packetStride (N e : ℕ) (X : ℝ) : ℝ := (e:ℝ)/(N*X)
 @[expose] noncomputable def packetSteps (N e : ℕ) (X : ℝ) : ℕ := ⌈2 / packetStride N e X⌉₊
 
-/-- The mixed prime band at height W=N²X. -/
-theorem variable_height_energy_band (N Q Z : ℕ) (X : ℝ) (hx : 1≤X) (hN : 2≤N) (hQ : 0<Q)
-    (hq : (Q:ℝ)≤N*X^((13:ℝ)/20)) (hz : (Z:ℝ)≤N*X)
+/-- The grid estimate with its prime cutoff and individual divisor costs retained. -/
+theorem weighted_grid_energy_band (N Q Z : ℕ) (X : ℝ) (hx : 1≤X) (hN : 2≤N) (hQ : 0<Q)
+    (b : ℝ) (hb : 1/2≤b) (hq : (Q:ℝ)≤N*X^b) (hz : (Z:ℝ)≤N*X)
     (P : Finset Nat.Primes) (E : Finset ℕ) (hp : ∀ p ∈ P, Real.sqrt X≤p.val ∧ p.val≤Q)
     (he : ∀ e ∈ E, 0<e ∧ e≤Z)
     (g v : ℝ → ℂ) (hv : MemLp v 2 volume)
@@ -228,7 +228,7 @@ theorem variable_height_energy_band (N Q Z : ℕ) (X : ℝ) (hx : 1≤X) (hN : 2
     (ho : ∀ e ∈ E, 0≤o e ∧ o e≤packetStride N e X ∧ 0≤z e ∧ z e≤packetStride N e X) :
     (∑ e ∈ E, ‖markedPrimeRow g P (w e) (r e) (packetSteps N e X) (z e) (packetStride N e X)
       - markedPrimeRow g P (w e) (t e) (packetSteps N e X) (o e) (packetStride N e X)‖) / ((N:ℝ)*Real.sqrt X)
-      ≤ 20*C*(Z:ℝ)*Real.sqrt Z*X^((-1:ℝ)/40) := by
+      ≤ 20*C*(∑ e ∈ E, Real.sqrt e)*X^((3*b-2)/2) := by
   classical
   have n1 : (1:ℝ)≤N := by exact_mod_cast (by omega : 1≤N)
   have npos : (0:ℝ)<N := by linarith
@@ -237,12 +237,10 @@ theorem variable_height_energy_band (N Q Z : ℕ) (X : ℝ) (hx : 1≤X) (hN : 2
     have h := card_le_card_of_injOn (s:=P) (t:=Finset.Icc 1 Q) (fun p : Nat.Primes => p.val)
       (fun p h => mem_Icc.mpr ⟨p.property.pos,(hp p h).2⟩) (fun _ _ _ _ h => Subtype.ext h)
     simpa using h
-  have cardE : E.card ≤ Z := by
-    simpa using Finset.card_le_card (show E ⊆ Finset.Icc 1 Z from fun e h => mem_Icc.mpr (he e h))
   have single (e : ℕ) (ee : e∈E) :
       ‖markedPrimeRow g P (w e) (r e) (packetSteps N e X) (z e) (packetStride N e X) -
        markedPrimeRow g P (w e) (t e) (packetSteps N e X) (o e) (packetStride N e X)‖ ≤
-       20*C*N*Real.sqrt Z*X^((19:ℝ)/40) := by
+       20*C*N*Real.sqrt e*X^((3*b-1)/2) := by
     let s := packetStride N e X
     let T := packetSteps N e X
     have e1 : (1:ℝ)≤e := by exact_mod_cast (he e ee).1
@@ -290,18 +288,51 @@ theorem variable_height_energy_band (N Q Z : ℕ) (X : ℝ) (hx : 1≤X) (hN : 2
         _ = (P.card:ℝ)*(C/Real.sqrt X) := by simp
         _ ≤ (Q:ℝ)*(C/Real.sqrt X) := by gcongr
         _ = _ := by ring
-    have cst := variable_band_cost n1 hx (e1.trans eb) sp.le hi
-      (show s≤_ from div_le_div_of_nonneg_right eb (by positivity)) (Nat.cast_nonneg (α:=ℝ) Q)
-      hq hC ens (norm_nonneg _) ms
+    have cst := variable_band_cost n1 hx e1 sp.le hi
+      sdef.le (Nat.cast_nonneg (α:=ℝ) Q)
+      hb hq hC ens (norm_nonneg _) ms
     push_cast at rows
     exact rows.trans cst
   have total := sum_le_sum single
-  simp only [sum_const, nsmul_eq_mul] at total
-  refine (div_le_div_of_nonneg_right total (by positivity)).trans ?_
+  refine (div_le_div_of_nonneg_right total (by positivity)).trans_eq ?_
+  have powers : X^((3*b-1)/2)/Real.sqrt X=X^((3*b-2)/2) := by
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_sub xp]; congr 1; ring
+  rw [← powers]
+  simp only [← Finset.sum_mul, ← Finset.mul_sum]
+  field_simp
+
+#print axioms weighted_grid_energy_band
+
+/-- The mixed prime band at height W=N²X. -/
+theorem variable_height_energy_band (N Q Z : ℕ) (X : ℝ) (hx : 1≤X) (hN : 2≤N) (hQ : 0<Q)
+    (hq : (Q:ℝ)≤N*X^((13:ℝ)/20)) (hz : (Z:ℝ)≤N*X)
+    (P : Finset Nat.Primes) (E : Finset ℕ) (hp : ∀ p ∈ P, Real.sqrt X≤p.val ∧ p.val≤Q)
+    (he : ∀ e ∈ E, 0<e ∧ e≤Z)
+    (g v : ℝ → ℂ) (hv : MemLp v 2 volume)
+    (hg : ∀ a b, a≤b → g b-g a=∫ x in a..b, v x) (unit : (∫ x, ‖v x‖^2) ≤ 1)
+    (gs : ∀ x, x≤1 ∨ 2≤x → g x=0)
+    (w : ℕ → Nat.Primes → ℂ) (C : ℝ) (hC : 0≤C)
+    (hw : ∀ e ∈ E, ∀ p ∈ P, ‖w e p‖ ≤ C)
+    (r t : ℕ → (p : Nat.Primes) → ZMod p.val) (o z : ℕ → ℝ)
+    (ho : ∀ e ∈ E, 0≤o e ∧ o e≤packetStride N e X ∧ 0≤z e ∧ z e≤packetStride N e X) :
+    (∑ e ∈ E, ‖markedPrimeRow g P (w e) (r e) (packetSteps N e X) (z e) (packetStride N e X)
+      - markedPrimeRow g P (w e) (t e) (packetSteps N e X) (o e) (packetStride N e X)‖) / ((N:ℝ)*Real.sqrt X)
+      ≤ 20*C*(Z:ℝ)*Real.sqrt Z*X^((-1:ℝ)/40) := by
+  have bound := weighted_grid_energy_band N Q Z X hx hN hQ (13/20) (by norm_num) hq hz
+    P E hp he g v hv hg unit gs w C hC hw r t o z ho
+  have cardE : E.card ≤ Z := by
+    simpa using Finset.card_le_card (show E ⊆ Finset.Icc 1 Z from fun e h => mem_Icc.mpr (he e h))
+  have weight : (∑ e ∈ E, Real.sqrt e) ≤ (Z:ℝ)*Real.sqrt Z := calc
+    _ ≤ ∑ _e ∈ E, Real.sqrt Z := by
+      apply sum_le_sum; intro e h
+      exact Real.sqrt_le_sqrt (by exact_mod_cast (he e h).2)
+    _ = (E.card:ℝ)*Real.sqrt Z := by simp
+    _ ≤ _ := by gcongr
+  rw [show ((3*(13/20:ℝ)-2)/2)=(-1:ℝ)/40 by norm_num] at bound
+  refine bound.trans ?_
   calc
-    _ ≤ (Z:ℝ)*(20*C*N*Real.sqrt Z*X^((19:ℝ)/40))/((N:ℝ)*Real.sqrt X) := by gcongr
-    _ = 20*C*Z*Real.sqrt Z*(X^((19:ℝ)/40)/Real.sqrt X) := by field_simp
-    _ = _ := by rw [Real.sqrt_eq_rpow X, ← Real.rpow_sub xp]; norm_num
+    _ ≤ 20*C*((Z:ℝ)*Real.sqrt Z)*X^((-1:ℝ)/40) := by gcongr
+    _ = _ := by ring
 
 #print axioms variable_height_energy_band
 

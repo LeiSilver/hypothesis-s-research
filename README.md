@@ -17,7 +17,7 @@ A concrete consequence of S is equation (3.6) of Theorem 3.2. For each fixed $0<
 ## Checking the evidence
 
 - To read the proof in source order, open the [LaTeX entry point](output/pdf/hypothesis_s_paper.tex). Section 12 is split into the [full-norm criterion](output/pdf/sections/12-full-norm-criterion.tex), [long-divisor reductions](output/pdf/sections/12-divisor-reductions.tex) and [cofactor counts](output/pdf/sections/12-cofactor-counts.tex). Build the full checkout from the repository root with `latexmk -pdf -cd output/pdf/hypothesis_s_paper.tex`.
-- The [Lean index](formalization/README.md) maps the proofs to their statements. Corollary 12.53 bounds the difference between the two rough counts for every $W=N^2X$ with $X\ge N^{1/1000}$, for prime marks from the cutoff of Theorem 12.50 through $NX^{13/20}$. The bound is uniform over the first-derivative unit ball. The paper cites the [external Dirichlet GRH verification](https://math.mit.edu/~drew/grh/).
+- Corollary 12.53 controls the part of the mixed count with marked primes $P<p\le N^{1-1/125000}(X/(1+\log X/1000))^{2/3}$ at every height $W=N^2X$ with $X\ge N^{1/1500}$. Here $P$ is the cutoff of Theorem 12.50. The bound holds for each modulus and uniformly over the first-derivative unit ball. The [Lean index](formalization/README.md) identifies the checked statements. The paper cites the [external Dirichlet GRH verification](https://math.mit.edu/~drew/grh/).
 - The paper's reproducibility section lists the commands for the numerical certificates in Sections 4–6.
 
 | Reproduction task | Entry points |

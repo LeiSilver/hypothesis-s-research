@@ -1620,7 +1620,7 @@ with only $\|g\|_{H^1}$ bounded.
 \begin{proposition}[First-derivative cancellation at variable height]
 \label{prop:cofactor-energy-band}
 Let $N\ge2$ be an integer, $X\ge1$, and $W=N^2X$.
-Let $Q,Z$ be integers with $1\le Q\le NX^{13/20}$ and
+Fix $b\ge1/2$. Let $Q,Z$ be integers with $1\le Q\le NX^b$ and
 $0\le Z\le NX$. Take a set $\mathcal P$ of primes in $[\sqrt X,Q]$,
 a set $\mathcal D\subset\{1,\ldots,Z\}$, and complex weights
 $|w_{ep}|\le C$, $C\ge0$. Put $s_e=e/(NX)$ and
@@ -1634,9 +1634,10 @@ For $g\in H^1_0(1,2)$ extended by zero, write
 If $\|g'\|_2\le1$, then
 \[
  \frac1{\sqrt W}\sum_{e\in\mathcal D}
-        |A_e(y_e,r)-A_e(x_e,t)|\le 20C Z^{3/2}X^{-1/40}.
+        |A_e(y_e,r)-A_e(x_e,t)|\le 20C X^{(3b-2)/2}\sum_{e\in\mathcal D}\sqrt e.
 \]
-In particular, at $W=N^4$, $Q\le N^{23/10}$ and $Z\le N^{1/100}$,
+For $b=13/20$ the right side is at most $20CZ^{3/2}X^{-1/40}$.
+At $W=N^4$, $Q\le N^{23/10}$ and $Z\le N^{1/100}$,
 the bound is $20C N^{-7/200}$.
 \end{proposition}
 
@@ -1674,67 +1675,89 @@ differ by at most $\sqrt{Ts}\,|\sum_p w_p/p|$. Indeed, the
 intervals from $x+js$ to $y+js$ are disjoint up to endpoints and
 have lengths at most $s$. Both estimates use only the first derivative.
 
-If $\mathcal D$ is nonempty, $Z\ge1$. Since $s\le1$, we have
-$Ts\le3$. Also $V\le QC^2$ and
+Since $s=e/(NX)\le1$, we have $Ts\le3$. Also $V\le QC^2$ and
 \[
- sBQ=\max(6TsQ,sQ^3)\le18 ZN^2 X^{19/20}.
+ sBQ=\max(6TsQ,sQ^3)\le18eN^2X^{3b-1}.
 \]
-Indeed $sQ^3\le [Z/(NX)](NX^{13/20})^3$. Each prime is at least
-$\sqrt X$, so $|\sum_p w_p/p|\le CQ/\sqrt X\le CNX^{3/20}$.
-The two centered terms and the mean difference together cost at
-most $20CN\sqrt Z\,X^{19/40}$ per $e$. Sum their absolute values
-over at most $Z$ indices and divide by $N\sqrt X$. Substitution
-of $X=N^2$ gives the stated fourth-power estimate.
+The first term is at most $18NX^b$ and $3b-1\ge b$. The second
+is at most $e(NX^b)^3/(NX)$. The mean costs at most
+$\sqrt3\,CQ/\sqrt X$, since each prime is at least $\sqrt X$.
+Together these bounds give $20CN\sqrt e\,X^{(3b-1)/2}$ per divisor.
+Sum over $\mathcal D$ and divide by $N\sqrt X$.
 \end{proof}
 
 \begin{corollary}[A longer prime band in every high packet]
 \label{cor:high-rough-prime-band}
-Let $N\ge2$ be an integer, $X\ge N^{1/1000}$ and $W=N^2X$.
-Take positive integers $M\le N^{1/100000}$ coprime to $N$ and
-$Q\le NX^{13/20}$. Let $\mathcal P$ be any set of primes
-$p\le Q$ with $p>N$ and $p\ge\sqrt X$. For $u\bmod N$ put
+Let $N\ge2$ be an integer, $X\ge N^{1/1500}$ and $W=N^2X$. Put
+\[
+ L_X=1+\frac{\log X}{1000},\qquad Q_* = N^{1-1/125000}(X/L_X)^{2/3}.
+\]
+Let $M,Q$ be positive integers with $(M,N)=1$, $M\le N^{1/100000}$
+and $Q\le Q_*$. For any set $\mathcal P$ of primes $p\le Q$ with
+$p>N$ and $p\ge\sqrt X$, define
 \[
  D_u=\sum_{\substack{W<m<2W\\m\equiv u\ (N),\ (m,M)=1}}
         g(m/W)\sum_{\substack{p\in\mathcal P\\p\mid m}}\log p .
 \]
-For any two residues $u,v$ and any $g\in H^1_0(1,2)$ with
+For any two residues $u,v\bmod N$ and any $g\in H^1_0(1,2)$ with
 $\|g'\|_2\le1$,
 \[
- \frac{|D_u-D_v|}{\sqrt W}\le 4\,100\,000\,N^{-1/200000}.
+ \frac{|D_u-D_v|}{\sqrt W}\le 61\,000\,000\,N^{-1/500000}.
 \]
-The real upper cutoff $NX^{13/20}$ is at least $N^{7/50000}P$,
-where $P$ is the cutoff of \cref{thm:mixed-unique-mark} at height $W$.
+Throughout this range $Q_*\ge N^{1/12500}P$, where $P$ is the
+cutoff in \cref{thm:mixed-unique-mark}. For $X\ge N^{1/1000}$,
+$Q_*\ge N^{1/125000}(NX^{13/20})$. On this last height range
+the narrower cutoff $Q\le NX^{13/20}$ retains the stronger bound
+$4\,100\,000\,N^{-1/200000}$.
 \end{corollary}
 
 \begin{proof}
 Expand $\mathbf1_{(m,M)=1}=\sum_{e\mid M,\,e\mid m}\mu(e)$.
-For each such $e$, write $m=e(b+Nj)$ with $0\le b<N$ and
-$eb\equiv u\pmod N$. The offset $eb/W$ lies in $[0,s_e]$.
+For each divisor write $m=e(d+Nj)$ with $0\le d<N$ and
+$ed\equiv u\pmod N$. The offset $ed/W$ lies in $[0,s_e]$.
 Since $e\le M\le N<p$, the mark $p\mid m$ selects the residue
-$j\equiv-bN^{-1}\pmod p$. Every nonzero sample has $0\le j<T_e$;
-any extra samples in this range vanish by the support of $g$.
-Apply \cref{prop:cofactor-energy-band} with $Z=M$ and
-$C=\log(2Q)$, using $|\mu(e)|\le1$.
-
-Here $N\le X^{1000}$, so $Q\le X^{1001}$. The inequality
-$\log X\le 200X^{1/200}$ gives $\log(2Q)\le 200201X^{1/200}$.
-Consequently the normalized difference is at most
-$4\,004\,020\,N^{3/200000}X^{-1/50}$, which implies the
-claimed bound for every $X\ge N^{1/1000}$. Substituting $W=N^2X$
-in the definition of $P$ gives
+$j\equiv-dN^{-1}\pmod p$. Every nonzero sample has $0\le j<T_e$.
+For $Q\le NX^b$ and $b\ge1/2$, \cref{prop:cofactor-energy-band}
+and $|\mu(e)|\le1$ therefore give
 \[
- \frac{NX^{13/20}}{P}=N^{1/8000-1/100000}X^{1/40}
-                      \ge N^{7/50000}.\qedhere
+ \frac{|D_u-D_v|}{\sqrt W}
+   \le 20\log(2Q)\, X^{(3b-2)/2}\sum_{e\mid M}\sqrt e .
+\]
+Pair $e$ with $M/e$. At least one member of each pair is at most
+$\sqrt M$, so there are at most $2\lfloor\sqrt M\rfloor$ divisors
+and their square roots sum to at most $2M$.
+
+Choose $b$ so that $NX^b=Q_*$. Then
+\[
+ b=\frac23-\frac{\log N}{125000\log X}
+          -\frac{2\log L_X}{3\log X},\qquad
+ X^{(3b-2)/2}=\frac{N^{-3/250000}}{L_X}.
+\]
+Since $N\le X^{1500}$ and $1\le L_X\le X^{1/1000}$, we have
+$1/2\le b\le1$. Hence $Q\le X^{1501}$ and
+$\log(2Q)\le1\,501\,001 L_X$. Inserting $M\le N^{1/100000}$
+gives the stated bound. In the narrower
+band take $b=13/20$ and use $\sum_{e\mid M}\sqrt e\le M^{3/2}$.
+There $Q\le X^{1001}$ and $\log(2Q)\le200201 X^{1/200}$, giving
+$4\,004\,020\,N^{3/200000}X^{-1/50}\le4\,100\,000\,N^{-1/200000}$.
+
+The bound on $L_X$ gives $Q_*\ge N^{1-1/125000}X^{333/500}$.
+For $N^{1/1500}\le X\le N^{1/1000}$ this implies
+$Q_*/P\ge N^{-9/500000}X^{83/500}\ge N^{1/12500}$.
+For $X\ge N^{1/1000}$ the two comparisons follow from
+\[
+ \begin{aligned}
+ \frac{Q_*}{NX^{13/20}}&\ge N^{-1/125000}X^{2/125}\ge N^{1/125000},\\
+ \frac{NX^{13/20}}{P}&=N^{1/8000-1/100000}X^{1/40}\ge N^{7/50000}.
+ \end{aligned}\qedhere
 \]
 \end{proof}
 
 For the $D=1$ remainder of \cref{thm:mixed-unique-mark}, take
 $M$ to be the product of the sieve primes up to $z$ that do not
-divide $N$. On unit target classes, coprimality with $M$ is exactly
-the required roughness condition. The primorial bound used there
-gives $M\le N^{1/100000}$ for sufficiently large $N$. Taking
-$P<p\le NX^{13/20}$ in the corollary removes this whole band
-uniformly for $W\ge N^{2+1/1000}$. Here $m/p>1$ on the support,
-since $W/(NX^{13/20})=NX^{7/20}$. The discrepancy for primes
-above the new cutoff and the packets below this height remain
-in the mixed test.
+divide $N$. On unit target classes, coprimality with $M$ gives the
+required roughness condition. The primorial bound there gives
+$M\le N^{1/100000}$ for sufficiently large $N$. Take $P<p\le Q_*$.
+Then $m/p>1$ on the support since $Q_*<W$. Thus the remaining
+mixed count uses marks above $Q_*$ at $W\ge N^{2+1/1500}$, and
+marks above $P$ at the lower heights of \cref{thm:mixed-unique-mark}.

@@ -4,9 +4,9 @@ The standalone files import Lean core. The tables below identify the result each
 
 [CofactorRows.lean](analysis/CofactorRows.lean) uses mathlib to prove both estimates of Proposition 12.51. `packet_mark_discrepancy` gives the weighted bound for arbitrary pairs of residues and `fourth_power_mark_band` proves the normalized bound at $W=N^4$ with the stated ranges of $R$ and $Z$. The same file verifies enumeration of each residue class and vanishing of every omitted sample.
 
-In [MixedPrimeBand.lean](analysis/MixedPrimeBand.lean), `variable_height_energy_band` proves Proposition 12.52 for $W=N^2X$ and sums absolute class differences over sieve divisors. The previous declaration `fourth_power_energy_band` now follows by taking $X=N^2$. The input `prime_row_energy` is the finite Fourier estimate in [PrimeSpacing.lean](analysis/PrimeSpacing.lean).
+Proposition 12.52 is `weighted_grid_energy_band` in [MixedPrimeBand.lean](analysis/MixedPrimeBand.lean). For $Q\le NX^b$, $b\ge1/2$, it retains the sum of $\sqrt e$ over the chosen sieve indices. The specializations `variable_height_energy_band` and `fourth_power_energy_band` give the earlier bounds. The Fourier estimate is `prime_row_energy` in [PrimeSpacing.lean](analysis/PrimeSpacing.lean).
 
-Corollary 12.53 is `high_rough_prime_packet` in [RoughPrimePacket.lean](analysis/RoughPrimePacket.lean). It starts from integer samples with the coprimality condition and a logarithmic weight for each selected prime divisor. The proof expands the Möbius sum, enumerates each residue class including the final partial period, and bounds the difference uniformly in $X$. In the same module `mixed_cutoff_gain` compares the two real cutoffs before rounding.
+Corollary 12.53 is `extended_rough_prime_packet` in [RoughPrimePacket.lean](analysis/RoughPrimePacket.lean). It bounds the difference between the two integer counts, including coprimality and prime weights, for every $X\ge N^{1/1500}$. The proof uses `weighted_rough_prime_packet` and $\sum_{e\mid M}\sqrt e\le2M$. The declarations `extended_mixed_cutoff_gain` and `extended_cutoff_gain` compare the real endpoints with Theorem 12.50 and the narrower band respectively. The stronger error on that narrower band is `high_rough_prime_packet`.
 
 ## Checking the modules
 
