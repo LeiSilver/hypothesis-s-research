@@ -1,6 +1,6 @@
 name = "hypothesis_s_analysis"
 version = "0.1.0"
-defaultTargets = ["CofactorRows", "MixedPrimeBand"]
+defaultTargets = ["CofactorRows", "RoughPrimePacket"]
 
 [[require]]
 name = "mathlib"
@@ -15,3 +15,6 @@ name = "PrimeSpacing"
 
 [[lean_lib]]
 name = "MixedPrimeBand"
+
+[[lean_lib]]
+name = "RoughPrimePacket"

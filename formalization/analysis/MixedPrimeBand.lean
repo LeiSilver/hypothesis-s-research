@@ -145,53 +145,165 @@ theorem two_grid_prime_rows (g v : ℝ → ℂ) (hv : MemLp v 2 volume)
 
 #print axioms two_grid_prime_rows
 
-private lemma band_cost {n s t q c v m : ℝ} (hn : 1≤n) (hs : 0≤s)
-    (ht : t*s≤3) (hsn : s ≤ n^((1:ℝ)/100)/n^3) (htn : t≤3*n^3)
-    (hq : 0≤q) (hqn : q≤n^((23:ℝ)/10)) (hc : 0≤c)
-    (hv : v≤q*c^2) (hm0 : 0≤m) (hm : m≤q*c/n) :
+/-- At W = N²X the squared frequency contribution is controlled by
+max (6TsQ) (sQ³); only the second term grows with the sieve divisor. -/
+private lemma variable_band_cost {n x z s t q c v m : ℝ}
+    (hn : 1 ≤ n) (hx : 1 ≤ x) (hz : 1 ≤ z) (hs : 0 ≤ s) (ht : t*s ≤ 3)
+    (hsn : s ≤ z/(n*x)) (hq : 0 ≤ q) (hqn : q ≤ n*x^((13:ℝ)/20))
+    (hc : 0 ≤ c) (hv : v ≤ q*c^2) (hm0 : 0 ≤ m) (hm : m ≤ q*c/Real.sqrt x) :
     2*Real.sqrt (s*(4*max (6*t) (q^2)*v)) + Real.sqrt (t*s)*m ≤
-      20*c*n^((391:ℝ)/200) := by
-  have hn0 : 0<n := by linarith
-  have n3 : n^3 ≤ n^((23:ℝ)/5) := by
-    rw [← Real.rpow_natCast n 3]
-    exact Real.rpow_le_rpow_of_exponent_le hn (by norm_num)
-  have qq : q^2≤n^((23:ℝ)/5) := calc
-    _ ≤ (n^((23:ℝ)/10))^2 := by gcongr
-    _ = _ := by rw [← Real.rpow_mul_natCast hn0.le]; norm_num
-  have mx : max (6*t) (q^2) ≤ 18*n^((23:ℝ)/5) := by
-    apply max_le
-    · linarith
-    · linarith [Real.rpow_nonneg hn0.le ((23:ℝ)/5)]
-  have exponent : (n^((1:ℝ)/100)/n^3) * n^((23:ℝ)/5) * n^((23:ℝ)/10) =
-      (n^((391:ℝ)/200))^2 := by
-    rw [← Real.rpow_natCast n 3, ← Real.rpow_sub hn0, ← Real.rpow_add hn0,
-      ← Real.rpow_add hn0, ← Real.rpow_mul_natCast hn0.le]
+      20*c*n*Real.sqrt z*x^((19:ℝ)/40) := by
+  have np : 0 < n := by linarith
+  have xp : 0 < x := by linarith
+  have zp : 0 < z := by linarith
+  have z1 : 1 ≤ Real.sqrt z := Real.one_le_sqrt.mpr hz
+  have pwr : x^((13:ℝ)/20) ≤ x^((19:ℝ)/20) :=
+    Real.rpow_le_rpow_of_exponent_le hx (by norm_num)
+  have sq : (x^((19:ℝ)/40))^2 = x^((19:ℝ)/20) := by
+    rw [← Real.rpow_mul_natCast xp.le]; norm_num
+  have cube : (x^((13:ℝ)/20))^3/x = x^((19:ℝ)/20) := by
+    rw [← Real.rpow_mul_natCast xp.le, show x^((19:ℝ)/20) = x^(((13:ℝ)/20)*3-1) by norm_num,
+      Real.rpow_sub xp, Real.rpow_one]
     norm_num
-  have root : Real.sqrt (s*(4*max (6*t) (q^2)*v)) ≤ 9*c*n^((391:ℝ)/200) := by
+  have small : s*(6*t)*q ≤ 18*(z*n^2*x^((19:ℝ)/20)) := calc
+    _ = 6*(t*s)*q := by ring
+    _ ≤ 6*3*(n*x^((13:ℝ)/20)) := by
+      exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ht (by norm_num)) hq).trans
+        (mul_le_mul_of_nonneg_left hqn (by norm_num))
+    _ ≤ _ := by
+      have n2 : n ≤ z*n^2 := by
+        nlinarith [mul_nonneg (sub_nonneg.mpr hz) (sq_nonneg n), mul_nonneg (sub_nonneg.mpr hn) np.le]
+      norm_num only [show (6:ℝ)*3=18 by norm_num]
+      exact mul_le_mul_of_nonneg_left (mul_le_mul n2 pwr (by positivity) (by positivity)) (by norm_num)
+  have large : s*q^2*q ≤ z*n^2*x^((19:ℝ)/20) := calc
+    _ = s*q^3 := by ring
+    _ ≤ (z/(n*x))*(n*x^((13:ℝ)/20))^3 := by gcongr
+    _ = z*n^2*((x^((13:ℝ)/20))^3/x) := by field_simp
+    _ = _ := by rw [cube]
+  have maxbound : s*max (6*t) (q^2)*q ≤ 18*(z*n^2*x^((19:ℝ)/20)) := by
+    rcases le_total (6*t) (q^2) with h | h
+    · rw [max_eq_right h]
+      linarith [show 0 ≤ z*n^2*x^((19:ℝ)/20) by positivity]
+    · simpa only [max_eq_left h] using small
+  have root : Real.sqrt (s*(4*max (6*t) (q^2)*v)) ≤ 9*c*n*Real.sqrt z*x^((19:ℝ)/40) := by
     apply Real.sqrt_le_iff.mpr
     refine ⟨by positivity, ?_⟩
     calc
-      _ ≤ (n^((1:ℝ)/100)/n^3)*(4*(18*n^((23:ℝ)/5))*(n^((23:ℝ)/10)*c^2)) := by
-        have mpos : 0 ≤ max (6*t) (q^2) := (sq_nonneg q).trans (le_max_right _ _)
-        calc
-          _ ≤ s*(4*max (6*t) (q^2)*(q*c^2)) :=
-            mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hv (by positivity)) hs
-          _ ≤ _ := by gcongr
-      _ = 72*c^2*((n^((1:ℝ)/100)/n^3)*n^((23:ℝ)/5)*n^((23:ℝ)/10)) := by ring
-      _ ≤ _ := by rw [exponent]; nlinarith [sq_nonneg (c*n^((391:ℝ)/200))]
-  have root' : Real.sqrt (t*s) ≤ 2 := by
-    apply Real.sqrt_le_iff.mpr; constructor <;> linarith
-  have div : q/n ≤ n^((391:ℝ)/200) := by
-    calc
-      _ ≤ n^((23:ℝ)/10)/n := by gcongr
-      _ = n^((23:ℝ)/10-1) := by rw [Real.rpow_sub hn0, Real.rpow_one]
-      _ ≤ _ := Real.rpow_le_rpow_of_exponent_le hn (by norm_num)
-  have m' : m ≤ c*n^((391:ℝ)/200) := by
-    calc
-      _ ≤ _ := hm
-      _ = c*(q/n) := by ring
-      _ ≤ _ := by gcongr
+      _ ≤ s*(4*max (6*t) (q^2)*(q*c^2)) := by
+        have hpos := (sq_nonneg q).trans (le_max_right (6*t) (q^2))
+        gcongr
+      _ = 4*c^2*(s*max (6*t) (q^2)*q) := by ring
+      _ ≤ 4*c^2*(18*(z*n^2*x^((19:ℝ)/20))) := by gcongr
+      _ ≤ _ := by
+        simp only [mul_pow, sq, Real.sq_sqrt zp.le]
+        nlinarith [show 0 ≤ c^2*n^2*z*x^((19:ℝ)/20) by positivity]
+  have drift : q/Real.sqrt x ≤ n*Real.sqrt z*x^((19:ℝ)/40) := calc
+    _ ≤ (n*x^((13:ℝ)/20))/Real.sqrt x := by gcongr
+    _ = n*x^((13:ℝ)/20-1/2) := by rw [Real.sqrt_eq_rpow, Real.rpow_sub xp]; ring
+    _ ≤ _ := by
+      have hscale : n ≤ n*Real.sqrt z := by nlinarith [mul_nonneg np.le (sub_nonneg.mpr z1)]
+      exact mul_le_mul hscale (Real.rpow_le_rpow_of_exponent_le hx (by norm_num))
+        (by positivity) (by positivity)
+  have root' : Real.sqrt (t*s) ≤ 2 := Real.sqrt_le_iff.mpr ⟨by norm_num, by linarith⟩
+  have m' : m ≤ c*n*Real.sqrt z*x^((19:ℝ)/40) := calc
+    _ ≤ _ := hm
+    _ = c*(q/Real.sqrt x) := by ring
+    _ ≤ _ := (mul_le_mul_of_nonneg_left drift hc).trans_eq (by ring)
   linarith [mul_le_mul root' m' hm0 (by norm_num : (0:ℝ)≤2)]
+
+@[expose] noncomputable def packetStride (N e : ℕ) (X : ℝ) : ℝ := (e:ℝ)/(N*X)
+@[expose] noncomputable def packetSteps (N e : ℕ) (X : ℝ) : ℕ := ⌈2 / packetStride N e X⌉₊
+
+/-- The mixed prime band at height W=N²X. -/
+theorem variable_height_energy_band (N Q Z : ℕ) (X : ℝ) (hx : 1≤X) (hN : 2≤N) (hQ : 0<Q)
+    (hq : (Q:ℝ)≤N*X^((13:ℝ)/20)) (hz : (Z:ℝ)≤N*X)
+    (P : Finset Nat.Primes) (E : Finset ℕ) (hp : ∀ p ∈ P, Real.sqrt X≤p.val ∧ p.val≤Q)
+    (he : ∀ e ∈ E, 0<e ∧ e≤Z)
+    (g v : ℝ → ℂ) (hv : MemLp v 2 volume)
+    (hg : ∀ a b, a≤b → g b-g a=∫ x in a..b, v x) (unit : (∫ x, ‖v x‖^2) ≤ 1)
+    (gs : ∀ x, x≤1 ∨ 2≤x → g x=0)
+    (w : ℕ → Nat.Primes → ℂ) (C : ℝ) (hC : 0≤C)
+    (hw : ∀ e ∈ E, ∀ p ∈ P, ‖w e p‖ ≤ C)
+    (r t : ℕ → (p : Nat.Primes) → ZMod p.val) (o z : ℕ → ℝ)
+    (ho : ∀ e ∈ E, 0≤o e ∧ o e≤packetStride N e X ∧ 0≤z e ∧ z e≤packetStride N e X) :
+    (∑ e ∈ E, ‖markedPrimeRow g P (w e) (r e) (packetSteps N e X) (z e) (packetStride N e X)
+      - markedPrimeRow g P (w e) (t e) (packetSteps N e X) (o e) (packetStride N e X)‖) / ((N:ℝ)*Real.sqrt X)
+      ≤ 20*C*(Z:ℝ)*Real.sqrt Z*X^((-1:ℝ)/40) := by
+  classical
+  have n1 : (1:ℝ)≤N := by exact_mod_cast (by omega : 1≤N)
+  have npos : (0:ℝ)<N := by linarith
+  have xp : 0<X := by linarith
+  have cardP : P.card ≤ Q := by
+    have h := card_le_card_of_injOn (s:=P) (t:=Finset.Icc 1 Q) (fun p : Nat.Primes => p.val)
+      (fun p h => mem_Icc.mpr ⟨p.property.pos,(hp p h).2⟩) (fun _ _ _ _ h => Subtype.ext h)
+    simpa using h
+  have cardE : E.card ≤ Z := by
+    simpa using Finset.card_le_card (show E ⊆ Finset.Icc 1 Z from fun e h => mem_Icc.mpr (he e h))
+  have single (e : ℕ) (ee : e∈E) :
+      ‖markedPrimeRow g P (w e) (r e) (packetSteps N e X) (z e) (packetStride N e X) -
+       markedPrimeRow g P (w e) (t e) (packetSteps N e X) (o e) (packetStride N e X)‖ ≤
+       20*C*N*Real.sqrt Z*X^((19:ℝ)/40) := by
+    let s := packetStride N e X
+    let T := packetSteps N e X
+    have e1 : (1:ℝ)≤e := by exact_mod_cast (he e ee).1
+    have eb : (e:ℝ) ≤ Z := by exact_mod_cast (he e ee).2
+    have sdef : s=(e:ℝ)/(N*X) := rfl
+    have sp : 0<s := by rw [sdef]; positivity
+    have s1 : s≤1 := (div_le_one (mul_pos npos xp)).mpr (eb.trans hz)
+    have lo : 2≤(T:ℝ)*s := (div_le_iff₀ sp).mp (Nat.le_ceil (2/s))
+    have T' : (T:ℝ)≤2/s+1 := (Nat.ceil_lt_add_one (by positivity)).le
+    have hi : (T:ℝ)*s≤3 := by
+      calc
+        _ ≤ (2/s+1)*s := by gcongr
+        _ = 2+s := by field_simp
+        _ ≤ _ := by linarith
+    have os : 0≤o e ∧ o e≤s ∧ 0≤z e ∧ z e≤s := ho e ee
+    have ordered (a b : ℝ) (ha : 0≤a) (hab : a≤b) (hb : b≤s)
+        (i k : (p : Nat.Primes) → ZMod p.val) :
+        ‖markedPrimeRow g P (w e) i T b s - markedPrimeRow g P (w e) k T a s‖ ≤
+        2*Real.sqrt (s*(4*((max (6*T) (Q^2):ℕ):ℝ)*∑ p ∈ P, ‖w e p‖^2)) +
+          Real.sqrt (T*s)*‖∑ p ∈ P, w e p*(p.val:ℂ)⁻¹‖ := by
+      have id : a+(b-a)=b := by ring
+      simpa only [id] using two_grid_prime_rows g v hv hg unit P (w e) i k T Q hQ
+        (fun p h => (hp p h).2) a s (b-a) (by linarith) (by linarith)
+        (gs _ (.inl (by linarith))) (gs _ (.inl (by linarith)))
+        (gs _ (.inr (by linarith))) (gs _ (.inr (by linarith)))
+    have rows : ‖markedPrimeRow g P (w e) (r e) T (z e) s - markedPrimeRow g P (w e) (t e) T (o e) s‖ ≤
+        2*Real.sqrt (s*(4*((max (6*T) (Q^2):ℕ):ℝ)*∑ p ∈ P, ‖w e p‖^2)) +
+          Real.sqrt (T*s)*‖∑ p ∈ P, w e p*(p.val:ℂ)⁻¹‖ := by
+      rcases le_total (o e) (z e) with h | h
+      · exact ordered _ _ os.1 h os.2.2.2 _ _
+      · rw [norm_sub_rev]
+        exact ordered _ _ os.2.2.1 h os.2.1 _ _
+    have ens : (∑ p ∈ P, ‖w e p‖^2) ≤ (Q:ℝ)*C^2 := by
+      calc
+        _ ≤ ∑ _p ∈ P, C^2 := by apply sum_le_sum; intro p hp; gcongr; exact hw e ee p hp
+        _ = (P.card:ℝ)*C^2 := by simp
+        _ ≤ _ := by gcongr
+    have ms : ‖∑ p ∈ P, w e p * (p.val:ℂ)⁻¹‖ ≤ (Q:ℝ)*C/Real.sqrt X := by
+      calc
+        _ ≤ ∑ p ∈ P, ‖w e p * (p.val:ℂ)⁻¹‖ := norm_sum_le _ _
+        _ ≤ ∑ _p ∈ P, C/Real.sqrt X := by
+          apply sum_le_sum; intro p h
+          rw [norm_mul, norm_inv, Complex.norm_natCast, ← div_eq_mul_inv]
+          exact div_le_div₀ hC (hw e ee p h) (Real.sqrt_pos.mpr xp) (hp p h).1
+        _ = (P.card:ℝ)*(C/Real.sqrt X) := by simp
+        _ ≤ (Q:ℝ)*(C/Real.sqrt X) := by gcongr
+        _ = _ := by ring
+    have cst := variable_band_cost n1 hx (e1.trans eb) sp.le hi
+      (show s≤_ from div_le_div_of_nonneg_right eb (by positivity)) (Nat.cast_nonneg (α:=ℝ) Q)
+      hq hC ens (norm_nonneg _) ms
+    push_cast at rows
+    exact rows.trans cst
+  have total := sum_le_sum single
+  simp only [sum_const, nsmul_eq_mul] at total
+  refine (div_le_div_of_nonneg_right total (by positivity)).trans ?_
+  calc
+    _ ≤ (Z:ℝ)*(20*C*N*Real.sqrt Z*X^((19:ℝ)/40))/((N:ℝ)*Real.sqrt X) := by gcongr
+    _ = 20*C*Z*Real.sqrt Z*(X^((19:ℝ)/40)/Real.sqrt X) := by field_simp
+    _ = _ := by rw [Real.sqrt_eq_rpow X, ← Real.rpow_sub xp]; norm_num
+
+#print axioms variable_height_energy_band
 
 noncomputable def fourthStride (N e : ℕ) : ℝ := (e:ℝ)/(N:ℝ)^3
 noncomputable def fourthSteps (N e : ℕ) : ℕ := ⌈2 / fourthStride N e⌉₊
@@ -212,81 +324,42 @@ theorem fourth_power_energy_band (N Q Z : ℕ) (hN : 2≤N) (hQ : 0<Q)
     ‖∑ e ∈ E, (markedPrimeRow g P (w e) (r e) (fourthSteps N e) (o e+z e) (fourthStride N e)
       - markedPrimeRow g P (w e) (t e) (fourthSteps N e) (o e) (fourthStride N e))‖ / (N:ℝ)^2
       ≤ 20*C*(N:ℝ)^((-7:ℝ)/200) := by
-  classical
+  have np : (0:ℝ)<N := by exact_mod_cast (by omega : 0<N)
   have n1 : (1:ℝ)≤N := by exact_mod_cast (by omega : 1≤N)
-  have npos : (0:ℝ)<N := by linarith
-  have cardP : P.card ≤ Q := by
-    have h := card_le_card_of_injOn (s:=P) (t:=Finset.Icc 1 Q) (fun p : Nat.Primes => p.val)
-      (fun p h => mem_Icc.mpr ⟨p.property.pos,(hp p h).2⟩) (fun _ _ _ _ h => Subtype.ext h)
-    simpa using h
-  have cardE : E.card ≤ Z := by
-    simpa using Finset.card_le_card (show E ⊆ Finset.Icc 1 Z from fun e h => mem_Icc.mpr (he e h))
-  have single (e : ℕ) (ee : e∈E) :
-      ‖markedPrimeRow g P (w e) (r e) (fourthSteps N e) (o e+z e) (fourthStride N e) -
-       markedPrimeRow g P (w e) (t e) (fourthSteps N e) (o e) (fourthStride N e)‖ ≤
-       20*C*(N:ℝ)^((391:ℝ)/200) := by
-    let s := fourthStride N e
-    let T := fourthSteps N e
-    have e1 : (1:ℝ)≤e := by exact_mod_cast (he e ee).1
-    have eb : (e:ℝ) ≤ (N:ℝ)^((1:ℝ)/100) :=
-      (by exact_mod_cast (he e ee).2 : (e:ℝ)≤Z).trans hz
-    have sdef : s=(e:ℝ)/(N:ℝ)^3 := rfl
-    have sp : 0<s := by rw [sdef]; positivity
-    have s1 : s≤1 := by
-      apply (div_le_one (by positivity : 0<(N:ℝ)^3)).mpr
-      refine eb.trans ?_
-      rw [← Real.rpow_natCast (N:ℝ) 3]
-      exact Real.rpow_le_rpow_of_exponent_le n1 (by norm_num)
-    have lo : 2≤(T:ℝ)*s := (div_le_iff₀ sp).mp (Nat.le_ceil (2/s))
-    have T' : (T:ℝ)≤2/s+1 := (Nat.ceil_lt_add_one (by positivity)).le
-    have hi : (T:ℝ)*s≤3 := by
-      calc
-        _ ≤ (2/s+1)*s := by gcongr
-        _ = 2+s := by field_simp
-        _ ≤ _ := by linarith
-    have coarse : (T:ℝ)≤3*(N:ℝ)^3 := by
-      have h := hi
-      rw [sdef, ← mul_div_assoc, div_le_iff₀ (by positivity)] at h
-      nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) T) (sub_nonneg.mpr e1)]
-    have os : 0≤o e ∧ 0≤z e ∧ o e+z e≤s := ho e ee
-    have rows := two_grid_prime_rows g v hv hg unit P (w e) (r e) (t e) T Q hQ
-      (fun p h => (hp p h).2) (o e) s (z e) os.2.1 (by linarith [os.1,os.2.2])
-      (gs _ (.inl (by linarith [os.2.1,os.2.2]))) (gs _ (.inl (by linarith [os.2.2])))
-      (gs _ (.inr (by linarith [os.1]))) (gs _ (.inr (by linarith [os.1,os.2.1])))
-    have ens : (∑ p ∈ P, ‖w e p‖^2) ≤ (Q:ℝ)*C^2 := by
-      calc
-        _ ≤ ∑ _p ∈ P, C^2 := by apply sum_le_sum; intro p hp; gcongr; exact hw e ee p hp
-        _ = (P.card:ℝ)*C^2 := by simp
-        _ ≤ _ := by gcongr
-    have ms : ‖∑ p ∈ P, w e p * (p.val:ℂ)⁻¹‖ ≤ (Q:ℝ)*C/N := by
-      calc
-        _ ≤ ∑ p ∈ P, ‖w e p * (p.val:ℂ)⁻¹‖ := norm_sum_le _ _
-        _ ≤ ∑ _p ∈ P, C/(N:ℝ) := by
-          apply sum_le_sum; intro p h
-          rw [norm_mul, norm_inv, Complex.norm_natCast, ← div_eq_mul_inv]
-          exact div_le_div₀ hC (hw e ee p h) npos (by exact_mod_cast (hp p h).1)
-        _ = (P.card:ℝ)*(C/N) := by simp
-        _ ≤ (Q:ℝ)*(C/N) := by gcongr
-        _ = _ := by ring
-    have cst := band_cost n1 sp.le hi (show s≤_ from div_le_div_of_nonneg_right eb (by positivity)) coarse
-      (Nat.cast_nonneg (α:=ℝ) Q) hq hC ens (norm_nonneg _) ms
-    push_cast at rows
-    exact rows.trans cst
-  have total : _ := (norm_sum_le E _).trans (sum_le_sum single)
-  simp only [sum_const, nsmul_eq_mul] at total
-  have econ : (E.card:ℝ)≤(N:ℝ)^((1:ℝ)/100) :=
-    (by exact_mod_cast cardE : (E.card:ℝ)≤Z).trans hz
-  refine (div_le_div_of_nonneg_right total (by positivity)).trans ?_
+  let X := (N:ℝ)^2
+  have x1 : 1≤X := by dsimp [X]; nlinarith [sq_nonneg ((N:ℝ)-1)]
+  have sx : Real.sqrt X=(N:ℝ) := Real.sqrt_sq np.le
+  have span : (N:ℝ)*X = (N:ℝ)^3 := by dsimp [X]; ring
+  have stride (e) : packetStride N e X = fourthStride N e := by
+    simp only [packetStride, fourthStride, span]
+  have steps (e) : packetSteps N e X = fourthSteps N e := by simp only [packetSteps, fourthSteps, stride]
+  have ex (k : ℝ) : X^k=(N:ℝ)^((2:ℝ)*k) := by
+    dsimp [X]; rw [← Real.rpow_natCast (N:ℝ) 2, ← Real.rpow_mul np.le]; norm_num
+  have qbound : (Q:ℝ) ≤ N*X^((13:ℝ)/20) := by
+    refine hq.trans_eq ?_
+    rw [ex, show (N:ℝ)^((23:ℝ)/10) = (N:ℝ)^(1+2*((13:ℝ)/20)) by norm_num,
+      Real.rpow_add np, Real.rpow_one]
+  have zbound : (Z:ℝ) ≤ N*X := by
+    rw [span, ← Real.rpow_natCast (N:ℝ) 3]
+    exact hz.trans (Real.rpow_le_rpow_of_exponent_le n1 (by norm_num))
+  have res := variable_height_energy_band N Q Z X x1 hN hQ qbound zbound P E
+    (fun p h => ⟨by rw [sx]; exact_mod_cast (hp p h).1, (hp p h).2⟩)
+    he g v hv hg unit gs w C hC hw r t o (fun e => o e+z e) (by
+      intro e h
+      rw [stride]
+      obtain ⟨h₁,h₂,h₃⟩ := ho e h
+      exact ⟨h₁, by linarith, by linarith, h₃⟩)
+  simp only [steps,stride,sx, ← sq] at res
+  refine (div_le_div_of_nonneg_right (norm_sum_le E _) (by positivity)).trans (res.trans ?_)
+  have hpow : (N:ℝ)^((1:ℝ)/100)*Real.sqrt ((N:ℝ)^((1:ℝ)/100))*X^((-1:ℝ)/40)
+      = (N:ℝ)^((-7:ℝ)/200) := by
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul np.le, ex, ← Real.rpow_add np, ← Real.rpow_add np]
+    norm_num
   calc
-    _ ≤ (N:ℝ)^((1:ℝ)/100)*(20*C*(N:ℝ)^((391:ℝ)/200))/(N:ℝ)^2 := by gcongr
-    _ = 20*C*((N:ℝ)^((1:ℝ)/100)*(N:ℝ)^((391:ℝ)/200)/(N:ℝ)^2) := by ring
-    _ = _ := by
-      rw [← Real.rpow_add npos, ← Real.rpow_natCast (N:ℝ) 2, ← Real.rpow_sub npos]
-      norm_num
+    _ ≤ 20*C*(N:ℝ)^((1:ℝ)/100)*Real.sqrt ((N:ℝ)^((1:ℝ)/100))*X^((-1:ℝ)/40) := by gcongr
+    _ = _ := by rw [← hpow]; ring
 
 #print axioms fourth_power_energy_band
-
-
 
 private lemma grid_mark_iff (p : Nat.Primes) (e N b j : ℕ)
     (he : ¬p.val ∣ e) (hn : ¬p.val ∣ N) :
@@ -300,18 +373,18 @@ private lemma grid_mark_iff (p : Nat.Primes) (e N b j : ℕ)
   constructor <;> intro h <;> linear_combination h
 
 /-- In a physical sieve row m=e(b+jN), the prime mark becomes one grid residue. -/
-theorem sieve_grid_identity (g : ℝ → ℂ) (P : Finset Nat.Primes) (w : Nat.Primes → ℂ)
-    (N e b T : ℕ) (hN : 0<N) (hp : ∀ p ∈ P, ¬p.val ∣ e ∧ ¬p.val ∣ N) :
-    (∑ j ∈ range T, g ((e*(b+j*N):ℕ)/(N:ℝ)^4) *
+theorem packet_sieve_grid_identity (g : ℝ → ℂ) (P : Finset Nat.Primes) (w : Nat.Primes → ℂ)
+    (N e b T : ℕ) (X : ℝ) (hN : 0<N) (hX : 0<X) (hp : ∀ p ∈ P, ¬p.val ∣ e ∧ ¬p.val ∣ N) :
+    (∑ j ∈ range T, g ((e*(b+j*N):ℕ)/((N:ℝ)^2*X)) *
         ∑ p ∈ P, w p * (if p.val ∣ e*(b+j*N) then 1 else 0)) =
       markedPrimeRow g P w (fun p => -(b:ZMod p.val)*(N:ZMod p.val)⁻¹) T
-        ((e*b:ℕ)/(N:ℝ)^4) (fourthStride N e) := by
+        ((e*b:ℕ)/((N:ℝ)^2*X)) (packetStride N e X) := by
   unfold markedPrimeRow
   apply sum_congr rfl
   intro j _
   have n : (N:ℝ)≠0 := Nat.cast_ne_zero.mpr hN.ne'
-  have sample : ((e*(b+j*N):ℕ):ℝ)/(N:ℝ)^4 = ((e*b:ℕ):ℝ)/(N:ℝ)^4+j*fourthStride N e := by
-    unfold fourthStride
+  have sample : ((e*(b+j*N):ℕ):ℝ)/((N:ℝ)^2*X) = ((e*b:ℕ):ℝ)/((N:ℝ)^2*X)+j*packetStride N e X := by
+    unfold packetStride
     push_cast
     field_simp
   rw [sample]
@@ -319,6 +392,19 @@ theorem sieve_grid_identity (g : ℝ → ℂ) (P : Finset Nat.Primes) (w : Nat.P
   apply sum_congr rfl
   intro p h
   simp only [grid_mark_iff _ _ _ _ _ (hp p h).1 (hp p h).2]
+
+#print axioms packet_sieve_grid_identity
+
+theorem sieve_grid_identity (g : ℝ → ℂ) (P : Finset Nat.Primes) (w : Nat.Primes → ℂ)
+    (N e b T : ℕ) (hN : 0<N) (hp : ∀ p ∈ P, ¬p.val ∣ e ∧ ¬p.val ∣ N) :
+    (∑ j ∈ range T, g ((e*(b+j*N):ℕ)/(N:ℝ)^4) *
+        ∑ p ∈ P, w p * (if p.val ∣ e*(b+j*N) then 1 else 0)) =
+      markedPrimeRow g P w (fun p => -(b:ZMod p.val)*(N:ZMod p.val)⁻¹) T
+        ((e*b:ℕ)/(N:ℝ)^4) (fourthStride N e) := by
+  have n : 0<(N:ℝ) := by exact_mod_cast hN
+  have res := packet_sieve_grid_identity g P w N e b T ((N:ℝ)^2) hN (by positivity) hp
+  simpa only [packetStride, fourthStride, show (N:ℝ)^2*N^2=(N:ℝ)^4 by ring,
+    show (N:ℝ)*N^2=(N:ℝ)^3 by ring] using res
 
 #print axioms sieve_grid_identity
 

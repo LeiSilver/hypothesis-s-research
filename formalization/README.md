@@ -4,14 +4,16 @@ The standalone files import Lean core. The tables below identify the result each
 
 [CofactorRows.lean](analysis/CofactorRows.lean) uses mathlib to prove both estimates of Proposition 12.51. `packet_mark_discrepancy` gives the weighted bound for arbitrary pairs of residues and `fourth_power_mark_band` proves the normalized bound at $W=N^4$ with the stated ranges of $R$ and $Z$. The same file verifies enumeration of each residue class and vanishing of every omitted sample.
 
-Proposition 12.52 is `fourth_power_energy_band` in [MixedPrimeBand.lean](analysis/MixedPrimeBand.lean). It takes the zero extension of the test as a primitive of a square-integrable complex derivative, permits different offsets in the two grids and sums the sieve weights before taking the final norm. The declaration `sieve_grid_identity` identifies these rows with prime divisibility on the physical grid $m=e(b+jN)$. Its input `prime_row_energy` in [PrimeSpacing.lean](analysis/PrimeSpacing.lean) follows from a finite Fourier estimate for distinct rational frequencies.
+In [MixedPrimeBand.lean](analysis/MixedPrimeBand.lean), `variable_height_energy_band` proves Proposition 12.52 for $W=N^2X$ and sums absolute class differences over sieve divisors. The previous declaration `fourth_power_energy_band` now follows by taking $X=N^2$. The input `prime_row_energy` is the finite Fourier estimate in [PrimeSpacing.lean](analysis/PrimeSpacing.lean).
+
+Corollary 12.53 is `high_rough_prime_packet` in [RoughPrimePacket.lean](analysis/RoughPrimePacket.lean). It starts from integer samples with the coprimality condition and a logarithmic weight for each selected prime divisor. The proof expands the Möbius sum, enumerates each residue class including the final partial period, and bounds the difference uniformly in $X$. In the same module `mixed_cutoff_gain` compares the two real cutoffs before rounding.
 
 ## Checking the modules
 
 With Elan and Python 3 installed, prepare the pinned mathlib dependencies once. From `formalization/analysis`, run
 
 ```sh
-lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Analysis.Calculus.Deriv.Comp Mathlib.Analysis.SpecialFunctions.Pow.Real Mathlib.Analysis.Calculus.MeanValue Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar Mathlib.Algebra.Order.Chebyshev Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Analysis.Calculus.Deriv.Comp Mathlib.Analysis.SpecialFunctions.Pow.Real Mathlib.Analysis.Calculus.MeanValue Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar Mathlib.Algebra.Order.Chebyshev Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius
 ```
 
 From the repository root, run `python formalization/check.py`. Elan selects the version in [lean-toolchain](../lean-toolchain). The checker treats warnings as errors and reads the axiom report for every public theorem. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Individual core files can be checked directly, for example with `lean -DwarningAsError=true formalization/LeastPrimeSplit.lean`.

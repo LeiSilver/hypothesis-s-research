@@ -1617,26 +1617,27 @@ The estimate therefore controls this band with a bound proportional
 to $\|g''\|_\infty$. The mixed operator norm takes a supremum
 with only $\|g\|_{H^1}$ bounded.
 
-\begin{proposition}[First-derivative cancellation at fourth-power height]
+\begin{proposition}[First-derivative cancellation at variable height]
 \label{prop:cofactor-energy-band}
-Let $W=N^4$ for an integer $N\ge2$. Let $Q,Z$ be integers with
-$1\le Q\le N^{23/10}$ and $0\le Z\le N^{1/100}$.
-Take a set $\mathcal P$ of primes in $[N,Q]$, a set
-$\mathcal D\subset\{1,\ldots,Z\}$, and complex weights
-$|w_{ep}|\le C$, $C\ge0$. For $e\in\mathcal D$ put
-$s_e=e/N^3$ and $T_e=\lceil 2/s_e\rceil$. For each $e$ choose
-$0\le x_e\le y_e\le s_e$ and two arrays of residues
-$r_{ep},t_{ep}\bmod p$. For $g\in H^1_0(1,2)$ extended by zero, write
+Let $N\ge2$ be an integer, $X\ge1$, and $W=N^2X$.
+Let $Q,Z$ be integers with $1\le Q\le NX^{13/20}$ and
+$0\le Z\le NX$. Take a set $\mathcal P$ of primes in $[\sqrt X,Q]$,
+a set $\mathcal D\subset\{1,\ldots,Z\}$, and complex weights
+$|w_{ep}|\le C$, $C\ge0$. Put $s_e=e/(NX)$ and
+$T_e=\lceil 2/s_e\rceil$. For each $e$ choose offsets
+$x_e,y_e\in[0,s_e]$ and two arrays of residues $r_{ep},t_{ep}\bmod p$.
+For $g\in H^1_0(1,2)$ extended by zero, write
 \[
- A_e(x,r)=\sum_{0\le j<T_e}g(x+js_e)
+ A_e(x,r)=\sum_{0\le j<T_e} g(x+js_e)
        \sum_{p\in\mathcal P}w_{ep}\mathbf1_{j\equiv r_{ep}\ (p)} .
 \]
 If $\|g'\|_2\le1$, then
 \[
- \frac1{N^2}\left|\sum_{e\in\mathcal D}
-        \big(A_e(y_e,r)-A_e(x_e,t)\big)\right|
-       \le 20C N^{-7/200}.
+ \frac1{\sqrt W}\sum_{e\in\mathcal D}
+        |A_e(y_e,r)-A_e(x_e,t)|\le 20C Z^{3/2}X^{-1/40}.
 \]
+In particular, at $W=N^4$, $Q\le N^{23/10}$ and $Z\le N^{1/100}$,
+the bound is $20C N^{-7/200}$.
 \end{proposition}
 
 \begin{proof}
@@ -1673,24 +1674,67 @@ differ by at most $\sqrt{Ts}\,|\sum_p w_p/p|$. Indeed, the
 intervals from $x+js$ to $y+js$ are disjoint up to endpoints and
 have lengths at most $s$. Both estimates use only the first derivative.
 
-Here $Ts\le3$, $T\le3N^3$, $B\le18N^{23/5}$ and
-$V\le Q C^2$. Since $s\le N^{1/100-3}$, the centered terms cost
-at most $18C N^{391/200}$ per $e$.
-Also $|\sum_p w_p/p|\le CQ/N$, so the mean terms cost at most
-$2C N^{391/200}$. There are at most $N^{1/100}$ indices $e$.
-Division by $N^2$ gives the claimed exponent.
+If $\mathcal D$ is nonempty, $Z\ge1$. Since $s\le1$, we have
+$Ts\le3$. Also $V\le QC^2$ and
+\[
+ sBQ=\max(6TsQ,sQ^3)\le18 ZN^2 X^{19/20}.
+\]
+Indeed $sQ^3\le [Z/(NX)](NX^{13/20})^3$. Each prime is at least
+$\sqrt X$, so $|\sum_p w_p/p|\le CQ/\sqrt X\le CNX^{3/20}$.
+The two centered terms and the mean difference together cost at
+most $20CN\sqrt Z\,X^{19/40}$ per $e$. Sum their absolute values
+over at most $Z$ indices and divide by $N\sqrt X$. Substitution
+of $X=N^2$ gives the stated fourth-power estimate.
 \end{proof}
 
-In the $D=1$ band of \cref{thm:mixed-unique-mark} at $W=N^4$,
-take $P<p\le Q=\lfloor N^{23/10}\rfloor$.
-For a sieve divisor $e$ coprime to $N$, write the integers in a
-unit target class as $m=e(b+Nj)$, with $0\le b<N$. The offset in
-$g(m/W)$ is $eb/W$. The condition $p\mid m$ selects the single
-residue $j\equiv-b/N\pmod p$, since these primes exceed $N$ and
-$e$. A divisor $e$ sharing a prime with $N$ contributes to neither
-class. Ordering the two offsets can change the sign of the
-coefficient $\mu(e)\log p$ for that $e$, which is allowed above.
-Thus the normalized cost of this entire band is at most
-$20\log(2Q) N^{-7/200}$ on the derivative unit ball.
-The interval $N^{23/10}<p\le N^{7/3}$ in
-\cref{prop:cofactor-curvature} still uses a second derivative.
+\begin{corollary}[A longer prime band in every high packet]
+\label{cor:high-rough-prime-band}
+Let $N\ge2$ be an integer, $X\ge N^{1/1000}$ and $W=N^2X$.
+Take positive integers $M\le N^{1/100000}$ coprime to $N$ and
+$Q\le NX^{13/20}$. Let $\mathcal P$ be any set of primes
+$p\le Q$ with $p>N$ and $p\ge\sqrt X$. For $u\bmod N$ put
+\[
+ D_u=\sum_{\substack{W<m<2W\\m\equiv u\ (N),\ (m,M)=1}}
+        g(m/W)\sum_{\substack{p\in\mathcal P\\p\mid m}}\log p .
+\]
+For any two residues $u,v$ and any $g\in H^1_0(1,2)$ with
+$\|g'\|_2\le1$,
+\[
+ \frac{|D_u-D_v|}{\sqrt W}\le 4\,100\,000\,N^{-1/200000}.
+\]
+The real upper cutoff $NX^{13/20}$ is at least $N^{7/50000}P$,
+where $P$ is the cutoff of \cref{thm:mixed-unique-mark} at height $W$.
+\end{corollary}
+
+\begin{proof}
+Expand $\mathbf1_{(m,M)=1}=\sum_{e\mid M,\,e\mid m}\mu(e)$.
+For each such $e$, write $m=e(b+Nj)$ with $0\le b<N$ and
+$eb\equiv u\pmod N$. The offset $eb/W$ lies in $[0,s_e]$.
+Since $e\le M\le N<p$, the mark $p\mid m$ selects the residue
+$j\equiv-bN^{-1}\pmod p$. Every nonzero sample has $0\le j<T_e$;
+any extra samples in this range vanish by the support of $g$.
+Apply \cref{prop:cofactor-energy-band} with $Z=M$ and
+$C=\log(2Q)$, using $|\mu(e)|\le1$.
+
+Here $N\le X^{1000}$, so $Q\le X^{1001}$. The inequality
+$\log X\le 200X^{1/200}$ gives $\log(2Q)\le 200201X^{1/200}$.
+Consequently the normalized difference is at most
+$4\,004\,020\,N^{3/200000}X^{-1/50}$, which implies the
+claimed bound for every $X\ge N^{1/1000}$. Substituting $W=N^2X$
+in the definition of $P$ gives
+\[
+ \frac{NX^{13/20}}{P}=N^{1/8000-1/100000}X^{1/40}
+                      \ge N^{7/50000}.\qedhere
+\]
+\end{proof}
+
+For the $D=1$ remainder of \cref{thm:mixed-unique-mark}, take
+$M$ to be the product of the sieve primes up to $z$ that do not
+divide $N$. On unit target classes, coprimality with $M$ is exactly
+the required roughness condition. The primorial bound used there
+gives $M\le N^{1/100000}$ for sufficiently large $N$. Taking
+$P<p\le NX^{13/20}$ in the corollary removes this whole band
+uniformly for $W\ge N^{2+1/1000}$. Here $m/p>1$ on the support,
+since $W/(NX^{13/20})=NX^{7/20}$. The discrepancy for primes
+above the new cutoff and the packets below this height remain
+in the mixed test.
