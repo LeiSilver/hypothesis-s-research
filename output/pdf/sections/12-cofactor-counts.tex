@@ -1616,3 +1616,81 @@ When $(pe,N)>1$ both contributions vanish.
 The estimate therefore controls this band with a bound proportional
 to $\|g''\|_\infty$. The mixed operator norm takes a supremum
 with only $\|g\|_{H^1}$ bounded.
+
+\begin{proposition}[First-derivative cancellation at fourth-power height]
+\label{prop:cofactor-energy-band}
+Let $W=N^4$ for an integer $N\ge2$. Let $Q,Z$ be integers with
+$1\le Q\le N^{23/10}$ and $0\le Z\le N^{1/100}$.
+Take a set $\mathcal P$ of primes in $[N,Q]$, a set
+$\mathcal D\subset\{1,\ldots,Z\}$, and complex weights
+$|w_{ep}|\le C$, $C\ge0$. For $e\in\mathcal D$ put
+$s_e=e/N^3$ and $T_e=\lceil 2/s_e\rceil$. For each $e$ choose
+$0\le x_e\le y_e\le s_e$ and two arrays of residues
+$r_{ep},t_{ep}\bmod p$. For $g\in H^1_0(1,2)$ extended by zero, write
+\[
+ A_e(x,r)=\sum_{0\le j<T_e}g(x+js_e)
+       \sum_{p\in\mathcal P}w_{ep}\mathbf1_{j\equiv r_{ep}\ (p)} .
+\]
+If $\|g'\|_2\le1$, then
+\[
+ \frac1{N^2}\left|\sum_{e\in\mathcal D}
+        \big(A_e(y_e,r)-A_e(x_e,t)\big)\right|
+       \le 20C N^{-7/200}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $e$ and suppress it from the notation. For a single grid
+subtract $1/p$ from each residue indicator. A period-$p$ primitive
+of the resulting sequence is
+$U_p(j)=\mathbf1_{r_p<j\bmod p}-(j\bmod p)/p$, taking the least
+nonnegative representative of $r_p$. Its forward difference is the
+centered indicator, including at the period boundary, and $|U_p|\le1$.
+Summation by parts against $g_j=g(x+js)$ replaces the centered
+count by $-\sum_{j<T}(g_{j+1}-g_j)\sum_p w_p U_p(j+1)$.
+The endpoint samples vanish. Thus we may subtract the mean from
+each shifted primitive.
+
+The nonconstant Fourier modes of these primitives have distinct
+frequencies $h/p\bmod 1$, $1\le h<p$, across all the primes.
+With the transform normalized by $1/p$, Parseval bounds the sum of
+their squared coefficients, including the weights, by
+$V=\sum_p |w_p|^2$. For completeness, any such exponential sum
+with coefficient energy $V$ has squared sum over $0\le j<T$ at
+most $4B V$, where $B=\max(6T,Q^2)$. To see this, let $H$ be a
+common multiple of the denominators and use the cyclic grid of
+size $HB$. Replace every frequency by the $H$ consecutive bins
+starting there, with the same coefficient. These blocks are disjoint
+by the circular separation $1/Q^2$. At time $j<T$ this multiplies
+the original sum by $\sum_{a<H}\exp(2\pi i aj/(HB))$, whose real
+part is at least $H/2$. Parseval on the enlarged grid gives the
+bound. This argument also allows arbitrary subsets of the primes.
+
+On a grid of step $s$, Cauchy--Schwarz on the disjoint cells gives
+$\sum_{j<T}|g_{j+1}-g_j|^2\le s\|g'\|_2^2$. The two centered
+counts therefore cost at most $2\sqrt{4sBV}$. Their mean terms
+differ by at most $\sqrt{Ts}\,|\sum_p w_p/p|$. Indeed, the
+intervals from $x+js$ to $y+js$ are disjoint up to endpoints and
+have lengths at most $s$. Both estimates use only the first derivative.
+
+Here $Ts\le3$, $T\le3N^3$, $B\le18N^{23/5}$ and
+$V\le Q C^2$. Since $s\le N^{1/100-3}$, the centered terms cost
+at most $18C N^{391/200}$ per $e$.
+Also $|\sum_p w_p/p|\le CQ/N$, so the mean terms cost at most
+$2C N^{391/200}$. There are at most $N^{1/100}$ indices $e$.
+Division by $N^2$ gives the claimed exponent.
+\end{proof}
+
+In the $D=1$ band of \cref{thm:mixed-unique-mark} at $W=N^4$,
+take $P<p\le Q=\lfloor N^{23/10}\rfloor$.
+For a sieve divisor $e$ coprime to $N$, write the integers in a
+unit target class as $m=e(b+Nj)$, with $0\le b<N$. The offset in
+$g(m/W)$ is $eb/W$. The condition $p\mid m$ selects the single
+residue $j\equiv-b/N\pmod p$, since these primes exceed $N$ and
+$e$. A divisor $e$ sharing a prime with $N$ contributes to neither
+class. Ordering the two offsets can change the sign of the
+coefficient $\mu(e)\log p$ for that $e$, which is allowed above.
+Thus the normalized cost of this entire band is at most
+$20\log(2Q) N^{-7/200}$ on the derivative unit ball.
+The interval $N^{23/10}<p\le N^{7/3}$ in
+\cref{prop:cofactor-curvature} still uses a second derivative.

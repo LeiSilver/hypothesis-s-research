@@ -19,6 +19,10 @@ def main():
     files = sorted(HERE.glob("*.lean")) + sorted((HERE / "analysis").glob("*.lean"))
     if not files:
         raise ValueError("No Lean modules found")
+    # Check dependent modules against the current local sources.
+    subprocess.check_output(
+        ["lake", "build"], cwd=HERE / "analysis", encoding="utf-8", stderr=subprocess.STDOUT,
+    )
     count = 0
     for path in files:
         names = set(re.findall(r"^(?:theorem|lemma) (\w+)", path.read_text(encoding="utf-8"), re.M))
