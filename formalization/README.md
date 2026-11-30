@@ -8,12 +8,14 @@ Proposition 12.52 is `weighted_grid_energy_band` in [MixedPrimeBand.lean](analys
 
 Corollary 12.53 is `extended_rough_prime_packet` in [RoughPrimePacket.lean](analysis/RoughPrimePacket.lean). It bounds the difference between the two integer counts, including coprimality and prime weights, for every $X\ge N^{1/1500}$. The proof uses `weighted_rough_prime_packet` and $\sum_{e\mid M}\sqrt e\le2M$. The declarations `extended_mixed_cutoff_gain` and `extended_cutoff_gain` compare the real endpoints with Theorem 12.50 and the narrower band respectively. The stronger error on that narrower band is `high_rough_prime_packet`.
 
+Proposition 12.54 is in [SquarefreePacket.lean](analysis/SquarefreePacket.lean). `squarefree_marked_packet` and `critical_squarefree_packet_limit` bound the total weight discarded in one unit class when the samples must be squarefree. `truncated_squarefree_marked_packet` expands the squarefree count in square-divisibility rows and bounds the omitted tail. `critical_squarefree_row_comparison` proves the normalized two-class estimate. The declaration `critical_squarefree_cutoff_rate` gives the power bound at the cutoff from Theorem 12.50.
+
 ## Checking the modules
 
 With Elan and Python 3 installed, prepare the pinned mathlib dependencies once. From `formalization/analysis`, run
 
 ```sh
-lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Analysis.Calculus.Deriv.Comp Mathlib.Analysis.SpecialFunctions.Pow.Real Mathlib.Analysis.Calculus.MeanValue Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar Mathlib.Algebra.Order.Chebyshev Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius
+lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Analysis.Calculus.Deriv.Comp Mathlib.Analysis.SpecialFunctions.Pow.Real Mathlib.Analysis.Calculus.MeanValue Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar Mathlib.Algebra.Order.Chebyshev Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.Chebyshev Mathlib.Analysis.PSeries Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 ```
 
 From the repository root, run `python formalization/check.py`. Elan selects the version in [lean-toolchain](../lean-toolchain). The checker treats warnings as errors and reads the axiom report for every public theorem. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Individual core files can be checked directly, for example with `lean -DwarningAsError=true formalization/LeastPrimeSplit.lean`.

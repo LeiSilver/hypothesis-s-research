@@ -1761,3 +1761,81 @@ $M\le N^{1/100000}$ for sufficiently large $N$. Take $P<p\le Q_*$.
 Then $m/p>1$ on the support since $Q_*<W$. Thus the remaining
 mixed count uses marks above $Q_*$ at $W\ge N^{2+1/1500}$, and
 marks above $P$ at the lower heights of \cref{thm:mixed-unique-mark}.
+
+\begin{proposition}[Squarefree restriction for large prime marks]
+\label{prop:mixed-squarefree-marks}
+Let $B,N,z$ be positive integers, $z\ge2$, and let $E$ be any
+subset of $[1,B]\cap\mathbb N$ in one unit class modulo $N$.
+For each $m\in E$ choose a prime $p(m)\mid m$ with $p(m)^2>B$,
+and complex $g_m$ with $|g_m|\le1$. Write $w_m=g_m\log p(m)$,
+$D=\sum_{m\in E}w_m$, and $D_{\rm sf}=\sum_{m\in E,\ m\ {\rm squarefree}}w_m$.
+Put $H=\lfloor B^{1/4}\rfloor$ and $D_d=\sum_{m\in E,\,d^2\mid m}w_m$.
+
+For each positive integer $K$,
+\[
+ \left|D_{\rm sf}-\sum_{1\le d\le\min(K,H)}\mu(d)D_d\right|
+ \le \log B\left(\frac{B}{NK}+H\right).
+\]
+For two such sets in unit classes $u,v$, let $\Delta$ denote the
+difference of their counts, using the same mark and weight functions.
+If $K^2\le B\le N^2K$, then
+\[
+ \frac1{\sqrt B}\left|\Delta D_{\rm sf}
+       -\sum_{1\le d\le\min(K,H)}\mu(d)\Delta D_d\right|
+ \le \frac{4\log B}{\sqrt K}.
+\]
+If every prime factor of every $m\in E$ exceeds $z$, there is also
+the direct bound
+\[
+ |D-D_{\rm sf}|
+ \le\log B\left(\frac{4\log4\,B}{Nz\log z}+H\right).
+\]
+In particular $|D-D_{\rm sf}|/\sqrt B\to0$ along every sequence
+with $B,z\to\infty$, $B\le N^2\log z$ and $\log B\le C z$ for a
+fixed $C$. The class, the set $E$ and the weights may vary along
+the sequence.
+\end{proposition}
+
+\begin{proof}
+If $d^2\mid m$ then $p(m)\nmid d$, since $p(m)^2>B$.
+Thus $d^2p(m)\mid m$ and $d\le H$. When the row $d^2\mid m$ is
+nonempty, $d$ is coprime to $N$. Writing $m=d^2a$ places $a$ in
+one residue class modulo $N$, so the row contains at most
+$B/(Nd^2)+1$ integers.
+
+Write $m=h^2a$ with $a$ squarefree. Comparing prime exponents gives
+$d^2\mid m$ exactly when $d\mid h$. Hence
+$\sum_{d^2\mid m}\mu(d)=\mathbf1_{h=1}=\mathbf1_{m\ {\rm squarefree}}$.
+Summing against $w_m$ gives the first formula with zero error at
+$K\ge H$. For smaller $K$, the row bound and
+$\sum_{d>K}d^{-2}\le 1/K$ give the stated error.
+Apply this bound in each class. Under the two size
+conditions, both $\sqrt B/(NK)$ and $H/\sqrt B$ are at most $1/\sqrt K$,
+which proves the normalized difference estimate.
+
+For the direct bound, every omitted $m$ has a prime square $q^2\mid m$
+with $z<q\le H$. For $y\ge z$ the Chebyshev bound
+$\sum_{q\le2y}\log q\le 2y\log4$ gives
+$\sum_{y<q\le2y}(\log q)/q^2\le 2\log4/y$, where both sums run
+over primes. Summing over $y=2^jz$ and dividing by $\log z$ gives
+$\sum_{q>z}q^{-2}\le 4\log4/(z\log z)$. Apply the row bound
+and $|w_m|\le\log B$. Under the hypotheses of the limit, division
+by $\sqrt B$ gives at most
+$4C\log4/\sqrt{\log z}+(\log B)/B^{1/4}$.
+\end{proof}
+
+In the positive-count case of \cref{thm:mixed-unique-mark}, take
+$B=\lceil2W\rceil-1$, use the integer part of its roughness cutoff,
+and take the samples in $(W,2W)$ in either unit class. For sufficiently
+large $N$ every surviving mark satisfies $p^2>B$. On writing
+$m=pa$, the row $d^2\mid m$ is exactly the cofactor condition
+$d^2\mid a$. Thus the nonconstant terms of the truncated sum use
+only the rows indexed by $d^2$ in that theorem when $K^2\le N^{1/100000}$.
+The $d=1$ row is the full count. For the complete surviving prime interval,
+\cref{thm:mixed-unique-mark} supplies a bound on the sum of the absolute
+discrepancies of the other rows. Taking $K=\lfloor N^{1/200000}\rfloor$
+and $K^2\le B\le N^2K$ makes the normalized truncation error at most
+$20\,000\,000 N^{-1/800000}$. Indeed $K\ge N^{1/200000}/2$, $B\le N^3$
+and $\log N\le800000 N^{1/800000}$. The direct estimate also permits
+arbitrary subsets of the surviving marks, up to the largest mark in
+each packet. The discrepancy between the two squarefree counts remains open.
