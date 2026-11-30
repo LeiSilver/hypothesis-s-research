@@ -10,6 +10,8 @@ Corollary 12.53 is `extended_rough_prime_packet` in [RoughPrimePacket.lean](anal
 
 Proposition 12.54 is in [SquarefreePacket.lean](analysis/SquarefreePacket.lean). `squarefree_marked_packet` and `critical_squarefree_packet_limit` bound the total weight discarded in one unit class when the samples must be squarefree. `truncated_squarefree_marked_packet` expands the squarefree count in square-divisibility rows and bounds the omitted tail. `critical_squarefree_row_comparison` proves the normalized two-class estimate. The declaration `critical_squarefree_cutoff_rate` gives the power bound at the cutoff from Theorem 12.50.
 
+Proposition 12.55 is `resieved_marked_packet` in [CutSieve.lean](analysis/CutSieve.lean). It compares the weighted count in one unit class with the signed sum of divisibility rows. The subset index in Lean represents its squarefree product of primes. `cutoff_mask_boundary` bounds the pointwise error and `rough_cutoff_packet` sums its absolute value over the class. The critical height interval and floor in the choice of $y$ are verified by `critical_roughness_parameters`.
+
 ## Checking the modules
 
 With Elan and Python 3 installed, prepare the pinned mathlib dependencies once. From `formalization/analysis`, run

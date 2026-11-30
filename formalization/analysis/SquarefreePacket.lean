@@ -73,7 +73,8 @@ private lemma prime_square_tail (z B : ℕ) (hz : 2≤z) (S : Finset ℕ)
   rw [one_div, mul_comm, ← div_eq_mul_inv]
   gcongr
 
-private lemma square_row_card (B N d : ℕ) (hN : 0<N) (hd : 0<d) (hc : d.Coprime N)
+/-- Count multiples of a divisor coprime to the modulus in a single residue class. -/
+theorem divisor_row_card (B N d : ℕ) (hN : 0<N) (hd : 0<d) (hc : d.Coprime N)
     (u : ZMod N) (S : Finset ℕ) (hs : ∀ m ∈ S, m≤B ∧ (m:ZMod N)=u ∧ d∣m) :
     (S.card:ℝ)≤(B:ℝ)/(N*d)+1 := by
   let _ : NeZero N := ⟨hN.ne'⟩
@@ -105,6 +106,8 @@ private lemma square_row_card (B N d : ℕ) (hN : 0<N) (hd : 0<d) (hc : d.Coprim
   apply (le_div_iff₀ (by positivity)).mpr
   have le : ((B/(d*N):ℕ):ℝ)*(d*N)≤B := by exact_mod_cast Nat.div_mul_le_self B (d*N)
   simpa only [mul_comm (N:ℝ) d] using le
+
+#print axioms divisor_row_card
 
 private lemma square_divisor_cut {B m d p : ℕ} (hm : 0<m) (mb : m≤B)
     (hp : p.Prime) (pd : p∣m) (large : B<p^2) (dd : d^2∣m) : d≤B.sqrt.sqrt := by
@@ -170,7 +173,7 @@ theorem squarefree_marked_packet (B N z : ℕ) (hB : 1≤B) (hN : 0<N) (hz : 2�
   have c' : (D.card:ℝ)≤∑ q ∈ F, ((row q).card:ℝ) := by exact_mod_cast c
   have each (q) (h : q∈F) : ((row q).card:ℝ)≤(B:ℝ)/N*(1/(q:ℝ)^2)+1 := by
     obtain ⟨_,hp,hc⟩ := mem_filter.mp h
-    have bound := square_row_card B N (q^2) hN (pow_pos hp.pos 2) (hc.pow_left 2) u (row q) (by
+    have bound := divisor_row_card B N (q^2) hN (pow_pos hp.pos 2) (hc.pow_left 2) u (row q) (by
       intro m hm; obtain ⟨he,hd⟩ := mem_filter.mp hm
       exact ⟨(samples m he).2.1,(samples m he).2.2,hd⟩)
     push_cast at bound
@@ -378,7 +381,7 @@ theorem truncated_squarefree_marked_packet (B N K : ℕ) (hB : 1≤B) (hN : 0<N)
       · obtain ⟨m,hm⟩ := nonempty
         obtain ⟨he,dd⟩ := mem_filter.mp hm
         have mc : m.Coprime N := (ZMod.isUnit_iff_coprime _ _).mp ((samples m he).2.2 ▸ hu)
-        have bound := square_row_card B N (d^2) hN (pow_pos dp 2) (mc.of_dvd_left dd) u R (by
+        have bound := divisor_row_card B N (d^2) hN (pow_pos dp 2) (mc.of_dvd_left dd) u R (by
           intro k hk; obtain ⟨he,dd⟩ := mem_filter.mp hk
           exact ⟨(samples _ he).2.1,(samples _ he).2.2,dd⟩)
         push_cast at bound

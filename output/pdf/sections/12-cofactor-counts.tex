@@ -1839,3 +1839,65 @@ $20\,000\,000 N^{-1/800000}$. Indeed $K\ge N^{1/200000}/2$, $B\le N^3$
 and $\log N\le800000 N^{1/800000}$. The direct estimate also permits
 arbitrary subsets of the surviving marks, up to the largest mark in
 each packet. The discrepancy between the two squarefree counts remains open.
+
+\begin{proposition}[Raising the roughness cutoff in a unit class]
+\label{prop:packet-roughness-cutoff}
+Let $E\subset[1,B]\cap\mathbb N$ lie in one unit class modulo $N$,
+with integers $B\ge2$ and $N,D\ge1$. Take a set $F$ of primes up to
+an integer $y\ge0$ and complex weights $|w_m|\le\log B$. Write
+$D_d=\sum_{m\in E,\,d\mid m}w_m$, $P_F=\prod_{q\in F}q$, and
+$D(F)=\sum_{m\in E,\,(m,P_F)=1}w_m$. If
+\[
+ 8\sqrt y\le\log D,\qquad B\le N^2D^{1/4},\qquad Dy\le B^{1/4},
+\]
+then
+\[
+ \frac{1}{\sqrt B}\left|D(F)-
+      \sum_{\substack{d\mid P_F\\d\le D}}\mu(d)D_d\right|
+ \le \log B\,\bigl(D^{-1/8}+B^{-1/4}\bigr).
+\]
+For $256\le D$ and $D^4\le N$, the choice
+$y=\lfloor(\log D/8)^2\rfloor$ satisfies the three inequalities
+throughout $N^2\le B\le4N^2$.
+\end{proposition}
+
+\begin{proof}
+Put $C(m)=\sum_{d\mid(m,P_F),\,d\le D}\mu(d)$.
+When $(m,P_F)=1$ this equals one. Otherwise, fix a prime
+$q\mid(m,P_F)$ and pair the squarefree divisors $d$ coprime to $q$
+with $qd$. Their signs are opposite. A pair contributes only when
+$d\le D<qd$, in which case $D<qd\le Dy$. Consequently
+\[
+ |C(m)-\mathbf1_{(m,P_F)=1}|
+ \le\sum_{\substack{t\mid(m,P_F)\\D<t\le Dy}}1 .
+\]
+For each $t$, at most $B/(Nt)+1$ samples are multiples of $t$,
+by the unit-class row bound in \cref{prop:mixed-squarefree-marks}.
+There are at most $Dy$ distinct indices $t$ in the displayed sum.
+Their reciprocal sum is at most
+\[
+ D^{-1/2}\prod_{q\in F}(1+q^{-1/2})
+ \le D^{-1/2}\exp(2\sqrt y),
+\]
+since $\sum_{j=1}^y j^{-1/2}\le 2\sqrt y$. Thus the total absolute
+error of the indicators is at most
+$(B/N)D^{-1/2}\exp(2\sqrt y)+Dy$. Multiply by $\log B/\sqrt B$.
+The three hypotheses give $\exp(2\sqrt y)\le D^{1/4}$,
+$\sqrt B/N\le D^{1/8}$ and $Dy/\sqrt B\le B^{-1/4}$.
+For the specified choice of $y$, use $\log D\le 2\sqrt D$ to get
+$y\le D$. Thus $Dy\le D^2\le\sqrt N\le B^{1/4}$, and
+$4\le D^{1/4}$ gives the height bound.
+\end{proof}
+
+Apply the proposition to the full positive marked count in
+\cref{thm:mixed-unique-mark}, with $B=\lceil2W\rceil-1$ and
+$D=\lfloor N^{1/100000}\rfloor$. In its critical packets satisfying
+the displayed size conditions, take all primes up to
+$y=\lfloor(\log D)^2/64\rfloor$. This raises the lower cutoff on the
+prime factors of the cofactor from a constant times $\log N$ to a
+constant times $(\log N)^2$. Indeed, $d=1$ gives the original count.
+Each other $d$ occurs once and $d\mid m$ is equivalent to $d\mid m/p$
+because the marked prime $p>D$. The sum of their absolute class
+discrepancies for the full marked interval is the small-divisor
+estimate of \cref{thm:mixed-unique-mark}. The difference of the two
+counts with all cofactor primes above $y$ still requires cancellation.
