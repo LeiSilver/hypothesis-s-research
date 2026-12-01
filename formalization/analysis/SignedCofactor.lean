@@ -52,7 +52,7 @@ theorem grid_count_difference {N : ℕ} (hn : 0<N) (a b c : ℕ)
   (Ioc (A/q) (B/q)).filter (fun n : ℕ => (q:ZMod N)*n=u)
 
 /-- Reindex an arbitrary weight on multiples of a fixed divisor in a residue class. -/
-theorem cofactor_divisor_row {N : ℕ} (A B q d : ℕ) (hd : 0<d) (u : ZMod N) (f : ℕ → ℝ) :
+theorem cofactor_divisor_row {α : Type*} [AddCommMonoid α] {N : ℕ} (A B q d : ℕ) (hd : 0<d) (u : ZMod N) (f : ℕ → α) :
     (∑ n ∈ (classFactors A B q u).filter (fun n => d∣n), f (n/d)) =
       ∑ k ∈ (Ioc (A/q/d) (B/q/d)).filter (fun k : ℕ => ((q*d:ℕ):ZMod N)*k=u), f k := by
   apply sum_bij' (fun n _ => n/d) (fun k _ => k*d)
@@ -75,7 +75,7 @@ theorem cofactor_divisor_row {N : ℕ} (A B q d : ℕ) (hd : 0<d) (u : ZMod N) (
 private lemma divisor_class_count {N : ℕ} (A B q d : ℕ) (hd : 0<d) (u : ZMod N) :
     ((classFactors A B q u).filter (fun n => d∣n)).card =
       gridCount (A/q/d) (B/q/d) (q*d) u := by
-  have eq := cofactor_divisor_row A B q d hd u (fun _ => 1)
+  have eq := cofactor_divisor_row A B q d hd u (fun _ => (1:ℝ))
   simpa [gridCount] using eq
 
 /-- The contribution of divisors above D in the logarithmic Möbius formula. -/

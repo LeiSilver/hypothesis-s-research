@@ -28,6 +28,50 @@ private lemma equal_base_gap {q i j : ℕ} (prime : q.Prime) (diff : i<j) : 2*q^
     _ = q^(i+1) := by rw [pow_succ,Nat.mul_comm]
     _ ≤ _ := Nat.pow_le_pow_right prime.pos diff
 
+private lemma critical_cross_labels {N : ℕ} [NeZero N] (p n m t s : ℕ) (e f : Bool) :
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    0<n → 0<m → 0<s → 2*(n:ℝ)≤X → 2*(m:ℝ)≤X →
+    (t:ℝ)<X^999 → (s:ℝ)<X^999 →
+    (p:ZMod N)*t=(if e then (n:ZMod N) else -n) →
+    (p:ZMod N)*s=(if f then (m:ZMod N) else -m) → e=f ∧ s*n=t*m := by
+  intro X np mp sp ns ms tc sc row₁ row₂
+  have xp : 0<X := Real.rpow_pos_of_pos (by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)) _
+  have eqN : X^1000=(N:ℝ) := by
+    dsimp only [X]; rw [← Real.rpow_mul_natCast (Nat.cast_nonneg _)]; norm_num
+  have small : s*n+t*m<N := by
+    have h := mul_lt_mul_of_pos_right sc (by exact_mod_cast np : 0<(n:ℝ))
+    have k := mul_lt_mul_of_pos_right tc (by exact_mod_cast mp : 0<(m:ℝ))
+    have sum := mul_le_mul_of_nonneg_left (show (n:ℝ)+m≤X by linarith only [ns,ms]) (pow_nonneg xp.le 999)
+    rw [mul_add,show X^999*X=X^1000 by ring,eqN] at sum
+    exact_mod_cast (by linarith only [h,k,sum] : (s:ℝ)*n+t*m<N)
+  have cross : (if e then ((s*n:ℕ):ZMod N) else -(s*n:ℕ))=
+      (if f then ((t*m:ℕ):ZMod N) else -(t*m:ℕ)) := by
+    calc
+      _ = (if e then (n:ZMod N) else -n)*s := by cases e <;> simp [mul_comm]
+      _ = (if f then (m:ZMod N) else -m)*t := by rw [← row₁,← row₂]; ring
+      _ = _ := by cases f <;> simp [mul_comm]
+  exact short_signed_eq e f (Nat.mul_pos sp np) small cross
+
+/-- With coprime cofactors a residue class of surviving marks determines its signed label and
+cofactor on the union of all critical heights, including different packets. -/
+theorem critical_coprime_residue_unique {N : ℕ} [NeZero N] (p q n m t s : ℕ) (e f : Bool) :
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    ⌊2*X^1002⌋₊<p → ⌊2*X^1002⌋₊<q → (p:ZMod N)=q → 2*(n:ℝ)≤X → 2*(m:ℝ)≤X → 0<n → 0<m → 0<s →
+    n.Coprime t → m.Coprime s → (p:ℝ)*t≤2*X^2001 → (q:ℝ)*s≤2*X^2001 →
+    (p:ZMod N)*t=(if e then (n:ZMod N) else -n) →
+    (q:ZMod N)*s=(if f then (m:ZMod N) else -m) → n=m ∧ t=s ∧ e=f := by
+  intro X hp hq same ns ms np mp sp nt mc tc sc row₁ row₂
+  rw [← same] at row₂
+  obtain ⟨sgn,ratio⟩ := critical_cross_labels p n m t s e f np mp sp ns ms
+    (even_tail_cofactor_bound (X^2001) p t le_rfl hp tc)
+    (even_tail_cofactor_bound (X^2001) q s le_rfl hq sc) row₁ row₂
+  have nm : n∣m := nt.dvd_of_dvd_mul_left (ratio ▸ dvd_mul_left n s)
+  have mn : m∣n := mc.dvd_of_dvd_mul_left (ratio.symm ▸ dvd_mul_left m t)
+  obtain rfl := Nat.dvd_antisymm nm mn
+  exact ⟨rfl,Nat.eq_of_mul_eq_mul_right np ratio.symm,sgn⟩
+
+#print axioms critical_coprime_residue_unique
+
 /-- A surviving prime shared by distinct small prime-power rows has a common
 sign and an integer cofactor ratio, with the common product in class ±1. -/
 theorem critical_shared_mark {N : ℕ} [NeZero N] (W : ℝ) (p n m t s : ℕ) (e f : Bool) :
@@ -40,8 +84,6 @@ theorem critical_shared_mark {N : ℕ} [NeZero N] (W : ℝ) (p n m t s : ℕ) (e
     e=f ∧ ∃ k : ℕ, 0<k ∧ t=n*k ∧ s=m*k ∧ (p:ZMod N)*k=(if e then 1 else -1) := by
   intro X x2 wh hp ns ms pn pm diff nc lt₁ hi₁ lt₂ hi₂ row₁ row₂
   have xp : 0<X := by linarith
-  have eqN : X^1000=(N:ℝ) := by
-    dsimp only [X]; rw [← Real.rpow_mul_natCast (Nat.cast_nonneg _)]; norm_num
   have pp : 0<(p:ℝ) := (show 0≤2*X^1002 by positivity).trans_lt (Nat.lt_of_floor_lt hp)
   have wp : 0<W := by linarith only [lt₁,hi₁]
   have tp : 0<t := Nat.pos_of_ne_zero (by intro h; rw [h,Nat.cast_zero,mul_zero] at lt₁; linarith)
@@ -58,19 +100,7 @@ theorem critical_shared_mark {N : ℕ} [NeZero N] (W : ℝ) (p n m t s : ℕ) (e
   obtain ⟨r,j,prime',jp,rj⟩ := (isPrimePow_nat_iff _).mp pm
   have np : 0<n := qi ▸ pow_pos prime.pos i
   have mp : 0<m := rj ▸ pow_pos prime'.pos j
-  have small : s*n+t*m<N := by
-    have h := mul_lt_mul_of_pos_right sc (by exact_mod_cast np : 0<(n:ℝ))
-    have k := mul_lt_mul_of_pos_right tc (by exact_mod_cast mp : 0<(m:ℝ))
-    have sum := mul_le_mul_of_nonneg_left (show (n:ℝ)+m≤X by linarith only [ns,ms]) (pow_nonneg xp.le 999)
-    rw [mul_add,show X^999*X=X^1000 by ring,eqN] at sum
-    exact_mod_cast (by linarith only [h,k,sum] : (s:ℝ)*n+t*m<N)
-  have cross : (if e then ((s*n:ℕ):ZMod N) else -(s*n:ℕ))=
-      (if f then ((t*m:ℕ):ZMod N) else -(t*m:ℕ)) := by
-    calc
-      _ = (if e then (n:ZMod N) else -n)*s := by cases e <;> simp [mul_comm]
-      _ = (if f then (m:ZMod N) else -m)*t := by rw [← row₁,← row₂]; ring
-      _ = _ := by cases f <;> simp [mul_comm]
-  obtain ⟨sign,ratio⟩ := short_signed_eq e f (Nat.mul_pos sp np) small cross
+  obtain ⟨sign,ratio⟩ := critical_cross_labels p n m t s e f np mp sp ns ms tc sc row₁ row₂
   have cop : n.Coprime m := by
     by_cases base : q=r
     · subst r
@@ -121,23 +151,30 @@ theorem critical_unshared_row {N : ℕ} [NeZero N] (W : ℝ) (p n m t s : ℕ) (
 
 open Filter
 
-/-- The actual polylogarithmic small-input range in Theorem 12.2 satisfies
-the size condition in the shared-mark classification for all large moduli. -/
-theorem mixed_labels_fit_critical :
-    ∀ᶠ N : ℕ in atTop, 4*(Real.log N)^2*(Real.log (Real.log N))^4≤(N:ℝ)^((1:ℝ)/1000) := by
-  have h := (isLittleO_log_rpow_rpow_atTop (6:ℝ) (by norm_num : 0<(1:ℝ)/1000)).bound
+/-- The mixed small-input cutoff is eventually below any fixed positive power. -/
+theorem mixed_labels_fit_power (δ : ℝ) (hδ : 0<δ) :
+    ∀ᶠ N : ℕ in atTop, 4*(Real.log N)^2*(Real.log (Real.log N))^4≤(N:ℝ)^δ := by
+  have h := (isLittleO_log_rpow_rpow_atTop (6:ℝ) hδ).bound
     (by norm_num : 0<(1:ℝ)/4)
   apply (tendsto_natCast_atTop_atTop (R := ℝ)).eventually (p := fun x : ℝ =>
-    4*(Real.log x)^2*(Real.log (Real.log x))^4≤x^((1:ℝ)/1000))
+    4*(Real.log x)^2*(Real.log (Real.log x))^4≤x^δ)
   filter_upwards [h,Real.tendsto_log_atTop.eventually_ge_atTop 1,eventually_ge_atTop (0:ℝ)] with x bound lx xn
   have lp : 0≤Real.log x := by linarith
   have lg := Real.log_nonneg lx
   have ll : Real.log (Real.log x)≤Real.log x := by linarith [Real.log_le_sub_one_of_pos (by linarith : 0<Real.log x)]
   have smaller := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ lg ll 4) (pow_nonneg lp 2)
-  change ‖Real.log x ^ (6:ℝ)‖≤1/4*‖x^((1:ℝ)/1000)‖ at bound
+  change ‖Real.log x ^ (6:ℝ)‖≤1/4*‖x^δ‖ at bound
   rw [show (6:ℝ)=((6:ℕ):ℝ) by norm_num,Real.rpow_natCast,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg lp _),
     Real.norm_eq_abs,abs_of_nonneg (Real.rpow_nonneg xn _)] at bound
   nlinarith only [bound,smaller]
+
+#print axioms mixed_labels_fit_power
+
+/-- The actual polylogarithmic small-input range in Theorem 12.2 satisfies
+the size condition in the shared-mark classification for all large moduli. -/
+theorem mixed_labels_fit_critical :
+    ∀ᶠ N : ℕ in atTop, 4*(Real.log N)^2*(Real.log (Real.log N))^4≤(N:ℝ)^((1:ℝ)/1000) := by
+  exact mixed_labels_fit_power _ (by norm_num)
 
 #print axioms mixed_labels_fit_critical
 

@@ -1,0 +1,682 @@
+module
+public import SharedMarkComplement
+public import SharedPrimeMark
+public import VaughanPacket
+
+/-! Cancellation of the part of the critical signed mixed row with a
+prescribed cofactor divisor, and simultaneous removal of the input prime bases. -/
+public section
+open Finset ArithmeticFunction MeasureTheory
+open scoped Interval ArithmeticFunction.Moebius
+namespace HypothesisS
+
+private noncomputable def residual (R r : ℕ) : ℝ :=
+  if r≤R ∨ ¬r.Prime then vonMangoldt r else 0
+
+private noncomputable def divisibilitySum (S : Finset ℕ) (c : ℕ → ℝ) (k : ℕ) : ℝ :=
+  ∑ r ∈ S.filter (fun r => r∣k), c r
+
+private lemma screened_prefix {N : ℕ} (hn : 0<N) (j b : ℕ) (u v : ZMod N)
+    (hu : IsUnit u) (hv : IsUnit v) (S : Finset ℕ) (c : ℕ → ℝ)
+    (pos : ∀ r ∈ S, 0<r) (nn : ∀ r ∈ S,0≤c r) :
+    |cofactorClassSum 0 j {b} u (divisibilitySum S c)-
+     cofactorClassSum 0 j {b} v (divisibilitySum S c)|≤∑ r ∈ S,c r := by
+  have rows (z : ZMod N) : cofactorClassSum 0 j {b} z (divisibilitySum S c)=
+      ∑ r ∈ S,c r*(gridCount (0/b/r) (j/b/r) (b*r) z:ℝ) := by
+    simp only [cofactorClassSum,sum_singleton,divisibilitySum,sum_filter]
+    rw [sum_comm]; apply sum_congr rfl; intro r hr
+    rw [← sum_filter,cofactor_divisor_row (f:=fun _ => c r) 0 j b r (pos r hr) z]
+    simp only [sum_const,nsmul_eq_mul,gridCount,mul_comm]
+  rw [rows,rows,← sum_sub_distrib]
+  refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum ?_)
+  intro r hr
+  rw [← mul_sub,abs_mul,abs_of_nonneg (nn r hr)]
+  simpa using mul_le_mul_of_nonneg_left (grid_count_difference hn (0/b/r) (j/b/r) (b*r) u v hu hv) (nn r hr)
+
+private lemma residual_mass (R Q : ℕ) :
+    ∑ r ∈ Ioc 0 Q,residual R r≤Chebyshev.psi R+(Chebyshev.psi Q-Chebyshev.theta Q) := by
+  let V (r : ℕ) := if ¬r.Prime then vonMangoldt r else 0
+  have low : ∑ r ∈ Ioc 0 Q,(if r≤R then vonMangoldt r else 0)≤Chebyshev.psi R := by
+    rw [← sum_filter,Chebyshev.psi_eq_sum_Icc,Nat.floor_natCast]
+    exact sum_le_sum_of_subset_of_nonneg (fun r h => mem_Icc.mpr ⟨Nat.zero_le _,(mem_filter.mp h).2⟩)
+      (fun _ _ _ => vonMangoldt_nonneg)
+  have powers : ∑ r ∈ Ioc 0 Q,V r=Chebyshev.psi Q-Chebyshev.theta Q := by
+    rw [Chebyshev.psi_sub_theta_eq_sum_not_prime,Nat.floor_natCast,sum_filter]
+  calc
+    _ ≤ ∑ r ∈ Ioc 0 Q,((if r≤R then vonMangoldt r else 0)+V r) := by
+      apply sum_le_sum; intro r _
+      by_cases h : r≤R <;> by_cases p : r.Prime <;> simp [residual,V,h,p,vonMangoldt_nonneg]
+    _ ≤ _ := by rw [sum_add_distrib,powers]; linarith only [low]
+
+private noncomputable def lowComplement (R Q k : ℕ) : ℝ :=
+  Real.log k-divisibilitySum (Ioc 0 Q) (residual R) k
+
+private lemma low_energy {N : ℕ} (hn : 0<N) (B R Q b : ℕ) (bp : 0<b) (bb : 1≤B)
+    (W : ℝ) (w1 : 1≤W) (edge : 2*W≤(B+1:ℕ) ∧ ((B+1:ℕ):ℝ)≤3*W) (u v : ZMod N)
+    (hu : IsUnit u) (hv : IsUnit v) (g h : ℝ → ℂ) (hh : MemLp h 2 volume)
+    (prim : ∀ l r, l≤r → g r-g l=∫ x in l..r,h x) (right : ∀ x, 2≤x → g x=0)
+    (unit : (∫ x, ‖h x‖^2)≤1) :
+    ‖testedCofactorSum B W {b} u g (lowComplement R Q)-testedCofactorSum B W {b} v g (lowComplement R Q)‖≤
+      2*(2*Real.log B+Chebyshev.psi R+(Chebyshev.psi Q-Chebyshev.theta Q)) := by
+  have mass := residual_mass R Q
+  have nn (r : ℕ) : 0≤residual R r := by unfold residual; split_ifs <;> simp [vonMangoldt_nonneg]
+  have lp := Real.log_nonneg (by exact_mod_cast bb : (1:ℝ)≤B)
+  apply cofactor_energy_of_prefix B W w1 edge {b} (by simpa using bp) u v _ _
+    (by linarith [sum_nonneg (fun r (_ : r∈Ioc 0 Q) => nn r)]) _ g h hh prim right unit
+  intro j jb
+  have logdif : |(∑ k ∈ classFactors 0 j b u,Real.log k)-(∑ k ∈ classFactors 0 j b v,Real.log k)|≤2*Real.log B := by
+    by_cases zero : j=0
+    · simp [zero,classFactors]; linarith
+    · have lj := Real.log_le_log (by exact_mod_cast Nat.pos_of_ne_zero zero) (by exact_mod_cast jb : (j:ℝ)≤B)
+      have raw := marked_divisor_log hn 0 j b 1 (by decide) (Nat.pos_of_ne_zero zero) u v hu hv
+      simp at raw
+      linarith
+  have divdif := screened_prefix hn j b u v hu hv (Ioc 0 Q) (residual R)
+    (fun r h => (mem_Ioc.mp h).1) (fun r _ => nn r)
+  simp only [cofactorClassSum,sum_singleton] at divdif ⊢
+  simp only [lowComplement,sum_sub_distrib]
+  rw [sub_sub_sub_comm]
+  rw [abs_le] at logdif divdif ⊢
+  constructor <;> linarith only [logdif.1,logdif.2,divdif.1,divdif.2,mass]
+
+private lemma grid_end_row {N R b p : ℕ} [NeZero N] (W : ℝ) (wp : 0<W) (rp : 0<R)
+    (pr : R<p) (bp : 0<b) (u : ZMod N) (g : ℝ → ℂ)
+    (left : ∀ x, x≤1 → g x=0) (right : ∀ x, 2≤x → g x=0) :
+    (∑ k ∈ (Ioc 0 (⌊2*W⌋₊/b/p)).filter (fun k : ℕ => ((b*p:ℕ):ZMod N)*k=u),g ((b:ℝ)*(k*p)/W)) =
+      ∑ k ∈ (range (criticalGridEnd N R b W)).filter (fun k : ℕ => (b:ZMod N)*p*k=u),g ((p:ℝ)*(k*(b/W))) := by
+  have pp := rp.trans pr
+  have rr : 0<(R:ℝ)*b*N := by
+    have np := Nat.pos_of_ne_zero (NeZero.ne N)
+    positivity
+  have threshold := (div_le_iff₀ rr).mp (Nat.le_ceil (2*W/((R:ℝ)*b*N)))
+  have cap (k : ℕ) : k≤⌊2*W⌋₊/b/p ↔ ((k*p*b:ℕ):ℝ)≤2*W := by
+    rw [Nat.le_div_iff_mul_le pp,Nat.le_div_iff_mul_le bp,Nat.le_floor_iff (by positivity)]
+  simp only [Nat.cast_mul]
+  have same (k : ℕ) : (b:ℝ)*(k*p)/W=p*(k*(b/W)) := by ring
+  simp_rw [same]
+  apply sum_subset
+  · intro k hk
+    obtain ⟨hb,eq⟩ := mem_filter.mp hk
+    obtain ⟨kp,sz⟩ := mem_Ioc.mp hb
+    refine mem_filter.mpr ⟨mem_range.mpr ?_,eq⟩
+    by_contra! large
+    have lb : (⌈2*W/((R:ℝ)*b*N)⌉₊:ℝ)*N≤k := by
+      change ⌈2*W/((R:ℝ)*b*N)⌉₊*N≤k at large
+      simpa only [Nat.cast_mul] using (Nat.cast_le (α:=ℝ)).mpr large
+    have low := mul_le_mul_of_nonneg_right lb (by positivity : 0≤(R:ℝ)*b)
+    have strict := mul_lt_mul_of_pos_left (by exact_mod_cast pr : (R:ℝ)<p) (by positivity : 0<(k:ℝ)*b)
+    have high := (cap k).mp sz
+    push_cast at high
+    nlinarith only [threshold,low,strict,high]
+  · intro k hk miss
+    obtain ⟨_,eq⟩ := mem_filter.mp hk
+    by_cases kz : k=0
+    · simp [kz,left 0 (by norm_num)]
+    · have large : ¬k≤⌊2*W⌋₊/b/p := fun h => miss (mem_filter.mpr ⟨mem_Ioc.mpr ⟨Nat.pos_of_ne_zero kz,h⟩,eq⟩)
+      have bound := lt_of_not_ge (large ∘ (cap k).mpr)
+      push_cast at bound
+      apply right; rw [← same,le_div_iff₀ wp]; nlinarith only [bound]
+
+private noncomputable def middle (R Q k : ℕ) : ℝ :=
+  divisibilitySum ((Ioc R Q).filter Nat.Prime) (fun r => Real.log r) k
+
+private lemma middle_is_grid {N R Q b : ℕ} [NeZero N] (W : ℝ) (wp : 0<W) (rp : 0<R) (bp : 0<b)
+    (u : ZMod N) (hu : IsUnit u) (g : ℝ → ℂ) (left : ∀ x, x≤1 → g x=0) (right : ∀ x, 2≤x → g x=0) :
+    testedCofactorSum ⌊2*W⌋₊ W {b} u g (middle R Q)=criticalPrimeGrid R Q b W u g := by
+  classical
+  let B := ⌊2*W⌋₊
+  let P := (Ioc R Q).filter Nat.Prime
+  let A := classFactors 0 B b u
+  let f (k : ℕ) := g ((b:ℝ)*k/W)
+  let row (p : ℕ) := ∑ t ∈ (range (criticalGridEnd N R b W)).filter
+    (fun t : ℕ => (b:ZMod N)*p*t=u), g ((p:ℝ)*(t*(b/W)))
+  have one (p) (hp : p∈P) :
+      (∑ k ∈ A.filter (fun k => p∣k), f k)=row p := by
+    have pp := (mem_filter.mp hp).2.pos
+    have step := cofactor_divisor_row 0 B b p pp u (fun t => f (t*p))
+    have recover (k) (hk : k∈A.filter (fun k => p∣k)) : k/p*p=k := Nat.div_mul_cancel (mem_filter.mp hk).2
+    calc
+      _ = ∑ k ∈ A.filter (fun k => p∣k), f (k/p*p) := sum_congr rfl (fun k hk => by rw [recover k hk])
+      _ = _ := step.trans (by simpa [B,f,row] using grid_end_row W wp rp (mem_Ioc.mp (mem_filter.mp hp).1).1 bp u g left right)
+  have reindex : testedCofactorSum B W {b} u g (middle R Q)=∑ p ∈ P,(Real.log p:ℂ)*row p := by
+    simp only [testedCofactorSum,sum_singleton]
+    change (∑ k ∈ A,f k*((∑ p ∈ P.filter (fun p => p∣k),Real.log p:ℝ):ℂ))=_
+    conv_lhs => enter [2,k]; rw [sum_filter]
+    simp only [Complex.ofReal_sum,mul_sum]
+    rw [sum_comm]; apply sum_congr rfl; intro p hp
+    rw [← one p hp,mul_sum,sum_filter]
+    apply sum_congr rfl; intro k _
+    by_cases d : p∣k <;> simp [d,f,mul_comm]
+  rw [reindex]; unfold criticalPrimeGrid
+  symm
+  apply sum_subset
+  · intro p h; exact mem_filter.mpr ⟨(mem_filter.mp h).1,(mem_filter.mp h).2.1⟩
+  · intro p hp miss
+    have nc : ¬p.Coprime N := fun h => miss (mem_filter.mpr ⟨(mem_filter.mp hp).1,(mem_filter.mp hp).2,h⟩)
+    have empty : ((range (criticalGridEnd N R b W)).filter (fun t : ℕ => (b:ZMod N)*p*t=u))=∅ := by
+      apply eq_empty_iff_forall_notMem.mpr; intro t ht
+      have eq := (mem_filter.mp ht).2
+      exact nc ((ZMod.isUnit_iff_coprime p N).mp (isUnit_of_mul_isUnit_right (isUnit_of_mul_isUnit_left (eq ▸ hu))))
+    simp [empty]
+
+/-- Long outer factors of a product after prescribing its cofactor divisor. -/
+@[expose] noncomputable def outerTail (Q : ℕ) (w : ℕ → ℝ) (k : ℕ) : ℝ :=
+  ∑ r ∈ k.divisors.filter (fun r => Q<r),w r
+
+private lemma split_outer {R Q k : ℕ} (kp : 0<k) :
+    outerTail Q vonMangoldt k=lowComplement R Q k-middle R Q k := by
+  have all := k.divisors.sum_filter_add_sum_filter_not (fun r => Q<r) vonMangoldt
+  simp only [not_lt,vonMangoldt_sum] at all
+  let P := Ioc 0 Q
+  have eq : k.divisors.filter (fun r => r≤Q)=P.filter (fun r => r∣k) := by
+    ext r; simp only [P,mem_filter,Nat.mem_divisors,mem_Ioc]
+    constructor
+    · rintro ⟨⟨dv,_⟩,rq⟩; exact ⟨⟨Nat.pos_of_dvd_of_pos dv kp,rq⟩,dv⟩
+    · rintro ⟨⟨_,rq⟩,dv⟩; exact ⟨⟨dv,kp.ne'⟩,rq⟩
+  have mids : (Ioc R Q).filter Nat.Prime = P.filter (fun r => R<r ∧ r.Prime) := by
+    ext r; simp only [P,mem_filter,mem_Ioc]; constructor <;> rintro ⟨⟨h₁,h₂⟩,h₃⟩
+    · exact ⟨⟨(Nat.zero_le R).trans_lt h₁,h₂⟩,h₁,h₃⟩
+    · exact ⟨⟨h₃.1,h₂⟩,h₃.2⟩
+  have sum_split : (∑ r ∈ P.filter (fun r => r∣k),vonMangoldt r)=
+      divisibilitySum P (residual R) k+middle R Q k := by
+    simp only [middle,mids,divisibilitySum,sum_filter,← sum_add_distrib]
+    apply sum_congr rfl; intro r _
+    by_cases dv : r∣k <;> by_cases pr : r.Prime <;> by_cases cut : r≤R <;>
+      simp_all [residual,not_lt,vonMangoldt_apply_prime]
+  rw [eq,sum_split] at all
+  unfold outerTail lowComplement
+  linarith only [all]
+
+private lemma critical_low_constants (X W : ℝ) (x2 : 2≤X) (wl : X^1999≤W) (wh : W≤X^2001) :
+    let R := ⌈X^999⌉₊
+    let Q := ⌊2*X^1002⌋₊
+    let B := ⌊2*W⌋₊
+    R≤Q ∧ 1≤B ∧ 1≤W ∧ (2*W≤(B+1:ℕ) ∧ ((B+1:ℕ):ℝ)≤3*W) ∧
+    2*(2*Real.log B+Chebyshev.psi R+(Chebyshev.psi Q-Chebyshev.theta Q))≤20000*X^999 ∧
+    X^999*Real.sqrt X≤Real.sqrt W := by
+  intro R Q B
+  have xp : 0<X := by linarith
+  have x1 : 1≤X := by linarith
+  have w1 := (one_le_pow₀ x1 (n:=1999)).trans wl
+  have rlo := Nat.le_ceil (X^999)
+  have ru : (R:ℝ)≤2*X^999 := (Nat.ceil_lt_add_one (pow_nonneg xp.le 999)).le.trans
+    (by linarith only [one_le_pow₀ x1 (n:=999)])
+  have rq : R≤Q := Nat.le_floor (ru.trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ x1 (by decide)) (by norm_num)))
+  have bb : 1≤B := Nat.le_floor (by push_cast; linarith)
+  have boundB : (B:ℝ)≤X^2002 := (Nat.floor_le (by linarith : 0≤2*W)).trans
+    ((mul_le_mul x2 wh (by linarith) xp.le).trans_eq (by ring))
+  have lb := Real.log_le_log (by exact_mod_cast bb : 0<(B:ℝ)) boundB
+  rw [Real.log_pow] at lb
+  have xlog := Real.log_le_sub_one_of_pos xp
+  have psi := (Chebyshev.psi_le_const_mul_self (Nat.cast_nonneg R)).trans (mul_le_mul_of_nonneg_left ru
+    (by have := Real.log_nonneg (by norm_num : (1:ℝ)≤4); linarith))
+  have lg4 := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<4)
+  have qb : (Q:ℝ)≤(X^502)^2 := (Nat.floor_le (by positivity : 0≤2*X^1002)).trans (calc
+    _ ≤ X^2*X^1002 := mul_le_mul_of_nonneg_right (by nlinarith only [x2,sq_nonneg (X-1)]) (pow_nonneg xp.le _)
+    _ = _ := by ring)
+  have sq := (Real.sqrt_le_iff.mpr ⟨pow_nonneg xp.le 502,qb⟩)
+  have rp : 0<R := by exact_mod_cast (pow_pos xp 999).trans_le rlo
+  have qp : 1≤Q := le_trans rp rq
+  have lq := Real.log_le_log (by exact_mod_cast qp : 0<(Q:ℝ)) qb
+  rw [← pow_mul,Real.log_pow] at lq
+  have loss := (Chebyshev.psi_sub_theta_le (by exact_mod_cast qp : (1:ℝ)≤Q)).trans (mul_le_mul
+    (mul_le_mul_of_nonneg_left sq (by norm_num : (0:ℝ)≤2)) (show Real.log Q≤1004*X by push_cast at lq; linarith)
+    (Real.log_nonneg (by exact_mod_cast qp)) (by positivity))
+  have root := (Real.le_sqrt (mul_nonneg (pow_nonneg xp.le 999) (Real.sqrt_nonneg X)) (by linarith : 0≤W)).mpr
+    (show (X^999*Real.sqrt X)^2≤W by rw [mul_pow,Real.sq_sqrt xp.le]; convert wl using 1; ring)
+  have lin : X≤X^999 := by simpa using (pow_le_pow_right₀ x1 (by decide : 1≤999))
+  have pw : X^502*X≤X^999 := by rw [show X^502*X=X^503 by ring]; exact pow_le_pow_right₀ x1 (by decide)
+  refine ⟨rq,bb,w1,⟨?_,?_⟩,?_,root⟩
+  · exact_mod_cast (Nat.lt_floor_add_one (2*W)).le
+  · push_cast; linarith only [Nat.floor_le (by linarith : 0≤2*W),w1]
+  · push_cast at lb
+    nlinarith only [lb,xlog,psi,mul_le_mul_of_nonneg_right lg4 (pow_nonneg xp.le 999),loss,lin,pw,pow_nonneg xp.le 999]
+
+/-- Uniform cancellation of the full long von Mangoldt row after prescribing
+one divisor of the cofactor, including the critical two-class energy test. -/
+theorem critical_long_divisible_mangoldt :
+    ∃ C : ℝ, 0<C ∧ ∀ (N b : ℕ) [NeZero N] (W : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let Q := ⌊2*X^1002⌋₊
+    Even N → 2≤X → X^1999≤W → W≤X^2001 → 0<b → (b:ℝ)≤X →
+    ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
+    MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
+    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
+    ‖testedCofactorSum ⌊2*W⌋₊ W {b} u g (outerTail Q vonMangoldt)-
+     testedCofactorSum ⌊2*W⌋₊ W {b} v g (outerTail Q vonMangoldt)‖/Real.sqrt W≤C/Real.sqrt X := by
+  obtain ⟨G,gp,grid⟩ := energy_prime_grid_of_range
+  refine ⟨20000+G,by linarith,?_⟩
+  intro N b inst W X Q even x2 wl wh bp bx u v hu hv g h hh prim left right unit
+  let R := ⌈X^999⌉₊
+  let B := ⌊2*W⌋₊
+  have xp : 0<X := by linarith
+  have hn := Nat.pos_of_ne_zero (NeZero.ne N)
+  have wp := (pow_pos xp 1999).trans_le wl
+  have rp : 0<R := by exact_mod_cast (pow_pos xp 999).trans_le (Nat.le_ceil _)
+  obtain ⟨rq,bb,w1,edge,coeff,root⟩ := critical_low_constants X W x2 wl wh
+  have low := (low_energy hn B R Q b bp bb W w1 edge u v hu hv g h hh prim right unit).trans coeff
+  have cost : ‖testedCofactorSum B W {b} u g (lowComplement R Q)-testedCofactorSum B W {b} v g (lowComplement R Q)‖/
+      Real.sqrt W≤20000/Real.sqrt X := by
+    rw [div_le_div_iff₀ (Real.sqrt_pos.mpr wp) (Real.sqrt_pos.mpr xp)]
+    exact (mul_le_mul_of_nonneg_right low (Real.sqrt_nonneg X)).trans (by nlinarith only [root])
+  by_cases bc : b.Coprime N
+  · have mid := grid N R Q b W x2 wl wh (Nat.le_ceil _) rq (.inr ⟨even,Nat.floor_le (by positivity)⟩)
+      bp bx bc u v hu hv g h hh prim left right unit
+    have split (z : ZMod N) (hz : IsUnit z) :
+        testedCofactorSum B W {b} z g (outerTail Q vonMangoldt)=
+        testedCofactorSum B W {b} z g (lowComplement R Q)-criticalPrimeGrid R Q b W z g := by
+      rw [← middle_is_grid W wp rp bp z hz g left right]
+      simp only [B,testedCofactorSum,sum_singleton,← sum_sub_distrib]
+      apply sum_congr rfl; intro k hk
+      rw [split_outer (R:=R) ((Nat.zero_le _).trans_lt (mem_Ioc.mp (mem_filter.mp hk).1).1),
+        Complex.ofReal_sub,mul_sub]
+    rw [split u hu,split v hv,sub_sub_sub_comm]
+    exact (div_le_div_of_nonneg_right (norm_sub_le ..) (Real.sqrt_nonneg _)).trans (by
+      rw [add_div,add_div]; exact add_le_add cost mid)
+  · have empty (z : ZMod N) (hz : IsUnit z) : classFactors 0 B b z=∅ := by
+      apply eq_empty_iff_forall_notMem.mpr
+      intro k hk
+      exact bc ((ZMod.isUnit_iff_coprime b N).mp (isUnit_of_mul_isUnit_left ((mem_filter.mp hk).2 ▸ hz)))
+    simp [testedCofactorSum,empty u hu,empty v hv,B,div_nonneg,(show 0≤20000+G by linarith)]
+
+#print axioms critical_long_divisible_mangoldt
+
+private lemma prime_loss_in_grid {N b : ℕ} [NeZero N] (W : ℝ) (bp : 0<b)
+    (u : ZMod N) (hu : IsUnit u) (g h : ℝ → ℂ) (hh : MemLp h 2 volume)
+    (prim : ∀ l r, l≤r → g r-g l=∫ x in l..r,h x) (right : ∀ x, 2≤x → g x=0)
+    (energy : (∫ x, ‖h x‖^2)≤1) :
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let Q := ⌊2*X^1002⌋₊
+    2≤X → X^1999≤W → W≤X^2001 →
+    ‖testedCofactorSum ⌊2*W⌋₊ W {b} u g (outerTail Q vonMangoldt)-
+      testedCofactorSum ⌊2*W⌋₊ W {b} u g (outerTail Q ordinaryMark)‖/Real.sqrt W≤2*(10000000/X^107) := by
+  classical
+  intro X Q x2 wl wh
+  have xp : 0<X := by linarith
+  have wp := (pow_pos xp 1999).trans_le wl
+  let B := ⌊2*W⌋₊
+  let A := classFactors 0 B b u
+  let V (k : ℕ) := k.divisors.filter (fun r => Q<r)
+  let S := A.sigma V
+  let encode (s : (k : ℕ) × ℕ) : ℕ × ℕ := (s.2,b*(s.1/s.2))
+  let f (z : ℕ × ℕ) := g ((z.1:ℝ)*z.2/W)
+  let loss (r : ℕ) : ℂ := ((vonMangoldt r-ordinaryMark r:ℝ):ℂ)
+  have fac (s) (hs : s∈S) : (encode s).1*(encode s).2=b*s.1 := by
+    obtain ⟨_,hr⟩ := mem_sigma.mp hs
+    have dv := Nat.dvd_of_mem_divisors (mem_filter.mp hr).1
+    dsimp only [encode]
+    rw [mul_left_comm,Nat.mul_div_cancel' dv]
+  have inj : Set.InjOn encode (S : Set _) := by
+    intro s hs t ht eq
+    have same := (fac s hs).symm.trans ((congrArg (fun a : ℕ × ℕ => a.1*a.2) eq).trans (fac t ht))
+    have first := Nat.eq_of_mul_eq_mul_left bp same
+    have second := congrArg Prod.fst eq
+    cases s; cases t; simp_all [encode]
+  have err := critical_mangoldt_tail W 2 u hu (S.image encode) f x2 wl wh (by norm_num) (by
+    intro z hz
+    obtain ⟨s,hs,rfl⟩ := mem_image.mp hz
+    obtain ⟨ak,vr⟩ := mem_sigma.mp hs
+    obtain ⟨kd,cut⟩ := mem_filter.mp vr
+    obtain ⟨bounds,congr⟩ := mem_filter.mp ak
+    have kl := (mem_Ioc.mp bounds).1
+    have ku := (mem_Ioc.mp bounds).2
+    have size := (Nat.le_div_iff_mul_le bp).mp ku
+    have eq := fac s hs
+    have prod : (encode s).1*(encode s).2≤B := by rw [eq,mul_comm]; exact size
+    have kp : 0<s.1 := (Nat.zero_le _).trans_lt kl
+    have tp := Nat.div_pos (Nat.le_of_dvd kp (Nat.dvd_of_mem_divisors kd)) (Nat.pos_of_mem_divisors kd)
+    refine ⟨(Nat.floor_mono (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith : 1≤X)
+      (by decide : 1001≤1002)) (by norm_num : (0:ℝ)≤2))).trans_lt cut,Nat.mul_pos bp tp,?_,?_,?_⟩
+    · rw [← Nat.cast_mul]; exact (by exact_mod_cast prod : (((encode s).1*(encode s).2:ℕ):ℝ)≤B).trans (Nat.floor_le (by positivity))
+    · rw [← Nat.cast_mul,eq,Nat.cast_mul]; exact congr
+    · apply energy_test_bound g h hh prim right energy; positivity)
+  rw [sum_image inj,sum_sigma] at err
+  have bound : ‖testedCofactorSum B W {b} u g (outerTail Q vonMangoldt)-
+      testedCofactorSum B W {b} u g (outerTail Q ordinaryMark)‖≤
+      ∑ k ∈ A, ∑ r ∈ V k,‖loss r*f (encode ⟨k,r⟩)‖ := by
+    simp only [testedCofactorSum,sum_singleton,← sum_sub_distrib]
+    refine (norm_sum_le _ _).trans (sum_le_sum ?_)
+    intro k hk
+    rw [← mul_sub,← Complex.ofReal_sub]
+    simp only [outerTail,← sum_sub_distrib,Complex.ofReal_sum,mul_sum]
+    refine (norm_sum_le _ _).trans (sum_le_sum ?_)
+    intro r hr
+    have eq := fac ⟨k,r⟩ (mem_sigma.mpr ⟨hk,hr⟩)
+    dsimp only [loss,f]
+    have er : ((encode ⟨k,r⟩).1:ℝ)*(encode ⟨k,r⟩).2=(b:ℝ)*k := by exact_mod_cast eq
+    rw [er,mul_comm (g _)]
+  exact (div_le_div_of_nonneg_right bound (Real.sqrt_nonneg _)).trans err
+
+private lemma long_prime_grid {N Q b : ℕ} [NeZero N] (W : ℝ) (wp : 0<W) (qp : 0<Q) (bp : 0<b)
+    (u : ZMod N) (hu : IsUnit u) (g : ℝ → ℂ) (left : ∀ x, x≤1 → g x=0) (right : ∀ x, 2≤x → g x=0) :
+    criticalPrimeGrid Q ⌊2*W⌋₊ b W u g =
+      testedCofactorSum ⌊2*W⌋₊ W {b} u g (outerTail Q ordinaryMark) := by
+  rw [← middle_is_grid W wp qp bp u hu g left right]
+  simp only [testedCofactorSum,sum_singleton]
+  apply sum_congr rfl; intro k hk
+  congr 2
+  have kp := (Nat.zero_le _).trans_lt (mem_Ioc.mp (mem_filter.mp hk).1).1
+  have kb := ((mem_Ioc.mp (mem_filter.mp hk).1).2).trans (Nat.div_le_self ..)
+  have eq : ((Ioc Q ⌊2*W⌋₊).filter Nat.Prime).filter (fun r => r∣k) =
+      (k.divisors.filter (fun r => Q<r)).filter Nat.Prime := by
+    ext r; simp only [mem_filter,mem_Ioc,Nat.mem_divisors]
+    constructor
+    · rintro ⟨⟨⟨lower,_⟩,p⟩,dv⟩; exact ⟨⟨⟨dv,kp.ne'⟩,lower⟩,p⟩
+    · rintro ⟨⟨⟨dv,_⟩,lower⟩,p⟩; exact ⟨⟨⟨lower,(Nat.le_of_dvd kp dv).trans kb⟩,p⟩,dv⟩
+  simp only [middle,divisibilitySum,eq,outerTail,ordinaryMark,sum_filter]
+
+/-- Each long ordinary-prime row cancels uniformly after prescribing any
+cofactor divisor up to X, even on the portion beyond the inverse-prime range. -/
+theorem critical_long_prime_grid :
+    ∃ C : ℝ, 0<C ∧ ∀ (N b : ℕ) [NeZero N] (W : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let Q := ⌊2*X^1002⌋₊
+    Even N → 2≤X → X^1999≤W → W≤X^2001 → 0<b → (b:ℝ)≤X →
+    ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
+    MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
+    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
+    ‖criticalPrimeGrid Q ⌊2*W⌋₊ b W u g-criticalPrimeGrid Q ⌊2*W⌋₊ b W v g‖/Real.sqrt W≤C/Real.sqrt X := by
+  obtain ⟨G,gp,all⟩ := critical_long_divisible_mangoldt
+  refine ⟨G+40000000,by linarith,?_⟩
+  intro N b inst W X Q even x2 wl wh bp bx u v hu hv g h hh prim left right unit
+  have xp : 0<X := by linarith
+  have x1 : 1≤X := by linarith
+  have wp := (pow_pos xp 1999).trans_le wl
+  have qp : 0<Q := Nat.le_floor (by push_cast; linarith only [one_le_pow₀ x1 (n:=1002)])
+  let A (z : ZMod N) := testedCofactorSum ⌊2*W⌋₊ W {b} z g (outerTail Q vonMangoldt)
+  let P (z : ZMod N) := testedCofactorSum ⌊2*W⌋₊ W {b} z g (outerTail Q ordinaryMark)
+  have big := all N b W even x2 wl wh bp bx u v hu hv g h hh prim left right unit
+  have e (z : ZMod N) (hz : IsUnit z) := prime_loss_in_grid W bp z hz g h hh prim right unit x2 wl wh
+  have den : Real.sqrt X≤X^107 := ((Real.sqrt_le_iff.mpr ⟨xp.le,by nlinarith only [x1,sq_nonneg (X-1)]⟩) : Real.sqrt X≤X).trans
+    (by simpa using (pow_le_pow_right₀ x1 (by decide : 1≤107)))
+  have ec (z : ZMod N) (hz : IsUnit z) : ‖A z-P z‖/Real.sqrt W≤20000000/Real.sqrt X := by
+    refine (e z hz).trans ?_
+    rw [← mul_div_assoc]; norm_num1
+    exact div_le_div_of_nonneg_left (by norm_num) (Real.sqrt_pos.mpr xp) den
+  rw [long_prime_grid W wp qp bp u hu g left right,long_prime_grid W wp qp bp v hv g left right]
+  change ‖P u-P v‖/_≤_
+  have tri : ‖P u-P v‖≤‖A u-P u‖+‖A u-A v‖+‖A v-P v‖ := by
+    calc
+      _ = ‖((P u-A u)+(A u-A v))+(A v-P v)‖ := by congr 1; abel
+      _ ≤ _ := (norm_add_le ..).trans (by rw [norm_sub_rev (A u) (P u)]; linarith only [norm_add_le (P u-A u) (A u-A v)])
+  refine (div_le_div_of_nonneg_right tri (Real.sqrt_nonneg _)).trans ?_
+  rw [add_div,add_div,add_div]
+  change ‖A u-P u‖/_+‖A u-A v‖/_+‖A v-P v‖/_≤_
+  change ‖A u-A v‖/_≤G/_ at big
+  linarith only [big,ec u hu,ec v hv,show 40000000/Real.sqrt X=20000000/Real.sqrt X+20000000/Real.sqrt X by ring]
+
+#print axioms critical_long_prime_grid
+
+private lemma long_rough_rows :
+    ∃ C : ℝ, 0<C ∧ ∀ (N F n : ℕ) [NeZero N] (W : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let Q := ⌊2*X^1002⌋₊
+    Even N → 2≤X → X^1999≤W → W≤X^2001 → 0<F → 1<n → (n:ℝ)*F≤X →
+    ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
+    MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
+    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
+    ‖roughDivisorGrid Q ⌊2*W⌋₊ F n W u g-roughDivisorGrid Q ⌊2*W⌋₊ F n W v g‖/Real.sqrt W≤F*(C/Real.sqrt X) := by
+  obtain ⟨C,cp,grid⟩ := critical_long_prime_grid
+  refine ⟨C,cp,?_⟩
+  intro N F n inst W X Q even x2 wl wh fp np nx u v hu hv g h hh prim left right unit
+  have xp : 0<X := by linarith
+  have wp := (pow_pos xp 1999).trans_le wl
+  have qp : 0<Q := Nat.le_floor (by push_cast; linarith only [one_le_pow₀ (show 1≤X by linarith) (n:=1002)])
+  let A (d : ℕ) := criticalPrimeGrid Q ⌊2*W⌋₊ (n.lcm d) W u g-criticalPrimeGrid Q ⌊2*W⌋₊ (n.lcm d) W v g
+  have each (d) (hd : d∈F.divisors) : ‖(μ d:ℂ)*A d‖/Real.sqrt W≤C/Real.sqrt X := by
+    have dp := Nat.pos_of_mem_divisors hd
+    have bnd := (Nat.le_of_dvd (Nat.mul_pos (by omega : 0<n) dp)
+      (Nat.lcm_dvd (dvd_mul_right n d) (dvd_mul_left d n))).trans
+      (Nat.mul_le_mul_left n (Nat.le_of_dvd fp (Nat.dvd_of_mem_divisors hd)))
+    have row := grid N (n.lcm d) W even x2 wl wh (Nat.lcm_pos (by omega) dp)
+      ((by exact_mod_cast bnd : (n.lcm d:ℝ)≤(n:ℝ)*F).trans nx) u v hu hv g h hh prim left right unit
+    have mu : ‖(μ d:ℂ)‖≤1 := by rw [Complex.norm_intCast]; exact_mod_cast abs_moebius_le_one (n:=d)
+    rw [norm_mul]
+    exact (div_le_div_of_nonneg_right ((mul_le_mul_of_nonneg_right mu (norm_nonneg (A d))).trans_eq (one_mul _))
+      (Real.sqrt_nonneg W)).trans row
+  rw [rough_divisor_expand n (by omega) u g fp qp wp (.inr np) left right,
+    rough_divisor_expand n (by omega) v g fp qp wp (.inr np) left right,← sum_sub_distrib]
+  simp_rw [← mul_sub]
+  have num : F.divisors.card≤F := by
+    have sub : F.divisors⊆Icc 1 F := fun d hd => mem_Icc.mpr ⟨Nat.pos_of_mem_divisors hd,Nat.le_of_dvd fp (Nat.dvd_of_mem_divisors hd)⟩
+    simpa using card_le_card sub
+  calc
+    _ ≤ (∑ d ∈ F.divisors,‖(μ d:ℂ)*A d‖)/Real.sqrt W := div_le_div_of_nonneg_right (norm_sum_le _ _) (Real.sqrt_nonneg _)
+    _ ≤ ∑ _d ∈ F.divisors,C/Real.sqrt X := by rw [sum_div]; exact sum_le_sum each
+    _ ≤ _ := by simp only [sum_const,nsmul_eq_mul]; gcongr
+
+/-- The part of the original signed cofactor row where the input divides the
+cofactor. The prime and cofactor bounds contain every nonzero test sample. -/
+@[expose] noncomputable def sharedPrimeTail {N : ℕ} (Q Z n : ℕ) (D W : ℝ)
+    (u : ZMod N) (g : ℝ → ℂ) : ℂ :=
+  ∑ p ∈ (Ioc Q ⌊2*W⌋₊).filter (fun p => p.Prime ∧ p.Coprime N),(Real.log p:ℂ)*
+    ∑ t ∈ (range (criticalGridEnd N Q 1 W)).filter (fun t : ℕ =>
+      D<(t:ℝ) ∧ n∣t ∧ Z<(p*t).minFac ∧ (p:ZMod N)*t=u),
+      (∑ d ∈ (Icc 1 ⌊D⌋₊).filter (fun d => d∣t),(μ d:ℂ))*g ((p:ℝ)*t/W)
+
+private lemma shared_expansion {N Q Z n : ℕ} {D W : ℝ} (u : ZMod N) (g : ℝ → ℂ)
+    (zq : Z≤Q) (d1 : 1≤D) :
+    sharedPrimeTail Q Z n D W u g=∑ d ∈ Icc 1 ⌊D⌋₊,(μ d:ℂ)*roughDivisorGrid Q ⌊2*W⌋₊ (primorial Z) (n.lcm d) W u g := by
+  classical
+  unfold sharedPrimeTail roughDivisorGrid
+  conv_rhs => enter [2,d]; rw [mul_sum]
+  rw [sum_comm]
+  apply sum_congr rfl; intro p hp
+  conv_rhs => enter [2,d]; rw [mul_left_comm]
+  rw [← mul_sum]; congr 1
+  conv_lhs => rw [sum_filter]
+  conv_rhs => enter [2,d]; rw [sum_filter,mul_sum]
+  rw [sum_comm (s:=Icc 1 ⌊D⌋₊)]
+  apply sum_congr rfl; intro t _
+  have prime := (mem_filter.mp hp).2.1
+  have zp := zq.trans_lt (mem_Ioc.mp (mem_filter.mp hp).1).1
+  have pc := prime.coprime_iff_not_dvd.mpr (fun dv => zp.not_ge (prime.dvd_primorial_iff.mp dv))
+  by_cases good : 1<t ∧ n∣t ∧ t.Coprime (primorial Z) ∧ (p:ZMod N)*t=u
+  · obtain ⟨ht,nt,tc,row⟩ := good
+    have pt := ht.trans_le (Nat.le_mul_of_pos_left t prime.pos)
+    have rough := (rough_primorial_iff _ _ pt).mp (pc.mul_left tc)
+    simp only [ht,nt,rough,row,Nat.lcm_dvd_iff,true_and,and_true]
+    have pass (d : ℕ) : (d∣t ∧ t.Coprime (primorial Z)) ↔ d∣t := and_iff_left tc
+    simp_rw [pass]
+    have rhs : (∑ d ∈ Icc 1 ⌊D⌋₊,(μ d:ℂ)*(if d∣t then g ((p:ℝ)*t/W) else 0))=
+        (∑ d ∈ (Icc 1 ⌊D⌋₊).filter (fun d => d∣t),(μ d:ℂ))*g ((p:ℝ)*t/W) := by
+      rw [sum_mul,sum_filter]; apply sum_congr rfl; intro d _
+      by_cases dv : d∣t <;> simp [dv]
+    rw [rhs]
+    by_cases dt : D<(t:ℝ)
+    · simp [dt]
+    · have z := full_short_mu ht (Nat.le_floor (le_of_not_gt dt))
+      have cz : (∑ d ∈ (Icc 1 ⌊D⌋₊).filter (fun d => d∣t),(μ d:ℂ))=0 := by exact_mod_cast z
+      simp [dt,cz]
+  · have fail (d : ℕ) : ¬(1<t ∧ n.lcm d∣t ∧ t.Coprime (primorial Z) ∧ (p:ZMod N)*t=u) :=
+      fun hit => good ⟨hit.1,((Nat.lcm_dvd_iff.mp hit.2.1).1),hit.2.2⟩
+    have fail' : ¬(D<(t:ℝ) ∧ n∣t ∧ Z<(p*t).minFac ∧ (p:ZMod N)*t=u) := by
+      rintro ⟨dt,nt,rough,row⟩
+      have ht : 1<t := by exact_mod_cast d1.trans_lt dt
+      have pt := ht.trans_le (Nat.le_mul_of_pos_left t prime.pos)
+      exact good ⟨ht,nt,((rough_primorial_iff _ _ pt).mpr rough).of_dvd_left (dvd_mul_left t p),row⟩
+    simp [fail,fail']
+
+/-- In the original signed tail the entire part n ∣ t has a power-saving
+two-class discrepancy for each small input and every real cutoff D. -/
+theorem critical_shared_prime_cancellation :
+    ∃ C : ℝ, 0<C ∧ ∀ (N n : ℕ) [NeZero N] (W D : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let Q := ⌊2*X^1002⌋₊
+    let Z := ⌊Real.log N/400000⌋₊
+    Even N → 2≤X → X^1999≤W → W≤X^2001 → 1≤D → D≤X^((1:ℝ)/100) →
+    1<n → (n:ℝ)≤X^((98:ℝ)/100) →
+    ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
+    MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
+    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
+    ‖sharedPrimeTail Q Z n D W u g-sharedPrimeTail Q Z n D W v g‖/Real.sqrt W≤C*X^((-48:ℝ)/100) := by
+  obtain ⟨C,cp,rows⟩ := long_rough_rows
+  refine ⟨C,cp,?_⟩
+  intro N n inst W D X Q Z even x2 wl wh d1 dx np nx u v hu hv g h hh prim left right unit
+  have xp : 0<X := by linarith
+  have x1 : 1≤X := by linarith
+  have dp : 0≤D := by linarith
+  let F := primorial Z
+  have fm := (mark_sieve_parameters N W x2 wl).1
+  change (F:ℝ)≤X^((1:ℝ)/100) at fm
+  have npos : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
+  have scale : X^1000=(N:ℝ) := by dsimp only [X]; rw [← Real.rpow_mul_natCast npos.le]; norm_num
+  have zq : Z≤Q := by
+    apply Nat.floor_mono
+    calc
+      Real.log N/400000 ≤ (N:ℝ) := by linarith [Real.log_le_sub_one_of_pos npos]
+      _ = X^1000 := scale.symm
+      _ ≤ 2*X^1002 := by linarith only [pow_le_pow_right₀ x1 (by decide : 1000≤1002),pow_nonneg xp.le 1002]
+  have df : D*F≤X^((2:ℝ)/100) := (mul_le_mul dx fm (Nat.cast_nonneg _) (by positivity)).trans_eq
+    (by rw [← Real.rpow_add xp]; norm_num)
+  have len : (n:ℝ)*(D*F)≤X := (mul_le_mul nx df (by positivity) (by positivity)).trans_eq
+    (by rw [← Real.rpow_add xp]; norm_num)
+  let H (d : ℕ) (z : ZMod N) := roughDivisorGrid Q ⌊2*W⌋₊ F (n.lcm d) W z g
+  have each (d) (hd : d∈Icc 1 ⌊D⌋₊) : ‖(μ d:ℂ)*(H d u-H d v)‖/Real.sqrt W≤F*(C/Real.sqrt X) := by
+    obtain ⟨positive,upper⟩ := mem_Icc.mp hd
+    have maxb := Nat.le_of_dvd (Nat.mul_pos (by omega : 0<n) positive)
+      (Nat.lcm_dvd (dvd_mul_right n d) (dvd_mul_left d n))
+    have minb := Nat.le_of_dvd (Nat.lcm_pos (by omega : 0<n) positive) (Nat.dvd_lcm_left n d)
+    have db := (show (d:ℝ)≤⌊D⌋₊ by exact_mod_cast upper).trans (Nat.floor_le dp)
+    have bound : (n.lcm d:ℝ)*F≤X := calc
+      _ ≤ ((n:ℝ)*d)*F := mul_le_mul_of_nonneg_right (by exact_mod_cast maxb) (Nat.cast_nonneg _)
+      _ ≤ ((n:ℝ)*D)*F := by gcongr
+      _ ≤ _ := by rwa [mul_assoc]
+    have e := rows N F (n.lcm d) W even x2 wl wh (primorial_pos _) (by omega) bound u v hu hv g h hh prim left right unit
+    have mu : ‖(μ d:ℂ)‖≤1 := by rw [Complex.norm_intCast]; exact_mod_cast abs_moebius_le_one (n:=d)
+    rw [norm_mul]
+    exact (div_le_div_of_nonneg_right ((mul_le_mul_of_nonneg_right mu (norm_nonneg _)).trans_eq (one_mul _))
+      (Real.sqrt_nonneg _)).trans e
+  rw [shared_expansion u g zq d1,shared_expansion v g zq d1,← sum_sub_distrib]; simp_rw [← mul_sub]
+  calc
+    _ ≤ (∑ d ∈ Icc 1 ⌊D⌋₊,‖(μ d:ℂ)*(H d u-H d v)‖)/Real.sqrt W := div_le_div_of_nonneg_right (norm_sum_le _ _) (Real.sqrt_nonneg _)
+    _ ≤ ∑ _d ∈ Icc 1 ⌊D⌋₊,F*(C/Real.sqrt X) := by rw [sum_div]; exact sum_le_sum each
+    _ = ((⌊D⌋₊:ℝ)*F)*(C/Real.sqrt X) := by simp [nsmul_eq_mul,mul_assoc]
+    _ ≤ X^((2:ℝ)/100)*(C/Real.sqrt X) := mul_le_mul_of_nonneg_right
+      ((mul_le_mul_of_nonneg_right (Nat.floor_le dp) (Nat.cast_nonneg F)).trans df) (by positivity)
+    _ = _ := by rw [Real.sqrt_eq_rpow,show (-48:ℝ)/100=2/100-1/2 by norm_num,Real.rpow_sub xp]; ring
+
+#print axioms critical_shared_prime_cancellation
+
+open Filter
+
+/-- Absolute sum across all labels in the actual mixed small-input window.
+The two unit classes and energy test may be selected independently in each row. -/
+theorem mixed_shared_rows_vanish :
+    ∃ C : ℝ, 0<C ∧ ∀ᶠ N : ℕ in atTop, ∀ [NeZero N] (W D : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let A := (Real.log N)^2*(Real.log (Real.log N))^4
+    let Q := ⌊2*X^1002⌋₊
+    let Z := ⌊Real.log N/400000⌋₊
+    Even N → X^1999≤W → W≤X^2001 → 1≤D → D≤X^((1:ℝ)/100) →
+    ∀ (s : ℕ → ℕ) (u v : ℕ → ZMod N) (g h : ℕ → ℝ → ℂ),
+    (∀ n ∈ Icc 2 ⌊2*A⌋₊, 2≤s n ∧ s n≤n ∧ IsUnit (u n) ∧ IsUnit (v n) ∧ MemLp (h n) 2 volume ∧
+      (∀ l r, l≤r → g n r-g n l=∫ x in l..r,h n x) ∧
+      (∀ x, x≤1 → g n x=0) ∧ (∀ x, 2≤x → g n x=0) ∧ (∫ x, ‖h n x‖^2)≤1) →
+    ∑ n ∈ Icc 2 ⌊2*A⌋₊,
+      ‖sharedPrimeTail Q Z (s n) D W (u n) (g n)-sharedPrimeTail Q Z (s n) D W (v n) (g n)‖/Real.sqrt W
+      ≤ C*X^((-47:ℝ)/100) := by
+  obtain ⟨C,cp,row⟩ := critical_shared_prime_cancellation
+  refine ⟨C,cp,?_⟩
+  have cut := mixed_labels_fit_power ((1:ℝ)/100000) (by norm_num)
+  have grows := (tendsto_rpow_atTop (by norm_num : 0<(1:ℝ)/1000)).comp (tendsto_natCast_atTop_atTop (R:=ℝ))
+  filter_upwards [cut,grows.eventually_ge_atTop 2] with N window big
+  intro inst W D X A Q Z even wl wh d1 dx s u v g h data
+  change 2≤X at big
+  have xp : 0<X := by linarith
+  have x1 : 1≤X := by linarith
+  have eq : X^((1:ℝ)/100)=(N:ℝ)^((1:ℝ)/100000) := by
+    dsimp only [X]; rw [← Real.rpow_mul (Nat.cast_nonneg _)]; norm_num
+  have ar : 2*A≤X^((1:ℝ)/100) := by
+    rw [eq]; dsimp only [A]; nlinarith only [window,mul_nonneg (sq_nonneg (Real.log N)) (pow_nonneg (sq_nonneg (Real.log (Real.log N))) 2)]
+  let I := Icc 2 ⌊2*A⌋₊
+  have cap := Nat.floor_le (show 0≤2*A by dsimp [A]; positivity)
+  have num : (I.card:ℝ)≤X^((1:ℝ)/100) := by
+    have raw : I.card≤⌊2*A⌋₊ := by dsimp [I]; rw [Nat.card_Icc]; omega
+    exact ((by exact_mod_cast raw : (I.card:ℝ)≤⌊2*A⌋₊).trans cap).trans ar
+  calc
+    _ ≤ ∑ _n ∈ I,C*X^((-48:ℝ)/100) := by
+      apply sum_le_sum; intro n hn
+      obtain ⟨sp,sn,hu,hv,hh,prim,left,right,unit⟩ := data n hn
+      obtain ⟨np,nb⟩ := mem_Icc.mp hn
+      have nx := (((by exact_mod_cast nb : (n:ℝ)≤⌊2*A⌋₊).trans cap).trans ar).trans
+        (Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (1:ℝ)/100≤98/100))
+      exact row N (s n) W D even big wl wh d1 dx sp ((by exact_mod_cast sn : (s n:ℝ)≤n).trans nx) (u n) (v n) hu hv (g n) (h n) hh prim left right unit
+    _ = (I.card:ℝ)*(C*X^((-48:ℝ)/100)) := by simp [nsmul_eq_mul]
+    _ ≤ X^((1:ℝ)/100)*(C*X^((-48:ℝ)/100)) := mul_le_mul_of_nonneg_right num (by positivity)
+    _ = _ := by rw [mul_left_comm,← Real.rpow_add xp]; norm_num
+
+#print axioms mixed_shared_rows_vanish
+
+/-- On a prime-power input the deleted divisor may be its prime base,
+so the surviving cofactor is coprime to the entire input. -/
+theorem mixed_prime_base_filter {n t : ℕ} (hn : IsPrimePow n) :
+    2≤n.minFac ∧ n.minFac≤n ∧ (n.Coprime t ↔ ¬n.minFac∣t) ∧ (n.Coprime t → ¬n∣t) := by
+  obtain ⟨p,i,pr,ip,rfl⟩ := (isPrimePow_nat_iff _).mp hn
+  rw [pr.pow_minFac ip.ne',Nat.coprime_pow_left_iff ip]
+  exact ⟨pr.two_le,Nat.le_self_pow ip.ne' p,pr.coprime_iff_not_dvd,fun ht dv =>
+    (pr.coprime_iff_not_dvd.mp ht) ((dvd_pow_self p ip.ne').trans dv)⟩
+
+#print axioms mixed_prime_base_filter
+
+/-- Absolute errors summed across the half-dyadic critical packets in the
+mixed test, with independent tests and divisor choices in every row. -/
+theorem mixed_shared_critical_packets :
+    ∃ C : ℝ, 0<C ∧ ∀ᶠ N : ℕ in atTop, ∀ [NeZero N],
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let A := (Real.log N)^2*(Real.log (Real.log N))^4
+    let Q := ⌊2*X^1002⌋₊
+    let Z := ⌊Real.log N/400000⌋₊
+    let W (j : ℕ) := (2:ℝ)^((j:ℝ)/2)
+    Even N → ∀ (J : Finset ℕ) (D : ℕ → ℝ) (s : ℕ → ℕ → ℕ)
+      (u v : ℕ → ℕ → ZMod N) (g h : ℕ → ℕ → ℝ → ℂ),
+    (∀ j ∈ J, X^1999≤W j ∧ W j≤X^2001 ∧ 1≤D j ∧ D j≤X^((1:ℝ)/100)) →
+    (∀ j ∈ J, ∀ n ∈ Icc 2 ⌊2*A⌋₊, 2≤s j n ∧ s j n≤n ∧ IsUnit (u j n) ∧ IsUnit (v j n) ∧
+      MemLp (h j n) 2 volume ∧ (∀ l r, l≤r → g j n r-g j n l=∫ x in l..r,h j n x) ∧
+      (∀ x, x≤1 → g j n x=0) ∧ (∀ x, 2≤x → g j n x=0) ∧ (∫ x, ‖h j n x‖^2)≤1) →
+    (∑ j ∈ J, ∑ n ∈ Icc 2 ⌊2*A⌋₊,
+      ‖sharedPrimeTail Q Z (s j n) (D j) (W j) (u j n) (g j n)-
+       sharedPrimeTail Q Z (s j n) (D j) (W j) (v j n) (g j n)‖/Real.sqrt (W j))
+      ≤ C*X^((-46:ℝ)/100) := by
+  obtain ⟨C,cp,rows⟩ := mixed_shared_rows_vanish
+  refine ⟨C,cp,?_⟩
+  have pow := (isLittleO_log_rpow_rpow_atTop (1:ℝ) (by norm_num : 0<(1:ℝ)/100000)).bound
+    (by norm_num : 0<(1:ℝ)/20)
+  have cast := tendsto_natCast_atTop_atTop (R:=ℝ)
+  filter_upwards [rows,cast.eventually pow,cast.eventually (Real.tendsto_log_atTop.eventually_ge_atTop 1)]
+    with N main small logpos
+  intro inst X A Q Z W even J D s u v g h packets tests
+  have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
+  have xp : 0<X := Real.rpow_pos_of_pos np _
+  have logX : Real.log X=Real.log N/1000 := by dsimp only [X]; rw [Real.log_rpow np]; ring
+  have half : (1:ℝ)/2≤Real.log 2 := by
+    have h := Real.log_le_sub_one_of_pos (by norm_num : 0<(2:ℝ)⁻¹)
+    rw [Real.log_inv] at h; linarith
+  have lc : Real.log N≤(1/20)*X^((1:ℝ)/100) := by
+    change ‖Real.log N ^ (1:ℝ)‖≤1/20*‖(N:ℝ)^((1:ℝ)/100000)‖ at small
+    rw [Real.rpow_one,Real.norm_eq_abs,abs_of_nonneg (by linarith),Real.norm_eq_abs,
+      abs_of_nonneg (Real.rpow_nonneg np.le _)] at small
+    dsimp only [X]; rw [← Real.rpow_mul np.le]; norm_num at small ⊢; exact small
+  have sub : J⊆range (⌊10*Real.log N⌋₊+1) := by
+    intro j hj
+    have log := Real.log_le_log (Real.rpow_pos_of_pos (by norm_num : (0:ℝ)<2) _) (packets j hj).2.1
+    change Real.log ((2:ℝ)^((j:ℝ)/2))≤Real.log (X^2001) at log
+    rw [Real.log_rpow (by norm_num),Real.log_pow,logX] at log
+    have mul := mul_le_mul_of_nonneg_left half (div_nonneg (Nat.cast_nonneg j) (by norm_num : (0:ℝ)≤2))
+    exact mem_range.mpr (Nat.lt_succ_of_le (Nat.le_floor (by push_cast at log; linarith only [log,mul,logpos])))
+  have card : (J.card:ℝ)≤X^((1:ℝ)/100) := by
+    have c : J.card≤⌊10*Real.log N⌋₊+1 := by simpa using card_le_card sub
+    have r : (J.card:ℝ)≤(⌊10*Real.log N⌋₊:ℝ)+1 := by exact_mod_cast c
+    linarith only [r,Nat.floor_le (by linarith : 0≤10*Real.log N),lc,logpos]
+  calc
+    _ ≤ ∑ _j ∈ J,C*X^((-47:ℝ)/100) := by
+      apply sum_le_sum; intro j hj
+      obtain ⟨wl,wh,d1,dx⟩ := packets j hj
+      exact main (W j) (D j) even wl wh d1 dx (s j) (u j) (v j) (g j) (h j) (tests j hj)
+    _ = (J.card:ℝ)*(C*X^((-47:ℝ)/100)) := by simp [nsmul_eq_mul]
+    _ ≤ X^((1:ℝ)/100)*(C*X^((-47:ℝ)/100)) := mul_le_mul_of_nonneg_right card (by positivity)
+    _ = _ := by rw [mul_left_comm,← Real.rpow_add xp]; norm_num
+
+#print axioms mixed_shared_critical_packets
+
+end HypothesisS

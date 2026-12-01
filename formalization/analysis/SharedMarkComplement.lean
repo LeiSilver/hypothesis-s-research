@@ -327,7 +327,7 @@ theorem signed_mangoldt_tail {N : ℕ} [NeZero N] (W D : ℝ) (u : ZMod N) (hu :
 
 #print axioms signed_mangoldt_tail
 
-private lemma full_short_mu {s J : ℕ} (sp : 1<s) (sj : s≤J) :
+lemma full_short_mu {s J : ℕ} (sp : 1<s) (sj : s≤J) :
     ∑ d ∈ (Icc 1 J).filter (fun d => d∣s),(μ d:ℝ)=0 := by
   have equal : (Icc 1 J).filter (fun d => d∣s)=s.divisors := by
     ext d; simp only [mem_filter,mem_Icc,Nat.mem_divisors]
@@ -340,6 +340,8 @@ private lemma full_short_mu {s J : ℕ} (sp : 1<s) (sj : s≤J) :
   change ((μ : ArithmeticFunction ℝ)*(ζ : ArithmeticFunction ℝ)) s=(1:ArithmeticFunction ℝ) s at eq
   rw [coe_mul_zeta_apply,one_apply_ne (by omega : s≠1)] at eq
   exact eq
+
+#print axioms full_short_mu
 
 private lemma prescribed_mangoldt {m b Q : ℕ} (mp : 0<m) :
     (∑ r ∈ m.divisors.filter (fun r => Q<r ∧ b∣m/r),vonMangoldt r) =

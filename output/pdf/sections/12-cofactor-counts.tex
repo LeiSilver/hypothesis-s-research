@@ -2847,8 +2847,89 @@ Their full $\Lambda$-sum is $\log(m/b)$, which gives the formula
 after subtracting its $r\le Q$ part.
 \end{proof}
 
-For $D=1$ the expression for a product divisible by $n$ is simply
-$\log(m/n)-\sum_{r\mid m/n,\ r\le Q}\Lambda(r)$. To obtain a norm
-estimate from this representation one must control its signed sum with
-the original class and test weights. The part with $n\nmid t$ retains
-the single-input property of \cref{prop:shared-small-marks}.
+For $D=1$ and $n\mid m$, the expression reduces to
+$\log(m/n)-\sum_{r\mid m/n,\ r\le Q}\Lambda(r)$.
+
+\begin{proposition}[Cancellation of the shared input rows]
+\label[proposition]{prop:shared-row-cancellation}
+Take an even $N$, $X=N^{1/1000}\ge2$, $X^{1999}\le W\le X^{2001}$,
+$Q=\lfloor2X^{1002}\rfloor$ and $1\le D\le X^{1/100}$.
+In the signed prime tail of \cref{thm:mixed-unique-mark}, prescribe an
+additional divisor $a$ of the cofactor. With $z=(\log N)/400000$, write
+\[
+ H_a(u)=\sum_{\substack{p>Q\ {\rm prime},\ t>D,\ a\mid t\\
+             pt\equiv u\ (N),\ P^-(pt)>z}}
+       (\log p) U_D(t)g(pt/W).
+\]
+For any integer $2\le a\le X^{98/100}$, any unit classes $u,v$ and
+$g\in H^1_0(1,2)$ with $\|g'\|_2\le1$, one has
+\[
+       |H_a(u)-H_a(v)|/\sqrt W\ll X^{-48/100}.
+\]
+Let $A=(\log N)^2(\log\log N)^4$ as in \cref{thm:small-input-gram}.
+For each label $2\le n\le2A$ choose $2\le a_n\le n$, two unit classes,
+and an energy test as above. The sum of the absolute normalized
+differences is $O(X^{-47/100})$ for all sufficiently large even $N$.
+Summing also over the critical packets $W_j=2^{j/2}$, $j\ge0$ an integer,
+gives $O(X^{-46/100})$. The divisor, classes and test may vary with both
+indices, and $D$ may vary with $j$.
+
+In particular, on every contributing small input $n$ one can discard all
+terms with $(n,t)>1$ at this aggregate cost. Across the union of all
+critical packets, even the residue class $p\bmod N$ of a remaining
+prime mark determines at most one triple consisting of the input, sign
+and cofactor. Several primes can belong to that class.
+\end{proposition}
+
+\begin{proof}
+Put $B=\lfloor2W\rfloor$ and $R=\lceil X^{999}\rceil$. First prescribe
+$b\mid t$ with $1\le b\le X$, and allow every positive cofactor $t$ before sieving.
+For a product $m=bk$ the sum of the long Mangoldt marks is
+$\sum_{r\mid k,\ r>Q}\Lambda(r)$. By \cref{prop:shared-mark-complement}
+its replacement by ordinary prime marks in one unit class has absolute
+normalized cost $O(X^{-107})$: each factorization gives one pair
+$(r,bk/r)$ and $|g|\le2$.
+
+Write the long Mangoldt sum as $\log k$ minus the divisor sum up to $Q$.
+Set aside the ordinary primes in $(R,Q]$. On each prefix $bk\le y\le B$
+the two classes have log-weighted discrepancy at most $2\log B$,
+by partial summation of the two progressions in $k$.
+For each remaining divisor $r$ write $k=rh$. The counts in $h$ differ
+by at most one: a nonunit $br$ gives two empty classes, and a unit gives
+two translates of the same progression. The resulting discrepancy on
+every prefix, including the logarithmic term, is at most
+\[
+   2\log B+\psi(R)+\psi(Q)-\vartheta(Q).
+\]
+Partial summation against $g(bk/W)$ costs at most a factor two.
+Chebyshev's bounds $\psi(R)\ll R$ and
+$\psi(Q)-\vartheta(Q)\le2\sqrt Q\log Q$ make this $O(X^{999})$.
+For the primes set aside, writing $k=ph$ gives exactly the physical
+$b$-divisor row in the proof of \cref{prop:critical-mark-cutoff}.
+Its normalized two-class cost on $(R,Q]$ is $O(X^{-1/2})$. For nonunit
+$b$ the row is empty. Since $\sqrt W\ge X^{999}\sqrt X$, the full
+ordinary-prime difference above $Q$ with $b\mid t$ costs $O(X^{-1/2})$
+after normalization. When $b=1$ this auxiliary sum includes $t=1$.
+
+Now let $F=\prod_{\ell\le z}\ell$ over primes, so $F\le X^{1/100}$.
+Since $p>Q>z$, the sieve on $pt$ is precisely $(t,F)=1$.
+For $a\mid t$ with $t>0$ one has $t\ge2$. When $t\le D$ its full
+divisor sum $U_D(t)$ vanishes. Expand the sieve over $e\mid F$ and
+$U_D$ over $d\le D$. The prescribed divisor in each term is
+$b=[a,d,e]\le aDF\le X$. Summing the absolute errors costs at most
+$DFX^{-1/2}\le X^{-48/100}$, up to an absolute constant.
+Eventually $2A\le X^{1/100}$, and the number of half-dyadic critical
+packets is at most $X^{1/100}$ for large $N$, since their indices satisfy
+$j\le10\log N$. These bounds give the two sums.
+Finally $\Lambda(n)\ne0$ makes $n$ a prime power. Choosing its prime base
+as $a_n$ removes precisely the noncoprime cofactors. Suppose
+$p\equiv q\pmod N$ give surviving samples $(n,t)$ and $(m,s)$,
+respectively, at any two critical heights. Both cofactors are below $X^{999}$, and $n,m\le X/2$
+eventually. Thus $sn+tm<N$, so the signs agree and $sn=tm$ as in
+\cref{prop:shared-small-marks}. Since $(n,t)=(m,s)=1$, the reduced
+fractions $n/t$ and $m/s$ are identical, giving $n=m$ and $t=s$.
+\end{proof}
+
+The estimates concern differences of the two classes. In the remaining
+coprime rows, different prime marks can still contribute to the same
+projected test through $K_b(t_i,\log n)$.
