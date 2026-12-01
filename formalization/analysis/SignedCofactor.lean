@@ -133,7 +133,7 @@ private lemma short_class_difference {N : ℕ} (hn : 0<N) (A B D : ℕ) (Q : Fin
     _ = _ := by simp [nsmul_eq_mul]; ring
 
 /-- The logarithmic weight of an ordinary prime mark. -/
-noncomputable def ordinaryMark (n : ℕ) : ℝ := if n.Prime then Real.log n else 0
+@[expose] noncomputable def ordinaryMark (n : ℕ) : ℝ := if n.Prime then Real.log n else 0
 
 /-- Restrict the lower endpoint separately for each cofactor. -/
 @[expose] noncomputable def cofactorSliceSum {N : ℕ} (lo : ℕ → ℕ) (B : ℕ) (Q : Finset ℕ)

@@ -557,6 +557,25 @@ private lemma sieve_clean_iff (F : Finset ℕ) (pr : ∀ p ∈ F, p.Prime) (m : 
   rw [sieveProduct,Nat.coprime_prod_right_iff]
   exact forall_congr' (fun q => forall_congr' (fun h => (pr q h).coprime_iff_not_dvd.symm.trans Nat.coprime_comm))
 
+/-- Divisor sieve at the actual row height. X controls the weight size independently. -/
+theorem dyadic_weighted_sieve_rows (B N D k r X : ℕ) (hn : 0<N) (hk : 0<k) (xp : 0<X)
+    (level : 2^(k*r)≤D) (F : Finset ℕ) (pr : ∀ p ∈ F, p.Prime ∧ p≤2^k)
+    (u : ZMod N) (hu : IsUnit u) (E : Finset ℕ) (samples : ∀ m ∈ E, m≤B ∧ (m:ZMod N)=u)
+    (w : ℕ → ℂ) (weights : ∀ m ∈ E, ‖w m‖≤Real.log X) :
+    ‖(∑ m ∈ E.filter (fun m => ∀ p ∈ F, ¬p∣m), w m) -
+      ∑ d ∈ (sieveProduct F).divisors.filter (fun d => d≤D), (μ d:ℂ) *
+        ∑ m ∈ E.filter (fun m => d∣m), w m‖ ≤
+      Real.log X*((B:ℝ)/N*(2*(k:ℝ)^16/(2:ℝ)^r)+D*(2^k:ℕ)) := by
+  classical
+  have err := weighted_cut_error X D F E w weights
+  rw [sieve_moebius_rows F D (fun p hp => (pr p hp).1) (fun d => ∑ m ∈ E.filter (fun m => d∣m), w m)] at err
+  exact err.trans (mul_le_mul_of_nonneg_left
+    (packet_from_mass B N D (2^k) hn ((Nat.two_pow_pos _).trans_le level) F pr _
+      (dyadic_boundary_mass D k r hk level F pr) u hu E samples)
+    (Real.log_nonneg (by exact_mod_cast xp)))
+
+#print axioms dyadic_weighted_sieve_rows
+
 /-- Critical-height specialization, with the cofactor factor count and the full
 weighted error in every unit class at the same short-divisor cutoff. -/
 theorem critical_dyadic_roughness_packet (N B : ℕ) (hN : 0<N) (hB : 1<B)

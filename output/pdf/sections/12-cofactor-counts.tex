@@ -2332,8 +2332,114 @@ tested bound. If a surviving prime $b$ divided $qa$, its square would
 also divide $m$, contrary to $b>T\ge Y$.
 \end{proof}
 
-For the $D=1$ test of \cref{thm:mixed-unique-mark}, take $H=\lfloor P\rfloor$.
-Each surviving $q>1$ exceeds $2^k$ by \cref{prop:critical-factor-count},
-and $n>H$, $qn\le4N^2$ imply $q\le4N^2/(H+1)$. It remains to bound
-the signed sum for $v=-u$ with $b$ prime, $qb>K$,
-$a\le4N^2/(K+1)$ and $d^2\nmid qab$ for every $d>Y$.
+One can also count composites directly in the marked factor $n$. This
+gives a positive weight on squarefree products and keeps the original
+lower bound $n>H$.
+
+\begin{proposition}[A rough-composite complement for the prime mark]
+\label[proposition]{prop:rough-composite-complement}
+Take $N,W,H,L,J$ as in the first estimate of \cref{prop:critical-vaughan},
+and set
+\[
+ s=\left\lfloor\frac{L}{16\,000\,000J}\right\rfloor,\qquad y=2^s .
+\]
+Call an integer $y$-rough if it has no prime divisor at most $y$.
+Let $Q\subset[1,4N^2/(H+1)]\cap\mathbb N$. For each $q\in Q$ choose
+two unit classes $u_q,v_q\bmod N$ and a test $g_q$ as in
+\cref{prop:critical-long-mark}. For any weight $w(q,n)$ write
+\[
+ \Delta_q(w)=
+ \sum_{\substack{n>H\\qn<2W}}\chi_{u_q,v_q}(qn)g_q(qn/W)w(q,n).
+\]
+Write $P(n)=\mathbf1_{n\ {\rm prime}}\log n$ and
+$C_y(n)=\mathbf1_{n\ {\rm composite},\ n\ y\text{-rough}}\log n$.
+Then
+\[
+ \frac1N\sum_{q\in Q}|\Delta_q(P+C_y)|\le \frac{1024}{L^{19}} .
+\]
+If $u_q=u$, $v_q=v$ and every $q\in Q$ is $y$-rough, one also has
+\[
+ \frac1N\sum_{q\in Q}
+   |\Delta_q(P+\mathbf1_{qn\ {\rm squarefree}}C_y)|\ll L^{-19},
+\]
+with an absolute implied constant. Each product $qn$ in the latter
+composite count has at most $64\,000\,004J$ prime factors. For $q>1$
+it has at least three distinct prime factors.
+\end{proposition}
+
+\begin{proof}
+Put $X=4N^2$, $r=40J$, and $D=2^{sr}$. The parameter inequalities
+used below are
+\[
+  (64\,000\,032)J\le s,\qquad
+  \frac{s^{16}}{2^r}\le L^{-24},\qquad N D y L^{20}\le H .
+\]
+For the first, $(64\,000\,032)(16\,000\,000)J^2\le2^{J-1}\le L$
+for $J\ge64$, by induction. The second follows from $s\le L\le2^J$.
+For the third, $200000s(r+1)\le L$ by the definition of $s$,
+and $200000(1+20J)\le L$ by the first parameter bound.
+Hence $(2DyL^{20})^{100000}\le2^L\le N$. Use $\sqrt W\ge N/2$
+and take the integer part. In particular $H\ge y$, so the prime and
+composite weights together give exactly $\log n$ on the $y$-rough
+integers above $H$.
+
+Fix $q$ and a sharp prefix $qn\le j\le X$. For each class the possible
+$n$ lie in one progression to modulus $N$ if it is nonempty, with
+upper endpoint at most $X/q$. Expand roughness by the divisor sieve in
+\cref{prop:critical-factor-count}, truncated at $D$. In this row the
+unweighted absolute truncation error is bounded by
+\[
+ \frac{X}{qN}\,\frac{2s^{16}}{2^r}+Dy .
+\]
+Indeed the omitted boundary divisors have reciprocal sum at most
+$2s^{16}/2^r$ and size at most $Dy$. Each costs at most $X/(qNd)+1$
+samples. Multiplication by $\log n$ costs at most $\log X$.
+
+For a retained divisor $d\le D$, set $n=dt$. On the resulting
+interval in $t$ the unit-class counts differ by at most one. Summing
+the increments of $\log t$ over terminal subintervals bounds the
+discrepancy with weight $\log n=\log d+\log t$ by $2\log X$.
+There are at most $D$ such divisors. Summation by parts in each row
+costs at most two on the derivative unit ball, as in
+\cref{prop:critical-long-mark}. Thus even after taking absolute values
+separately, the total error before division by $N$ is at most
+\[
+ 2\log X\left(
+ \frac{4X}{N}\frac{s^{16}}{2^r}\sum_{q\in Q}\frac1q
+       +4|Q|Dy\right).
+\]
+Now $\log X\le6L$, $\sum_{q\in Q}1/q\le7L$ by dyadic grouping,
+and $|Q|DyL^{20}\le4N$. Substitution gives the first estimate.
+
+For the second estimate fix one unit class and write $m=qn$ with
+both factors $y$-rough. If $t=\Omega(m)$ counts prime factors with
+multiplicity, then $2^{st}\le m\le X\le2^{2L+4}$.
+The floor in $s$ gives $L<(s+1)16\,000\,000J\le32\,000\,000sJ$,
+so $t\le64\,000\,004J$. Consequently
+$\tau(m)L^{20}\le 2^{t+20J}\le y$. This bounds the number of ways
+that a single product can contribute to different cofactor rows.
+For $q>1$ a composite $n>H$ supplies at least two factors and $q$
+supplies another. They are distinct when $qn$ is squarefree.
+
+If $m$ is not squarefree then $p^2\mid m$ for some prime $p>y$.
+There are $O(N/y)$ such products in the fixed class. To see this,
+split all square roots $d>y$ at $Z=\lfloor\sqrt{X/y^2}\rfloor$.
+The two counts in the proof of \cref{prop:critical-prime-product},
+with complementary quotient at most $y^2$, give
+\[
+ \frac{X}{Ny}+Z+2y^2\tau(N)(2\sqrt N+3)\ll \frac{N}{y}.
+\]
+Here $y^{12}\le N$ and $\tau(N)^4\ll N$, so
+$y^3\tau(N)\sqrt N\ll N$. Summing all representations of the omitted
+products costs at most $O((N/y)(y/L^{20})\log X)$ in one class.
+Every $|g_q|$ is at most two on the sampled interval. Applying this
+bound in the two fixed classes proves the squarefree comparison.
+\end{proof}
+
+In the $D=1$ test of \cref{thm:mixed-unique-mark}, take $H=\lfloor P\rfloor$.
+The sieve in \cref{prop:critical-factor-count} leaves cofactors rough
+past $2^{\lfloor L/(3\,200\,000J)\rfloor}\ge y$. On this critical
+range the prime-mark discrepancy can therefore be replaced by the
+\emph{negative} of the squarefree rough-composite discrepancy above.
+The difference between the two positive composite counts for $u$ and
+$-u$ remains to be estimated.

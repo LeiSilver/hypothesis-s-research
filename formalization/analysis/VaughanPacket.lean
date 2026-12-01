@@ -146,6 +146,42 @@ private lemma bilinear_eq (T n : ℕ) : vaughanTail T T n=bilinearMark T n := by
 private def quotientGrid {N : ℕ} (A B q d : ℕ) (u : ZMod N) : Finset ℕ :=
   (Ioc (A/q/d) (B/q/d)).filter (fun k : ℕ => ((q*d:ℕ):ZMod N)*k=u)
 
+/-- Log-weighted discrepancy on multiples of one divisor in a cofactor row. -/
+theorem marked_divisor_log {N : ℕ} (hn : 0<N) (A B q d : ℕ) (dp : 0<d) (db : d≤B)
+    (u v : ZMod N) (hu : IsUnit u) (hv : IsUnit v) :
+    let row (z : ZMod N) := ∑ n ∈ (classFactors A B q z).filter (fun n => d∣n), Real.log n
+    |row u-row v|≤2*Real.log B := by
+  intro row
+  let G (z : ZMod N) := quotientGrid A B q d z
+  have eq (z : ZMod N) : row z=(gridCount (A/q/d) (B/q/d) (q*d) z:ℝ)*Real.log d+
+      ∑ a ∈ G z,Real.log a := by
+    have transform := cofactor_divisor_row A B q d dp z (fun a => Real.log (a*d:ℕ))
+    have factors : row z=∑ a ∈ G z, Real.log (a*d:ℕ) := by
+      dsimp only [G,quotientGrid]; rw [← transform]; apply sum_congr rfl; intro n hn
+      rw [Nat.div_mul_cancel (mem_filter.mp hn).2]
+    rw [factors]
+    have split : (∑ a ∈ G z, Real.log (a*d:ℕ))=∑ a ∈ G z,(Real.log d+Real.log a) := by
+      apply sum_congr rfl; intro a ha
+      have ap := (Nat.zero_le _).trans_lt (mem_Ioc.mp (mem_filter.mp ha).1).1
+      rw [Nat.cast_mul,Real.log_mul (by exact_mod_cast ap.ne') (by exact_mod_cast dp.ne'),add_comm]
+    rw [split,sum_add_distrib,sum_const,nsmul_eq_mul]; rfl
+  have dlog := Real.log_nonneg (show 1≤(d:ℝ) by exact_mod_cast dp)
+  have lb := Real.log_nonneg (show 1≤(B:ℝ) by exact_mod_cast dp.trans_le db)
+  have lcap : Real.log (B/q/d:ℕ)≤Real.log B := by
+    by_cases zero : B/q/d=0
+    · simpa [zero] using lb
+    · exact Real.log_le_log (by exact_mod_cast Nat.pos_of_ne_zero zero)
+        (by exact_mod_cast (Nat.div_le_self (B/q) d).trans (Nat.div_le_self B q))
+  rw [eq u,eq v,add_sub_add_comm]
+  refine (abs_add_le _ _).trans ?_
+  rw [← sub_mul,abs_mul,abs_of_nonneg dlog]
+  have count := mul_le_mul_of_nonneg_right (grid_count_difference hn (A/q/d) (B/q/d) (q*d) u v hu hv) dlog
+  have logs := (log_grid_difference hn (A/q/d) (B/q/d) (q*d) u v hu hv).trans lcap
+  have dcap := Real.log_le_log (show 0<(d:ℝ) by exact_mod_cast dp) (show (d:ℝ)≤B by exact_mod_cast db)
+  exact (add_le_add count logs).trans (by linarith)
+
+#print axioms marked_divisor_log
+
 private lemma typeI_bound {N : ℕ} (lo : ℕ → ℕ) (B K : ℕ) (Q : Finset ℕ)
     (u v : ZMod N) (a b : ArithmeticFunction ℝ) (short : ∀ d, K<d → a d=0) (C : ℝ)
     (row : ∀ q ∈ Q, ∀ d ∈ Icc 1 K, |a d| *
@@ -205,7 +241,7 @@ private lemma two_typeI_errors {N : ℕ} (hn : 0<N) (lo : ℕ → ℕ) (B T Z : 
 @[expose] noncomputable def bilinearMarkError (T H n : ℕ) : ℝ :=
   if H<n then ordinaryMark n-bilinearMark T n else 0
 
-private lemma above_cutoff {N : ℕ} (A B q H : ℕ) (qp : 0<q) (z : ZMod N) :
+theorem classFactors_above_cutoff {N : ℕ} (A B q H : ℕ) (qp : 0<q) (z : ZMod N) :
     (classFactors A B q z).filter (fun n => H<n)=classFactors (max A (H*q)) B q z := by
   ext n; simp only [classFactors,mem_filter,mem_Ioc]
   have eq : max A (H*q)/q = max (A/q) H := by
@@ -214,6 +250,8 @@ private lemma above_cutoff {N : ℕ} (A B q H : ℕ) (qp : 0<q) (z : ZMod N) :
       simpa [Nat.mul_div_cancel _ qp] using Nat.div_le_div_right (c:=q) h
     · rw [max_eq_left h,max_eq_left ((Nat.le_div_iff_mul_le qp).mpr h)]
   rw [eq,max_lt_iff]; tauto
+
+#print axioms classFactors_above_cutoff
 
 private lemma sharp_bilinear_error {N : ℕ} (hn : 0<N) (A B T H X Z : ℕ) (ht : T≤H)
     (hx : 1≤X) (hz : 1≤Z) (height : B≤Z) (tz : T*T≤Z)
@@ -229,7 +267,7 @@ private lemma sharp_bilinear_error {N : ℕ} (hn : 0<N) (A B T H X Z : ℕ) (ht 
     dsimp only [cofactorClassSum,bilinearMarkError,S,cofactorSliceSum]
     rw [← sum_sub_distrib,← sum_add_distrib,← sum_sub_distrib]
     apply sum_congr rfl; intro q hq
-    rw [← sum_filter,above_cutoff _ _ _ _ (qr q hq).1,← sum_sub_distrib,← sum_add_distrib,← sum_sub_distrib]
+    rw [← sum_filter,classFactors_above_cutoff _ _ _ _ (qr q hq).1,← sum_sub_distrib,← sum_add_distrib,← sum_sub_distrib]
     apply sum_congr rfl; intro n hn'
     have top := (mem_Ioc.mp (mem_filter.mp hn').1).1
     have bound : H≤lo q/q := (Nat.le_div_iff_mul_le (qr q hq).1).mpr (le_max_right _ _)
@@ -467,7 +505,7 @@ private lemma band_rows (N A B T H q : ℕ) (qp : 0<q) (S : Finset ℕ) (sp : �
     ∑ b ∈ S, (∑ a ∈ classFactors (max (max A (H*q)) (T*(q*b))) B (q*b) z, α a)*vonMangoldt b := by
   intro α
   let E := max A (H*q)
-  rw [← sum_filter,above_cutoff _ _ _ _ qp]
+  rw [← sum_filter,classFactors_above_cutoff _ _ _ _ qp]
   dsimp only [bandMark]; rw [sum_comm]; apply sum_congr rfl; intro b hb
   let w (a : ℕ) := if T<a then α a*vonMangoldt b else 0
   calc
@@ -477,7 +515,7 @@ private lemma band_rows (N A B T H q : ℕ) (qp : 0<q) (S : Finset ℕ) (sp : �
     _ = ∑ a ∈ classFactors E B (q*b) z,w a := by
       rw [cofactor_divisor_row E B q b (sp b hb) z w]; simp only [classFactors,Nat.div_div_eq_div_mul]
     _ = _ := by
-      dsimp [w]; rw [← sum_filter,above_cutoff _ _ _ _ (Nat.mul_pos qp (sp b hb)),sum_mul]
+      dsimp [w]; rw [← sum_filter,classFactors_above_cutoff _ _ _ _ (Nat.mul_pos qp (sp b hb)),sum_mul]
 
 private lemma band_prefix {N : ℕ} (hn : 0<N) (B T H q : ℕ) (ht : 1≤T) (qp : 0<q)
     (S : Finset ℕ) (bs : ∀ b ∈ S,T<b) (u v : ZMod N) (hu : IsUnit u) (hv : IsUnit v) :

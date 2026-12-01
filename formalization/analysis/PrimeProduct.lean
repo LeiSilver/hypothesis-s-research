@@ -270,33 +270,85 @@ private lemma sample_bound (T Y B m D : ℕ) (mp : 0<m) (mb : m≤B)
       exact (mul_le_mul_of_nonneg_right (show (m.divisors.card:ℝ)≤D by exact_mod_cast envelope m mp mb)
         (mul_nonneg (sq_nonneg _) logB)).trans_eq (by ring)
 
-private lemma deleted_mass {N : ℕ} (hn : 0<N) (T Y D : ℕ) (ht : 0<T) (hy : 0<Y)
-    (yt : Y^3≤T) (u : ZMod N) (hu : IsUnit u) (envelope : ∀ t, 0<t → t≤4*N^2 → t.divisors.card≤D) :
+private lemma square_hit_total {N : ℕ} (hn : 0<N) (T Y : ℕ) (ht : 0<T) (hy : 0<Y)
+    (u : ZMod N) (hu : IsUnit u) (A : Finset ℕ)
+    (samples : ∀ m ∈ A,0<m ∧ m≤4*N^2 ∧ (m:ZMod N)=u) (hits : ∀ m ∈ A, hasLargeSquare Y m) :
     let B := 4*N^2
     let Z := (B/T).sqrt
-    let E := (Icc 1 B).filter (fun m : ℕ => (m:ZMod N)=u)
-    (∑ m ∈ E,discardedProductWeight T Y m)≤
-      ((B:ℝ)/(N*Y)+Z+T*(2*(N.divisors.card:ℝ)*(2*N.sqrt+3)))*((D:ℝ)^3*Real.log B) := by
+    (A.card:ℝ)≤(B:ℝ)/(N*Y)+Z+T*(2*(N.divisors.card:ℝ)*(2*N.sqrt+3)) := by
   classical
-  intro B Z E
+  intro B Z
+  let near := A.filter (productSquareHit Y Z)
+  let far := A.filter (fun m => ¬productSquareHit Y Z m)
+  have nc := square_hits hn B Y Z hy u hu near (by
+    intro m hm; have e := (mem_filter.mp hm).1; exact (samples _ e).2)
+    (fun _ hm => (mem_filter.mp hm).2)
+  have fc := large_square_products N T hn ht u hu far (by
+    intro m hm; have e := (mem_filter.mp hm).1; exact samples _ e) (by
+    intro m hm; obtain ⟨ha,skip⟩ := mem_filter.mp hm
+    obtain ⟨d,dy,dv⟩ := hits m ha
+    exact ⟨d,lt_of_not_ge (fun dz => skip ⟨d,mem_Ioc.mpr ⟨dy,dz⟩,dv⟩),dv⟩)
+  have ct : near.card+far.card=A.card := card_filter_add_card_filter_not ..
+  have count := add_le_add nc (show (far.card:ℝ)≤T*(2*(N.divisors.card:ℝ)*(2*N.sqrt+3)) by exact_mod_cast fc)
+  rw [← Nat.cast_add,ct] at count
+  exact count
+
+/-- Count samples containing a square divisor above Y² in a fixed unit class. -/
+theorem square_hit_density :
+    ∃ C : ℕ, 0<C ∧ ∀ N Y : ℕ, 0<N → 0<Y → Y^12≤N → ∀ (u : ZMod N), IsUnit u →
+    ∀ E : Finset ℕ, (∀ m ∈ E, 0<m ∧ m≤4*N^2 ∧ (m:ZMod N)=u) →
+    (∀ m ∈ E, hasLargeSquare Y m) → (E.card:ℝ)≤C*N/Y := by
+  obtain ⟨A,env⟩ := divisor_envelope 4
+  refine ⟨6+10*(A+1),by omega,?_⟩; intro N Y hn hy yn u hu E samples hits
+  let B := 4*N^2
+  let Z := (B/Y^2).sqrt
+  have raw := square_hit_total hn (Y^2) Y (pow_pos hy _) hy u hu E samples hits
+  have nr : 0<(N:ℝ) := by exact_mod_cast hn
+  have yr : 0<(Y:ℝ) := by exact_mod_cast hy
+  have zcap : Z*Y≤2*N := (pow_le_pow_iff_left₀ (Nat.zero_le _) (Nat.zero_le _) (by decide : 2≠0)).mp (calc
+    _ = Z^2*Y^2 := mul_pow _ _ _
+    _ ≤ B/Y^2*Y^2 := Nat.mul_le_mul_right _ (Nat.sqrt_le' _)
+    _ ≤ B := Nat.div_mul_le_self _ _
+    _ = _ := by dsimp [B]; ring)
+  have root := Nat.sqrt_le' N
+  have fourth : (Y^3*N.divisors.card*N.sqrt)^4≤((A+1)*N)^4 := calc
+    _ = Y^12*N.divisors.card^4*(N.sqrt^2)^2 := by ring
+    _ ≤ N*(A*N)*N^2 := Nat.mul_le_mul (Nat.mul_le_mul yn (env N hn)) (Nat.pow_le_pow_left root _)
+    _ = A*N^4 := by ring
+    _ ≤ (A+1)^4*N^4 := Nat.mul_le_mul_right _ ((Nat.le_succ A).trans (Nat.le_self_pow (by decide) _))
+    _ = _ := (mul_pow _ _ _).symm
+  have fc := (pow_le_pow_iff_left₀ (Nat.zero_le _) (Nat.zero_le _) (by decide : 4≠0)).mp fourth
+  have rp : 0<N.sqrt := Nat.le_sqrt'.mpr (by norm_num; omega : 1^2≤N)
+  have tail : Y^2*(2*N.divisors.card*(2*N.sqrt+3))*Y≤10*((A+1)*N) := calc
+    _ ≤ Y^2*(2*N.divisors.card*(5*N.sqrt))*Y := by gcongr; omega
+    _ = 10*(Y^3*N.divisors.card*N.sqrt) := by ring
+    _ ≤ _ := Nat.mul_le_mul_left _ fc
+  apply (le_div_iff₀ yr).mpr
+  refine (mul_le_mul_of_nonneg_right raw yr.le).trans ?_
+  have zr : (Z:ℝ)*Y≤2*N := by exact_mod_cast zcap
+  have tr : (Y:ℝ)^2*(2*(N.divisors.card:ℝ)*(2*N.sqrt+3))*Y≤10*((A+1:ℝ)*N) := by exact_mod_cast tail
+  change ((B:ℝ)/(N*Y)+Z+((Y^2:ℕ):ℝ)*(2*(N.divisors.card:ℝ)*(2*N.sqrt+3)))*Y≤_
+  dsimp only [B]; push_cast
+  rw [add_mul,add_mul]
+  have id : 4*(N:ℝ)^2/(N*Y)*Y=4*N := by field_simp
+  rw [id]; linarith only [zr,tr]
+
+#print axioms square_hit_density
+
+open Classical in
+private lemma deleted_mass {N : ℕ} (hn : 0<N) (T Y D : ℕ) (C : ℝ)
+    (yt : Y^3≤T) (u : ZMod N) (envelope : ∀ t, 0<t → t≤4*N^2 → t.divisors.card≤D) :
+    let B := 4*N^2
+    let E := (Icc 1 B).filter (fun m : ℕ => (m:ZMod N)=u)
+    ((E.filter (hasLargeSquare Y)).card:ℝ)≤C → (∑ m ∈ E,discardedProductWeight T Y m)≤
+      C*((D:ℝ)^3*Real.log B) := by
+  classical
+  intro B E count
   let A := E.filter (hasLargeSquare Y)
   have hE (m : ℕ) (hm : m∈E) := mem_Icc.mp (mem_filter.mp hm).1
   have eq : (∑ m ∈ E,discardedProductWeight T Y m)=∑ m ∈ A,discardedProductWeight T Y m := by
     symm; apply sum_subset (filter_subset _ _); intro m he ha
     exact supported_weight T Y m yt (fun hit => ha (mem_filter.mpr ⟨he,hit⟩))
-  let near := A.filter (productSquareHit Y Z)
-  let far := A.filter (fun m => ¬productSquareHit Y Z m)
-  have nc := square_hits hn B Y Z hy u hu near (by
-    intro m hm; have e := (mem_filter.mp (mem_filter.mp hm).1).1; exact ⟨(hE _ e).2,(mem_filter.mp e).2⟩)
-    (fun _ hm => (mem_filter.mp hm).2)
-  have fc := large_square_products N T hn ht u hu far (by
-    intro m hm; have e := (mem_filter.mp (mem_filter.mp hm).1).1; exact ⟨(hE _ e).1,(hE _ e).2,(mem_filter.mp e).2⟩) (by
-    intro m hm; obtain ⟨ha,skip⟩ := mem_filter.mp hm
-    obtain ⟨d,dy,dv⟩ := (mem_filter.mp ha).2
-    exact ⟨d,lt_of_not_ge (fun dz => skip ⟨d,mem_Ioc.mpr ⟨dy,dz⟩,dv⟩),dv⟩)
-  have ct : near.card+far.card=A.card := card_filter_add_card_filter_not ..
-  have count := add_le_add nc (show (far.card:ℝ)≤T*(2*(N.divisors.card:ℝ)*(2*N.sqrt+3)) by exact_mod_cast fc)
-  rw [← Nat.cast_add,ct] at count
   have logB : 0≤Real.log B := Real.log_nonneg (by exact_mod_cast (show 0<B by dsimp [B]; positivity))
   rw [eq]
   calc
@@ -358,55 +410,33 @@ theorem critical_product_power_loss :
       let Y := U^5
       6400000≤L → ∀ u : ZMod N, IsUnit u →
       (∑ m ∈ (Icc 1 B).filter (fun m : ℕ => (m:ZMod N)=u),discardedProductWeight T Y m)/N ≤ C/U := by
+  classical
   let h : ℕ := 6400000
   obtain ⟨D,dp,env⟩ := block_envelope h (by decide)
-  refine ⟨(6+10*D)*(D:ℝ)^3*(2*h+4),by positivity,?_⟩
+  obtain ⟨C,cp,sparsity⟩ := square_hit_density
+  refine ⟨(C:ℝ)*(D:ℝ)^3*(2*h+4),by positivity,?_⟩
   intro N hn L U T B Y big u hu
-  let Z := (B/T).sqrt
   have up : 0<U := Nat.two_pow_pos _
   have tp : 0<T := Nat.two_pow_pos _
   have yp : 0<Y := pow_pos up _
   have yt : Y^3≤T := by
     dsimp only [Y,U,T]; rw [← pow_mul,← pow_mul]
     exact Nat.pow_le_pow_right (by decide) (by omega)
-  have zsq := Nat.sqrt_le' (B/T)
-  have cap : Z^2*Y^2≤4*N^2 := (Nat.mul_le_mul zsq (le_trans (Nat.pow_le_pow_right yp (by decide : 2≤3)) yt)).trans (Nat.div_mul_le_self B T)
-  have zy : Z*Y≤2*N := (pow_le_pow_iff_left₀ (Nat.zero_le _) (Nat.zero_le _) (by decide : 2≠0)).mp (by
-    rw [mul_pow,mul_pow]; exact cap)
-  have raw := deleted_mass hn T Y (D*U) tp yp yt u hu (env N hn)
-  have ur : 0<(U:ℝ) := by exact_mod_cast up
-  have yr : 0<(Y:ℝ) := by exact_mod_cast yp
-  have nr : 0<(N:ℝ) := by exact_mod_cast hn
-  have zbound : (Z:ℝ)≤2*N/Y := (le_div_iff₀ yr).mpr (by exact_mod_cast zy)
-  have cnt : (B:ℝ)/(N*Y)+Z≤6*N/Y := calc
-    _ ≤ (B:ℝ)/(N*Y)+2*N/Y := add_le_add_right zbound _
-    _ = _ := by dsimp only [B]; push_cast; field_simp; ring
-  have small : T*U^6≤N.sqrt := Nat.le_sqrt'.mpr (calc
-    _ = 2^((L/400000-1+(L/6400000)*6)*2) := by dsimp only [U,T]; rw [← pow_mul,← pow_add,← pow_mul]
+  have cap : Y^12≤N := calc
+    _ = 2^((L/6400000)*5*12) := by dsimp only [Y,U]; rw [← pow_mul,← pow_mul]; simp only [Nat.mul_assoc]
     _ ≤ 2^L := Nat.pow_le_pow_right (by decide) (by omega)
-    _ ≤ N := Nat.pow_log_le_self 2 hn.ne')
-  have ndiv := env N hn N hn (by nlinarith [Nat.le_self_pow (by decide : 2≠0) N])
-  have rootpos : 0<N.sqrt := Nat.le_sqrt'.mpr (by norm_num; omega : 1^2≤N)
-  have tail : T*(2*(N.divisors.card:ℝ)*(2*N.sqrt+3))≤10*D*N/Y := by
-    apply (le_div_iff₀ yr).mpr
-    calc
-      _ ≤ (T:ℝ)*(2*(D*U:ℝ)*(5*N.sqrt))*Y := by
-        gcongr
-        · exact_mod_cast ndiv
-        · exact_mod_cast (by omega : 2*N.sqrt+3≤5*N.sqrt)
-      _ = 10*(D:ℝ)*((T*U^6:ℝ)*N.sqrt) := by dsimp only [Y]; push_cast; ring
-      _ ≤ _ := by
-        apply mul_le_mul_of_nonneg_left _ (by positivity)
-        exact_mod_cast (Nat.mul_le_mul_right N.sqrt small).trans (by simpa [sq] using Nat.sqrt_le' N)
-  have total : (B:ℝ)/(N*Y)+Z+T*(2*(N.divisors.card:ℝ)*(2*N.sqrt+3))≤(6+10*D)*N/Y :=
-    (add_le_add cnt tail).trans_eq (by ring)
+    _ ≤ N := Nat.pow_log_le_self 2 hn.ne'
+  have yr : 0<(Y:ℝ) := by exact_mod_cast yp
+  have ur : 0<(U:ℝ) := by exact_mod_cast up
+  have nr : 0<(N:ℝ) := by exact_mod_cast hn
+  have raw := deleted_mass hn T Y (D*U) (C*N/Y) yt u (env N hn) (sparsity N Y hn yp cap u hu _ (by
+    intro m hm; obtain ⟨hi,eq⟩ := mem_filter.mp (mem_filter.mp hm).1
+    exact ⟨(mem_Icc.mp hi).1,(mem_Icc.mp hi).2,eq⟩) (fun _ hm => (mem_filter.mp hm).2))
   have lg : Real.log (B:ℝ)≤(2*h+4:ℝ)*U := by
     dsimp only [B,U,h,L]; push_cast
     simpa only [h,Nat.cast_ofNat] using block_log h (by decide) N hn
-  have logB : 0≤Real.log (B:ℝ) := Real.log_nonneg (by exact_mod_cast (show 0<B by dsimp [B]; positivity))
   apply (div_le_iff₀ nr).mpr
-  refine raw.trans ((mul_le_mul total (mul_le_mul_of_nonneg_left lg (by positivity))
-    (mul_nonneg (by positivity) logB) (by positivity)).trans_eq ?_)
+  refine raw.trans ((mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left lg (by positivity)) (by positivity)).trans_eq ?_)
   dsimp only [Y]; push_cast; field_simp
 
 #print axioms critical_product_power_loss
@@ -439,13 +469,13 @@ private lemma row_loss (T K Y q n : ℕ) (qp : 0<q) :
   exact mem_filter.mpr ⟨bd,gt,ga,by dsimp only [keep] at hk; tauto⟩
 
 -- Map (q,n) to its product m = q*n before summing over the divisors q of m.
-private lemma row_total {N : ℕ} (A B T Y : ℕ) (cap : A≤B)
-    (Q : Finset ℕ) (qp : ∀ q ∈ Q, 0<q) (u : ZMod N) :
-    (∑ q ∈ Q, ∑ n ∈ classFactors 0 A q u,discardedVaughanRow T Y (q*n) q) ≤
-      ∑ m ∈ (Icc 1 B).filter (fun m : ℕ => (m:ZMod N)=u),discardedProductWeight T Y m := by
+theorem cofactor_product_majorant {N : ℕ} (A B : ℕ) (cap : A≤B)
+    (Q : Finset ℕ) (qp : ∀ q ∈ Q, 0<q) (u : ZMod N)
+    (R : ℕ → ℕ → ℝ) (nn : ∀ m q,0≤R m q) :
+    (∑ q ∈ Q, ∑ n ∈ classFactors 0 A q u,R (q*n) q) ≤
+      ∑ m ∈ (Icc 1 B).filter (fun m : ℕ => (m:ZMod N)=u),∑ q ∈ m.divisors, R m q := by
   classical
   let E := (Icc 1 B).filter (fun m : ℕ => (m:ZMod N)=u)
-  let R := discardedVaughanRow T Y
   have one (q : ℕ) (hq : q∈Q) : (∑ n ∈ classFactors 0 A q u,R (q*n) q) ≤
       ∑ m ∈ E, if q∣m then R m q else 0 := by
     rw [← sum_filter]
@@ -460,16 +490,18 @@ private lemma row_total {N : ℕ} (A B T Y : ℕ) (cap : A≤B)
     calc
       _ = ∑ m ∈ S.image (fun n => q*n),R m q := by
         rw [sum_image (fun _ _ _ _ e => Nat.eq_of_mul_eq_mul_left (qp q hq) e)]
-      _ ≤ _ := sum_le_sum_of_subset_of_nonneg sub (fun _ _ _ => row_nn ..)
+      _ ≤ _ := sum_le_sum_of_subset_of_nonneg sub (fun _ _ _ => nn ..)
   refine (sum_le_sum one).trans ?_
   rw [sum_comm]; apply sum_le_sum; intro m hm
-  rw [← sum_filter]; apply sum_le_sum_of_subset_of_nonneg _ (fun _ _ _ => row_nn ..)
+  rw [← sum_filter]; apply sum_le_sum_of_subset_of_nonneg _ (fun _ _ _ => nn ..)
   intro q hq
   exact Nat.mem_divisors.mpr ⟨(mem_filter.mp hq).2,Nat.ne_of_gt (mem_Icc.mp (mem_filter.mp hm).1).1⟩
 
+#print axioms cofactor_product_majorant
+
 open MeasureTheory
 
-private lemma test_bound (g h : ℝ → ℂ) (hh : MemLp h 2 volume)
+theorem energy_test_bound (g h : ℝ → ℂ) (hh : MemLp h 2 volume)
     (primitive : ∀ a b, a≤b → g b-g a=∫ x in a..b,h x) (support : ∀ x, 2≤x → g x=0)
     (unit : (∫ x, ‖h x‖^2)≤1) (x : ℝ) (hx : 0≤x) : ‖g x‖≤2 := by
   by_cases high : 2≤x
@@ -480,6 +512,8 @@ private lemma test_bound (g h : ℝ → ℂ) (hh : MemLp h 2 volume)
       support 2 le_rfl,zero_sub,norm_neg] at e
     have ee := e.trans (mul_le_mul_of_nonneg_left unit p)
     nlinarith [norm_nonneg (g x)]
+
+#print axioms energy_test_bound
 
 /-- At a retained factorization the distinguished prime occurs just once in q*a*b. -/
 theorem prime_product_coprime {Y q a b : ℕ} (yb : Y<b) (pr : b.Prime)
@@ -514,7 +548,7 @@ private lemma tested_change {N : ℕ} (A B T H K Y : ℕ) (cap : A≤B) (W : ℝ
       · simp only [cut,ite_false,sub_self,abs_zero,mul_zero]; exact mul_nonneg (by norm_num) (row_nn ..)
     _ ≤ _ := by
       simp_rw [← mul_sum]
-      exact mul_le_mul_of_nonneg_left (row_total A B T Y cap Q qp z) (by norm_num)
+      exact mul_le_mul_of_nonneg_left (cofactor_product_majorant A B cap Q qp z (discardedVaughanRow T Y) (row_nn T Y)) (by norm_num)
 
 /-- The original critical two-class test with a prime von Mangoldt factor,
 after the short-product and square-divisor exclusions. -/
@@ -552,7 +586,7 @@ theorem critical_prime_product_energy :
   let f (z : ZMod N) := testedPrimeProductError B T H K Y W Q z g
   let a (z : ZMod N) := testedLongProductError B T H K W Q z g
   have side (z : ZMod N) (hz : IsUnit z) : ‖f z-a z‖/N ≤ 2*(C/U) := by
-    have comparison := tested_change B (4*N^2) T H K Y cap W wp Q qp z g (test_bound g h hh primitive support unit)
+    have comparison := tested_change B (4*N^2) T H K Y cap W wp Q qp z g (energy_test_bound g h hh primitive support unit)
     refine (div_le_div_of_nonneg_right comparison nr.le).trans ?_
     rw [mul_div_assoc]
     exact mul_le_mul_of_nonneg_left (loss N hn largeL z hz) (by norm_num)

@@ -18,13 +18,15 @@ Proposition 12.57 is in [SemiprimePacket.lean](analysis/SemiprimePacket.lean). `
 
 Proposition 12.58 is `critical_semiprime_positive_density` in [SemiprimeDensity.lean](analysis/SemiprimeDensity.lean). It verifies the shared choice of product interval, the class proportion and the normalized lower bound for every modulus in the stated range.
 
-Proposition 12.59 is in [SignedCofactor.lean](analysis/SignedCofactor.lean). `critical_long_mark_prefix` bounds the ordinary-prime discrepancy after removing short divisors of the large factor. `critical_long_mark_energy` proves the bound on the full first-derivative unit ball at real packet heights, by sampling the primitive of its square-integrable derivative.
+### The prime discrepancy at critical height
 
-Proposition 12.60 is in [VaughanPacket.lean](analysis/VaughanPacket.lean). `critical_vaughan_prefix` and `critical_vaughan_energy` prove the two finite bounds with independent cutoffs. `critical_rough_vaughan_energy` checks the actual dyadic parameters, prime threshold, interval endpoints and normalized bound for the full set of surviving cofactors.
-
-Proposition 12.61 is in the same module. `product_band_energy` bounds the tested sum with $qb\le K$ for arbitrary positive cofactors. `critical_long_product_energy` bounds the difference between the ordinary-prime mark and the explicit $qb>K$ sum for the cutoffs of Proposition 12.60, including the floor in $K$.
-
-Proposition 12.62 is in [PrimeProduct.lean](analysis/PrimeProduct.lean). `critical_product_power_loss` bounds the total deleted absolute weight in each unit class, counting every factorization of the product. `critical_prime_product_energy` transfers this bound to the original tested ordinary-prime error with $b$ prime and all square divisors above the stated root threshold excluded, uniformly over both residue classes and the cofactor set. `prime_product_coprime` proves that the distinguished prime occurs exactly once in each surviving product.
+| Proposition | Lean declarations | Estimate proved |
+| --- | --- | --- |
+| [12.59](analysis/SignedCofactor.lean) | `critical_long_mark_prefix`, `critical_long_mark_energy` | Removes short divisors of the prime-marked factor, first on prefixes and then for tests with first-derivative energy at most one. |
+| [12.60](analysis/VaughanPacket.lean) | `critical_vaughan_prefix`, `critical_vaughan_energy`, `critical_rough_vaughan_energy` | Expands the mark with independent cutoffs and bounds the error at the stated dyadic parameters and real endpoints. |
+| [12.61](analysis/VaughanPacket.lean) | `product_band_energy`, `critical_long_product_energy` | Bounds the contribution from $qb\le K$ and compares the remaining sum with the ordinary-prime mark. |
+| [12.62](analysis/PrimeProduct.lean) | `critical_product_power_loss`, `critical_prime_product_energy`, `prime_product_coprime` | Bounds the absolute weight of deleted products in each unit class and the tested error. The surviving marked prime occurs once. |
+| [12.63](analysis/RoughComposite.lean) | `critical_composite_complement`, `critical_squarefree_composite_complement`, `critical_composite_factor_count` | Bounds the sum of absolute errors over cofactor rows. For two fixed classes and rough cofactors it suffices to count squarefree products. Each has at most $64\,000\,004J$ prime factors and, for $q>1$ and composite $n$, at least three distinct prime factors. |
 
 ## Checking the modules
 
