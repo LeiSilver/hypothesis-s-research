@@ -18,6 +18,8 @@ Proposition 12.57 is in [SemiprimePacket.lean](analysis/SemiprimePacket.lean). `
 
 Proposition 12.58 is `critical_semiprime_positive_density` in [SemiprimeDensity.lean](analysis/SemiprimeDensity.lean). It verifies the shared choice of product interval, the class proportion and the normalized lower bound for every modulus in the stated range.
 
+Proposition 12.59 is in [SignedCofactor.lean](analysis/SignedCofactor.lean). `critical_long_mark_prefix` bounds the ordinary-prime discrepancy after removing short divisors of the large factor. `critical_long_mark_energy` proves the bound on the full first-derivative unit ball at real packet heights, by sampling the primitive of its square-integrable derivative.
+
 ## Checking the modules
 
 With Elan and Python 3 installed, prepare the pinned mathlib dependencies once. From `formalization/analysis`, run

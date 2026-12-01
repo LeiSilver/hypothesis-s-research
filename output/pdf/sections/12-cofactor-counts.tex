@@ -2082,8 +2082,65 @@ If a fraction $\delta$ of classes has $M_I(u)\ge2^{-11}$, the mean
 is at most $2^{-11}+2^{14}\delta$. This gives $\delta\ge2^{-25}$.
 \end{proof}
 
-A uniform $o(1)$ upper bound for these individual absolute masses would
-contradict \cref{prop:critical-semiprime-density}. The signed differences
-in \cref{thm:mixed-unique-mark} can still cancel between classes.
-The estimate for $j_k$ must also account for the small-input sum and
-the first-derivative test.
+The positive mass in \cref{prop:critical-semiprime-density} precludes
+discarding the interior sector by absolute values. In the difference of
+two classes one can remove short divisors of the large factor throughout
+this sector, uniformly over the energy tests.
+
+\begin{proposition}[Short divisors of the large factor at critical height]
+\label[proposition]{prop:critical-long-mark}
+Let $N,Y$ be integers with $Y\ge2$ and $Y^8\le N$. Choose any set
+$Q\subset(Y^2,Y^4]\cap\mathbb N$ and any two unit classes $u,v\bmod N$.
+Write $\chi_{u,v}(m)=\mathbf1_{m\equiv u\ (N)}-\mathbf1_{m\equiv v\ (N)}$ and
+\[
+ L_D(n)=-\sum_{\substack{d\mid n\\ d>D}}\mu(d)\log d,\qquad
+ e(n)=\mathbf1_{n\ {\rm prime}}\log n-L_{Y^3}(n).
+\]
+For all nonnegative integer endpoints $A,B$ with $B\le4N^2$,
+\[
+ \left|\sum_{q\in Q}\ \sum_{A<qn\le B}\chi_{u,v}(qn)e(n)\right|
+ \le \frac{5N}{Y}\log(4N^2).
+\]
+Let $N^2\le W\le2N^2$. For every locally absolutely continuous
+$g:\mathbb R\to\mathbb C$ vanishing on $[2,\infty)$ with
+$\|g'\|_{L^2(\mathbb R)}\le1$,
+\[
+ \frac1N\left|\sum_{q\in Q}\ \sum_{1\le n\le 2W/q}
+       \chi_{u,v}(qn)g(qn/W)e(n)\right|
+ \le \frac{10}{Y}\log(4N^2).
+\]
+\end{proposition}
+
+\begin{proof}
+First replace the ordinary-prime weight by $\Lambda(n)$.
+Put $X=\lfloor4N^2/Y^2\rfloor$. For each $n\le X$, the class
+$qn\equiv u\bmod N$ selects at most one $q\in Q$. Indeed, a solution
+makes $n$ invertible and $q<N$. The extra weight in either class
+therefore lies between zero and
+$\psi(X)-\vartheta(X)\le2\sqrt X\log X$.
+The difference of the two errors obeys the same bound.
+
+By logarithmic Möbius inversion,
+$\Lambda(n)=-\sum_{d\mid n}\mu(d)\log d$.
+For fixed $q$ and $d\le Y^3$ put $n=dk$. If $(qd,N)>1$ neither
+unit class occurs. Otherwise each class prescribes one residue of $k$
+in the same interval $(A/(qd),B/(qd)]$. The two counts differ by at
+most one, including at the endpoints. Summing the short-divisor error
+costs at most $|Q|Y^3\log(Y^3)$. The first bound follows from
+$\sqrt X\le 2N/Y$ and $|Q|Y^3\le Y^7\le N/Y$.
+
+For the second bound put $T=\lfloor2W\rfloor+1$ and $g_j=g(j/W)$.
+If $E_j$ denotes the signed error on $(0,j]$, then $g_T=0$ gives
+the tested error $\sum_{j<T}(g_j-g_{j+1})E_j$.
+Cauchy--Schwarz on the grid cells gives
+$\sum_{j<T}|g_{j+1}-g_j|^2\le W^{-1}\|g'\|_2^2$.
+Thus the sum of the absolute increments is at most $\sqrt{T/W}\le2$.
+\end{proof}
+
+Taking $Y=2^h$ with $h$ from \cref{prop:critical-semiprime-density}
+gives $N^{1/8}/2<Y\le N^{1/8}$. The error on the full interior
+cofactor interval is then $O(N^{-1/8}\log N)$ per normalized packet,
+also for $v=-u$. For the mixed test with $g$ supported in $[1,2]$,
+the surviving signed sum still contains all divisors $d>Y^3$ of the
+large factor. Its size and the subsequent sum over small inputs in
+$j_k$ remain open.
