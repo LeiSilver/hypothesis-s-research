@@ -2847,9 +2847,6 @@ Their full $\Lambda$-sum is $\log(m/b)$, which gives the formula
 after subtracting its $r\le Q$ part.
 \end{proof}
 
-For $D=1$ and $n\mid m$, the expression reduces to
-$\log(m/n)-\sum_{r\mid m/n,\ r\le Q}\Lambda(r)$.
-
 \begin{proposition}[Cancellation of the shared input rows]
 \label[proposition]{prop:shared-row-cancellation}
 Take an even $N$, $X=N^{1/1000}\ge2$, $X^{1999}\le W\le X^{2001}$,
@@ -2930,6 +2927,68 @@ eventually. Thus $sn+tm<N$, so the signs agree and $sn=tm$ as in
 fractions $n/t$ and $m/s$ are identical, giving $n=m$ and $t=s$.
 \end{proof}
 
-The estimates concern differences of the two classes. In the remaining
-coprime rows, different prime marks can still contribute to the same
-projected test through $K_b(t_i,\log n)$.
+\begin{proposition}[Block counts for the critical signed tail]
+\label[proposition]{prop:critical-block-counts}
+Use the hypotheses and notation of \cref{prop:shared-row-cancellation}.
+Put $H=\lfloor X\rfloor$, $L=HN$, $B=\lfloor 2W\rfloor$ and
+$F=\prod_{\ell\le z,\ \ell\ {\rm prime}}\ell$. For each residue $c\bmod N$ tabulate
+\[
+ C_j(c)=\#\{p>Q\text{ prime}:jL<p\le(j+1)L,\ p\equiv c\bmod N\}
+ \qquad(j\ge0).
+\]
+Write $S(u)$ for the full signed prime tail in class $u$ (the sum defining
+$H_a(u)$ with the condition $a\mid t$ removed). Let
+\[
+ \mathcal T_a=\{D<t\le B/Q:(t,FN)=1,\ a\nmid t\},\qquad
+ J_t=\lfloor B/(tL)\rfloor+1 .
+\]
+For the two unit classes $u,v$ define
+\[
+ \sum_{t\in\mathcal T_a} U_D(t)
+ \sum_{0\le j<J_t}\!
+     \big[C_j(u\bar t)-C_j(v\bar t)\big]\,
+     \log((j+1)L)\,g((j+1)Lt/W)
+     =:\mathcal B_a(u,v),
+\]
+where $\bar t$ is the inverse modulo $N$. Then
+\[
+ \frac{|S(u)-S(v)-\mathcal B_a(u,v)|}{\sqrt W}\ll X^{-48/100}.
+\]
+For all sufficiently large even $N$, the sum of these absolute normalized
+errors over the small inputs and all critical half-dyadic heights of
+\cref{prop:shared-row-cancellation} is $O(X^{-46/100})$, with the same
+freedom of choice in each row. The table $C_j(c)$ depends only on $N$.
+\end{proposition}
+
+\begin{proof}
+Remove $H_a(u)-H_a(v)$ using \cref{prop:shared-row-cancellation}.
+In a remaining row, $p>Q>z$ and $pt$ is a unit, so the sieve and class
+conditions give precisely $t\in\mathcal T_a$ and $p\equiv u\bar t$
+for the first class. The support of $g$ cuts the prime sum at $B/t$.
+It also permits completing the final block since each added prime has
+$pt>2W$.
+
+Fix $t$, put $s=t/W$ and $U=J_tL$. The inequalities $L\le Q$ and
+$tQ\le B$ give $Ut\le B+Lt\le2B$, hence $Us\le4$.
+The variation of $g(ks)$ along $0\le k\le U$ is at most
+$\sqrt{Us}\,\|g'\|_2\le2$. Since $|g|\le2$ and $\log k$ increases
+from zero on $1\le k\le U$, the variation of
+$f(k)=(\log k)g(ks)$ there is at most $4\log(4W)$.
+Each block contains at most $H+1$ integers in one residue class.
+Telescoping $f(p)-f((j+1)L)$ inside each block therefore costs at most
+$4(H+1)\log(4W)$ over all the blocks of this cofactor.
+As $|U_D(t)|\le D$ and there are at most $B/Q$ cofactors, the cost
+in one class after division by $\sqrt W$ is at most
+\[
+ 8D(H+1)\log(4W)\frac{\sqrt W}{Q}\ll X^{-48/100}.
+\]
+Here $H+1\le2X$, $\sqrt W\le X^{1000}\sqrt X$, $Q\ge X^{1002}$
+and $\log(4W)\ll X^{1/100}$. The small-input and packet counts from
+\cref{prop:shared-row-cancellation} give the aggregate bound.
+\end{proof}
+
+For a small prime-power input $n$, take $a$ to be its prime base.
+The model for the actual signed row then uses only the integer differences
+$C_j(n\bar t)-C_j(-n\bar t)$ with $(n,t)=1$. Equal counts in a block
+cancel there exactly. Bounding the remaining differences after projection
+against $K_b(t_i,\log n)$ is still open.

@@ -560,6 +560,42 @@ theorem critical_shared_prime_cancellation :
 
 open Filter
 
+/-- Sum a uniform critical error over the small-input window. -/
+theorem sum_mixed_input_errors {C : ℝ} (cp : 0≤C) :
+    ∀ᶠ N : ℕ in atTop,
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let A := (Real.log N)^2*(Real.log (Real.log N))^4
+    ∀ E : ℕ → ℝ, (∀ n ∈ Icc 2 ⌊2*A⌋₊, 2≤X → (n:ℝ)≤X^((98:ℝ)/100) → E n≤C*X^((-48:ℝ)/100)) →
+    ∑ n ∈ Icc 2 ⌊2*A⌋₊, E n≤C*X^((-47:ℝ)/100) := by
+  have cut := mixed_labels_fit_power ((1:ℝ)/100000) (by norm_num)
+  have grows := (tendsto_rpow_atTop (by norm_num : 0<(1:ℝ)/1000)).comp (tendsto_natCast_atTop_atTop (R:=ℝ))
+  filter_upwards [cut,grows.eventually_ge_atTop 2] with N window big
+  intro X A E rows
+  change 2≤X at big
+  have xp : 0<X := by linarith
+  have x1 : 1≤X := by linarith
+  have eq : X^((1:ℝ)/100)=(N:ℝ)^((1:ℝ)/100000) := by
+    dsimp only [X]; rw [← Real.rpow_mul (Nat.cast_nonneg _)]; norm_num
+  have ar : 2*A≤X^((1:ℝ)/100) := by
+    rw [eq]; dsimp only [A]; nlinarith only [window,mul_nonneg (sq_nonneg (Real.log N)) (pow_nonneg (sq_nonneg (Real.log (Real.log N))) 2)]
+  let I := Icc 2 ⌊2*A⌋₊
+  have cap := Nat.floor_le (show 0≤2*A by dsimp [A]; positivity)
+  have num : (I.card:ℝ)≤X^((1:ℝ)/100) := by
+    have raw : I.card≤⌊2*A⌋₊ := by dsimp [I]; rw [Nat.card_Icc]; omega
+    exact ((by exact_mod_cast raw : (I.card:ℝ)≤⌊2*A⌋₊).trans cap).trans ar
+  calc
+    _ ≤ ∑ _n ∈ I,C*X^((-48:ℝ)/100) := by
+      apply sum_le_sum; intro n hn
+      obtain ⟨np,nb⟩ := mem_Icc.mp hn
+      have nx := (((by exact_mod_cast nb : (n:ℝ)≤⌊2*A⌋₊).trans cap).trans ar).trans
+        (Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (1:ℝ)/100≤98/100))
+      exact rows n hn big nx
+    _ = (I.card:ℝ)*(C*X^((-48:ℝ)/100)) := by simp [nsmul_eq_mul]
+    _ ≤ X^((1:ℝ)/100)*(C*X^((-48:ℝ)/100)) := mul_le_mul_of_nonneg_right num (by positivity)
+    _ = _ := by rw [mul_left_comm,← Real.rpow_add xp]; norm_num
+
+#print axioms sum_mixed_input_errors
+
 /-- Absolute sum across all labels in the actual mixed small-input window.
 The two unit classes and energy test may be selected independently in each row. -/
 theorem mixed_shared_rows_vanish :
@@ -578,33 +614,13 @@ theorem mixed_shared_rows_vanish :
       ≤ C*X^((-47:ℝ)/100) := by
   obtain ⟨C,cp,row⟩ := critical_shared_prime_cancellation
   refine ⟨C,cp,?_⟩
-  have cut := mixed_labels_fit_power ((1:ℝ)/100000) (by norm_num)
-  have grows := (tendsto_rpow_atTop (by norm_num : 0<(1:ℝ)/1000)).comp (tendsto_natCast_atTop_atTop (R:=ℝ))
-  filter_upwards [cut,grows.eventually_ge_atTop 2] with N window big
+  filter_upwards [sum_mixed_input_errors cp.le] with N lift
   intro inst W D X A Q Z even wl wh d1 dx s u v g h data
-  change 2≤X at big
-  have xp : 0<X := by linarith
-  have x1 : 1≤X := by linarith
-  have eq : X^((1:ℝ)/100)=(N:ℝ)^((1:ℝ)/100000) := by
-    dsimp only [X]; rw [← Real.rpow_mul (Nat.cast_nonneg _)]; norm_num
-  have ar : 2*A≤X^((1:ℝ)/100) := by
-    rw [eq]; dsimp only [A]; nlinarith only [window,mul_nonneg (sq_nonneg (Real.log N)) (pow_nonneg (sq_nonneg (Real.log (Real.log N))) 2)]
-  let I := Icc 2 ⌊2*A⌋₊
-  have cap := Nat.floor_le (show 0≤2*A by dsimp [A]; positivity)
-  have num : (I.card:ℝ)≤X^((1:ℝ)/100) := by
-    have raw : I.card≤⌊2*A⌋₊ := by dsimp [I]; rw [Nat.card_Icc]; omega
-    exact ((by exact_mod_cast raw : (I.card:ℝ)≤⌊2*A⌋₊).trans cap).trans ar
-  calc
-    _ ≤ ∑ _n ∈ I,C*X^((-48:ℝ)/100) := by
-      apply sum_le_sum; intro n hn
-      obtain ⟨sp,sn,hu,hv,hh,prim,left,right,unit⟩ := data n hn
-      obtain ⟨np,nb⟩ := mem_Icc.mp hn
-      have nx := (((by exact_mod_cast nb : (n:ℝ)≤⌊2*A⌋₊).trans cap).trans ar).trans
-        (Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (1:ℝ)/100≤98/100))
-      exact row N (s n) W D even big wl wh d1 dx sp ((by exact_mod_cast sn : (s n:ℝ)≤n).trans nx) (u n) (v n) hu hv (g n) (h n) hh prim left right unit
-    _ = (I.card:ℝ)*(C*X^((-48:ℝ)/100)) := by simp [nsmul_eq_mul]
-    _ ≤ X^((1:ℝ)/100)*(C*X^((-48:ℝ)/100)) := mul_le_mul_of_nonneg_right num (by positivity)
-    _ = _ := by rw [mul_left_comm,← Real.rpow_add xp]; norm_num
+  apply lift
+  intro n hn big nx
+  obtain ⟨sp,sn,hu,hv,hh,prim,left,right,unit⟩ := data n hn
+  exact row N (s n) W D even big wl wh d1 dx sp ((by exact_mod_cast sn : (s n:ℝ)≤n).trans nx)
+    (u n) (v n) hu hv (g n) (h n) hh prim left right unit
 
 #print axioms mixed_shared_rows_vanish
 
@@ -618,6 +634,50 @@ theorem mixed_prime_base_filter {n t : ℕ} (hn : IsPrimePow n) :
     (pr.coprime_iff_not_dvd.mp ht) ((dvd_pow_self p ip.ne').trans dv)⟩
 
 #print axioms mixed_prime_base_filter
+
+/-- Sum a uniform small-input error over the half-dyadic critical heights. -/
+theorem sum_mixed_packet_errors {C : ℝ} (cp : 0≤C) :
+    ∀ᶠ N : ℕ in atTop, ∀ [NeZero N],
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let W (j : ℕ) := (2:ℝ)^((j:ℝ)/2)
+    ∀ (J : Finset ℕ) (E : ℕ → ℝ), (∀ j ∈ J, W j≤X^2001) →
+    (∀ j ∈ J, E j≤C*X^((-47:ℝ)/100)) →
+    ∑ j ∈ J,E j≤C*X^((-46:ℝ)/100) := by
+  have pow := (isLittleO_log_rpow_rpow_atTop (1:ℝ) (by norm_num : 0<(1:ℝ)/100000)).bound
+    (by norm_num : 0<(1:ℝ)/20)
+  have cast := tendsto_natCast_atTop_atTop (R:=ℝ)
+  filter_upwards [cast.eventually pow,cast.eventually (Real.tendsto_log_atTop.eventually_ge_atTop 1)]
+    with N small logpos
+  intro inst X W J E heights rows
+  have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
+  have xp : 0<X := Real.rpow_pos_of_pos np _
+  have logX : Real.log X=Real.log N/1000 := by dsimp only [X]; rw [Real.log_rpow np]; ring
+  have half : (1:ℝ)/2≤Real.log 2 := by
+    have h := Real.log_le_sub_one_of_pos (by norm_num : 0<(2:ℝ)⁻¹)
+    rw [Real.log_inv] at h; linarith
+  have lc : Real.log N≤(1/20)*X^((1:ℝ)/100) := by
+    change ‖Real.log N ^ (1:ℝ)‖≤1/20*‖(N:ℝ)^((1:ℝ)/100000)‖ at small
+    rw [Real.rpow_one,Real.norm_eq_abs,abs_of_nonneg (by linarith),Real.norm_eq_abs,
+      abs_of_nonneg (Real.rpow_nonneg np.le _)] at small
+    dsimp only [X]; rw [← Real.rpow_mul np.le]; norm_num at small ⊢; exact small
+  have sub : J⊆range (⌊10*Real.log N⌋₊+1) := by
+    intro j hj
+    have log := Real.log_le_log (Real.rpow_pos_of_pos (by norm_num : (0:ℝ)<2) _) (heights j hj)
+    change Real.log ((2:ℝ)^((j:ℝ)/2))≤Real.log (X^2001) at log
+    rw [Real.log_rpow (by norm_num),Real.log_pow,logX] at log
+    have mul := mul_le_mul_of_nonneg_left half (div_nonneg (Nat.cast_nonneg j) (by norm_num : (0:ℝ)≤2))
+    exact mem_range.mpr (Nat.lt_succ_of_le (Nat.le_floor (by push_cast at log; linarith only [log,mul,logpos])))
+  have card : (J.card:ℝ)≤X^((1:ℝ)/100) := by
+    have c : J.card≤⌊10*Real.log N⌋₊+1 := by simpa using card_le_card sub
+    have r : (J.card:ℝ)≤(⌊10*Real.log N⌋₊:ℝ)+1 := by exact_mod_cast c
+    linarith only [r,Nat.floor_le (by linarith : 0≤10*Real.log N),lc,logpos]
+  calc
+    _ ≤ ∑ _j ∈ J,C*X^((-47:ℝ)/100) := sum_le_sum rows
+    _ = (J.card:ℝ)*(C*X^((-47:ℝ)/100)) := by simp [nsmul_eq_mul]
+    _ ≤ X^((1:ℝ)/100)*(C*X^((-47:ℝ)/100)) := mul_le_mul_of_nonneg_right card (by positivity)
+    _ = _ := by rw [mul_left_comm,← Real.rpow_add xp]; norm_num
+
+#print axioms sum_mixed_packet_errors
 
 /-- Absolute errors summed across the half-dyadic critical packets in the
 mixed test, with independent tests and divisor choices in every row. -/
@@ -640,42 +700,12 @@ theorem mixed_shared_critical_packets :
       ≤ C*X^((-46:ℝ)/100) := by
   obtain ⟨C,cp,rows⟩ := mixed_shared_rows_vanish
   refine ⟨C,cp,?_⟩
-  have pow := (isLittleO_log_rpow_rpow_atTop (1:ℝ) (by norm_num : 0<(1:ℝ)/100000)).bound
-    (by norm_num : 0<(1:ℝ)/20)
-  have cast := tendsto_natCast_atTop_atTop (R:=ℝ)
-  filter_upwards [rows,cast.eventually pow,cast.eventually (Real.tendsto_log_atTop.eventually_ge_atTop 1)]
-    with N main small logpos
+  filter_upwards [rows,sum_mixed_packet_errors cp.le] with N main lift
   intro inst X A Q Z W even J D s u v g h packets tests
-  have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
-  have xp : 0<X := Real.rpow_pos_of_pos np _
-  have logX : Real.log X=Real.log N/1000 := by dsimp only [X]; rw [Real.log_rpow np]; ring
-  have half : (1:ℝ)/2≤Real.log 2 := by
-    have h := Real.log_le_sub_one_of_pos (by norm_num : 0<(2:ℝ)⁻¹)
-    rw [Real.log_inv] at h; linarith
-  have lc : Real.log N≤(1/20)*X^((1:ℝ)/100) := by
-    change ‖Real.log N ^ (1:ℝ)‖≤1/20*‖(N:ℝ)^((1:ℝ)/100000)‖ at small
-    rw [Real.rpow_one,Real.norm_eq_abs,abs_of_nonneg (by linarith),Real.norm_eq_abs,
-      abs_of_nonneg (Real.rpow_nonneg np.le _)] at small
-    dsimp only [X]; rw [← Real.rpow_mul np.le]; norm_num at small ⊢; exact small
-  have sub : J⊆range (⌊10*Real.log N⌋₊+1) := by
-    intro j hj
-    have log := Real.log_le_log (Real.rpow_pos_of_pos (by norm_num : (0:ℝ)<2) _) (packets j hj).2.1
-    change Real.log ((2:ℝ)^((j:ℝ)/2))≤Real.log (X^2001) at log
-    rw [Real.log_rpow (by norm_num),Real.log_pow,logX] at log
-    have mul := mul_le_mul_of_nonneg_left half (div_nonneg (Nat.cast_nonneg j) (by norm_num : (0:ℝ)≤2))
-    exact mem_range.mpr (Nat.lt_succ_of_le (Nat.le_floor (by push_cast at log; linarith only [log,mul,logpos])))
-  have card : (J.card:ℝ)≤X^((1:ℝ)/100) := by
-    have c : J.card≤⌊10*Real.log N⌋₊+1 := by simpa using card_le_card sub
-    have r : (J.card:ℝ)≤(⌊10*Real.log N⌋₊:ℝ)+1 := by exact_mod_cast c
-    linarith only [r,Nat.floor_le (by linarith : 0≤10*Real.log N),lc,logpos]
-  calc
-    _ ≤ ∑ _j ∈ J,C*X^((-47:ℝ)/100) := by
-      apply sum_le_sum; intro j hj
-      obtain ⟨wl,wh,d1,dx⟩ := packets j hj
-      exact main (W j) (D j) even wl wh d1 dx (s j) (u j) (v j) (g j) (h j) (tests j hj)
-    _ = (J.card:ℝ)*(C*X^((-47:ℝ)/100)) := by simp [nsmul_eq_mul]
-    _ ≤ X^((1:ℝ)/100)*(C*X^((-47:ℝ)/100)) := mul_le_mul_of_nonneg_right card (by positivity)
-    _ = _ := by rw [mul_left_comm,← Real.rpow_add xp]; norm_num
+  apply lift J _ (fun j hj => (packets j hj).2.1)
+  intro j hj
+  obtain ⟨wl,wh,d1,dx⟩ := packets j hj
+  exact main (W j) (D j) even wl wh d1 dx (s j) (u j) (v j) (g j) (h j) (tests j hj)
 
 #print axioms mixed_shared_critical_packets
 

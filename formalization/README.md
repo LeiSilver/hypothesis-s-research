@@ -2,7 +2,7 @@
 
 The standalone files import Lean core. The tables below identify the result each one checks in the [manuscript](../output/pdf/hypothesis_s_paper.pdf). The full proofs of Theorems 12.48–12.50 are in the manuscript. The Hardy-space operator and the two limits in Theorem 12.2 remain outside the formalization.
 
-## Critical prime cutoff and surviving marks (Propositions 12.65–12.68)
+## Critical prime cutoff and surviving marks (Propositions 12.65–12.69)
 
 | Step | Lean statement and scope |
 | --- | --- |
@@ -15,6 +15,7 @@ The standalone files import Lean core. The tables below identify the result each
 | Shared marks | `critical_shared_mark` identifies the common multiple and its signed unit class. `critical_unshared_row` proves uniqueness outside multiples of the input, and `mixed_labels_fit_critical` checks the actual small-input range. `critical_coprime_residue_unique` gives uniqueness of the signed input and cofactor for congruent primes across different heights after the coprimality restriction. [SharedPrimeMark.lean](analysis/SharedPrimeMark.lean) |
 | Divisible cofactor rows | `critical_mangoldt_tail` controls the absolute prime-power error on actual pairs in one unit class. `signed_mangoldt_tail` verifies the original Möbius weight and energy test. `shared_signed_complement` proves the productwise identity, including the strict cofactor cutoff. [SharedMarkComplement.lean](analysis/SharedMarkComplement.lean) |
 | Cancellation across small inputs | `critical_shared_prime_cancellation` proves the original signed estimate for a prescribed cofactor divisor. `mixed_shared_critical_packets` sums absolute errors across inputs and half-dyadic heights. `mixed_prime_base_filter` identifies the surviving coprime cofactors. [SharedMarkCancellation.lean](analysis/SharedMarkCancellation.lean) |
+| Prime counts in fixed blocks | `surviving_band_by_cofactor` transposes the original surviving band. `critical_signed_block_table` bounds the two-class approximation error, and `mixed_block_table_packets` sums it over small inputs and critical heights. [CriticalPrimeBlocks.lean](analysis/CriticalPrimeBlocks.lean) |
 
 [CofactorRows.lean](analysis/CofactorRows.lean) uses mathlib to prove both estimates of Proposition 12.51. `packet_mark_discrepancy` gives the weighted bound for arbitrary pairs of residues and `fourth_power_mark_band` proves the normalized bound at $W=N^4$ with the stated ranges of $R$ and $Z$. The same file verifies enumeration of each residue class and vanishing of every omitted sample.
 
