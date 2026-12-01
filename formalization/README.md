@@ -16,6 +16,8 @@ Proposition 12.56 is `critical_dyadic_roughness_packet` in the same module. Its 
 
 Proposition 12.57 is in [SemiprimePacket.lean](analysis/SemiprimePacket.lean). `critical_prime_cofactor_mass` bounds the sum of absolute weights in one unit class for any set of cofactors. `critical_semiprime_band_union` bounds a finite union of prime cofactor intervals by the sum of reciprocal distances of their indices to $0$ and $\lfloor\log_2 N\rfloor$. Both results use `prime_count_on_grid`, which bounds the prime count on the actual progression by a quadratic sieve.
 
+Proposition 12.58 is `critical_semiprime_positive_density` in [SemiprimeDensity.lean](analysis/SemiprimeDensity.lean). It verifies the shared choice of product interval, the class proportion and the normalized lower bound for every modulus in the stated range.
+
 ## Checking the modules
 
 With Elan and Python 3 installed, prepare the pinned mathlib dependencies once. From `formalization/analysis`, run

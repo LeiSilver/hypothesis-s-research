@@ -2020,7 +2020,7 @@ For the second estimate fix $s\in T$. Put $g=L_2-s$, $t=\lfloor(g-2)/4\rfloor$
 and $R=2^t$. Since $g\ge10$, we have $t\ge1$ and $8t\ge g$.
 For $2^s<q_m\le2^{s+1}$,
 \[
- R^4 2^{s+2}\le 2^L_2\le N,\qquad
+ R^4 2^{s+2}\le 2^{L_2}\le N,\qquad
  N^2\le2p_m q_m\le p_m2^{s+2}.
 \]
 Hence $NR^4\le p_m$. Also $B\le2^{2L_2+4}\le2^{3L_2}$, giving
@@ -2037,8 +2037,53 @@ For even $N$, \eqref{eq:subseries} gives $\varphi(N)/N\asymp1/\SSS(N)$.
 Thus bands whose displayed sum tends to zero contribute $o(1)$ to the
 normalized discrepancy of two classes in a packet. For example, if
 $K\le s\le L_2-K$ throughout $T$, the sum is at most $2|T|/K$.
-This applies to moving sets of bands on either side of the middle
-of the exponent range. Over all indices from $\lfloor L_2/3\rfloor$
-to $\lfloor2L_2/3\rfloor$, the same sum stays bounded away from zero.
-Control of the complete cofactor range and of the subsequent small-input
-sum in $j_k$ still requires further estimates.
+Across a full interior range of exponents, the absolute mass itself
+can stay positive on many classes.
+
+\begin{proposition}[Positive semiprime mass in unit classes]
+\label[proposition]{prop:critical-semiprime-density}
+For every integer $N\ge4^{64}$ put $h=\lfloor(\log_4 N)/4\rfloor$.
+One of $I=(N^2,2N^2]$ and $I=(2N^2,4N^2]$ satisfies
+\[
+ \#\{u\in(\mathbb Z/N)^\times:M_I(u)\ge 2^{-11}\}
+ \ \ge\ 2^{-25}\varphi(N),\qquad
+ M_I(u)=\frac{\varphi(N)}{2N^2}
+ \sum_{\substack{pq\in I,\;pq\equiv u\bmod N\\
+                  p,q\ {\rm prime},\;4^h<q\le4^{2h}}}\log p .
+\]
+\end{proposition}
+
+\begin{proof}
+Write $\vartheta(x)=\sum_{p\le x}\log p$. For integer $x\ge2^{32}$,
+the Chebyshev estimates $\vartheta(x)\le x\log4$ and
+$\vartheta(t)\ge t\log2-\log(t+1)-2\sqrt t\log t$ at $t=4x$ give
+$\vartheta(4x)-\vartheta(x)\ge x/2$. Indeed, $\log(t+1)\le2\log t$,
+$\log t\le4t^{1/4}$ and $t^{1/4}\ge128$ bound the two error terms
+together by $t/8$.
+
+Take $x=4^j$ for $h\le j<2h$. Removing primes dividing $N$ costs
+at most $\log N\le(4h+4)\log4\le x/4$, because $h\ge16$ and
+$32(h+1)\le4^h$. The remaining primes $x<q\le4x$ satisfy
+$q\log q\le16xh$. Their reciprocals therefore sum to at least
+$1/(64h)$ on each of the $h$ disjoint intervals.
+
+For each such $q$ put $y=\lfloor N^2/q\rfloor$. We have $q\le\sqrt N$,
+$y\ge N$ and $y\ge N^2/(2q)$. Each prime $y<p\le4y$ gives a product
+in $(N^2,4N^2]$ coprime to $N$. Its smaller factor $q$ determines the
+factorization uniquely. Summing $\vartheta(4y)-\vartheta(y)\ge y/2$
+over $q$ gives total weight at least $N^2/256$. One common interval
+$I$ thus has weight at least $N^2/512$, so its mean $M_I(u)$ over
+the unit classes is at least $2^{-10}$.
+
+Apply \cref{prop:critical-semiprime-bands} at $B=4N^2$ with
+$2h\le s<4h$. Since $L_2\ge8h$, the sum of the reciprocal terms
+is at most $4$. In particular $M_I(u)\le2^{14}$ throughout.
+If a fraction $\delta$ of classes has $M_I(u)\ge2^{-11}$, the mean
+is at most $2^{-11}+2^{14}\delta$. This gives $\delta\ge2^{-25}$.
+\end{proof}
+
+A uniform $o(1)$ upper bound for these individual absolute masses would
+contradict \cref{prop:critical-semiprime-density}. The signed differences
+in \cref{thm:mixed-unique-mark} can still cancel between classes.
+The estimate for $j_k$ must also account for the small-input sum and
+the first-derivative test.

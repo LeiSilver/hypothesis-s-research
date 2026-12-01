@@ -8,16 +8,18 @@
 
 | Question | What the manuscript establishes | What is still needed |
 | --- | --- | --- |
-| Unrestricted operator, every even modulus | Theorem 12.2 gives an equivalence with two limits. One is the ordinary-prime form norm $P_N(A)$ above $A=(\log N)^2(\log\log N)^4$. The other is $j_k$, the square root of the largest eigenvalue of a matrix of signed progression sums. Theorem 12.50 reduces the mixed test to positive counts of composites with a unique large prime. For packets with integer upper endpoint $N^2\le B\le4N^2$, Proposition 12.56 restricts this discrepancy to cofactors with $O(\log\log N)$ prime factors. For prime cofactors, Proposition 12.57 bounds the normalized mass of dyadic bands indexed by $T\subset[1,L-10]$ by $3072\sum_{s\in T}(1/s+1/(L-s))$, where $L=\lfloor\log_2 N\rfloor$. | Both quantities must tend to zero through all even moduli. The prime inputs can extend arbitrarily far above $A$. |
+| Unrestricted operator, every even modulus | Theorem 12.2 reduces the limit to the ordinary-prime form norm $P_N(A)$ and the mixed norm $j_k$, where $A=(\log N)^2(\log\log N)^4$. Theorem 12.50 expresses the mixed test through differences of counts of composites with one large prime. | Prove both limits through all even moduli, allowing prime inputs arbitrarily far above $A$. |
 | Fixed window, every even modulus | Theorem 3.2 isolates the sum and difference lines. Theorems 12.23 and 12.28 reduce the long-divisor contribution. Theorem 12.45 and Corollaries 12.46–12.47 give a centered positive count. Theorem 12.48 cancels the short prime marks and leaves a signed sum with both factors above $N^{1/4-o(1)}$. | Bound the remaining signed sum, or the centered positive count, through every even modulus. The existence of a Goldbach pair controls only one aspect of the reflection line. |
 | Growing windows, averaged over moduli | Theorem 11.6 bounds the sum of squared window norms for even moduli in a dyadic interval. Corollary 12.46 gives a pointwise comparison to a restricted count for logarithmically growing windows in its stated range. | The mean-square bound allows exceptions. The comparison still requires a bound for the count, and the unrestricted criterion also includes larger supports. |
+
+At critical height $N^2\le B\le4N^2$, Proposition 12.56 restricts the mixed discrepancy to cofactors with $O(\log\log N)$ prime factors. Proposition 12.57 controls thin unions of prime cofactor bands. Proposition 12.58 shows why a full interior range needs a signed estimate. A positive proportion of unit classes carry positive normalized semiprime mass on the same product interval.
 
 A concrete consequence of S is equation (3.6) of Theorem 3.2. For each fixed $0<a<b$, the count of prime pairs $(p,p+N)$ with $aN<p<bN$ must be asymptotic to $(b-a)N\mathfrak S(N)/(\log N)^2$ through **all** even $N$.
 
 ## Checking the evidence
 
 - To read the proof in source order, open the [LaTeX entry point](output/pdf/hypothesis_s_paper.tex). Section 12 is split into the [full-norm criterion](output/pdf/sections/12-full-norm-criterion.tex), [long-divisor reductions](output/pdf/sections/12-divisor-reductions.tex) and [cofactor counts](output/pdf/sections/12-cofactor-counts.tex). Build the full checkout from the repository root with `latexmk -pdf -cd output/pdf/hypothesis_s_paper.tex`.
-- Corollary 12.53 controls the part of the mixed count with marked primes $P<p\le N^{1-1/125000}(X/(1+\log X/1000))^{2/3}$ at every height $W=N^2X$ with $X\ge N^{1/1500}$. Here $P$ is the cutoff of Theorem 12.50. The bound holds for each modulus and uniformly over the first-derivative unit ball. The [Lean index](formalization/README.md) identifies the checked statements. The paper cites the [external Dirichlet GRH verification](https://math.mit.edu/~drew/grh/).
+- The [Lean index](formalization/README.md) maps the formalized statements to their proofs and gives the check command. The [external Dirichlet GRH verification](https://math.mit.edu/~drew/grh/) has a separate record.
 - The paper's reproducibility section lists the commands for the numerical certificates in Sections 4–6.
 
 | Reproduction task | Entry points |
