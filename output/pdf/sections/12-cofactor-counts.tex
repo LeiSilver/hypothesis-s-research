@@ -1556,7 +1556,7 @@ is at least $2N^{2-\delta}$: the absolute small-side sum is
 $O(N^{c/4})$ and the upper packet sum costs $O(\sqrt L)$.
 \end{proof}
 
-\paragraph{A fourth-moment bound for the short inverse rows.}
+\paragraph{Inverse sums at the alternative Vaughan cutoffs.}
 The Type~I step admits a separate formal check if the two Vaughan cutoffs
 are $N^{1/10}$. Their short products index at most $N^{1/5}$ rows.
 Let $N^{.98}\le q\le N$, $q\mid N$, and let $B\le N^{1.001}$ be a
@@ -1569,36 +1569,76 @@ For $w(n)=1$ or $w(n)=\log n$ one has
  \ll N^{.973}
  \begin{cases}1,&w=1,\\ \log B,&w=\log.\end{cases}
 \]
-Here $\bar n$ is the inverse modulo $q$. This estimate concerns the
-free integer variable. The prime inverse sum also uses the Type~II
-estimate above.
+Here $\bar n$ denotes the inverse modulo $q$. To see the Type~I bound,
+write $K(a,b;q)=\sum_{x\bmod q}^{*}e_q(ax+b\bar x)$. Orthogonality
+\cite{Kloosterman1926} gives $\sum_{a,b}|K|^4=q^2E$, where $E$ counts
+unit quadruples with equal pair sums and equal inverse pair sums. For
+$s=x+y=u+v$, the latter equality implies $q\mid s(x-u)(x-v)$.
+The three factors determine $2x$, hence have at most two preimages.
+Splitting $q=d_1d_2d_3$ among the factors covers at most $q^2$ triples
+per splitting, so $E\le2q^2\tau(q)^2$. A unit change of variable
+preserves $K$ on $\varphi(q)$ distinct pairs when $a$ is a unit.
+Using $q\le\tau(q)\varphi(q)$ gives $|K|^4\le2q^3\tau(q)^3$.
+Fourier completion on an interval of length $T$ costs at most
+$T/q+1+\log q$. Inclusion--exclusion for $(n,N)=1$ costs at most
+$\tau(N)$ intervals, and partial summation gives the factor $\log B$.
+With $X=N^{1/1000}$ the completion cost is $O(X^{21})$,
+$\tau(N)\ll X$ and $|K|\ll X^{751}$. There are at most $X^{200}$ rows.
 
-For the underlying fourth-moment argument \cite{Kloosterman1926}, put
-$K(a,b;q)=\sum_{x\bmod q}^{*}e_q(ax+b\bar x)$. Orthogonality gives
-$\sum_{a,b}|K(a,b;q)|^4=q^2 E$, where $E$ counts unit quadruples
-$(x,y,u,v)$ with equal pair sums and equal inverse pair sums.
-Writing $s=x+y=u+v$, the latter condition gives
-$s(x-u)(x-v)=0\bmod q$. Each triple $(s,x-u,x-v)$ determines $2x$,
-hence has at most two preimages even when $q$ is even.
-A triple with product divisible by $q$ is covered by some
-$d_1d_2d_3=q$, with $d_i$ dividing its $i$th coordinate. There are
-at most $\tau(q)^2$ choices, each covering $q^2$ triples. Thus
-$E\le2q^2\tau(q)^2$. For unit $a$, the $\varphi(q)$ distinct pairs
-$(at,b\bar t)$ have the same sum. Since $q=\sum_{d\mid q}\varphi(d)
-\le\tau(q)\varphi(q)$, this gives $|K|^4\le2q^3\tau(q)^3$.
+For Type~II, let $X\ge2$, $X^{980}\le q\le X^{1000}$ and let $M,V$
+be positive integers with $X^{99}\le M\le V$ and $MV\le4X^{1001}$.
+Take any sets $A\subset[1,M]$, $B'\subset[1,V]$ of positive integers
+less than $q$ and coprime to $q$, any unit $a\bmod q$, and complex
+coefficients $|\alpha_x|,|\beta_y|\le1$. For each $y$ choose integers
+$0\le l_y\le h_y\le q$. Then
+\[
+ \left|\sum_{y\in B'}\beta_y
+ \sum_{\substack{x\in A\\ l_y\le x<h_y}}
+ \alpha_x e_q(a\bar x\bar y)\right|
+ \ll (3+\log q)X^{977}.
+\]
+For the whole rectangle the bound is $O(X^{977})$. The row intervals
+allow a sharp product constraint: for fixed $y$, the integers $x$
+with $R_1\le xy<R_2$ form an interval. Coprimality with $N$ may be
+imposed by the choice of the two sets.
 
-For an interval of $T$ consecutive integers, Fourier completion costs at
-most $T/q+1+\log q$ times the largest complete sum with unit inverse
-coefficient. Indeed the zero frequency contributes $T/q$, and for
-$0<h\le q/2$ the geometric progression and
-$\sin(\pi h/q)\ge2h/q$ give a normalized coefficient at most $1/(2h)$.
-Pairing opposite frequencies gives the harmonic sum. Expanding
-$(n,N)=1$ over divisors of $N$ costs at most $\tau(N)$ such intervals;
-a divisor sharing a factor with $q$ contributes zero. With
-$X=N^{1/1000}$, one has $\tau(N),\tau(q)\ll X$, $|K|\ll X^{751}$,
-and $B/q+1+\log q\ll X^{21}$. Multiplication by $|\mathcal D|\le X^{200}$ gives $O(X^{973})$.
-Partial summation gives the logarithmic weight by summing terminal
-subintervals with nonnegative increments of $\log n$.
+Here are the counts behind the exponent. Put
+$r(z)=\#\{(x,y)\in A^2:\bar x+\bar y=z\bmod q\}$ and $J=\sum_zr(z)^2$.
+Following the small-multiplier argument for reciprocal sums
+\cite{CillerueloGaraevHyperbolas,BourgainGaraevRings}, take
+$T=\lceil X^{700}\rceil$, $K=1+\lfloor q/T\rfloor$.
+Pigeonholing $iz\bmod q$ for $0\le i\le T$ gives $tz=u\bmod q$
+with $0<t\le T<q$ and $|u|\le K$. If some such $t$ has $tz=0$,
+then $q/d\mid x+y$ with $d=(t,q)\le T$. Each $d$ allows at most
+$M\lfloor2Md/q\rfloor$ ordered pairs, and $r(z)\le M$. Their
+contribution to $qJ$ is at most $2M^3T\tau(q)$.
+For every other $z$, $u\ne0$ and $uxy-t(x+y)=qk$, where
+$|k|\le H=\lfloor(KM^2+2TM)/q\rfloor$. The two factors of
+$(ux-t)(uy-t)=t^2+uqk$ are nonzero: $ux=t$ would give $tx=0\bmod q$.
+Their magnitudes are at most $KM+T$. For fixed $k$, the sign and
+absolute divisor $|ux-t|$ determine $x$ and then $y$. Thus
+$r(z)\le2(2H+1)D$, where $D=\max_{1\le n\le(KM+T)^2}\tau(n)$.
+Since $\sum_zr(z)\le M^2$,
+\[
+ qJ\le 2M^3T\tau(q)+2qM^2(2H+1)D \ll M^3 X^{902}.
+\]
+Indeed $M\le2X^{501}$, $KM\le4X^{801}$, $q\le MX^{901}$ and
+$D,\tau(q)\ll X$ by the divisor bound.
+
+For the whole rectangle, H\"older in $y$, injectivity of $a\bar y$,
+and Parseval give the fourth-power bound $|B'|^3qJ$: after squaring
+the inner Fourier sum its coefficient at $z$ has magnitude at most
+$r(z)$. Since $MV\le4X^{1001}$, the fourth power is $O(X^{3905})$.
+For clipped rows, expand each interval as the difference of two
+prefixes modulo $q$. The normalized Fourier coefficient of any
+prefix is at most $1$ at zero and $1/(2\min(h,q-h))$ for $0<h<q$.
+These majorants are independent of the endpoints and have sum
+$O(1+\log q)$. At each frequency the phase in $x$ and the normalized
+coefficient in $y$ separate, so the rectangular bound applies.
+This verifies the bilinear estimate for bounded coefficients at the
+alternative cutoffs. The prime band and the original energy test
+in the proof above also use the Vaughan coefficients and the
+Poisson summation estimates.
 
 \begin{proposition}[A smooth cofactor estimate for two residue classes]
 \label{prop:cofactor-curvature}

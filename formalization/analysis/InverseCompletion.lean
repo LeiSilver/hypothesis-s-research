@@ -270,31 +270,31 @@ private lemma small_mode (T : ℕ) (h : ZMod q) (hp : 0<h.val) (small : 2*h.val�
   field_simp at e
   linarith
 
-private lemma mode_sum (T : ℕ) :
-    (∑ h : ZMod q, ‖intervalMode T h‖)≤T+(q:ℝ)*(1+Real.log q) := by
+private lemma mode_sum (T : ZMod q → ℕ) :
+    (∑ h : ZMod q, ‖intervalMode (T h) h‖)≤T 0+(q:ℝ)*(1+Real.log q) := by
   classical
   let H := (univ : Finset (ZMod q)).erase 0
   let A := H.filter (fun h => 2*h.val≤q)
   let B := H.filter (fun h => ¬2*h.val≤q)
-  have half : (∑ h ∈ A, ‖intervalMode T h‖)≤(q:ℝ)/2*(1+Real.log q) := by
-    have total := sum_le_sum_of_injOn (s:=A) (t:=Icc 1 q) (f:=fun h => ‖intervalMode T h‖)
+  have half (T : ZMod q → ℕ) : (∑ h ∈ A, ‖intervalMode (T h) h‖)≤(q:ℝ)/2*(1+Real.log q) := by
+    have total := sum_le_sum_of_injOn (s:=A) (t:=Icc 1 q) (f:=fun h => ‖intervalMode (T h) h‖)
       (g:=fun n : ℕ => (q:ℝ)/2*(n:ℝ)⁻¹) ZMod.val (ZMod.val_injective q).injOn (by
         intro n hn; obtain ⟨h,hh,rfl⟩ := mem_image.mp hn
         have ne := (mem_erase.mp (mem_filter.mp hh).1).1
         exact mem_Icc.mpr ⟨Nat.pos_of_ne_zero (fun eq => ne (by simpa only [← ZMod.val_eq_zero] using eq)),h.val_lt.le⟩) (by
         intro h hh; obtain ⟨mem,cap⟩ := mem_filter.mp hh
         have hp : 0<h.val := Nat.pos_of_ne_zero (fun eq => (mem_erase.mp mem).1 ((ZMod.val_eq_zero h).mp eq))
-        exact (small_mode T h hp cap).trans_eq (by ring)) (fun _ _ _ => by positivity)
+        exact (small_mode (T h) h hp cap).trans_eq (by ring)) (fun _ _ _ => by positivity)
     rw [← mul_sum] at total
     have harm := harmonic_le_one_add_log q
     rw [harmonic_eq_sum_Icc] at harm
     push_cast at harm
     exact total.trans (mul_le_mul_of_nonneg_left harm (by positivity))
-  have refl (h : ZMod q) : ‖intervalMode T (-h)‖=‖intervalMode T h‖ := by
+  have refl (n : ℕ) (h : ZMod q) : ‖intervalMode n (-h)‖=‖intervalMode n h‖ := by
     have eq : ZMod.stdAddChar (-h)=conj (ZMod.stdAddChar h) := by
       rw [map_neg_eq_inv,ZMod.stdAddChar_apply, ← Circle.coe_inv,Circle.coe_inv_eq_conj]
     simp only [intervalMode,eq,← map_pow,← map_sum,Complex.norm_conj]
-  have back : (∑ h ∈ B, ‖intervalMode T h‖)≤∑ h ∈ A, ‖intervalMode T h‖ :=
+  have back : (∑ h ∈ B, ‖intervalMode (T h) h‖)≤∑ h ∈ A, ‖intervalMode (T (-h)) h‖ :=
     sum_le_sum_of_injOn (fun h : ZMod q => -h) neg_injective.injOn (by
       intro n hn; obtain ⟨h,hh,rfl⟩ := mem_image.mp hn
       obtain ⟨hin,cap⟩ := mem_filter.mp hh
@@ -302,14 +302,55 @@ private lemma mode_sum (T : ℕ) :
       have : NeZero h := ⟨nz⟩
       apply mem_filter.mpr; refine ⟨mem_erase.mpr ⟨neg_ne_zero.mpr nz,mem_univ _⟩,?_⟩
       rw [ZMod.val_neg_of_ne_zero]; have := h.val_lt; omega)
-      (fun h _ => (refl h).symm.le) (fun _ _ _ => norm_nonneg _)
-  have split := H.sum_filter_add_sum_filter_not (fun h => 2*h.val≤q) (fun h => ‖intervalMode T h‖)
-  have all := sum_erase_add (univ : Finset (ZMod q)) (fun h => ‖intervalMode T h‖) (mem_univ (0:ZMod q))
-  have zero : ‖intervalMode T (0:ZMod q)‖=(T:ℝ) := by simp [intervalMode]
+      (fun h _ => by simpa only [neg_neg] using (refl (T h) h).symm.le) (fun _ _ _ => norm_nonneg _)
+  have split := H.sum_filter_add_sum_filter_not (fun h => 2*h.val≤q) (fun h => ‖intervalMode (T h) h‖)
+  have all := sum_erase_add (univ : Finset (ZMod q)) (fun h => ‖intervalMode (T h) h‖) (mem_univ (0:ZMod q))
+  have zero : ‖intervalMode (T 0) (0:ZMod q)‖=(T 0:ℝ) := by simp [intervalMode]
   change (∑ h ∈ A, _) + (∑ h ∈ B, _) = ∑ h ∈ H, _ at split
   change (∑ h ∈ H, _)+_= _ at all
   rw [zero] at all
-  linarith only [split,all,half,back]
+  linarith only [split,all,half T,half (fun h => T (-h)),back]
+
+
+/-- A common summable majorant for the Fourier coefficients of every initial
+interval of residues, with the unnormalised Fourier inversion formula. -/
+theorem residue_prefix_modes :
+    ∃ (w : ZMod q → ℝ) (c : ℕ → ZMod q → ℂ), (∀ h,0<w h) ∧
+      (∑ h : ZMod q,w h)≤(q:ℝ)*(3+Real.log q) ∧
+      (∀ n, n≤q → ∀ h, ‖c n h‖≤w h) ∧
+      ∀ n, n≤q → ∀ x : ZMod q, (∑ h : ZMod q, c n h*ZMod.stdAddChar (-x*h)) =
+        if x.val<n then (q:ℂ) else 0 := by
+  classical
+  have best (h : ZMod q) := exists_max_image (range (q+1)) (fun n => ‖intervalMode n h‖)
+    (nonempty_range_iff.mpr (Nat.succ_ne_zero _))
+  choose top memb large using best
+  refine ⟨fun h => 1+‖intervalMode (top h) h‖,intervalMode,fun _ => by positivity,?_,?_,?_⟩
+  · rw [sum_add_distrib]; simp only [sum_const,card_univ,ZMod.card,nsmul_eq_mul,mul_one]
+    have val : (top 0:ℝ)≤q := by exact_mod_cast Nat.le_of_lt_succ (mem_range.mp (memb 0))
+    linarith only [mode_sum top,val]
+  · intro n hn h
+    linarith only [large h n (mem_range.mpr (Nat.lt_succ_of_le hn))]
+  · intro n hn x
+    have term (j : ℕ) (h : ZMod q) :
+        (ZMod.stdAddChar h)^j*ZMod.stdAddChar (-x*h)=ZMod.stdAddChar (((j:ZMod q)-x)*h) := by
+      have ch := map_nsmul_eq_pow (ZMod.stdAddChar (N:=q)) j h
+      simp only [nsmul_eq_mul] at ch
+      rw [← ch,← map_add_eq_mul]; congr 1; ring
+    simp only [intervalMode,sum_mul,term]; rw [sum_comm]; simp_rw [orthogonal]
+    have eq (j : ℕ) (hj : j ∈ range n) : (j:ZMod q)-x=0 ↔ j=x.val := by
+      rw [sub_eq_zero]; constructor
+      · intro h; have v := congrArg ZMod.val h
+        rwa [ZMod.val_natCast_of_lt ((mem_range.mp hj).trans_le hn)] at v
+      · rintro rfl; simp
+    by_cases inside : x.val<n
+    · rw [ite_eq_left inside,sum_eq_single x.val]
+      · simp
+      · intro j hj ne; exact ite_eq_right (fun h => ne ((eq j hj).mp h))
+      · exact fun h => (h (mem_range.mpr inside)).elim
+    · rw [ite_eq_right inside]; apply sum_eq_zero; intro j hj; apply ite_eq_right
+      intro e; exact inside ((eq j hj).mp e ▸ mem_range.mp hj)
+
+#print axioms residue_prefix_modes
 
 /-- Sharp interval of modular inverses starting at the residue o. -/
 @[expose] noncomputable def intervalInverseSum (a o : ZMod q) (T : ℕ) : ℂ :=
@@ -368,7 +409,7 @@ theorem interval_inverse_fourth (a o : ZMod q) (ha : IsUnit a) (T : ℕ) :
     _ ≤ ∑ h : ZMod q, ‖intervalMode T h‖*‖completeInverseSum a (-k)‖ := by
       apply sum_le_sum; intro h hh
       rw [norm_mul,norm_mul,char_norm,mul_one]; exact mul_le_mul_of_nonneg_left (largest h hh) (norm_nonneg _)
-    _ ≤ _ := by rw [← sum_mul]; exact mul_le_mul_of_nonneg_right (mode_sum T) (norm_nonneg _)
+    _ ≤ _ := by rw [← sum_mul]; exact mul_le_mul_of_nonneg_right (mode_sum (fun _ => T)) (norm_nonneg _)
   have powBd := pow_le_pow_left₀ (by positivity) bd 4
   nth_rw 2 [mul_pow] at powBd
   calc

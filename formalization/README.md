@@ -2,7 +2,14 @@
 
 The standalone files import Lean core. The tables below identify the result each one checks in the [manuscript](../output/pdf/hypothesis_s_paper.pdf). The full proofs of Theorems 12.48–12.50 are in the manuscript. The Hardy-space operator and the two limits in Theorem 12.2 remain outside the formalization.
 
-[InverseCompletion.lean](analysis/InverseCompletion.lean) proves the alternative Type I estimate following Theorem 12.50. The declarations `critical_screened_type_one` and `critical_log_type_one` bound clipped inverse rows with the original coprimality condition, both with and without the logarithm on the free variable. The Type II estimate still relies on the manuscript proof.
+The alternative Vaughan cutoffs following Theorem 12.50 give two verified estimates.
+
+| Sum | Lean declaration | Uniformity |
+| --- | --- | --- |
+| Type I | `critical_screened_type_one`, `critical_log_type_one` in [InverseCompletion.lean](analysis/InverseCompletion.lean) | Each short row may be clipped independently, with the original coprimality condition and either weight $1$ or $\log n$. |
+| Type II | `critical_reciprocal_box`, `critical_clipped_reciprocal_box` in [InverseBox.lean](analysis/InverseBox.lean) | For the displayed ranges of $X,q,M,V$ and arbitrary bounded complex coefficients, the rectangle costs $O(X^{977})$. Independent row intervals cost $O((3+\log q)X^{977})$. |
+
+The Type II proof uses `reciprocal_energy_bound` and `reciprocal_box_fourth`; `residue_prefix_modes` supplies one Fourier majorant for all row endpoints. Applying the estimates to the entire prime sum also requires the Vaughan coefficients and summation over blocks. The transfer to the original energy test uses the manuscript's Poisson argument.
 
 [CofactorRows.lean](analysis/CofactorRows.lean) uses mathlib to prove both estimates of Proposition 12.51. `packet_mark_discrepancy` gives the weighted bound for arbitrary pairs of residues and `fourth_power_mark_band` proves the normalized bound at $W=N^4$ with the stated ranges of $R$ and $Z$. The same file verifies enumeration of each residue class and vanishing of every omitted sample.
 

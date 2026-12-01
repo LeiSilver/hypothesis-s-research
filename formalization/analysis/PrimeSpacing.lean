@@ -56,6 +56,14 @@ private lemma parseval {ι : Type*} (S : Finset ι) (b : ι → ℂ)
   simpa only [Complex.mul_conj', ← Complex.ofReal_pow, ← Complex.ofReal_sum,
     ← Complex.ofReal_natCast, ← Complex.ofReal_mul, Complex.ofReal_inj] using hc
 
+/-- Parseval for the unnormalised additive Fourier transform on a residue ring. -/
+theorem residue_parseval (b : ZMod L → ℂ) :
+    ∑ j : ZMod L, ‖∑ z : ZMod L, b z * ZMod.stdAddChar (z*j)‖^2 =
+      (L:ℝ) * ∑ z : ZMod L, ‖b z‖^2 :=
+  parseval univ b id (fun _ _ _ _ h => h)
+
+#print axioms residue_parseval
+
 private lemma short_phase {a j : ℕ} (hs : 6*a*j ≤ L) :
     (1:ℝ)/2 ≤ (ZMod.stdAddChar ((a:ZMod L)*(j:ZMod L))).re := by
   have hL : (0:ℝ)<L := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne L)
