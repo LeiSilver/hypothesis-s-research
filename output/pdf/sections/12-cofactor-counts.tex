@@ -1682,8 +1682,7 @@ Since $(M,Ah)=A(N,h)\le 2X^{19}\le Y^{20}$, the conductor is
 at least $Y^{980}$. Also $X^{1001}\le M\le2X^{1001}$, giving
 $X^{1002}\le Y^{1001}$ and $Y^{982}\le2X^{983}$.
 Apply \eqref{eq:critical-prime-inverse} at the enlarged modulus with
-this conductor. The two-class estimate in \cref{prop:critical-mark-cutoff}
-uses the original range and its stronger exponent.
+this conductor. This extended range is used for even $N$ in \cref{prop:critical-mark-cutoff}.
 
 On $J\subset[R,2R]$ with $N^{.999}\le R\le N^{1.001}$, the earlier
 bilinear bound \eqref{eq:criticalgridinversebilinear} gives the stronger
@@ -2642,80 +2641,84 @@ whose absolute values are at most two on the sampled interval.
 
 \begin{proposition}[Cancellation above the critical-height prime cutoff]
 \label[proposition]{prop:critical-mark-cutoff}
-Put $X=N^{1/1000}\ge2$ and $X^{1999}\le W\le X^{2001}$.
-Let $u,v$ be units modulo $N$, and let $g$ be the zero extension
-of a complex $H^1_0(1,2)$ test with $\|g'\|_2\le1$.
-For integers $X^{999}\le R\le U\le2X^{1001}$ and
-$1\le F\le X^{1/100}$ write
+Put $X=N^{1/1000}\ge2$, $X^{1999}\le W\le X^{2001}$, and set
+\[
+ Q=\begin{cases}
+ \lfloor 2X^{1002}\rfloor & (N\ {\rm even}),\\
+ \lfloor 2X^{1001}\rfloor & (N\ {\rm odd}).
+ \end{cases}
+\]
+For any units $u,v\bmod N$, any complex $g\in H^1_0(1,2)$ extended
+by zero with $\|g'\|_2\le1$, and integers $X^{999}\le R\le U\le Q$,
+$1\le F\le X^{1/100}$, write
 \[
  B_F(u;R,U)=
  \sum_{\substack{R<p\le U,\ p\ {\rm prime}\\(p,N)=1}}\log p
  \sum_{\substack{t>1,\ (t,F)=1\\pt\equiv u\ (N)}}g(pt/W).
 \]
-Then $|B_F(u;R,U)-B_F(v;R,U)|/\sqrt W\ll X^{-49/100}$.
-In particular, for the critical-height cutoff $P=N^{1/100000}\sqrt W$ of
-\cref{thm:mixed-unique-mark} and $Q=\lfloor 2N^{1.001}\rfloor$ one has
-\[
- Q\ \ge\ N^{49/100000}P,\qquad
- \frac{|B_F(u;\lfloor P\rfloor,Q)-B_F(v;\lfloor P\rfloor,Q)|}{\sqrt W}
- \ll N^{-49/100000}.
-\]
-The implied constant is absolute. Taking $F=\prod_{\ell\le z}\ell$
-over primes gives precisely the discarded part of the $D=1$ count
-in that theorem, up to its overall minus sign. Indeed $F\le N^{1/100000}$
-for sufficiently large $N$, and $p>P>z$. For each surviving $p>Q$,
-any contributing cofactor in class $u$ is the least nonnegative residue
-of $u\bar p$ modulo $N$.
+Then $|B_F(u;R,U)-B_F(v;R,U)|/\sqrt W\ll N^{-49/100000}$
+with an absolute constant. For $P=N^{1/100000}\sqrt W$ as in
+\cref{thm:mixed-unique-mark}, one may take $R=\lfloor P\rfloor$, $U=Q$.
+Here $Q/P\ge N^{49/100000}$ for every $N$ in range, and
+$Q/P\ge N^{149/100000}$ for even $N$.
+With $F=\prod_{\ell\le z}\ell$ over primes, this is the cost of
+discarding the entire band $P<p\le Q$ from the $D=1$ count in that
+theorem: $F\le N^{1/100000}$ for sufficiently large $N$, and $P>z$.
+For every remaining prime, a contributing $t$ is the least nonnegative
+residue of $u\bar p$ modulo $N$. For even $N$ it satisfies $t<N^{.999}$,
+and no remaining prime contributes to both $u$ and $-u$.
 \end{proposition}
 
 \begin{proof}
-First fix $1\le b\le X$ with $(b,N)=1$, put $s=b/W$,
-$E=\lceil2W/(RbN)\rceil$, and consider
+For a divisor $1\le b\le X$ with $(b,N)=1$, put $s=b/W$,
+$E=\lceil 2W/(RbN)\rceil$. The class sum on this divisor is
 \[
  A_b(u)=\sum_{R<p\le U}^{*}\log p
- \sum_{\substack{0\le t<EN\\t\equiv u\bar b\bar p\ (N)}}g(pts).
+ \sum_{\substack{0\le t<EN\\t\equiv u\bar b\bar p\ (N)}}g(pts),
 \]
-The star imposes primality and $(p,N)=1$. Samples with $t\ge EN$
-vanish. Average each inner row over six independent forward shifts
-of its residue by $j\in\{0,\ldots,K-1\}$, where $K=\lceil X^{985}\rceil$.
-Each original row has $E$ samples. A total shift of at most $6K$
-changes each test value by at most $(6KUs)^{1/2}$ by Cauchy--Schwarz.
-Terms crossing the endpoints vanish since $6KUs\le24X^{-12}\le1$
-and $RENs\ge2$. Since $E\le3X^2$ and $U\log U\ll X^{1002}$,
-the change in $A_b(u)$ is $O(X^{998})$.
+where the star imposes primality and $(p,N)=1$. Samples at $t\ge EN$
+vanish. There are $E$ samples in each row, and
+$Eb\le 2W/(RN)+b\le 3X^2$. Average each row over six independent
+forward shifts of its residue by $j\in\{0,\ldots,K-1\}$, with
+$K=\lceil X^{987}\rceil$. For total shift at most $6K$, Cauchy--Schwarz
+bounds the change per sample by $(6KUs)^{1/2}\le5b/X^5$.
+The endpoints give no boundary term since $6KUs\le24b/X^{10}\le1$
+and $RENs\ge2$. Chebyshev's bound $\sum_{p\le U}\log p\le(\log4)U$
+therefore gives a total change $O(U E b/X^5)=O(X^{999})$ per class.
 
-Write $m(h)=K^{-1}\sum_{0\le j<K}e_N(hj)$. The six shifts give
-the Fourier multiplier $m(h)^6$. Parseval gives $\sum_h|m(h)|^2=N/K$,
-and $|m(h)|\le1$. For $h\ne0$ the complete periods of length
-$N/(h,N)$ in the defining sum vanish. Consequently
+The multiplier for one shift is $m(h)=K^{-1}\sum_{0\le j<K}e_N(hj)$.
+Parseval gives $\sum_h|m(h)|^2=N/K$, and $|m(h)|\le1$. For $h\ne0$
+the complete periods of length $N/(h,N)$ in the defining sum vanish, so
 \[
- \sum_h |m(h)|^6\le X^{15},\qquad
- \sum_{\substack{h\ne0\\(h,N)>X^{20}}}|m(h)|^6
- \le \left(\frac{N}{KX^{20}}\right)^4\frac NK\le X^{-5}.
+ \sum_h |m(h)|^6\le X^{13},\qquad
+ \sum_{\substack{h\ne0\\(h,N)>X^{18}}}|m(h)|^6
+ \le \left(\frac{N}{KX^{18}}\right)^4\frac NK\le X^{-7}.
 \]
-In the difference of two shifted counts the zero frequency cancels.
-If $(h,N)\le X^{20}$, the conductor $q=N/(h,N)$ is at least $X^{980}$.
-The reduced numerator of $e_N(hu\bar b\bar p)$ is a unit modulo $q$.
-For each $t$, partial summation in \eqref{eq:critical-prime-inverse}
-therefore bounds the sum with weight $g(pts)$ by $O(X^{982})$.
-This estimate is uniform in $t$: for $ts>0$ one truncates at $p\,ts\le2$,
-where the variation is at most $\int_0^2|g'|\le\sqrt2$.
-For $ts=0$ every sample vanishes. The other nonzero frequencies cost
-$O(U\log U)$ each. Fourier inversion contributes $1/N$ and there
-are $EN$ possible values of $t$. Thus the shifted difference is
+In the two-class difference the zero frequency cancels.
+For $(h,N)\le X^{18}$ the prime sum with phase $e_N(hu\bar b\bar p)$
+is $O(X^{983})$ on every prefix of the band. For even $N$ this is
+the lifted estimate following \eqref{eq:critical-prime-inverse}.
+For odd $N$ the conductor is at least $X^{982}$ and
+\eqref{eq:critical-prime-inverse} gives $O(X^{982})$.
+Partial summation preserves the bound after inserting $g(pts)$:
+if $ts>0$ one truncates at $p\,ts\le2$, on which the variation
+is at most $\int_0^2 |g'|\le\sqrt2$. If $ts=0$ all samples vanish.
+At the remaining nonzero frequencies Chebyshev's bound gives $O(U)$.
+Fourier inversion costs $1/N$ for each of the $EN$ cofactor samples.
+Thus the shifted difference is
 \[
- \ll E\bigl(X^{15}X^{982}+X^{-5}X^{1002}\bigr)\ll X^{999}.
+ \ll E\bigl(X^{13}X^{983}+X^{-7}X^{1002}\bigr)\ll X^{998}.
 \]
-Restoring the original rows and dividing by $\sqrt W\ge X^{999}\sqrt X$
-gives $O(X^{-1/2})$ per divisor $b$.
+Restoring the rows and dividing by $\sqrt W\ge X^{999}\sqrt X$ gives
+$O(X^{-1/2})$ per divisor.
 
-Expand $\mathbf1_{(t,F)=1}$ as $\sum_{b\mid(t,F)}\mu(b)$ and put
-$t=bk$. Divisors sharing a factor with $N$ contribute nothing in a
-unit class. The samples at $t=0,1$ vanish since $U\le W$.
-All $b\mid F$ satisfy $b\le X$, so summing the preceding bound costs
-at most $F X^{-1/2}\le X^{-49/100}$. Finally
-$X^{999}+1\le\sqrt W\le P$ and $P X^{49/100}\le X^{1001}$.
-Since $X^{1001}\le\lfloor2X^{1001}\rfloor$, these inequalities give both endpoint bounds.
-For a surviving sample, $p>2X^{1001}$ and $pt\le2W\le2X^{2001}$,
-so $t<X^{1000}=N$. The congruence $pt\equiv u\pmod N$ now fixes $t$.
+Expand $\mathbf1_{(t,F)=1}$ as $\sum_{b\mid(t,F)}\mu(b)$ and put $t=bk$.
+Nonunit divisors have no samples in either class, and $t=0,1$
+give zero since $U\le W$. Summing costs at most $FX^{-1/2}\le X^{-49/100}$.
+Finally $X^{999}+1\le\sqrt W\le P$ and $PX^{49/100}\le X^{1001}$.
+The inequality $\lfloor 2Y\rfloor\ge Y$ for $Y\ge1$ gives both cutoff gains.
+If $p>Q$, then $pt\le2W$ implies $t<N$ in the odd case and
+$t<X^{999}=N/X\le N/2$ in the even case. Positive cofactors in
+opposite classes would have a sum divisible by $N$; in the even case
+their sum lies strictly between $0$ and $N$.
 \end{proof}

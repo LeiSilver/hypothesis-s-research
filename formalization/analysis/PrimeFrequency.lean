@@ -185,25 +185,34 @@ private lemma partial_sum_test (L U : ℕ) (f w : ℕ → ℂ) (C : ℝ)
   · rw [sum_mul]; refine (norm_sum_le _ _).trans (sum_le_sum ?_)
     intro j hj; rw [norm_mul]; exact mul_le_mul_of_nonneg_left (bounds j (mem_range.mp hj).le) (norm_nonneg _)
 
+section
+variable (ok : ℕ → Prop) (D H B : ℕ)
+variable (prefixBound : ∃ C : ℝ, 0<C ∧ ∀ (N L U h : ℕ) [NeZero N], L≤U →
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    ok N → 2≤X → ((N.gcd h:ℕ):ℝ)≤X^D → (U:ℝ)≤2*X^H → ∀ b : ZMod N, IsUnit b →
+    ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
+      (Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹))‖≤C*X^B)
+include prefixBound
+
 /-- A sampled energy test in the prime variable, at the original modulus. -/
 private lemma tested_prime_frequency_local :
     ∃ C : ℝ, 0<C ∧ ∀ (N L U h : ℕ) [NeZero N],
     let X := (N:ℝ)^((1:ℝ)/1000)
-    2≤X → ((N.gcd h:ℕ):ℝ)≤X^20 → (U:ℝ)≤2*X^1001 → ∀ b : ZMod N, IsUnit b →
+    ok N → 2≤X → ((N.gcd h:ℕ):ℝ)≤X^D → (U:ℝ)≤2*X^H → ∀ b : ZMod N, IsUnit b →
     ∀ (g v : ℝ → ℂ), MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
     (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 → ∀ s : ℝ, 0≤s → (U:ℝ)*s≤4 →
     ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
-      g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹)))‖≤C*X^982 := by
-  obtain ⟨C,cp,base⟩ := critical_prime_frequency
+      g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹)))‖≤C*X^B := by
+  obtain ⟨C,cp,base⟩ := prefixBound
   refine ⟨4*C,by positivity,?_⟩
-  intro N L U h inst X x2 gcd cap b ub g v hv prim support unit s sn us
+  intro N L U h inst X valid x2 gcd cap b ub g v hv prim support unit s sn us
   let w (n : ℕ) : ℂ := if n.Prime ∧ n.Coprime N then
     (Real.log n:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(n:ZMod N)⁻¹)) else 0
   have xn : 0<X := by linarith
-  have pre (j : ℕ) (hj : j≤U) : ‖∑ n ∈ Ioc L j,w n‖≤C*X^982 := by
+  have pre (j : ℕ) (hj : j≤U) : ‖∑ n ∈ Ioc L j,w n‖≤C*X^B := by
     by_cases lj : L≤j
     · dsimp only [w]; rw [← sum_filter]
-      exact base N L j h lj x2 gcd ((show (j:ℝ)≤U by exact_mod_cast hj).trans cap) b ub
+      exact base N L j h lj valid x2 gcd ((show (j:ℝ)≤U by exact_mod_cast hj).trans cap) b ub
     · rw [Ioc_eq_empty_of_le (by omega : j≤L),sum_empty,norm_zero]; positivity
   let f (n : ℕ) := g (n*s)
   have se := sampled_shift_energy g v hv prim U 0 s s sn le_rfl
@@ -218,29 +227,29 @@ private lemma tested_prime_frequency_local :
     have e := se.trans ((mul_le_mul_of_nonneg_left unit sn).trans_eq (mul_one s))
     exact (mul_le_mul_of_nonneg_left e (Nat.cast_nonneg U)).trans (by linarith)
   have endcap := energy_test_bound g v hv prim support unit (U*s) (mul_nonneg (Nat.cast_nonneg _) sn)
-  have cut := partial_sum_test L U f w (C*X^982) pre
+  have cut := partial_sum_test L U f w (C*X^B) pre
   have eqSum : (∑ n ∈ Ioc L U,f n*w n)=∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
       g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹))) := by
     rw [sum_filter]; apply sum_congr rfl; intro p _; dsimp only [w,f]; split_ifs <;> simp
   rw [← eqSum]
   exact cut.trans ((mul_le_mul_of_nonneg_right (by change ‖g ((U:ℝ)*s)‖+_≤4; linarith : ‖f U‖+(∑ j ∈ range U,‖f j-f (j+1)‖)≤4)
-    (by positivity : 0≤C*X^982)).trans_eq (by ring))
+    (by positivity : 0≤C*X^B)).trans_eq (by ring))
 
 
 /-- Uniform energy testing at any nonnegative scale. Support truncates the
 prime interval before the variation estimate is applied. -/
-theorem critical_tested_prime_frequency :
+private lemma tested_from_prefixes :
     ∃ C : ℝ, 0<C ∧ ∀ (N L U h : ℕ) [NeZero N],
     let X := (N:ℝ)^((1:ℝ)/1000)
-    2≤X → ((N.gcd h:ℕ):ℝ)≤X^20 → (U:ℝ)≤2*X^1001 → ∀ b : ZMod N, IsUnit b →
+    ok N → 2≤X → ((N.gcd h:ℕ):ℝ)≤X^D → (U:ℝ)≤2*X^H → ∀ b : ZMod N, IsUnit b →
     ∀ (g v : ℝ → ℂ), MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
     (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 → ∀ s : ℝ, 0≤s →
     ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
-      g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹)))‖≤C*X^982 := by
+      g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹)))‖≤C*X^B := by
   classical
-  obtain ⟨C,cp,h⟩ := tested_prime_frequency_local
+  obtain ⟨C,cp,h⟩ := tested_prime_frequency_local ok D H B prefixBound
   refine ⟨C,cp,?_⟩
-  intro N L U i inst X x2 gi uX b ub g v hv prim zero unit s sn
+  intro N L U i inst X valid x2 gi uX b ub g v hv prim zero unit s sn
   let A (Y : ℕ) := (Ioc L Y).filter (fun p => p.Prime ∧ p.Coprime N)
   let S := (A U).filter (fun p : ℕ => (p:ℝ)*s≤2)
   let f (p : ℕ) := g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((i:ZMod N)*(b*(p:ZMod N)⁻¹)))
@@ -261,9 +270,40 @@ theorem critical_tested_prime_frequency :
       · intro hp; obtain ⟨w,co⟩ := mem_filter.mp hp; obtain ⟨lp,pv⟩ := mem_Ioc.mp w
         exact mem_filter.mpr ⟨mem_filter.mpr ⟨mem_Ioc.mpr ⟨lp,pv.trans y⟩,co⟩,
           (mul_le_mul_of_nonneg_right (show (p:ℝ)≤V by exact_mod_cast pv) sn).trans vs⟩
-    rw [eq]; exact h N L V i x2 gi ((show (V:ℝ)≤U by exact_mod_cast y).trans uX) b ub g v hv prim zero unit s sn (by linarith)
+    rw [eq]; exact h N L V i valid x2 gi ((show (V:ℝ)≤U by exact_mod_cast y).trans uX) b ub g v hv prim zero unit s sn (by linarith)
   · rw [not_nonempty_iff_eq_empty.mp ne,sum_empty,norm_zero]; exact mul_nonneg cp.le (pow_nonneg (by linarith) _)
 
+end
+
+/-- Energy testing at the original conductor and prime cutoffs. -/
+theorem critical_tested_prime_frequency :
+    ∃ C : ℝ, 0<C ∧ ∀ (N L U h : ℕ) [NeZero N],
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    2≤X → ((N.gcd h:ℕ):ℝ)≤X^20 → (U:ℝ)≤2*X^1001 → ∀ b : ZMod N, IsUnit b →
+    ∀ (g v : ℝ → ℂ), MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
+    (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 → ∀ s : ℝ, 0≤s →
+    ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
+      g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹)))‖≤C*X^982 := by
+  obtain ⟨C,cp,short⟩ := critical_prime_frequency
+  have pre := tested_from_prefixes (fun _ => True) 20 1001 982
+    ⟨C,cp,fun N L U h inst lu _ => short N L U h lu⟩
+  obtain ⟨C',cp',result⟩ := pre
+  exact ⟨C',cp',fun N L U h inst => result N L U h trivial⟩
+
 #print axioms critical_tested_prime_frequency
+
+/-- The lifted even-modulus estimate with the original energy test at every scale. -/
+theorem stretched_tested_prime_frequency :
+    ∃ C : ℝ, 0<C ∧ ∀ (N L U h : ℕ) [NeZero N],
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    Even N → 2≤X → ((N.gcd h:ℕ):ℝ)≤X^18 → (U:ℝ)≤2*X^1002 → ∀ b : ZMod N, IsUnit b →
+    ∀ (g v : ℝ → ℂ), MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
+    (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 → ∀ s : ℝ, 0≤s →
+    ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
+      g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹)))‖≤C*X^983 := by
+  obtain ⟨C,cp,long⟩ := stretched_prime_frequency
+  exact tested_from_prefixes Even 18 1002 983 ⟨C,cp,fun N L U h inst lu even => long N L U h even lu⟩
+
+#print axioms stretched_tested_prime_frequency
 
 end HypothesisS
