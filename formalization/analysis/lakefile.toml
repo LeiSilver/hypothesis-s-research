@@ -1,6 +1,6 @@
 name = "hypothesis_s_analysis"
 version = "0.1.0"
-defaultTargets = ["CofactorRows", "RoughPrimePacket", "SquarefreePacket", "CutSieve", "SemiprimePacket", "SemiprimeDensity", "SignedCofactor"]
+defaultTargets = ["CofactorRows", "RoughPrimePacket", "SquarefreePacket", "CutSieve", "SemiprimePacket", "SemiprimeDensity", "SignedCofactor", "VaughanPacket"]
 
 [[require]]
 name = "mathlib"
@@ -33,3 +33,6 @@ name = "SemiprimeDensity"
 
 [[lean_lib]]
 name = "SignedCofactor"
+
+[[lean_lib]]
+name = "VaughanPacket"

@@ -10,10 +10,10 @@ open Finset ArithmeticFunction
 open scoped ArithmeticFunction.Moebius
 namespace HypothesisS
 
-private def gridCount {N : ℕ} (a b c : ℕ) (u : ZMod N) : ℕ :=
+@[expose] def gridCount {N : ℕ} (a b c : ℕ) (u : ZMod N) : ℕ :=
   ((Ioc a b).filter (fun k : ℕ => (c:ZMod N)*k=u)).card
 
-private lemma grid_count_difference {N : ℕ} (hn : 0<N) (a b c : ℕ)
+theorem grid_count_difference {N : ℕ} (hn : 0<N) (a b c : ℕ)
     (u v : ZMod N) (hu : IsUnit u) (hv : IsUnit v) :
     |(gridCount a b c u:ℝ)-gridCount a b c v| ≤ 1 := by
   let _ : NeZero N := ⟨hn.ne'⟩
@@ -45,14 +45,17 @@ private lemma grid_count_difference {N : ℕ} (hn : 0<N) (a b c : ℕ)
       exact hc (isUnit_of_mul_isUnit_left (show IsUnit ((c:ZMod N)*k) by rw [eq]; exact hz))
     rw [empty u hu,empty v hv]; norm_num
 
+#print axioms grid_count_difference
+
 /-- Candidate large factors when the cofactor is q and the product lies in (A,B]. -/
-private def classFactors {N : ℕ} (A B q : ℕ) (u : ZMod N) : Finset ℕ :=
+@[expose] def classFactors {N : ℕ} (A B q : ℕ) (u : ZMod N) : Finset ℕ :=
   (Ioc (A/q) (B/q)).filter (fun n : ℕ => (q:ZMod N)*n=u)
 
-private lemma divisor_class_count {N : ℕ} (A B q d : ℕ) (hd : 0<d) (u : ZMod N) :
-    ((classFactors A B q u).filter (fun n => d∣n)).card =
-      gridCount (A/q/d) (B/q/d) (q*d) u := by
-  apply card_bij' (fun n _ => n/d) (fun k _ => k*d)
+/-- Reindex an arbitrary weight on multiples of a fixed divisor in a residue class. -/
+theorem cofactor_divisor_row {N : ℕ} (A B q d : ℕ) (hd : 0<d) (u : ZMod N) (f : ℕ → ℝ) :
+    (∑ n ∈ (classFactors A B q u).filter (fun n => d∣n), f (n/d)) =
+      ∑ k ∈ (Ioc (A/q/d) (B/q/d)).filter (fun k : ℕ => ((q*d:ℕ):ZMod N)*k=u), f k := by
+  apply sum_bij' (fun n _ => n/d) (fun k _ => k*d)
   · intro n hn; obtain ⟨hn,dv⟩ := mem_filter.mp hn
     obtain ⟨bound,eq⟩ := mem_filter.mp hn; obtain ⟨lo,hi⟩ := mem_Ioc.mp bound
     have fac := Nat.div_mul_cancel dv
@@ -65,6 +68,15 @@ private lemma divisor_class_count {N : ℕ} (A B q d : ℕ) (hd : 0<d) (u : ZMod
     push_cast at eq ⊢; simpa [mul_assoc,mul_left_comm,mul_comm] using eq
   · intro n hn; exact Nat.div_mul_cancel (mem_filter.mp hn).2
   · intro k _; exact Nat.mul_div_cancel _ hd
+  · intro _ _; rfl
+
+#print axioms cofactor_divisor_row
+
+private lemma divisor_class_count {N : ℕ} (A B q d : ℕ) (hd : 0<d) (u : ZMod N) :
+    ((classFactors A B q u).filter (fun n => d∣n)).card =
+      gridCount (A/q/d) (B/q/d) (q*d) u := by
+  have eq := cofactor_divisor_row A B q d hd u (fun _ => 1)
+  simpa [gridCount] using eq
 
 /-- The contribution of divisors above D in the logarithmic Möbius formula. -/
 noncomputable def longLogDivisors (D n : ℕ) : ℝ :=
@@ -89,7 +101,7 @@ private lemma mangoldt_split (D n : ℕ) (hn : 0<n) :
 
 
 /-- A factor sum on the actual product interval in a single residue class. -/
-noncomputable def cofactorClassSum {N : ℕ} (A B : ℕ) (Q : Finset ℕ) (u : ZMod N)
+@[expose] noncomputable def cofactorClassSum {N : ℕ} (A B : ℕ) (Q : Finset ℕ) (u : ZMod N)
     (f : ℕ → ℝ) : ℝ := ∑ q ∈ Q, ∑ n ∈ classFactors A B q u, f n
 
 private lemma short_class_difference {N : ℕ} (hn : 0<N) (A B D : ℕ) (Q : Finset ℕ)
@@ -123,10 +135,16 @@ private lemma short_class_difference {N : ℕ} (hn : 0<N) (A B D : ℕ) (Q : Fin
 /-- The logarithmic weight of an ordinary prime mark. -/
 noncomputable def ordinaryMark (n : ℕ) : ℝ := if n.Prime then Real.log n else 0
 
-private lemma power_loss {N : ℕ} (hn : 0<N) (A B X : ℕ) (hx : 1≤X)
+/-- Restrict the lower endpoint separately for each cofactor. -/
+@[expose] noncomputable def cofactorSliceSum {N : ℕ} (lo : ℕ → ℕ) (B : ℕ) (Q : Finset ℕ)
+    (u : ZMod N) (f : ℕ → ℝ) : ℝ :=
+  ∑ q ∈ Q, ∑ n ∈ classFactors (lo q) B q u, f n
+
+/-- The excess von Mangoldt mass is nonnegative and bounded uniformly in a unit class. -/
+theorem cofactor_prime_power_loss {N : ℕ} (hn : 0<N) (lo : ℕ → ℕ) (B X : ℕ) (hx : 1≤X)
     (Q : Finset ℕ) (qr : ∀ q ∈ Q, q<N ∧ B/q≤X) (u : ZMod N) (hu : IsUnit u) :
-    0 ≤ cofactorClassSum A B Q u vonMangoldt-cofactorClassSum A B Q u ordinaryMark ∧
-    cofactorClassSum A B Q u vonMangoldt-cofactorClassSum A B Q u ordinaryMark ≤
+    0 ≤ (cofactorSliceSum lo B Q u vonMangoldt-cofactorSliceSum lo B Q u ordinaryMark) ∧
+    (cofactorSliceSum lo B Q u vonMangoldt-cofactorSliceSum lo B Q u ordinaryMark) ≤
       2*Real.sqrt X*Real.log X := by
   classical
   let _ : NeZero N := ⟨hn.ne'⟩
@@ -136,36 +154,38 @@ private lemma power_loss {N : ℕ} (hn : 0<N) (A B X : ℕ) (hx : 1≤X)
     dsimp [ordinaryMark,loss]; split_ifs with h
     · simp [vonMangoldt_apply_prime h]
     · simp
-  have eq : cofactorClassSum A B Q u vonMangoldt-cofactorClassSum A B Q u ordinaryMark=
-      ∑ q ∈ Q, ∑ n ∈ classFactors A B q u, loss n := by
-    dsimp [cofactorClassSum]; simp_rw [← sum_sub_distrib]; simp only [diff]
+  have eq : (cofactorSliceSum lo B Q u vonMangoldt-cofactorSliceSum lo B Q u ordinaryMark)=
+      ∑ q ∈ Q, ∑ n ∈ classFactors (lo q) B q u, loss n := by
+    dsimp only [cofactorSliceSum]; simp_rw [← sum_sub_distrib]; simp only [diff]
   rw [eq]; refine ⟨sum_nonneg (fun _ _ => sum_nonneg (fun n _ => nn n)),?_⟩
   let I := Ioc 0 X
-  have sub (q : ℕ) (hq : q∈Q) : classFactors A B q u ⊆ I := by
+  have sub (q : ℕ) (hq : q∈Q) : classFactors (lo q) B q u ⊆ I := by
     intro n h; obtain ⟨lo,hi⟩ := mem_Ioc.mp (mem_filter.mp h).1
     exact mem_Ioc.mpr ⟨(Nat.zero_le _).trans_lt lo,hi.trans (qr q hq).2⟩
-  have total : (∑ q ∈ Q, ∑ n ∈ classFactors A B q u, loss n) ≤ ∑ n ∈ I,loss n := by
+  have total : (∑ q ∈ Q, ∑ n ∈ classFactors (lo q) B q u, loss n) ≤ ∑ n ∈ I,loss n := by
     calc
-      _ = ∑ q ∈ Q, ∑ n ∈ I, if n∈classFactors A B q u then loss n else 0 := by
+      _ = ∑ q ∈ Q, ∑ n ∈ I, if n∈classFactors (lo q) B q u then loss n else 0 := by
         apply sum_congr rfl; intro q hq
         rw [← sum_filter,filter_mem_eq_inter,inter_eq_right.mpr (sub q hq)]
       _ ≤ _ := by
         rw [sum_comm]; apply sum_le_sum; intro n _
         rw [← sum_filter,sum_const,nsmul_eq_mul]
-        have ct : (Q.filter (fun q => n∈classFactors A B q u)).card ≤ 1 := by
+        have ct : (Q.filter (fun q => n∈classFactors (lo q) B q u)).card ≤ 1 := by
           apply card_le_one.mpr; intro a ha b hb
           obtain ⟨aq,am⟩ := mem_filter.mp ha; obtain ⟨bq,bm⟩ := mem_filter.mp hb
           have ea := (mem_filter.mp am).2; have eb := (mem_filter.mp bm).2
           have nu := isUnit_of_mul_isUnit_right (show IsUnit ((a:ZMod N)*n) by rw [ea]; exact hu)
           have same := congrArg ZMod.val (nu.mul_right_cancel (ea.trans eb.symm))
           simpa only [ZMod.val_natCast,Nat.mod_eq_of_lt (qr a aq).1,Nat.mod_eq_of_lt (qr b bq).1] using same
-        simpa using mul_le_mul_of_nonneg_right (show ((Q.filter (fun q => n∈classFactors A B q u)).card:ℝ)≤1 by exact_mod_cast ct) (nn n)
+        simpa using mul_le_mul_of_nonneg_right (show ((Q.filter (fun q => n∈classFactors (lo q) B q u)).card:ℝ)≤1 by exact_mod_cast ct) (nn n)
   refine total.trans ?_
   have cheb := Chebyshev.psi_sub_theta_eq_sum_not_prime (X:ℝ)
   rw [Nat.floor_natCast,sum_filter] at cheb
   have same : (∑ n ∈ I, loss n)=Chebyshev.psi X-Chebyshev.theta X := by
     rw [cheb]; apply sum_congr rfl; intro n _; by_cases h : n.Prime <;> simp [loss,h]
   rw [same]; exact Chebyshev.psi_sub_theta_le (by exact_mod_cast hx)
+
+#print axioms cofactor_prime_power_loss
 
 private lemma mark_row_bound {N : ℕ} (hn : 0<N) (A B D X : ℕ) (hx : 1≤X)
     (Q : Finset ℕ) (qr : ∀ q ∈ Q, q<N ∧ B/q≤X) (u v : ZMod N) (hu : IsUnit u) (hv : IsUnit v) :
@@ -177,9 +197,12 @@ private lemma mark_row_bound {N : ℕ} (hn : 0<N) (A B D X : ℕ) (hx : 1≤X)
     dsimp [cofactorClassSum]; simp_rw [← sum_sub_distrib]; apply sum_congr rfl
     intro q _; apply sum_congr rfl; intro n h
     exact mangoldt_split D n ((Nat.zero_le _).trans_lt (mem_Ioc.mp (mem_filter.mp h).1).1)
-  have pu := power_loss hn A B X hx Q qr u hu
-  have pv := power_loss hn A B X hx Q qr v hv
+  have pu := cofactor_prime_power_loss hn (fun _ => A) B X hx Q qr u hu
+  have pv := cofactor_prime_power_loss hn (fun _ => A) B X hx Q qr v hv
   have sh := short_class_difference hn A B D Q u v hu hv
+  dsimp only [cofactorSliceSum] at pu pv
+  dsimp only [cofactorClassSum] at sh ⊢
+  dsimp only [cofactorClassSum] at identity
   rw [abs_le] at sh ⊢
   constructor <;> linarith [identity u,identity v,pu.1,pu.2,pv.1,pv.2,sh.1,sh.2]
 
@@ -233,20 +256,23 @@ theorem critical_long_mark_prefix (N Y A B : ℕ) (hy : 2≤Y) (size : Y^8≤N) 
 
 open MeasureTheory
 
+/-- Test a real arithmetic weight in a single class at the product height W. -/
+@[expose] noncomputable def testedCofactorSum {N : ℕ} (B : ℕ) (W : ℝ) (Q : Finset ℕ) (u : ZMod N)
+    (g : ℝ → ℂ) (w : ℕ → ℝ) : ℂ :=
+  ∑ q ∈ Q, ∑ n ∈ classFactors 0 B q u, g ((q:ℝ)*n/W) * (w n:ℂ)
+
 /-- The physical weighted sum, with the ordinary prime weight minus its long-divisor model. -/
 noncomputable def weightedMarkError {N : ℕ} (B D : ℕ) (W : ℝ) (Q : Finset ℕ) (u : ZMod N)
     (g : ℝ → ℂ) : ℂ :=
-  ∑ q ∈ Q, ∑ n ∈ classFactors 0 B q u,
-    g ((q:ℝ)*n/W) * ((ordinaryMark n-longLogDivisors D n:ℝ):ℂ)
+  testedCofactorSum B W Q u g (fun n => ordinaryMark n-longLogDivisors D n)
 
-private lemma prefix_expansion {N : ℕ} (B D : ℕ) (W : ℝ) (Q : Finset ℕ)
+private lemma prefix_expansion {N : ℕ} (B : ℕ) (w : ℕ → ℝ) (W : ℝ) (Q : Finset ℕ)
     (pos : ∀ q ∈ Q,0<q) (u : ZMod N) (g : ℝ → ℂ) (right : g ((B+1:ℕ)/W)=0) :
-    weightedMarkError B D W Q u g =
+    testedCofactorSum B W Q u g w =
       ∑ j ∈ range (B+1), (g ((j:ℝ)/W)-g ((j+1:ℕ)/W)) *
-        ((cofactorClassSum 0 j Q u (fun n => ordinaryMark n-longLogDivisors D n):ℝ):ℂ) := by
+        ((cofactorClassSum 0 j Q u w:ℝ):ℂ) := by
   classical
   let f (j : ℕ) := g ((j:ℝ)/W)
-  let w (n : ℕ) := ordinaryMark n-longLogDivisors D n
   let c (j : ℕ) := f j-f (j+1)
   have expansion (m : ℕ) (hm : m≤B) : f m=∑ j ∈ range (B+1), if m≤j then c j else 0 := by
     have eq : (range (B+1)).filter (fun j => m≤j)=Ico m (B+1) := by ext j; simp [and_comm]
@@ -280,29 +306,21 @@ private lemma prefix_expansion {N : ℕ} (B D : ℕ) (W : ℝ) (Q : Finset ℕ)
       dsimp [cofactorClassSum]; push_cast; rw [mul_sum]; apply sum_congr rfl; intro q hq
       rw [← sum_filter,cut q j hq (by have := mem_range.mp hj; omega),mul_sum]
 
-/-- The short-divisor and proper-power errors cancel on the full first-derivative unit ball
-of a critical packet. -/
-theorem critical_long_mark_energy (N Y : ℕ) (hy : 2≤Y) (size : Y^8≤N) (W : ℝ)
-    (low : (N:ℝ)^2≤W) (high : W≤2*(N:ℝ)^2) (Q : Finset ℕ) (sector : Q⊆Ioc (Y^2) (Y^4))
-    (u v : ZMod N) (hu : IsUnit u) (hv : IsUnit v) (g h : ℝ → ℂ) (hh : MemLp h 2 volume)
+/-- Uniform sharp prefix control transfers to all first-derivative tests. -/
+theorem cofactor_energy_of_prefix {N : ℕ} (B : ℕ) (W : ℝ) (w1 : 1≤W)
+    (edge : 2*W≤(B+1:ℕ) ∧ ((B+1:ℕ):ℝ)≤3*W) (Q : Finset ℕ)
+    (pos : ∀ q ∈ Q, 0<q) (u v : ZMod N) (f : ℕ → ℝ) (C : ℝ) (hc : 0≤C)
+    (bounds : ∀ j≤B, |cofactorClassSum 0 j Q u f-cofactorClassSum 0 j Q v f|≤C)
+    (g h : ℝ → ℂ) (hh : MemLp h 2 volume)
     (primitive : ∀ a b, a≤b → g b-g a=∫ x in a..b,h x) (support : ∀ x, 2≤x → g x=0)
     (unit : (∫ x, ‖h x‖^2)≤1) :
-    ‖weightedMarkError ⌊2*W⌋₊ (Y^3) W Q u g-weightedMarkError ⌊2*W⌋₊ (Y^3) W Q v g‖ /
-      N ≤ 10*Real.log (4*(N:ℝ)^2)/Y := by
+    ‖testedCofactorSum B W Q u g f-testedCofactorSum B W Q v g f‖≤2*C := by
   classical
-  let B := ⌊2*W⌋₊
   let T := B+1
-  let f (n : ℕ) := ordinaryMark n-longLogDivisors (Y^3) n
   let c (j : ℕ) := g ((j:ℝ)/W)-g ((j+1:ℕ)/W)
-  have hn : 0<N := (pow_pos (by omega : 0<Y) 8).trans_le size
-  have nr : 0<(N:ℝ) := by exact_mod_cast hn
-  have w1 : 1≤W := (show (1:ℝ)≤(N:ℝ)^2 by exact_mod_cast (by positivity : 0<N^2)).trans low
   have wp : 0<W := by linarith
-  have br : (B:ℝ)≤2*W := Nat.floor_le (by positivity)
-  have tr : (T:ℝ)≤3*W := by dsimp [T]; push_cast; linarith
-  have right : g ((B+1:ℕ)/W)=0 := support _ ((le_div_iff₀ wp).mpr (by
-    have lim := Nat.lt_floor_add_one (2*W); dsimp [B]; push_cast; linarith))
-  have pos (q : ℕ) (hq : q∈Q) : 0<q := (Nat.zero_le _).trans_lt (mem_Ioc.mp (sector hq)).1
+  have tr : (T:ℝ)≤3*W := edge.2
+  have right : g ((B+1:ℕ)/W)=0 := support _ ((le_div_iff₀ wp).mpr edge.1)
   have mass : (∑ j ∈ range T, ‖c j‖)≤2 := by
     have inc := sampled_shift_energy g h hh primitive T 0 (1/W) (1/W) (by positivity) le_rfl
     have same (j : ℕ) : ‖g (0+j*(1/W)+1/W)-g (0+j*(1/W))‖=‖c j‖ := by
@@ -316,27 +334,47 @@ theorem critical_long_mark_energy (N Y : ℕ) (hy : 2≤Y) (size : Y^8≤N) (W :
     have scaled := (div_le_iff₀ wp).mpr tr
     rw [mul_one] at le; rw [← div_eq_mul_one_div] at le
     nlinarith
+  rw [prefix_expansion B f W Q pos u g right,prefix_expansion B f W Q pos v g right,← sum_sub_distrib]
+  calc
+    _ ≤ ∑ j ∈ range T, ‖c j‖*C := by
+      refine (norm_sum_le _ _).trans (sum_le_sum ?_); intro j hj
+      rw [← mul_sub,norm_mul]; apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+      rw [← Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs]
+      exact bounds j (Nat.le_of_lt_succ (mem_range.mp hj))
+    _ ≤ _ := by rw [← sum_mul]; exact mul_le_mul_of_nonneg_right mass hc
+
+#print axioms cofactor_energy_of_prefix
+
+/-- The short-divisor and proper-power errors cancel on the full first-derivative unit ball
+of a critical packet. -/
+theorem critical_long_mark_energy (N Y : ℕ) (hy : 2≤Y) (size : Y^8≤N) (W : ℝ)
+    (low : (N:ℝ)^2≤W) (high : W≤2*(N:ℝ)^2) (Q : Finset ℕ) (sector : Q⊆Ioc (Y^2) (Y^4))
+    (u v : ZMod N) (hu : IsUnit u) (hv : IsUnit v) (g h : ℝ → ℂ) (hh : MemLp h 2 volume)
+    (primitive : ∀ a b, a≤b → g b-g a=∫ x in a..b,h x) (support : ∀ x, 2≤x → g x=0)
+    (unit : (∫ x, ‖h x‖^2)≤1) :
+    ‖weightedMarkError ⌊2*W⌋₊ (Y^3) W Q u g-weightedMarkError ⌊2*W⌋₊ (Y^3) W Q v g‖ /
+      N ≤ 10*Real.log (4*(N:ℝ)^2)/Y := by
+  let f (n : ℕ) := ordinaryMark n-longLogDivisors (Y^3) n
+  have hn : 0<N := (pow_pos (by omega : 0<Y) 8).trans_le size
+  have nr : 0<(N:ℝ) := by exact_mod_cast hn
+  have w1 : 1≤W := (show (1:ℝ)≤(N:ℝ)^2 by exact_mod_cast (by positivity : 0<N^2)).trans low
   let bd := 5*(N:ℝ)/Y*Real.log (4*(N:ℝ)^2)
   have nz : 0≤bd := by
     dsimp [bd]; apply mul_nonneg (by positivity); apply Real.log_nonneg
     exact_mod_cast (by nlinarith : 1≤4*N^2)
-  have sharp (j : ℕ) (hj : j∈range T) :
-      ‖((cofactorClassSum 0 j Q u f:ℝ):ℂ)-(cofactorClassSum 0 j Q v f:ℝ)‖ ≤ bd := by
-    rw [← Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs]
-    have jb : j≤B := by have := mem_range.mp hj; dsimp [T] at this; omega
-    have height : B≤4*N^2 := by exact_mod_cast (show (B:ℝ)≤4*(N:ℝ)^2 by linarith)
-    have est := critical_long_mark_prefix N Y 0 j hy size (jb.trans height) Q sector u v hu hv
+  have pos (q : ℕ) (hq : q∈Q) : 0<q := (Nat.zero_le _).trans_lt (mem_Ioc.mp (sector hq)).1
+  have bound := cofactor_energy_of_prefix ⌊2*W⌋₊ W w1 (by
+    push_cast; constructor
+    · exact (Nat.lt_floor_add_one _).le
+    · linarith [Nat.floor_le (by positivity : 0≤2*W)]) Q pos u v f bd nz (by
+    intro j hj
+    have height : ⌊2*W⌋₊≤4*N^2 := Nat.floor_le_of_le (by push_cast; linarith)
+    have est := critical_long_mark_prefix N Y 0 j hy size (hj.trans height) Q sector u v hu hv
     dsimp [cofactorClassSum,f] at est ⊢; simp_rw [sum_sub_distrib]
     convert est using 2
-    ring
-  rw [prefix_expansion B (Y^3) W Q pos u g right,prefix_expansion B (Y^3) W Q pos v g right,← sum_sub_distrib]
+    ring) g h hh primitive support unit
   apply (div_le_iff₀ nr).mpr
-  calc
-    _ ≤ ∑ j ∈ range T, ‖c j‖*bd := by
-      refine (norm_sum_le _ _).trans (sum_le_sum ?_); intro j hj
-      rw [← mul_sub,norm_mul]; exact mul_le_mul_of_nonneg_left (sharp j hj) (norm_nonneg _)
-    _ ≤ 2*bd := by rw [← sum_mul]; exact mul_le_mul_of_nonneg_right mass nz
-    _ = _ := by dsimp [bd]; ring
+  exact bound.trans_eq (by dsimp [bd]; ring)
 
 #print axioms critical_long_mark_energy
 end HypothesisS

@@ -20,6 +20,8 @@ Proposition 12.58 is `critical_semiprime_positive_density` in [SemiprimeDensity.
 
 Proposition 12.59 is in [SignedCofactor.lean](analysis/SignedCofactor.lean). `critical_long_mark_prefix` bounds the ordinary-prime discrepancy after removing short divisors of the large factor. `critical_long_mark_energy` proves the bound on the full first-derivative unit ball at real packet heights, by sampling the primitive of its square-integrable derivative.
 
+Proposition 12.60 is in [VaughanPacket.lean](analysis/VaughanPacket.lean). `critical_vaughan_prefix` and `critical_vaughan_energy` prove the two finite bounds with independent cutoffs. `critical_rough_vaughan_energy` checks the actual dyadic parameters, prime threshold, interval endpoints and normalized bound for the full set of surviving cofactors.
+
 ## Checking the modules
 
 With Elan and Python 3 installed, prepare the pinned mathlib dependencies once. From `formalization/analysis`, run

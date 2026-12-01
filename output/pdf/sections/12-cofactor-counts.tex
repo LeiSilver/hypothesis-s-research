@@ -2140,7 +2140,91 @@ Thus the sum of the absolute increments is at most $\sqrt{T/W}\le2$.
 Taking $Y=2^h$ with $h$ from \cref{prop:critical-semiprime-density}
 gives $N^{1/8}/2<Y\le N^{1/8}$. The error on the full interior
 cofactor interval is then $O(N^{-1/8}\log N)$ per normalized packet,
-also for $v=-u$. For the mixed test with $g$ supported in $[1,2]$,
-the surviving signed sum still contains all divisors $d>Y^3$ of the
-large factor. Its size and the subsequent sum over small inputs in
-$j_k$ remain open.
+also for $v=-u$. Vaughan's identity also treats the short complementary factors and allows
+the original cutoff on the large prime to be kept. This extends the
+comparison to the full rough cofactor range in a critical packet.
+
+\begin{proposition}[Bilinear reduction throughout a rough critical packet]
+\label[proposition]{prop:critical-vaughan}
+Let $N$ be a positive integer and $W$ real. Write
+$L=\lfloor\log_2 N\rfloor$, $J=1+\lfloor\log_2 L\rfloor$,
+$k=\lfloor L/(3\,200\,000J)\rfloor$ and
+$T=2^{\lfloor L/400000\rfloor-1}$. Suppose $J\ge64$,
+$N^2\le2W\le4N^2+1$, and take an integer
+$H\ge\lfloor N^{1/100000}\sqrt W\rfloor$.
+For $n\ge1$ set
+\[
+ V_T(n)=\sum_{\substack{ab=n\\ a,b>T}}
+       \left(\sum_{\substack{d\mid a\\ d>T}}\mu(d)\right)\Lambda(b),
+ \qquad e_{T,H}(n)=\mathbf1_{n>H}
+       \bigl(\mathbf1_{n\ {\rm prime}}\log n-V_T(n)\bigr).
+\]
+For any $Q\subset(2^k,4N^2/(H+1)]\cap\mathbb N$, any two unit classes
+$u,v\bmod N$, and every $g$ as in \cref{prop:critical-long-mark},
+\[
+ \frac1N\left|\sum_{q\in Q}\ \sum_{1\le qn<2W}
+       \chi_{u,v}(qn)g(qn/W)e_{T,H}(n)\right|
+ \le \frac{96}{L^{15}} .
+\]
+
+More generally, choose integers $1\le R\le N$, $2\le T\le N$ and
+$H\ge NT^4$. For $Q\subset(R^2,4N^2/(H+1)]\cap\mathbb N$ the
+right side can be replaced by $(8/R+16/T^2)\log(4N^2)$.
+For a sharp interval $A<qn\le B$, with nonnegative integer endpoints
+and $B\le4N^2$, the corresponding bound with $g=1$ and the same
+normalization is $(4/R+8/T^2)\log(4N^2)$.
+\end{proposition}
+
+\begin{proof}
+Put $Z=4N^2$ and $X=\lfloor Z/R^2\rfloor$. We keep the condition
+$n>H$ throughout. Each cofactor satisfies $qT^4\le4N$, hence $q<N$.
+The proper-power argument in \cref{prop:critical-long-mark} bounds the
+error of replacing the ordinary-prime weight by $\Lambda(n)$ in the
+class difference by $2\sqrt X\log X\le(4N/R)\log Z$.
+
+For Dirichlet convolution $*$, let $M=\mu\mathbf1_{[1,T]}$,
+$F=\Lambda\mathbf1_{[1,T]}$ and let $\mathbf1$ be the constant function
+on positive integers. Vaughan's identity \cite{VaughanElementary} gives
+\[
+ \Lambda=F+M*\log-(M*F)*\mathbf1+V_T .
+\]
+Indeed $\mu*\mathbf1$ is the convolution identity,
+$\mathbf1*\Lambda=\log$, and
+$V_T=((\mu-M)*\mathbf1)*(\Lambda-F)$. The two convoluted factors in
+$V_T$ vanish on $[1,T]$. The standalone term $F(n)$ vanishes since
+$n>H\ge T$.
+
+For fixed $q$ and a divisor $d$ in either short sum put $n=ds$.
+The cutoff $n>H$ replaces the lower endpoint $A$ of the product
+interval by $\max(A,qH)$. In the free variable $s$ the two classes
+differ in count by at most one on every subinterval, by the progression
+argument in \cref{prop:critical-long-mark}. With weight $\log s$ the
+difference is at most $\log Z$. Write $\log s$ as the sum of its
+nonnegative increments from $1$ to $s$ and apply the count bound to
+each terminal subinterval. Thus $M*\log$ costs at most
+$|Q|T\log Z$. The coefficient $M*F$ vanishes for $d>T^2$ and has
+absolute value at most $\sum_{b\mid d}\Lambda(b)=\log d$, so the second
+sum costs at most $|Q|T^2\log Z$. Since $|Q|T^4\le4N$, these estimates
+give the sharp bound.
+
+For the energy bound put $B=\lceil2W\rceil-1$. Here $B\le Z$ and
+$2W\le B+1\le3W$. Summation by parts as in
+\cref{prop:critical-long-mark} costs a factor at most two, with the
+terminal sample $g((B+1)/W)=0$.
+
+For the stated rough cutoff take $R=2^{\lfloor k/2\rfloor}$. We have
+$32J\le k$, since $102\,400\,000J^2\le2^{J-1}\le L$ for $J\ge64$
+(the first inequality follows by induction). Hence
+$L^{16}\le R\le T$ and $R^2\le2^k$.
+Writing $m=\lfloor L/400000\rfloor$ gives
+$(2T^4)^{100000}=2^{(1+4(m-1))100000}\le2^L\le N$.
+As $\sqrt W\ge N/2$, this implies $NT^4\le H$.
+The energy bound now gives $96/L^{15}$ using $\log Z\le4L$.
+\end{proof}
+
+In the $D=1$ test of \cref{thm:mixed-unique-mark} take $H=\lfloor P\rfloor$.
+Every surviving cofactor $q>1$ from \cref{prop:critical-factor-count}
+exceeds $2^k$, and $n>H$, $qn\le4N^2$ imply $q\le4N^2/(H+1)$.
+Thus the comparison includes composite cofactors and the pair $v=-u$
+for each even modulus. Estimating the remaining signed sum with
+weight $V_T(n)$ is the open step on this range.
