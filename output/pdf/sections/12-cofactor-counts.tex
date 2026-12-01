@@ -1948,5 +1948,97 @@ these are the cofactor rows controlled in sum by the manuscript proof
 of \cref{thm:mixed-unique-mark}. Thus in packets with
 $N^2\le\lceil2W\rceil-1\le4N^2$ one can restrict the discrepancy
 to cofactors with $O(\log\log N)$ prime factors, all exceeding $2^k$.
-This still includes products $m=pa$ with $a$ prime. Their contribution
-to the difference of the two unit classes remains open.
+The case of a prime cofactor $a$ is considered below.
+
+\begin{proposition}[Prime cofactor bands in one unit class]
+\label[proposition]{prop:critical-semiprime-bands}
+Let $B,N$ be positive integers with $2\le B\le4N^2$. Fix a unit class
+modulo $N$ and a finite set $E\subset[1,B]\cap\mathbb N$ in that class.
+For each $m\in E$ choose a factorization $m=p_m q_m$ with $p_m$ prime
+and $q_m\ge1$, and a complex weight $|w_m|\le\log B$. Set
+\[
+ M(E)=\frac{\varphi(N)}{N\sqrt B}\sum_{m\in E}|w_m|.
+\]
+If $R\ge2$ is an integer, $p_m\ge NR^4$ for every $m\in E$, and the
+cofactors lie in a finite set $A$ of positive integers, then
+\[
+ M(E)\le 32\,\frac{\log B}{\log(R+1)}\sum_{q\in A}\frac1q .
+\]
+For the semiprime estimate, allow any prime mark and suppose
+$N^2\le2m$ for every $m\in E$. Set
+$L_2=\lfloor\log_2N\rfloor$ and take a finite set $T$ of integers
+$1\le s\le L_2-10$. If every $q_m$ is prime and belongs to
+$\bigcup_{s\in T}(2^s,2^{s+1}]$, then
+\[
+ M(E)\le3072\sum_{s\in T}\left(\frac1s+\frac1{L_2-s}\right).
+\]
+\end{proposition}
+
+\begin{proof}
+We use a one-dimensional quadratic sieve as in \eqref{eq:uniformsieve},
+keeping the constants. Consider $b+jN$ for $0\le j<J$, and assume
+$R^4\le J$. Let $S$ consist of the squarefree $d\le R$ coprime to $N$,
+and put $G=\sum_{d\in S}1/d$. In the harmonic sum up to $R$, excluding
+multiples of each successive prime $p\mid N$ retains at least the
+fraction $1-1/p$, since division by $p$ sends its multiples injectively
+into the preceding set. In the resulting set, the same argument for $q^2$
+bounds the fraction lost to nonsquarefree integers by
+$\sum_{q\ge2}q^{-2}\le 1/4+\sum_{q\ge3}(q(q-1))^{-1}=3/4$.
+Consequently $G\ge \varphi(N)\log(R+1)/(4N)$ and $G\ge1$.
+
+For $1\le t\le R$ coprime to $N$ write
+\[
+ v_t=\sum_{\substack{d\in S\\t\mid d}}\frac{\mu(d)\mu(d/t)}d ,
+ \qquad P(n)=\sum_{t\mid n}t v_t ,
+\]
+taking $v_t=0$ outside this range. At a prime $n>R$, $P(n)=v_1=G$.
+The simultaneous rows $t,u\mid b+jN$ have
+$J/[t,u]+O(1)$ samples, with absolute error at most one. Expanding
+the square therefore gives
+\[
+ \sum_{j<J} P(b+jN)^2
+ \le J\sum_{\ell\le R}\varphi(\ell)
+           \left(\sum_{\ell\mid t}v_t\right)^2
+       +\left(\sum_{t\le R}|t v_t|\right)^2
+ \le JG+R^4 .
+\]
+Here $tu/[t,u]=(t,u)=\sum_{\ell\mid(t,u)}\varphi(\ell)$.
+Möbius inversion gives $\sum_{\ell\mid t}v_t=
+\mathbf1_{\ell\in S}\mu(\ell)/\ell$, and each $|t v_t|\le |S|\le R$.
+Thus the number of primes above $R$ in the progression is at most
+$2J/G\le 8NJ/(\varphi(N)\log(R+1))$.
+
+For a cofactor $q$ that occurs in $E$, the possible $p_m$ occupy
+one class modulo $N$ and are at most $B/q$. Its least nonnegative
+representative starts a progression of length
+$J=\lfloor B/(qN)\rfloor+1$ covering all samples. The lower bound on
+$p_m$ gives $R^4\le J\le2B/(qN)$. Each $p_m$ occurs at most once for
+this $q$. Summing the progression bound and using $\sqrt B\le2N$
+proves the first estimate.
+
+For the second estimate fix $s\in T$. Put $g=L_2-s$, $t=\lfloor(g-2)/4\rfloor$
+and $R=2^t$. Since $g\ge10$, we have $t\ge1$ and $8t\ge g$.
+For $2^s<q_m\le2^{s+1}$,
+\[
+ R^4 2^{s+2}\le 2^L_2\le N,\qquad
+ N^2\le2p_m q_m\le p_m2^{s+2}.
+\]
+Hence $NR^4\le p_m$. Also $B\le2^{2L_2+4}\le2^{3L_2}$, giving
+$\log B/\log(R+1)\le 24L_2/g$. Chebyshev's estimate used in
+Proposition~\ref{prop:critical-factor-count} gives
+$\sum_{2^s<q\le2^{s+1},\,q\ {\rm prime}}1/q\le4/s$.
+The first estimate costs at most $3072L_2/(s(L_2-s))$ on this band.
+Summing over $T$ proves the claim.
+\end{proof}
+
+In the critical packets of Proposition~\ref{prop:critical-factor-count},
+$N^2\le B=\lceil2W\rceil-1\le4N^2$ and $2m\ge N^2$ for every sample.
+For even $N$, \eqref{eq:subseries} gives $\varphi(N)/N\asymp1/\SSS(N)$.
+Thus bands whose displayed sum tends to zero contribute $o(1)$ to the
+normalized discrepancy of two classes in a packet. For example, if
+$K\le s\le L_2-K$ throughout $T$, the sum is at most $2|T|/K$.
+This applies to moving sets of bands on either side of the middle
+of the exponent range. Over all indices from $\lfloor L_2/3\rfloor$
+to $\lfloor2L_2/3\rfloor$, the same sum stays bounded away from zero.
+Control of the complete cofactor range and of the subsequent small-input
+sum in $j_k$ still requires further estimates.

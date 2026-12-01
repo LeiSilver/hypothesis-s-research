@@ -1,6 +1,6 @@
 name = "hypothesis_s_analysis"
 version = "0.1.0"
-defaultTargets = ["CofactorRows", "RoughPrimePacket", "SquarefreePacket", "CutSieve"]
+defaultTargets = ["CofactorRows", "RoughPrimePacket", "SquarefreePacket", "CutSieve", "SemiprimePacket"]
 
 [[require]]
 name = "mathlib"
@@ -24,3 +24,6 @@ name = "SquarefreePacket"
 
 [[lean_lib]]
 name = "CutSieve"
+
+[[lean_lib]]
+name = "SemiprimePacket"

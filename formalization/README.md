@@ -14,12 +14,14 @@ Proposition 12.55 is `resieved_marked_packet` in [CutSieve.lean](analysis/CutSie
 
 Proposition 12.56 is `critical_dyadic_roughness_packet` in the same module. Its statement uses the Möbius sum over the actual divisors of the sieve product and includes the divisor cutoff, the normalized error for arbitrary complex sample weights, and the bound on the length of the prime factor list with multiplicity. The underlying estimate for arbitrary dyadic sieve parameters is `dyadic_roughness_packet`.
 
+Proposition 12.57 is in [SemiprimePacket.lean](analysis/SemiprimePacket.lean). `critical_prime_cofactor_mass` bounds the sum of absolute weights in one unit class for any set of cofactors. `critical_semiprime_band_union` bounds a finite union of prime cofactor intervals by the sum of reciprocal distances of their indices to $0$ and $\lfloor\log_2 N\rfloor$. Both results use `prime_count_on_grid`, which bounds the prime count on the actual progression by a quadratic sieve.
+
 ## Checking the modules
 
 With Elan and Python 3 installed, prepare the pinned mathlib dependencies once. From `formalization/analysis`, run
 
 ```sh
-lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Analysis.Calculus.Deriv.Comp Mathlib.Analysis.SpecialFunctions.Pow.Real Mathlib.Analysis.Calculus.MeanValue Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar Mathlib.Algebra.Order.Chebyshev Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.Chebyshev Mathlib.Analysis.PSeries Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+lake exe cache get Mathlib.Analysis.Complex.Basic Mathlib.Analysis.Calculus.Deriv.Comp Mathlib.Analysis.SpecialFunctions.Pow.Real Mathlib.Analysis.Calculus.MeanValue Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar Mathlib.Algebra.Order.Chebyshev Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.Chebyshev Mathlib.Analysis.PSeries Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics Mathlib.Data.Int.CardIntervalMod Mathlib.NumberTheory.Harmonic.Bounds
 ```
 
 From the repository root, run `python formalization/check.py`. Elan selects the version in [lean-toolchain](../lean-toolchain). The checker treats warnings as errors and reads the axiom report for every public theorem. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Individual core files can be checked directly, for example with `lean -DwarningAsError=true formalization/LeastPrimeSplit.lean`.

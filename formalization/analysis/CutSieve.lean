@@ -131,7 +131,8 @@ private lemma sieve_euler_bound (F : Finset ℕ) (y : ℕ) (pr : ∀ p ∈ F, p.
     _ = Real.exp (∑ p ∈ F, 1/Real.sqrt p) := (Real.exp_sum _ _).symm
     _ ≤ _ := Real.exp_le_exp.mpr cost
 
-private lemma reciprocal_dyadic_block (F : Finset ℕ) (k : ℕ) (hk : 0<k)
+/-- Chebyshev's reciprocal-prime bound on one dyadic interval. -/
+theorem reciprocal_dyadic_block (F : Finset ℕ) (k : ℕ) (hk : 0<k)
     (pr : ∀ p ∈ F, p.Prime ∧ 2^k<p ∧ p≤2^(k+1)) :
     (∑ p ∈ F, 2/(p:ℝ)) ≤ 8/k := by
   have kp : 0<(k:ℝ) := by exact_mod_cast hk
@@ -158,6 +159,8 @@ private lemma reciprocal_dyadic_block (F : Finset ℕ) (k : ℕ) (hk : 0<k)
   calc
     _ ≤ 2*(Real.log 4*(2:ℝ)^(k+1))/((2:ℝ)^k*(k*Real.log 2)) := by gcongr
     _ = _ := by rw [log4,pow_succ]; field_simp; ring
+
+#print axioms reciprocal_dyadic_block
 
 private lemma dyadic_euler_bound (k : ℕ) (hk : 0<k) (F : Finset ℕ)
     (pr : ∀ p ∈ F, p.Prime ∧ p≤2^k) :
