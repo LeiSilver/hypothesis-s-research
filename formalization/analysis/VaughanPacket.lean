@@ -705,4 +705,25 @@ theorem critical_long_product_energy (N H : ℕ) (hn : 0<N) (W : ℝ)
 
 #print axioms critical_long_product_energy
 
+/-- Vaughan's two short convolution coefficients, with their support and size. -/
+theorem vaughan_short_convolutions (T : ℕ) :
+    ∃ c g : ArithmeticFunction ℝ, (∀ d, |c d|≤1 ∧ (T<d → c d=0)) ∧
+      (∀ d, |g d|≤Real.log d ∧ (T*T<d → g d=0)) ∧
+      ∀ n, T<n → vonMangoldt n=(c*ArithmeticFunction.log) n-(g*(ζ : ArithmeticFunction ℝ)) n+bilinearMark T n := by
+  let c := smallPart T (μ : ArithmeticFunction ℝ)
+  let g := c*smallPart T vonMangoldt
+  refine ⟨c,g,?_,mixed_short_coefficient T T,?_⟩
+  · intro d; change |if d≤T then (μ d:ℝ) else 0|≤1 ∧ _
+    by_cases le : d≤T
+    · rw [ite_eq_left le]; exact ⟨by exact_mod_cast abs_moebius_le_one (n:=d),fun h => (h.not_ge le).elim⟩
+    · refine ⟨by simp [le],fun _ => ?_⟩
+      change (if d≤T then (μ d:ℝ) else 0)=0; rw [ite_eq_right le]
+  · intro n hn
+    have id := congrArg (fun f : ArithmeticFunction ℝ => f n) (cut_vaughan T T)
+    change vonMangoldt n=(if n≤T then vonMangoldt n else 0)+(c*ArithmeticFunction.log) n-
+      (g*(ζ : ArithmeticFunction ℝ)) n+vaughanTail T T n at id
+    simpa only [ite_eq_right hn.not_ge,zero_add,bilinear_eq] using id
+
+#print axioms vaughan_short_convolutions
+
 end HypothesisS

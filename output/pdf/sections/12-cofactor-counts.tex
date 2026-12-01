@@ -1440,30 +1440,15 @@ $b=[e,d]\le ED$, $e\mid E$, $d\le D$. Indeed $p>D,z$. The
 number of $(e,d)$ is at most $N^{2\eta}$. We prove the band
 estimate first in the critical range $N^{2-\delta}\le W\le N^{2+\delta}$.
 
-We need a prime inverse sum, uniformly for $q\mid N$, $q\ge N^{.98}$,
-$(a,q)=1$, $N^{.999}\le R\le N^{1.001}$ and intervals
-$J\subset[R,2R]$:
+For $q\mid N$, $q\ge N^{.98}$, and $(a,q)=1$, the ordinary-prime
+estimate \eqref{eq:critical-prime-inverse} below gives
 \[
  \left|\sum_{\substack{p\in J\\(p,N)=1}}\log p\,e_q(a\bar p)\right|
-       \ll N^{.97}.
+ \ll N^{.982}
 \]
-To see this, apply Vaughan's identity \cite{VaughanElementary} to
-$\Lambda$ at both cutoffs $N^{1/5}$; proper powers cost
-$O(R^{1/2}\log^2 R)$. In the two Type~I terms completion in the
-free variable costs $O_\alpha(N^\alpha(\sqrt q+R/q))$ per fixed
-product of short variables, by the incomplete inverse-sum bound in
-\cref{thm:far-critical-inverse-band}. The factors of $N$ outside
-$q$ are removed by inclusion--exclusion, and a logarithm on the
-free variable costs $O(\log N)$ by partial summation. The total
-is $O(N^{.91})$ since the short product has at most $N^{2/5}$
-choices up to divisor multiplicity. In Type~II both scales are
-$\gg N^{1/5}$ and $\ll N^{.802}$, with product $\asymp R$.
-The right side in \eqref{eq:criticalgridinversebilinear} is
-$O(N^{-.29})$ for sufficiently small divisor-bound losses:
-the middle term is $\ll N^{1/2-.999/2-3/10}$. The sharp product
-interval costs $O(\log N)$ by the separated Fourier cutoff in
-\cref{thm:far-critical-inverse-band}. After the eighth root
-and the dyadic decompositions the bound is $O(N^{.97})$.
+on every interval $J\subset[R,2R]$ with $N^{.999}\le R\le N^{1.001}$.
+The factor $2$ in the upper endpoint of \eqref{eq:critical-prime-inverse}
+includes the last such dyadic block.
 
 Smooth the zero extension of $g$ at width $N^{-\omega}$,
 $\omega=1/200$. The uniform change is $O(N^{-\omega/2})$ by
@@ -1484,8 +1469,10 @@ The Fourier weight has supremum plus variation in $p/R$ of
 $O(N^\omega)$ by differentiating its rescaled test under the
 integral. Partial summation, the prime inverse bound, and the
 factor $M/N$ times the number of frequencies give
-$O(N^{3\omega+.97}/\sqrt W)$ per block and pair $(e,d)$.
-The $O(\log W)$ blocks and $N^{2\eta}$ pairs still save a power.
+$O(N^{3\omega+.982}/\sqrt W)$ per block and pair $(e,d)$.
+Over $O(1+\log(2W))$ blocks and at most $N^{2\eta}$ pairs the cost
+is $O(N^{-1/500})$. Indeed $3\omega+.982+2\eta-(2-\delta)/2
+=-.00248$, and $1+\log(2W)\ll N^{.00048}$ in the critical range.
 
 For $W>N^{2+\delta}$, group the expanded band by modulus $s=bp\le
 Q=EDP\le\sqrt W N^{3\eta}S^{1/8}$. Its coefficient $c_s$ satisfies
@@ -1556,10 +1543,17 @@ is at least $2N^{2-\delta}$: the absolute small-side sum is
 $O(N^{c/4})$ and the upper packet sum costs $O(\sqrt L)$.
 \end{proof}
 
-\paragraph{Inverse sums at the alternative Vaughan cutoffs.}
-The Type~I step admits a separate formal check if the two Vaughan cutoffs
-are $N^{1/10}$. Their short products index at most $N^{1/5}$ rows.
-Let $N^{.98}\le q\le N$, $q\mid N$, and let $B\le N^{1.001}$ be a
+\paragraph{The ordinary-prime inverse sum.}
+Let $X=N^{1/1000}\ge2$, $q\mid N$, $N^{.98}\le q\le N$ and
+$(a,q)=1$. For all integers $0\le L\le U\le2N^{1.001}$,
+\begin{equation}
+ \left|\sum_{\substack{L<p\le U\\p\ {\rm prime}\\(p,N)=1}}
+          (\log p)e_q(a\bar p)\right|\ll N^{.982}.
+ \label{eq:critical-prime-inverse}
+\end{equation}
+We prove this with both cutoffs in Vaughan's identity
+\cite{VaughanElementary} equal to $\lfloor N^{1/10}\rfloor$.
+Their short products index at most $N^{1/5}$ rows. Let $B\le2N^{1.001}$ be a
 positive integer. For any set $\mathcal D$ of at most $N^{1/5}$ rows,
 choose intervals $I_d\subset[1,B]$ and units $c_d\bmod q$ independently.
 For $w(n)=1$ or $w(n)=\log n$ one has
@@ -1636,12 +1630,12 @@ These majorants are independent of the endpoints and have sum
 $O(1+\log q)$. At each frequency the phase in $x$ and the normalized
 coefficient in $y$ separate, so the rectangular bound applies.
 
-To sum all blocks, let $0\le L\le U\le X^{1001}$ be integer endpoints
+To sum all blocks, let $0\le L\le U\le2X^{1001}$ be integer endpoints
 and retain factors $x,y\ge X^{99}$, $x,y<q$, coprime to $q$.
 For any two such sets and any $|\alpha_x|,|\beta_y|\le1$, the sum
-with $L<xy\le U$ is $O(X^{980})$. Indeed, a pair in a nonempty
-dyadic block bounds the product of its two upper endpoints by $4U$.
-Use the shorter side for $M$, and clip the product interval in each row.
+with $L<xy\le U$ is $O(X^{980})$. In a block with $H\le x<2H$, only $y\le\lfloor U/H\rfloor$
+can contribute. These two upper endpoints have product at most
+$2U\le4X^{1001}$. Use the shorter side for $M$ and clip each row.
 There are at most $(1+\lfloor\log_2 U\rfloor)^2$ blocks for $U\ge1$;
 both $1+\log U$ and $3+\log q$ are $O(X)$.
 
@@ -1661,12 +1655,34 @@ $xy\ge X^{1079}>U$. Coprimality with $F$ separates into the two
 factor sets. The first coefficient is at most $\tau(x)\ll X$ in
 absolute value and the second at most $\log y\ll X$. Dividing each
 by its uniform bound gives the preceding estimate with bounded
-coefficients. In particular $X=N^{1/1000}$ and
-$T=\lfloor N^{1/10}\rfloor$ give $O(N^{.982})$ for the whole
-Type~II term up to $U\le N^{1.001}$. The passage to the ordinary
-prime sum must also account for the short terms and proper prime
-powers; the transfer to the energy test uses the Poisson estimates
-in the proof of \cref{thm:mixed-unique-mark}.
+coefficients.
+
+Finally take $T=\lfloor X^{100}\rfloor$ and $F=N$. For $n>T$,
+Vaughan's identity expresses $\Lambda(n)-b_T(n)$ as a difference
+of two short convolutions. The coefficient of the log-weighted row
+has magnitude at most $1$ and is supported on $d\le T$. In the
+unweighted row it has magnitude at most $\sum_{k\mid d}\Lambda(k)
+=\log d$ and is supported on $d\le T^2$. Writing $n=dk$ gives the
+exact free interval $(L/d,U/d]$ and inverse phase $a\bar d\bar k$
+when $(d,N)=1$. Apply the Type~I bounds above: together the two
+convolutions cost $O(X^{974})$, since $\log U,\log(T^2)\ll X$
+for $U\ge1$. The ordinary primes up to $T$ contribute at most
+$T\log T$. On the remaining interval the proper prime powers cost
+at most $\psi(U)-\vartheta(U)\le2\sqrt U\log U$ for $U\ge1$.
+Both errors are absorbed by $O(X^{982})$, proving
+\eqref{eq:critical-prime-inverse}. The empty interval contributes zero.
+
+On $J\subset[R,2R]$ with $N^{.999}\le R\le N^{1.001}$, the earlier
+bilinear bound \eqref{eq:criticalgridinversebilinear} gives the stronger
+exponent $.97$ by a different choice of cutoff. Take both cutoffs to
+be $N^{1/5}$. Completion from \cref{thm:far-critical-inverse-band},
+inclusion--exclusion and partial summation cost
+$O_\alpha(N^\alpha(\sqrt q+R/q))$ per short row, giving $O(N^{.91})$
+in Type~I. Both Type~II scales are between $\gg N^{1/5}$ and
+$\ll N^{.802}$; the middle term in \eqref{eq:criticalgridinversebilinear}
+is $\ll N^{1/2-.999/2-3/10}$ and the whole right side is $O(N^{-.29})$.
+Taking the eighth root and allowing the logarithmic costs of product
+truncation and dyadic summation gives $O(N^{.97})$.
 
 \begin{proposition}[A smooth cofactor estimate for two residue classes]
 \label{prop:cofactor-curvature}

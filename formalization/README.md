@@ -2,14 +2,14 @@
 
 The standalone files import Lean core. The tables below identify the result each one checks in the [manuscript](../output/pdf/hypothesis_s_paper.pdf). The full proofs of Theorems 12.48–12.50 are in the manuscript. The Hardy-space operator and the two limits in Theorem 12.2 remain outside the formalization.
 
-The following estimates use the alternative Vaughan cutoffs after Theorem 12.50.
+The prime sum used in the critical range of Theorem 12.50 is `critical_prime_inverse` in [PrimeInverse.lean](analysis/PrimeInverse.lean). It bounds the **ordinary-prime** sum with its logarithmic weight, unit numerator and original coprimality screen by $O(N^{.982})$ on every interval with integer endpoints $0\le L\le U\le2N^{1.001}$. The dyadic endpoint includes every subinterval of $[R,2R]$ for $R\le N^{1.001}$. The same module checks the $O(N^{-1/500})$ exponent after the block and short-divisor counts in the paper’s Poisson argument.
 
-| Sum | Lean declaration | Uniformity |
-| --- | --- | --- |
-| Type I | `critical_screened_type_one`, `critical_log_type_one` in [InverseCompletion.lean](analysis/InverseCompletion.lean) | Each short row may be clipped independently, with the original coprimality condition and either weight $1$ or $\log n$. |
-| Type II | `critical_reciprocal_box`, `critical_clipped_reciprocal_box` in [InverseBox.lean](analysis/InverseBox.lean) | For the displayed ranges of $X,q,M,V$ and arbitrary bounded complex coefficients, the rectangle costs $O(X^{977})$. Independent row intervals cost $O((3+\log q)X^{977})$. |
+| Input | Formal proof |
+| --- | --- |
+| Type I | `critical_screened_type_one_dyadic` and `critical_log_type_one_dyadic` allow independent endpoints and both row weights. [InverseCompletion.lean](analysis/InverseCompletion.lean) |
+| Type II | `critical_clipped_reciprocal_box` bounds a single rectangle with clipped rows. `critical_vaughan_inverse_tail_dyadic` sums the blocks with both arithmetic weights. [InverseBox.lean](analysis/InverseBox.lean) · [VaughanInverse.lean](analysis/VaughanInverse.lean) |
 
-[VaughanInverse.lean](analysis/VaughanInverse.lean) sums the dyadic rectangles over an entire product interval in `critical_product_boxes`. The theorem `critical_vaughan_inverse_tail` inserts the actual Möbius and von Mangoldt coefficients and reindexes each product as the divisor sum `bilinearMark` from Proposition 12.60. With $X=N^{1/1000}$ and $T=\lfloor N^{1/10}\rfloor$, the whole Type II term on any $(L,U]$ with $0\le L\le U\le N^{1.001}$ costs $O(N^{.982})$, screened for coprimality with any multiple of $q$. The ordinary-prime sum additionally requires the short terms and removal of proper powers. The transfer to the original energy test uses the manuscript’s Poisson argument.
+The Poisson transfer for the original energy test is still in the manuscript. The separate $N^{.97}$ estimate there uses the earlier eighth-moment argument.
 
 [CofactorRows.lean](analysis/CofactorRows.lean) uses mathlib to prove both estimates of Proposition 12.51. `packet_mark_discrepancy` gives the weighted bound for arbitrary pairs of residues and `fourth_power_mark_band` proves the normalized bound at $W=N^4$ with the stated ranges of $R$ and $Z$. The same file verifies enumeration of each residue class and vanishing of every omitted sample.
 

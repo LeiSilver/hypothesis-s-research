@@ -31,14 +31,6 @@ private lemma clipped_product_block (a : ZMod q) (A B : Finset ℕ) (α β : ℕ
       omega
     simp only [eq]
 
-private lemma dyadic_block_cap {Y M V : ℕ} (S : ℕ × ℕ) (h : S.1*S.2≤Y)
-    (pos : 0<S.1 ∧ 0<S.2) (a : M=2^(Nat.log 2 S.1+1)) (b : V=2^(Nat.log 2 S.2+1)) :
-    M*V≤4*Y := by
-  rw [a,b,pow_succ,pow_succ]
-  have x := Nat.pow_log_le_self 2 pos.1.ne'
-  have y := Nat.pow_log_le_self 2 pos.2.ne'
-  nlinarith only [Nat.mul_le_mul x y,h]
-
 private lemma split_pairs (A B : Finset ℕ) (F : ℕ × ℕ → ℂ) (U : ℕ)
     (cut : ∀ p ∈ A ×ˢ B, U<p.1*p.2 → F p=0) (apos : ∀ x ∈ A,0<x) (bpos : ∀ y ∈ B,0<y) :
     let cells := range (Nat.log 2 U+1) ×ˢ range (Nat.log 2 U+1)
@@ -71,7 +63,7 @@ private lemma swap_block (a : ZMod q) (A B : Finset ℕ) (α β : ℕ → ℂ) (
   · simp
 
 private lemma dyadic_raw (X : ℝ) (q : ℕ) [NeZero q] (x2 : 2≤X)
-    (L U : ℕ) (lu : L≤U) (uX : (U:ℝ)≤X^1001) (a : ZMod q) (A B : Finset ℕ)
+    (L U : ℕ) (lu : L≤U) (uX : (U:ℝ)≤2*X^1001) (a : ZMod q) (A B : Finset ℕ)
     (α β : ℕ → ℂ) (ha : ∀ x ∈ A, X^99≤x ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1)
     (hb : ∀ x ∈ B, X^99≤x ∧ x<q ∧ x.Coprime q ∧ ‖β x‖≤1)
     (C : ℝ) (cp : 0<C) (box : ∀ M V, X^99≤(M:ℕ) → M≤(V:ℕ) → (M:ℝ)*V≤4*X^1001 →
@@ -96,18 +88,26 @@ private lemma dyadic_raw (X : ℝ) (q : ℕ) [NeZero q] (x2 : 2≤X)
     intro y _; rw [mul_sum]; apply sum_congr rfl; intro x _; dsimp only [f]; split_ifs <;> simp
   have one (t : ℕ × ℕ) : ‖∑ p ∈ cell t,f p‖≤C := by
     by_cases non : (cell t).Nonempty
-    · -- An actual pair in the cell bounds the product of its two dyadic endpoints.
+    · -- With x in [H,2H), every eligible y is at most U/H.
       obtain ⟨p,hp⟩ := non
       obtain ⟨he,idx⟩ := mem_filter.mp hp
       obtain ⟨ab,le⟩ := mem_filter.mp he
       obtain ⟨hx,hy⟩ := mem_product.mp ab
       obtain rfl := idx.symm
       let M := 2^(Nat.log 2 p.1+1)
-      let V := 2^(Nat.log 2 p.2+1)
+      let H := 2^(Nat.log 2 p.1)
+      let V := U/H
+      have hpH : 0<H := by dsimp [H]; positivity
       let S := A.filter (fun x => Nat.log 2 x=Nat.log 2 p.1)
-      let T := B.filter (fun y => Nat.log 2 y=Nat.log 2 p.2)
+      let T := B.filter (fun y => Nat.log 2 y=Nat.log 2 p.2 ∧ y≤V)
       have st : cell (Nat.log 2 p.1,Nat.log 2 p.2)=(S ×ˢ T).filter (fun r => r.1*r.2≤U) := by
-        ext r; simp only [cell,eligible,S,T,mem_filter,mem_product,Prod.mk.injEq]; tauto
+        ext r; simp only [cell,eligible,S,T,mem_filter,mem_product,Prod.mk.injEq]
+        constructor
+        · rintro ⟨⟨⟨xr,yr⟩,cap⟩,ix,iy⟩
+          have low : H≤r.1 := by dsimp only [H]; rw [← ix]; exact Nat.pow_log_le_self 2 (pos (ha _ xr).1).ne'
+          have ub : r.2≤V := (Nat.le_div_iff_mul_le hpH).mpr ((Nat.mul_le_mul_right r.2 low).trans cap |> fun h => Nat.mul_comm H r.2 ▸ h)
+          exact ⟨⟨⟨xr,ix⟩,yr,iy,ub⟩,cap⟩
+        · tauto
       have ct : (∑ r ∈ cell (Nat.log 2 p.1,Nat.log 2 p.2),f r)=productBlock a S T α β L U := by
         rw [st]; unfold productBlock
         rw [sum_subset (filter_subset _ _) (by
@@ -123,11 +123,22 @@ private lemma dyadic_raw (X : ℝ) (q : ℕ) [NeZero q] (x2 : 2≤X)
           0<x ∧ x≤2^(Nat.log 2 n+1) ∧ x<q ∧ x.Coprime q ∧ ‖γ x‖≤1 := by
         intro x h; obtain ⟨hm,ix⟩ := mem_filter.mp h; obtain ⟨xm,xq,c,w⟩ := hP _ hm
         exact ⟨pos xm,ix ▸ (Nat.lt_pow_succ_log_self (by decide : 1<2) x).le,xq,c,w⟩
-      have sa := side A α p.1 ha; have sb := side B β p.2 hb
+      have sa := side A α p.1 ha
+      have sb (y : ℕ) (hy : y∈T) : 0<y ∧ y≤V ∧ y<q ∧ y.Coprime q ∧ ‖β y‖≤1 := by
+        obtain ⟨yb,_,yv⟩ := mem_filter.mp hy
+        exact ⟨pos (hb _ yb).1,yv,(hb _ yb).2⟩
       have m1 : X^99≤(M:ℝ) := (ha _ hx).1.trans (by exact_mod_cast (Nat.lt_pow_succ_log_self (by decide : 1<2) p.1).le)
-      have v1 : X^99≤(V:ℝ) := (hb _ hy).1.trans (by exact_mod_cast (Nat.lt_pow_succ_log_self (by decide : 1<2) p.2).le)
-      have rawcap : M*V≤4*U := dyadic_block_cap p le ⟨pos (ha _ hx).1,pos (hb _ hy).1⟩ rfl rfl
-      have prod := (show (M:ℝ)*V≤4*U by exact_mod_cast rawcap).trans (mul_le_mul_of_nonneg_left uX (by norm_num))
+      have yV : p.2≤V := (Nat.le_div_iff_mul_le hpH).mpr (calc
+        p.2*H = H*p.2 := Nat.mul_comm _ _
+        _ ≤ p.1*p.2 := Nat.mul_le_mul_right _ (Nat.pow_log_le_self 2 (pos (ha _ hx).1).ne')
+        _ ≤ U := le)
+      have v1 : X^99≤(V:ℝ) := (hb _ hy).1.trans (by exact_mod_cast yV)
+      have rawcap : M*V≤2*U := calc
+        M*V = 2*((U/H)*H) := by dsimp [M,V,H]; rw [pow_succ]; ring
+        _ ≤ _ := Nat.mul_le_mul_left 2 (Nat.div_mul_le_self U H)
+      have prod : (M:ℝ)*V≤4*X^1001 := by
+        have h : (M:ℝ)*V≤2*U := by exact_mod_cast rawcap
+        linarith
       rcases le_total M V with ord|ord
       · obtain ⟨bounds,eq⟩ := clipped_product_block a S T α β L U lu (fun x h => (sa x h).2.2.1) (fun x h => (sb x h).1)
         change ‖productBlock a S T α β L U‖≤C
@@ -139,13 +150,13 @@ private lemma dyadic_raw (X : ℝ) (q : ℕ) [NeZero q] (x2 : 2≤X)
   exact (norm_sum_le _ _).trans ((sum_le_sum (fun t (_ : t∈cells) => one t)).trans_eq
     (by simp [cells,sq,mul_assoc]))
 
-private lemma count_log_cells (X : ℝ) (U : ℕ) (x2 : 2≤X) (uX : (U:ℝ)≤X^1001) :
-    ((Nat.log 2 U+1:ℕ):ℝ)≤2003*X := by
+private lemma count_log_cells (X : ℝ) (U : ℕ) (x2 : 2≤X) (uX : (U:ℝ)≤2*X^1001) :
+    ((Nat.log 2 U+1:ℕ):ℝ)≤2005*X := by
   by_cases zero : U=0
   · subst U; norm_num; linarith
   have xp : 0<X := by linarith
-  have ul : (2:ℝ)^(Nat.log 2 U)≤X^1001 :=
-    (show (2:ℝ)^(Nat.log 2 U)≤U by exact_mod_cast Nat.pow_log_le_self 2 zero).trans uX
+  have ul : (2:ℝ)^(Nat.log 2 U)≤X^1002 :=
+    (show (2:ℝ)^(Nat.log 2 U)≤U by exact_mod_cast Nat.pow_log_le_self 2 zero).trans (uX.trans (by rw [show X^1002=X*X^1001 by ring]; exact mul_le_mul_of_nonneg_right x2 (pow_nonneg (by linarith : 0≤X) 1001)))
   have logb := Real.log_le_log (by positivity) ul
   rw [Real.log_pow,Real.log_pow] at logb
   have lb : (1:ℝ)/2≤Real.log 2 := by
@@ -156,16 +167,16 @@ private lemma count_log_cells (X : ℝ) (U : ℕ) (x2 : 2≤X) (uX : (U:ℝ)≤X
   linarith only [h,logb,Real.log_le_sub_one_of_pos xp,x2]
 
 /-- Sum over an entire interval of products, with arbitrary bounded coefficients. -/
-theorem critical_product_boxes :
+theorem critical_product_boxes_dyadic :
     ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q : ℕ) [NeZero q], 2≤X → X^980≤q → (q:ℝ)≤X^1000 →
-    ∀ (L U : ℕ), L≤U → (U:ℝ)≤X^1001 → ∀ (a : ZMod q), IsUnit a →
+    ∀ (L U : ℕ), L≤U → (U:ℝ)≤2*X^1001 → ∀ (a : ZMod q), IsUnit a →
     ∀ (A B : Finset ℕ) (α β : ℕ → ℂ),
     (∀ x ∈ A, X^99≤x ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1) →
     (∀ y ∈ B, X^99≤y ∧ y<q ∧ y.Coprime q ∧ ‖β y‖≤1) →
     ‖∑ y ∈ B,β y*∑ x ∈ A, if L<x*y ∧ x*y≤U then
       α x*ZMod.stdAddChar ((x:ZMod q)⁻¹*(a*(y:ZMod q)⁻¹)) else 0‖ ≤ C*X^980 := by
   obtain ⟨C,cp,boxes⟩ := critical_clipped_reciprocal_box
-  refine ⟨2003^2*(1003*C),by positivity,?_⟩
+  refine ⟨2005^2*(1003*C),by positivity,?_⟩
   intro X q inst x2 qlo qhi L U lu uX a ua A B α β ha hb
   have xp : 0<X := by linarith
   have qp := Nat.pos_of_ne_zero (NeZero.ne q)
@@ -180,6 +191,21 @@ theorem critical_product_boxes :
   have b := mul_le_mul (pow_le_pow_left₀ (Nat.cast_nonneg _) (count_log_cells X U x2 uX) 2)
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left lq cp.le) (pow_nonneg xp.le 977)) K.le (by positivity)
   exact h.trans (b.trans_eq (by ring))
+
+#print axioms critical_product_boxes_dyadic
+
+theorem critical_product_boxes :
+    ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q : ℕ) [NeZero q], 2≤X → X^980≤q → (q:ℝ)≤X^1000 →
+    ∀ (L U : ℕ), L≤U → (U:ℝ)≤X^1001 → ∀ (a : ZMod q), IsUnit a →
+    ∀ (A B : Finset ℕ) (α β : ℕ → ℂ),
+    (∀ x ∈ A, X^99≤x ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1) →
+    (∀ y ∈ B, X^99≤y ∧ y<q ∧ y.Coprime q ∧ ‖β y‖≤1) →
+    ‖∑ y ∈ B,β y*∑ x ∈ A, if L<x*y ∧ x*y≤U then
+      α x*ZMod.stdAddChar ((x:ZMod q)⁻¹*(a*(y:ZMod q)⁻¹)) else 0‖ ≤ C*X^980 := by
+  obtain ⟨C,cp,h⟩ := critical_product_boxes_dyadic
+  refine ⟨C,cp,?_⟩
+  intro X q inst x qlo qhi L U lu uX
+  exact h X q x qlo qhi L U lu (uX.trans (by linarith [pow_nonneg (by linarith : 0≤X) 1001]))
 
 #print axioms critical_product_boxes
 
@@ -221,11 +247,11 @@ private lemma product_scale (a : ZMod q) (A B : Finset ℕ) (α β : ℕ → ℂ
 
 private lemma weighted_blocks :
     ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q : ℕ) [NeZero q], 2≤X → X^980≤q → (q:ℝ)≤X^1000 →
-    ∀ (L U T : ℕ), L≤U → (U:ℝ)≤X^1001 → ∀ (a : ZMod q), IsUnit a →
+    ∀ (L U T : ℕ), L≤U → (U:ℝ)≤2*X^1001 → ∀ (a : ZMod q), IsUnit a →
     ∀ (A B : Finset ℕ), (∀ x ∈ A, X^99≤x ∧ x<q ∧ x.Coprime q) →
     (∀ y ∈ B, X^99≤y ∧ y<q ∧ y.Coprime q) →
     ‖productBlock a A B (fun n => (longMu T n:ℂ)) (fun n => (vonMangoldt n:ℂ)) L U‖≤C*X^982 := by
-  obtain ⟨C,cp,box⟩ := critical_product_boxes
+  obtain ⟨C,cp,box⟩ := critical_product_boxes_dyadic
   obtain ⟨e,div⟩ := divisor_power_envelope 1000
   refine ⟨((e:ℝ)+1)*1000*C,by positivity,?_⟩
   intro X q inst x2 qlo qhi L U T lu uX a ua A B ha hb
@@ -251,9 +277,9 @@ private lemma weighted_blocks :
 
 /-- The whole Type II part of the inverse sum, with both Vaughan factors and
 the original coprimality screen. The same constant works for every interval. -/
-theorem critical_vaughan_inverse_tail :
+theorem critical_vaughan_inverse_tail_dyadic :
     ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (F q : ℕ) [NeZero q], 2≤X → q∣F →
-    X^980≤q → (q:ℝ)≤X^1000 → ∀ L U T : ℕ, L≤U → (U:ℝ)≤X^1001 →
+    X^980≤q → (q:ℝ)≤X^1000 → ∀ L U T : ℕ, L≤U → (U:ℝ)≤2*X^1001 →
     X^99≤((T+1:ℕ):ℝ) → ∀ a : ZMod q, IsUnit a →
     ‖∑ n ∈ (Ioc L U).filter (fun n => n.Coprime F), (bilinearMark T n:ℂ)*inverseSample a n‖≤C*X^982 := by
   obtain ⟨C,cp,bound⟩ := weighted_blocks
@@ -276,7 +302,8 @@ theorem critical_vaughan_inverse_tail :
     have prod := mul_le_mul h1 h2 (pow_nonneg (by linarith : 0≤X) _) (Nat.cast_nonneg _)
     have cap := prod.trans ((show (x:ℝ)*y≤U by exact_mod_cast h).trans uX)
     rw [← pow_add] at cap
-    exact (pow_lt_pow_right₀ xp (show 1001<980+99 by decide)).not_ge cap
+    have b : 2*X^1001≤X^1002 := by rw [show X^1002=X*X^1001 by ring]; exact mul_le_mul_of_nonneg_right x2 (pow_nonneg (by linarith : 0≤X) 1001)
+    exact (pow_lt_pow_right₀ xp (show 1002<980+99 by decide)).not_ge (cap.trans b)
   have maps (p : ℕ × ℕ) (hp : p∈P) : p.1*p.2∈I := by
     obtain ⟨ab,intv⟩ := mem_filter.mp hp; obtain ⟨x,y⟩ := mem_product.mp ab
     exact mem_filter.mpr ⟨mem_Ioc.mpr intv,(memS.mp x).2.2.mul_left (memS.mp y).2.2⟩
@@ -330,6 +357,18 @@ theorem critical_vaughan_inverse_tail :
   rw [show (∑ n ∈ (Ioc L U).filter (fun n => n.Coprime F), (bilinearMark T n:ℂ)*inverseSample a n)=
       productBlock a S S (fun x => (longMu T x:ℂ)) (fun y => (vonMangoldt y:ℂ)) L U from (split.trans conv).symm]
   exact bound X q x2 qlo qhi L U T lu uX a ua S S prop prop
+
+#print axioms critical_vaughan_inverse_tail_dyadic
+
+theorem critical_vaughan_inverse_tail :
+    ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (F q : ℕ) [NeZero q], 2≤X → q∣F →
+    X^980≤q → (q:ℝ)≤X^1000 → ∀ L U T : ℕ, L≤U → (U:ℝ)≤X^1001 →
+    X^99≤((T+1:ℕ):ℝ) → ∀ a : ZMod q, IsUnit a →
+    ‖∑ n ∈ (Ioc L U).filter (fun n => n.Coprime F), (bilinearMark T n:ℂ)*inverseSample a n‖≤C*X^982 := by
+  obtain ⟨C,cp,h⟩ := critical_vaughan_inverse_tail_dyadic
+  refine ⟨C,cp,?_⟩
+  intro X F q inst x qF qlo qhi L U T lu uX
+  exact h X F q x qF qlo qhi L U T lu (uX.trans (by linarith [pow_nonneg (by linarith : 0≤X) 1001]))
 
 #print axioms critical_vaughan_inverse_tail
 end HypothesisS
