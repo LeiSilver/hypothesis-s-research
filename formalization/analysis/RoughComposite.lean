@@ -523,4 +523,324 @@ theorem critical_squarefree_composite_complement :
 
 #print axioms critical_squarefree_composite_complement
 
+
+
+section ManyFactors
+
+private lemma band_reciprocal (k b : ℕ) (kp : 0<k) (kb : k≤b) (F : Finset ℕ)
+    (pr : ∀ p ∈ F, p.Prime ∧ 2^k<p ∧ p≤2^b) :
+    (∑ p ∈ F, 1/(p:ℝ)) ≤ 8*((b:ℝ)-k)/k := by
+  induction b, kb using Nat.le_induction generalizing F with
+  | base =>
+    have empty : F=∅ := eq_empty_iff_forall_notMem.mpr (fun p hp => by
+      obtain ⟨_,lo,hi⟩ := pr p hp; omega)
+    simp [empty]
+  | succ b kb ih =>
+    let A := F.filter (fun p => p≤2^b)
+    let C := F.filter (fun p => ¬p≤2^b)
+    have old := ih A (fun p hp => ⟨(pr p (mem_filter.mp hp).1).1,
+      (pr p (mem_filter.mp hp).1).2.1,(mem_filter.mp hp).2⟩)
+    have new := reciprocal_dyadic_block C b (kp.trans_le kb) (fun p hp =>
+      ⟨(pr p (mem_filter.mp hp).1).1,lt_of_not_ge (mem_filter.mp hp).2,(pr p (mem_filter.mp hp).1).2.2⟩)
+    have cost : (∑ p ∈ C,1/(p:ℝ))≤8/(k:ℝ) :=
+      (sum_le_sum (fun p (_ : p∈C) => div_le_div_of_nonneg_right (by norm_num : (1:ℝ)≤2) (Nat.cast_nonneg p))).trans
+      (new.trans (div_le_div_of_nonneg_left (by norm_num) (by exact_mod_cast kp) (by exact_mod_cast kb)))
+    have eq := F.sum_filter_add_sum_filter_not (fun p => p≤2^b) (fun p : ℕ => 1/(p:ℝ))
+    rw [← eq]; push_cast; exact (add_le_add old cost).trans_eq (by ring)
+
+private lemma subset_row_moment (N r b : ℕ) (hn : 0<N) (room : (2^b)^r≤N)
+    (F : Finset ℕ) (pr : ∀ p ∈ F, p.Prime ∧ p≤2^b) (u : ZMod N) (hu : IsUnit u)
+    (E : Finset ℕ) (sample : ∀ m ∈ E, m≤4*N^2 ∧ (m:ZMod N)=u ∧
+      ∃ S⊆F, S.card=r ∧ (∏ p ∈ S,p)∣m) (v : ℝ) (vp : 0<v) :
+    (E.card:ℝ)*v^r ≤ 5*N*Real.exp (v*(∑ p ∈ F,1/(p:ℝ))) := by
+  classical
+  let T := F.powersetCard r
+  let row (S : Finset ℕ) := E.filter (fun m => (∏ p ∈ S,p)∣m)
+  have card : (E.card:ℝ) ≤ ∑ S ∈ T, ((row S).card:ℝ) := by
+    have hit (m : ℕ) (hm : m∈E) : (1:ℝ)≤∑ S ∈ T, if (∏ p ∈ S,p)∣m then (1:ℝ) else 0 := by
+      obtain ⟨S,sub,size,dv⟩ := (sample m hm).2.2
+      have mem : S∈T := mem_powersetCard.mpr ⟨sub,size⟩
+      simpa only [ite_eq_left dv] using single_le_sum
+        (f:=fun S => if (∏ p ∈ S,p)∣m then (1:ℝ) else 0) (fun S _ => by positivity) mem
+    have c := sum_le_sum hit
+    rw [sum_comm] at c
+    simpa only [row,← sum_filter,sum_const,nsmul_eq_mul,mul_one] using c
+  have row_est (S : Finset ℕ) (hs : S∈T) : ((row S).card:ℝ)≤5*N/(((∏ p ∈ S,p):ℕ):ℝ) := by
+    obtain ⟨sub,size⟩ := mem_powersetCard.mp hs
+    have dp : 0<(∏ p ∈ S,p) := prod_pos (fun p hp => (pr p (sub hp)).1.pos)
+    have dn : (∏ p ∈ S,p)≤N :=
+      (prod_le_pow_card S id (2^b) (fun p hp => (pr p (sub hp)).2)).trans (size ▸ room)
+    by_cases ne : (row S).Nonempty
+    · obtain ⟨m,hm⟩ := ne
+      obtain ⟨he,dv⟩ := mem_filter.mp hm
+      have c := (ZMod.isUnit_iff_coprime m N).mp ((sample m he).2.1 ▸ hu)
+      have h := divisor_row_card (4*N^2) N ((∏ p ∈ S,p)) hn dp (c.of_dvd_left dv) u (row S) (by
+        intro t ht; obtain ⟨et,dt⟩ := mem_filter.mp ht; exact ⟨(sample t et).1,(sample t et).2.1,dt⟩)
+      refine h.trans ?_
+      simp only [Nat.cast_mul,Nat.cast_ofNat,Nat.cast_pow]; have np : 0<(N:ℝ) := by exact_mod_cast hn
+      have dd : 0<(((∏ p ∈ S,p):ℕ):ℝ) := by exact_mod_cast dp
+      have cap : (((∏ p ∈ S,p):ℕ):ℝ)≤N := by exact_mod_cast dn
+      field_simp; nlinarith
+    · rw [not_nonempty_iff_eq_empty.mp ne]; simp; positivity
+  have euler : (∑ S ∈ T, ∏ p ∈ S, v/(p:ℝ))≤Real.exp (v*(∑ p ∈ F,1/(p:ℝ))) := calc
+    _ ≤ ∑ S ∈ F.powerset, ∏ p ∈ S, v/(p:ℝ) :=
+      sum_le_sum_of_subset_of_nonneg (fun S h => mem_powerset.mpr (mem_powersetCard.mp h).1)
+        (fun _ _ _ => by positivity)
+    _ = ∏ p ∈ F, (1+v/(p:ℝ)) := (prod_one_add _).symm
+    _ ≤ ∏ p ∈ F, Real.exp (v/(p:ℝ)) := by
+      apply prod_le_prod₀ (fun _ _ => by positivity); intro p _; linarith [Real.add_one_le_exp (v/(p:ℝ))]
+    _ = _ := by rw [← Real.exp_sum, mul_sum]; congr 1; apply sum_congr rfl; intro p _; ring
+  calc
+    _ ≤ (∑ S ∈ T, 5*N/(((∏ p ∈ S,p):ℕ):ℝ))*v^r :=
+      mul_le_mul_of_nonneg_right (card.trans (sum_le_sum row_est)) (by positivity)
+    _ = (5*N)*∑ S ∈ T, ∏ p ∈ S, v/(p:ℝ) := by
+      rw [sum_mul,mul_sum]; apply sum_congr rfl; intro S hs
+      rw [prod_div_distrib,prod_const,(mem_powersetCard.mp hs).2]; simp only [Nat.cast_prod]; ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left euler (by positivity)
+
+
+private lemma factor_subset (N m k a r J : ℕ) (mp : 0<m) (cap : m≤4*N^2)
+    (kp : 0<k) (deg : 2*Nat.log 2 N+4≤k*(64000004*J))
+    (budget : a*r≤16000000*J) (many : 81000000*J≤a*m.primeFactors.card) (jp : 0<J)
+    (rough : ∀ p ∈ m.primeFactors, 2^k<p) :
+    let F := (Nat.primesLE (2^(a*k))).filter (fun p => 2^k<p)
+    ∃ S⊆F, S.card=r ∧ (∏ p ∈ S,p)∣m := by
+  intro F
+  let P := m.primeFactors
+  let U := P.filter (fun p => p≤2^(a*k))
+  let V := P.filter (fun p => ¬p≤2^(a*k))
+  have dvdP (S : Finset ℕ) (sub : S⊆P) : (∏ p ∈ S,p)∣m :=
+    (prod_dvd_prod_of_subset S P id sub).trans (Nat.prod_primeFactors_dvd _)
+  have top : 2^((a*k)*V.card) ≤ 2^(2*Nat.log 2 N+4) := calc
+    _ = ∏ _p ∈ V, 2^(a*k) := by rw [prod_const,pow_mul]
+    _ ≤ (∏ p ∈ V,p) := prod_le_prod (fun p hp => (lt_of_not_ge (mem_filter.mp hp).2).le)
+    _ ≤ _ := (Nat.le_of_dvd mp (dvdP V (filter_subset _ _))).trans (cap.trans (height_pow _))
+  have big := (Nat.pow_le_pow_iff_right (by decide : 1<2)).mp top
+  have vcap : a*V.card≤64000004*J := by
+    apply Nat.le_of_mul_le_mul_left _ kp
+    nlinarith only [big.trans deg]
+  have cards : U.card+V.card=P.card := card_filter_add_card_filter_not _
+  have enough : r≤U.card := by
+    by_contra! lt
+    have lo := Nat.mul_le_mul_left a lt.le
+    change 81000000*J≤a*P.card at many
+    rw [← cards,Nat.mul_add] at many
+    omega
+  obtain ⟨S,sub,size⟩ := exists_subset_card_eq enough
+  refine ⟨S,?_,size,dvdP S (sub.trans (filter_subset _ _))⟩
+  intro p hp
+  obtain ⟨inP,upper⟩ := mem_filter.mp (sub hp)
+  exact mem_filter.mpr ⟨Nat.mem_primesLE.mpr ⟨upper,Nat.prime_of_mem_primeFactors inP⟩,rough p inP⟩
+
+/-- Absolute mass in a fixed unit class of critical rough products with many
+distinct prime factors. The divisor count pays for all cofactor representations. -/
+theorem critical_composite_many_factors (N a : ℕ) (hn : 0<N) (ap : 0<a)
+    (u : ZMod N) (hu : IsUnit u) (E : Finset ℕ) :
+    let L := Nat.log 2 N
+    let J := Nat.log 2 L+1
+    let k := L/(16000000*J)
+    64≤J → 8*a*2^(16*a)≤J →
+    (∀ m ∈ E, 0<m ∧ m≤4*N^2 ∧ (m:ZMod N)=u ∧
+      (∀ p ∈ Nat.primesLE (2^k), ¬p∣m) ∧ 81000000*J≤a*m.primeFactors.card) →
+    (∑ m ∈ E, (m.divisors.card:ℝ)*Real.log ((4*N^2:ℕ):ℝ))/N≤30/(L:ℝ)^19 := by
+  classical
+  intro L J k big small samples
+  obtain ⟨lp,klo⟩ := rough_level L big
+  change 64000032*J≤k at klo
+  have kp : 0<k := by omega
+  have jp : 0<J := by omega
+  let r := 16000000*J/a
+  let b := a*k
+  let v := 2^(16*a)
+  let F := (Nat.primesLE (2^b)).filter (fun p => 2^k<p)
+  have ar : a*r≤16000000*J := Nat.mul_div_le _ _
+  have kl : k*(16000000*J)≤L := Nat.div_mul_le_self _ _
+  have lc0 : L<(k+1)*(16000000*J) := by
+    simpa only [k,Nat.mul_comm (16000000*J)] using Nat.lt_mul_div_succ L (by positivity : 0<16000000*J)
+  have lc : L≤k*(32000000*J) := by
+    nlinarith only [lc0,Nat.mul_le_mul_right (16000000*J) (by omega : k+1≤k*2)]
+  have deg : 2*L+4≤k*(64000004*J) := by nlinarith only [lc,Nat.mul_pos kp jp]
+  have room : (2^b)^r≤N := by
+    rw [← pow_mul]; refine (Nat.pow_le_pow_right (by decide : 0<2) ?_).trans (Nat.pow_log_le_self _ hn.ne')
+    dsimp only [b]; nlinarith only [Nat.mul_le_mul_left k ar,kl]
+  have pr (p : ℕ) (hp : p∈F) : p.Prime ∧ 2^k<p ∧ p≤2^b :=
+    ⟨Nat.prime_of_mem_primesLE (mem_filter.mp hp).1,(mem_filter.mp hp).2,(Nat.mem_primesLE.mp (mem_filter.mp hp).1).1⟩
+  have vp : 0<v := Nat.two_pow_pos _
+  have raw := subset_row_moment N r b hn room F (fun p hp => ⟨(pr p hp).1,(pr p hp).2.2⟩) u hu E (by
+    intro m hm; obtain ⟨mp,cap,unit,rough,many⟩ := samples m hm
+    refine ⟨cap,unit,factor_subset N m k a r J mp cap kp deg ar many jp ?_⟩
+    intro p hp; by_contra! smallp; exact rough p (Nat.mem_primesLE.mpr ⟨smallp,Nat.prime_of_mem_primeFactors hp⟩)
+      (Nat.dvd_of_mem_primeFactors hp)) (v:ℝ) (by exact_mod_cast vp)
+  have kb : k≤b := by change k≤a*k; simpa only [one_mul] using Nat.mul_le_mul_right k (show 1≤a from ap)
+  have sumBd : (∑ p ∈ F, 1/(p:ℝ))≤8*a := by
+    refine (band_reciprocal k b kp kb F pr).trans ?_
+    apply (div_le_iff₀ (by exact_mod_cast kp : 0<(k:ℝ))).mpr
+    dsimp only [b]; push_cast; nlinarith [show (0:ℝ)≤k by positivity]
+  have expBd : Real.exp ((v:ℝ)*∑ p ∈ F,1/(p:ℝ))≤(2:ℝ)^(2*J) := by
+    have budget : (v:ℝ)*(8*a)≤J := by exact_mod_cast (by simpa [v,Nat.mul_comm,Nat.mul_assoc,Nat.mul_left_comm] using small : v*(8*a)≤J)
+    have lg := Real.one_sub_inv_le_log_of_pos (x:=(2:ℝ)) (by norm_num)
+    have l2 : 1≤2*Real.log 2 := by linarith
+    rw [← Real.exp_log (by positivity : 0<(2:ℝ)^(2*J)),Real.log_pow]
+    apply Real.exp_le_exp.mpr
+    refine ((mul_le_mul_of_nonneg_left sumBd (Nat.cast_nonneg v)).trans budget).trans ?_
+    push_cast; nlinarith only [mul_le_mul_of_nonneg_left l2 (Nat.cast_nonneg J)]
+  let M := 2^(64000004*J)
+  have mass : (∑ m ∈ E, (m.divisors.card:ℝ)*Real.log ((4*N^2:ℕ):ℝ))≤E.card*((M:ℝ)*(6*L)) := by
+    have lg := height_log N hn lp
+    have nn := Real.log_nonneg (show (1:ℝ)≤((4*N^2:ℕ):ℝ) by exact_mod_cast (by positivity : 0<4*N^2))
+    have each (m : ℕ) (hm : m∈E) : m.divisors.card≤M := by
+      obtain ⟨mp,cap,_,rough,_⟩ := samples m hm
+      have len := critical_composite_factor_count N 1 m (by decide) mp (by simpa using cap) big
+        (fun p hp => (Nat.prime_of_mem_primesLE hp).not_dvd_one) rough
+      exact (divisor_length m mp).trans (Nat.pow_le_pow_right (by decide) (by simpa only [one_mul] using len.1))
+    simpa only [sum_const,nsmul_eq_mul] using sum_le_sum (s:=E) (fun m hm =>
+      mul_le_mul (by exact_mod_cast each m hm : (m.divisors.card:ℝ)≤M) lg nn (Nat.cast_nonneg _))
+  have aj : a≤J := by
+    have h := Nat.mul_le_mul_left (8*a) (show 1≤v from vp)
+    change 8*a*v≤J at small
+    omega
+  have rem : 16000000*J<a*(r+1) := Nat.lt_mul_div_succ _ ap
+  have save : 2*J+64000004*J+20*J≤16*a*r := by
+    change 16000000*J<a*(r+1) at rem
+    simp only [Nat.mul_add,Nat.mul_one] at rem
+    nlinarith only [rem,aj]
+  have lc2 : L≤2^J := (Nat.lt_pow_succ_log_self (by decide : 1<2) L).le
+  have powers : (2:ℝ)^(2*J)*(M:ℝ)*(L:ℝ)^20≤(v:ℝ)^r := by
+    exact_mod_cast (calc
+      2^(2*J)*M*L^20 ≤ 2^(2*J)*M*(2^J)^20 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left lc2 _)
+      _ = 2^(2*J+64000004*J+20*J) := by dsimp only [M]; rw [← pow_add,← pow_mul,← pow_add]; congr 1; ring
+      _ ≤ v^r := by dsimp only [v]; rw [← pow_mul]; exact Nat.pow_le_pow_right (by decide) save)
+  have nr : 0<(N:ℝ) := by exact_mod_cast hn
+  have lr : 0<(L:ℝ) := by exact_mod_cast lp
+  have vr : 0<(v:ℝ)^r := by positivity
+  have count := raw.trans (mul_le_mul_of_nonneg_left expBd (by positivity))
+  have t := mul_le_mul_of_nonneg_right count (show 0≤(M:ℝ)*(L:ℝ)^20 by positivity)
+  have z := mul_le_mul_of_nonneg_left powers (show (0:ℝ)≤5*N by positivity)
+  apply (div_le_div_iff₀ nr (pow_pos lr _)).mpr
+  refine (mul_le_mul_of_nonneg_right mass (pow_nonneg lr.le _)).trans ?_
+  apply le_of_mul_le_mul_right (a:=(v:ℝ)^r) _ vr
+  nlinarith only [t,z]
+
+#print axioms critical_composite_many_factors
+
+/-- Explicit growing compression parameter, including the floor. -/
+theorem critical_factor_cutoff_parameter (J : ℕ) (big : 32≤Nat.log 2 J) :
+    let a := Nat.log 2 J/32
+    0<a ∧ Nat.log 2 J≤64*a ∧ 8*a*2^(16*a)≤J := by
+  intro a
+  have ap : 0<a := by dsimp only [a]; omega
+  have jpos : 0<J := by by_contra! h; simp [show J=0 by omega] at big
+  refine ⟨ap,by dsimp only [a]; omega,?_⟩
+  calc
+    _ ≤ 8*2^a*2^(16*a) := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.lt_two_pow_self.le))
+    _ = 2^(3+a+16*a) := by rw [pow_add,pow_add]; norm_num
+    _ ≤ 2^(Nat.log 2 J) := Nat.pow_le_pow_right (by decide) (by dsimp only [a]; omega)
+    _ ≤ _ := Nat.pow_log_le_self _ jpos.ne'
+
+#print axioms critical_factor_cutoff_parameter
+
+@[expose] noncomputable def factorTailWeight (P : ℕ → Prop) (m : ℕ) (x : ℝ) : ℝ := by
+  classical
+  exact if P m then x else 0
+
+/-- Absolute weight removed from the cofactor rows. The complex multiplier can
+depend independently on both factors, so tests and further restrictions are allowed. -/
+theorem critical_many_factor_rows (N B a : ℕ) (hn : 0<N) (cap : B≤4*N^2) (ap : 0<a)
+    (u : ZMod N) (hu : IsUnit u) (Q : Finset ℕ) (qp : ∀ q ∈ Q, 0<q)
+    (w : ℕ → ℕ → ℂ) (bound : ∀ q ∈ Q, ∀ n ∈ classFactors 0 B q u, ‖w q n‖≤2) :
+    let L := Nat.log 2 N
+    let J := Nat.log 2 L+1
+    let k := L/(16000000*J)
+    let heavy (m : ℕ) := (∀ p ∈ Nat.primesLE (2^k), ¬p∣m) ∧ 81000000*J≤a*m.primeFactors.card
+    64≤J → 8*a*2^(16*a)≤J →
+    (∑ q ∈ Q, ∑ n ∈ classFactors 0 B q u, factorTailWeight heavy (q*n) (‖w q n‖*Real.log n))/N
+      ≤60/(L:ℝ)^19 := by
+  classical
+  intro L J k heavy big small
+  let X := 4*N^2
+  let E := (Icc 1 X).filter (fun m : ℕ => (m:ZMod N)=u)
+  let R (m _q : ℕ) := if heavy m then 2*Real.log X else 0
+  have xp : 0<X := by dsimp only [X]; positivity
+  have lg := Real.log_nonneg (show (1:ℝ)≤X by exact_mod_cast xp)
+  have nn (m q : ℕ) : 0≤R m q := by dsimp only [R]; split_ifs <;> linarith
+  have raw := cofactor_product_majorant B X cap Q qp u R nn
+  have compare (q : ℕ) (hq : q∈Q) :
+      (∑ n ∈ classFactors 0 B q u, factorTailWeight heavy (q*n) (‖w q n‖*Real.log n))
+        ≤ ∑ n ∈ classFactors 0 B q u, R (q*n) q := by
+    apply sum_le_sum; intro n hw
+    obtain ⟨lo,hi⟩ := mem_Ioc.mp (mem_filter.mp hw).1
+    have np : 0<n := (Nat.zero_le _).trans_lt lo
+    have nx : n≤X := hi.trans ((Nat.div_le_self _ _).trans cap)
+    dsimp only [R,factorTailWeight]; split_ifs
+    · exact mul_le_mul (bound q hq n hw) (Real.log_le_log (by exact_mod_cast np) (by exact_mod_cast nx))
+        (Real.log_nonneg (by exact_mod_cast np)) (by norm_num)
+    · exact le_rfl
+  have count := critical_composite_many_factors N a hn ap u hu (E.filter heavy) big small (by
+    intro m hm; obtain ⟨em,rough,many⟩ := mem_filter.mp hm
+    obtain ⟨mi,unit⟩ := mem_filter.mp em
+    exact ⟨(mem_Icc.mp mi).1,(mem_Icc.mp mi).2,unit,rough,many⟩)
+  have eq : (∑ m ∈ E,∑ q ∈ m.divisors, R m q) =
+      2*∑ m ∈ E.filter heavy, (m.divisors.card:ℝ)*Real.log X := by
+    conv_rhs => rw [mul_sum,sum_filter]
+    apply sum_congr rfl; intro m _
+    dsimp only [R]; split_ifs <;> simp
+    ring
+  rw [show (Icc 1 X).filter (fun m : ℕ => (m:ZMod N)=u)=E from rfl,eq] at raw
+  have bnd := div_le_div_of_nonneg_right ((sum_le_sum compare).trans raw) (Nat.cast_nonneg N)
+  rw [mul_div_assoc] at bnd
+  change (∑ m ∈ E.filter heavy,(m.divisors.card:ℝ)*Real.log X)/N≤30/(L:ℝ)^19 at count
+  calc
+    _ ≤ _ := bnd
+    _ ≤ 2*(30/(L:ℝ)^19) := mul_le_mul_of_nonneg_left count (by norm_num)
+    _ = 60/(L:ℝ)^19 := by ring
+
+#print axioms critical_many_factor_rows
+
+/-- The deleted squarefree composite mark in the original test. -/
+@[expose] noncomputable def omittedCompositeMark (H y a J q n : ℕ) : ℝ := by
+  classical
+  exact factorTailWeight (fun m => (∀ p ∈ Nat.primesLE y, ¬p∣m) ∧ 81000000*J≤a*m.primeFactors.card)
+    (q*n) (if H<n ∧ ¬n.Prime ∧ Squarefree (q*n) then Real.log n else 0)
+
+/-- Rowwise absolute two-class error for the original marked composite count. -/
+theorem critical_composite_tail_error (N B H a : ℕ) (hn : 0<N) (cap : B≤4*N^2) (ap : 0<a)
+    (W : ℝ) (wp : 0≤W) (u v : ZMod N) (hu : IsUnit u) (hv : IsUnit v)
+    (Q : Finset ℕ) (qp : ∀ q ∈ Q, 0<q) (g : ℕ → ℝ → ℂ)
+    (bound : ∀ q ∈ Q,∀ x,0≤x → ‖g q x‖≤2) :
+    let L := Nat.log 2 N
+    let J := Nat.log 2 L+1
+    let k := L/(16000000*J)
+    let w := omittedCompositeMark H (2^k) a J
+    64≤J → 8*a*2^(16*a)≤J →
+    (∑ q ∈ Q, ‖testedCofactorSum B W {q} u (g q) (w q)-
+      testedCofactorSum B W {q} v (g q) (w q)‖)/N≤120/(L:ℝ)^19 := by
+  classical
+  intro L J k w big small
+  let heavy (m : ℕ) := (∀ p ∈ Nat.primesLE (2^k), ¬p∣m) ∧ 81000000*J≤a*m.primeFactors.card
+  let G (q n : ℕ) := g q ((q:ℝ)*n/W)
+  have side (z : ZMod N) (hz : IsUnit z) :
+      (∑ q ∈ Q, ‖testedCofactorSum B W {q} z (g q) (w q)‖)/N≤60/(L:ℝ)^19 := by
+    have raw := critical_many_factor_rows N B a hn cap ap z hz Q qp G
+      (fun q hq n _ => bound q hq _ (by positivity)) big small
+    refine (div_le_div_of_nonneg_right (sum_le_sum ?_) (Nat.cast_nonneg N)).trans raw
+    intro q _
+    simp only [testedCofactorSum,sum_singleton]
+    refine (norm_sum_le _ _).trans (sum_le_sum ?_)
+    intro n hw
+    have np : 0<n := (Nat.zero_le _).trans_lt (mem_Ioc.mp (mem_filter.mp hw).1).1
+    have lg := Real.log_nonneg (show (1:ℝ)≤n by exact_mod_cast np)
+    change ‖G q n*(w q n:ℂ)‖≤factorTailWeight heavy (q*n) (‖G q n‖*Real.log n)
+    rw [norm_mul,Complex.norm_real,Real.norm_eq_abs]
+    dsimp only [w,omittedCompositeMark,heavy,factorTailWeight]
+    split_ifs <;> simp [abs_of_nonneg lg]
+    positivity
+  have tri := div_le_div_of_nonneg_right (sum_le_sum (s:=Q) (fun q _ =>
+    norm_sub_le (testedCofactorSum B W {q} u (g q) (w q)) (testedCofactorSum B W {q} v (g q) (w q)))) (Nat.cast_nonneg N)
+  rw [sum_add_distrib,add_div] at tri
+  exact tri.trans ((add_le_add (side u hu) (side v hv)).trans_eq (by ring))
+
+#print axioms critical_composite_tail_error
+
+end ManyFactors
+
 end HypothesisS

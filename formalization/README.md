@@ -27,6 +27,7 @@ Proposition 12.58 is `critical_semiprime_positive_density` in [SemiprimeDensity.
 | [12.61](analysis/VaughanPacket.lean) | `product_band_energy`, `critical_long_product_energy` | Bounds the contribution from $qb\le K$ and compares the remaining sum with the ordinary-prime mark. |
 | [12.62](analysis/PrimeProduct.lean) | `critical_product_power_loss`, `critical_prime_product_energy`, `prime_product_coprime` | Bounds the absolute weight of deleted products in each unit class and the tested error. The surviving marked prime occurs once. |
 | [12.63](analysis/RoughComposite.lean) | `critical_composite_complement`, `critical_squarefree_composite_complement`, `critical_composite_factor_count` | Bounds the sum of absolute errors over cofactor rows. For two fixed classes and rough cofactors it suffices to count squarefree products. Each has at most $64\,000\,004J$ prime factors and, for $q>1$ and composite $n$, at least three distinct prime factors. |
+| [12.64](analysis/RoughComposite.lean) | `critical_composite_many_factors`, `critical_many_factor_rows`, `critical_factor_cutoff_parameter`, `critical_composite_tail_error` | Bounds the total weight of products above the factor-count threshold in each unit class, including every cofactor representation, and verifies the growing parameter and the two-class error after testing. |
 
 ## Checking the modules
 

@@ -2443,3 +2443,58 @@ range the prime-mark discrepancy can therefore be replaced by the
 \emph{negative} of the squarefree rough-composite discrepancy above.
 The difference between the two positive composite counts for $u$ and
 $-u$ remains to be estimated.
+
+\begin{proposition}[The contribution of products with many prime factors]
+\label[proposition]{prop:critical-factor-tail}
+Let $X=4N^2$ and take $L,J,s,y$ as in \cref{prop:rough-composite-complement},
+with $J\ge64$. Let $a\ge1$ be an integer with $8a2^{16a}\le J$.
+Write $\omega(m)$ for the number of distinct prime factors of $m$.
+In any unit class $u\bmod N$, let $E$ consist of the $y$-rough
+integers $m\le X$ in that class with $a\omega(m)\ge81\,000\,000J$. Then
+\[
+ \frac1N\sum_{m\in E}\tau(m)\log X\le\frac{30}{L^{19}}.
+\]
+For any set $Q$ of positive cofactors, any $B\le X$ and any complex
+weights $|w(q,n)|\le2$, the sum of $|w(q,n)|\log n$ over
+$q\in Q$, $n\ge1$, $qn\le B$, $qn\in E$, divided by $N$, is at
+most $60/L^{19}$.
+If $h=\lfloor\log_2 J\rfloor\ge32$, one may take $a=\lfloor h/32\rfloor$.
+Thus in the squarefree composite count of \cref{prop:rough-composite-complement}
+one can keep only $\omega(qn)<81\,000\,000J/a=O(J/\log J)$,
+at an additional normalized cost of at most $120/L^{19}$ across two classes.
+\end{proposition}
+
+\begin{proof}
+Set $b=as$, $r=\lfloor16\,000\,000J/a\rfloor$, $v=2^{16a}$ and
+$F=\{p\text{ prime}:2^s<p\le2^b\}$. Each $m\in E$ contains at least
+$r$ distinct primes of $F$. Indeed, if $t$ prime factors exceed $2^b$,
+then $bt\le\log_2 m\le2L+4$. As in \cref{prop:rough-composite-complement},
+$2L+4\le64\,000\,004sJ$. Thus $at\le64\,000\,004J$,
+whereas $ar\le16\,000\,000J$. The threshold on $\omega(m)$ supplies
+the required $r$ further factors.
+
+For each $r$-element subset $S$ of $F$ write $d_S=\prod_{p\in S}p$.
+The choice $br\le L$ gives $d_S\le N$. The number of multiples
+of $d_S$ in the class up to $X$ is at most $X/(Nd_S)+1\le5N/d_S$
+when $(d_S,N)=1$, and zero otherwise. Summing this bound over $S$
+counts every $m\in E$ at least once. Hence
+\[
+  |E|v^r\le5N\prod_{p\in F}(1+v/p)
+       \le5N\exp\!\left(v\sum_{p\in F}\frac1p\right)\le5N\,2^{2J}.
+\]
+For the last inequality, the reciprocal-prime estimate in the proof
+of \cref{prop:critical-factor-count} costs at most $8/i$ on
+$(2^i,2^{i+1}]$. Summing from $i=s$ to $b-1$ costs at most $8a$,
+and $8av\le J$.
+
+By \cref{prop:rough-composite-complement} and its factor-count proof,
+$\tau(m)\le M=2^{64\,000\,004J}$ on $E$. Also $L\le2^J$.
+Since $ar>16\,000\,000J-a$ and $a\le J$, we have
+$2^{2J}M L^{20}\le v^r$. Multiplying the count by $M\log X$ and
+using $\log X\le6L$ gives the first bound. Each representation $m=qn$
+chooses a divisor $q\mid m$, and $\log n\le\log X$, giving the second.
+For the stated choice of $a$, one has $h\le64a$ and
+$8a2^{16a}\le2^{3+17a}\le2^h\le J$. Apply the second bound in both
+classes with the tests of \cref{prop:rough-composite-complement},
+whose absolute values are at most two on the sampled interval.
+\end{proof}
