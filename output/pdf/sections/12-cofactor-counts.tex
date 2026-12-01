@@ -2784,7 +2784,71 @@ since $(\log N)^6=o(N^{.001})$. All contributing small inputs are
 prime powers by the factor $\Lambda(n)$.
 \end{proof}
 
-This classifies how a prime can recur among the inputs before multiplication
-by the projection kernel $K_b(t_i,\log n)$. The part with $n\mid t$ still
-enters the signed count, and the disjointness of the other rows leaves
-their weighted norm to be estimated.
+The row index here is the small input before multiplication by the
+projection kernel $K_b(t_i,\log n)$.
+
+\begin{proposition}[A logarithmic complement for the divisible cofactor rows]
+\label[proposition]{prop:shared-mark-complement}
+Let $X=N^{1/1000}\ge2$, $X^{1999}\le W\le X^{2001}$, and let
+$u$ be a unit modulo $N$. Put $\vartheta_1(r)=\mathbf1_{r\ {\rm prime}}\log r$.
+For any set $E$ of positive integer pairs $(r,t)$ with
+$r>\lfloor2X^{1001}\rfloor$, $rt\le2W$ and $rt\equiv u\bmod N$,
+and any complex weights $|w_{r,t}|\le M$, one has
+\[
+ \frac{1}{\sqrt W}\sum_{(r,t)\in E}
+   |(\Lambda(r)-\vartheta_1(r))w_{r,t}|\le 10^7 M X^{-107}.
+\]
+In particular, on the original even-modulus tail $r>Q=\lfloor2X^{1002}\rfloor$
+this bound holds with $M=2D$ for $w_{r,t}=U_D(t)g(rt/W)$,
+$D\ge1$, $g\in H^1_0(1,2)$ and $\|g'\|_2\le1$. The roughness
+condition on $rt$, the cut $t>D$ and a selected input row may all be imposed in $E$.
+
+For any $m\ge1$, input $n\ge2$, and nonnegative integer $Q$, one has
+\begin{align}
+ &\sum_{\substack{rt=m,\ r>Q\\n\mid t,\ t>D}}\Lambda(r)U_D(t)
+ =\sum_{\substack{d\le D\\ b=[n,d]\mid m}}\mu(d)
+ \left(\log(m/b)-\sum_{\substack{r\mid m/b\\r\le Q}}\Lambda(r)\right).
+ \label{eq:shared-mark-complement}
+\end{align}
+Here $d$ runs over positive integers. Thus for the $n\mid t$ part of the
+original prime sum one can use the right side product by product, keeping
+the roughness test on $m$ and the factor $g(m/W)$. The normalized
+replacement cost in each unit class is at most $2\cdot10^7 D N^{-.107}$.
+\end{proposition}
+
+\begin{proof}
+For each $r>\lfloor2X^{1001}\rfloor$, a contributing cofactor satisfies
+$t<N$ and is determined by $u\bar r\bmod N$. Only $r=q^i$ with $q$ prime
+and $i\ge2$ contribute to the absolute error; each contributes at most
+$M\log q$. We count the pairs $(q,i)$ in two ranges.
+Since $q^i\le2W\le X^{2002}$, one has $i\log q\le2002X$.
+For $q\le X^{890}$, $\log 2\ge1/2$ gives at most $4004X^{891}$ pairs.
+
+For $q>X^{890}$ one must have $i=2$. Then $q\le 2X^{1001}$ and
+$t\le2X^{221}$. Fix such a $t$. The roots satisfy
+$q^2\equiv u\bar t\bmod N$. Put $B=\lceil X^{332}\rceil$, so that
+$B^3\le8X^{996}\le N$. Three roots $a<b<c$ in a single block
+$[jB,(j+1)B)$ would give
+\[
+ 0<(b-a)(c-b)(c-a)<B^3,\qquad N\mid(b-a)(c-b)(c-a).
+\]
+The divisibility follows by expanding the product and using
+$a^2\equiv b^2\equiv c^2\bmod N$. Each block therefore contains at most
+two roots, giving at most $6X^{669}$ choices for $q$ per $t$.
+This range contributes at most $12X^{890}$ pairs. Multiplying the total
+by $2002MX$ and dividing by $\sqrt W\ge X^{999}$ gives the first bound.
+For the stated tests, $|g|\le2$ by Cauchy--Schwarz and $|U_D(t)|\le D$.
+
+In \eqref{eq:shared-mark-complement}, $n\mid t$ implies $t\ge2$.
+For $t\le D$ its entire divisor sum $U_D(t)$ vanishes. Drop the cut
+$t>D$ and expand $U_D(t)$. For fixed $d$ one needs $b=[n,d]\mid t$;
+when $b\mid m$, this selects precisely the divisors $r$ of $m/b$.
+Their full $\Lambda$-sum is $\log(m/b)$, which gives the formula
+after subtracting its $r\le Q$ part.
+\end{proof}
+
+For $D=1$ the expression for a product divisible by $n$ is simply
+$\log(m/n)-\sum_{r\mid m/n,\ r\le Q}\Lambda(r)$. To obtain a norm
+estimate from this representation one must control its signed sum with
+the original class and test weights. The part with $n\nmid t$ retains
+the single-input property of \cref{prop:shared-small-marks}.

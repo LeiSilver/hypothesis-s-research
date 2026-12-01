@@ -2,7 +2,7 @@
 
 The standalone files import Lean core. The tables below identify the result each one checks in the [manuscript](../output/pdf/hypothesis_s_paper.pdf). The full proofs of Theorems 12.48–12.50 are in the manuscript. The Hardy-space operator and the two limits in Theorem 12.2 remain outside the formalization.
 
-## Critical prime cutoff and surviving marks (Propositions 12.65–12.66)
+## Critical prime cutoff and surviving marks (Propositions 12.65–12.67)
 
 | Step | Lean statement and scope |
 | --- | --- |
@@ -13,6 +13,7 @@ The standalone files import Lean core. The tables below identify the result each
 | Rough cofactor and original cutoff | `even_rough_prime_grid` and `even_original_mark_band` check the even-modulus interval, both floors, the cutoff gain and the original least-prime-factor condition. The general-modulus endpoint $2N^{1.001}$ remains in `critical_original_mark_band`. For the surviving primes, `even_tail_cofactor_bound` proves $t<N^{.999}$ and `opposite_tail_marks_disjoint` rules out a contribution to both signed classes. [RoughPrimeGrid.lean](analysis/RoughPrimeGrid.lean) |
 | Signed cofactor | `critical_divisor_band_sum` bounds the sum of absolute errors over prescribed divisors with independently chosen tests and classes when $DF\le N^{1/1000}$. `even_signed_original_mark_band` includes $t>D$, the least-prime-factor screen and the actual truncated Möbius divisor sum for every original $D$. [RoughPrimeGrid.lean](analysis/RoughPrimeGrid.lean) |
 | Shared marks | `critical_shared_mark` identifies the common multiple and its signed unit class. `critical_unshared_row` proves uniqueness outside multiples of the input, and `mixed_labels_fit_critical` checks the actual small-input range. [SharedPrimeMark.lean](analysis/SharedPrimeMark.lean) |
+| Divisible cofactor rows | `critical_mangoldt_tail` controls the absolute prime-power error on actual pairs in one unit class. `signed_mangoldt_tail` verifies the original Möbius weight and energy test. `shared_signed_complement` proves the productwise identity, including the strict cofactor cutoff. [SharedMarkComplement.lean](analysis/SharedMarkComplement.lean) |
 
 [CofactorRows.lean](analysis/CofactorRows.lean) uses mathlib to prove both estimates of Proposition 12.51. `packet_mark_discrepancy` gives the weighted bound for arbitrary pairs of residues and `fourth_power_mark_band` proves the normalized bound at $W=N^4$ with the stated ranges of $R$ and $Z$. The same file verifies enumeration of each residue class and vanishing of every omitted sample.
 
