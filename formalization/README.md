@@ -2,7 +2,7 @@
 
 The standalone files import Lean core. The tables below identify the result each one checks in the [manuscript](../output/pdf/hypothesis_s_paper.pdf). The full proofs of Theorems 12.48–12.50 are in the manuscript. The Hardy-space operator and the two limits in Theorem 12.2 remain outside the formalization.
 
-Proposition 12.65 removes the marks $N^{1/100000}\sqrt W<p\le\lfloor 2N^{1.002}\rfloor$ for even $N$ from the original $D=1$ class difference throughout $N^{1.999}\le W\le N^{2.001}$. The proof chain below starts with the ordinary-prime sum in (12.64) and ends with the actual least-prime-factor test on the composite $pt$.
+## Critical prime cutoff and surviving marks (Propositions 12.65–12.66)
 
 | Step | Lean statement and scope |
 | --- | --- |
@@ -12,6 +12,7 @@ Proposition 12.65 removes the marks $N^{1/100000}\sqrt W<p\le\lfloor 2N^{1.002}\
 | Physical class sum | `energy_prime_grid_of_range` bounds the difference for each cofactor divisor by $O(N^{-1/2000})$ after normalization. Six finite shifts and Parseval control all nonzero frequencies. [PrimeGrid.lean](analysis/PrimeGrid.lean) |
 | Rough cofactor and original cutoff | `even_rough_prime_grid` and `even_original_mark_band` check the even-modulus interval, both floors, the cutoff gain and the original least-prime-factor condition. The general-modulus endpoint $2N^{1.001}$ remains in `critical_original_mark_band`. For the surviving primes, `even_tail_cofactor_bound` proves $t<N^{.999}$ and `opposite_tail_marks_disjoint` rules out a contribution to both signed classes. [RoughPrimeGrid.lean](analysis/RoughPrimeGrid.lean) |
 | Signed cofactor | `critical_divisor_band_sum` bounds the sum of absolute errors over prescribed divisors with independently chosen tests and classes when $DF\le N^{1/1000}$. `even_signed_original_mark_band` includes $t>D$, the least-prime-factor screen and the actual truncated Möbius divisor sum for every original $D$. [RoughPrimeGrid.lean](analysis/RoughPrimeGrid.lean) |
+| Shared marks | `critical_shared_mark` identifies the common multiple and its signed unit class. `critical_unshared_row` proves uniqueness outside multiples of the input, and `mixed_labels_fit_critical` checks the actual small-input range. [SharedPrimeMark.lean](analysis/SharedPrimeMark.lean) |
 
 [CofactorRows.lean](analysis/CofactorRows.lean) uses mathlib to prove both estimates of Proposition 12.51. `packet_mark_discrepancy` gives the weighted bound for arbitrary pairs of residues and `fourth_power_mark_band` proves the normalized bound at $W=N^4$ with the stated ranges of $R$ and $Z$. The same file verifies enumeration of each residue class and vanishing of every omitted sample.
 

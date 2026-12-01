@@ -2750,3 +2750,41 @@ gives exactly these divisor rows with coefficients $\mu(d)$, up to
 the overall minus sign in $K_W$. Their normalized cost is
 $DF/\sqrt X\le X^{-48/100}$.
 \end{proof}
+
+\begin{proposition}[Shared prime marks across small inputs]
+\label[proposition]{prop:shared-small-marks}
+Fix a sufficiently large even $N$, a height $N^{1.999}\le W\le N^{2.001}$,
+and a prime $p>\lfloor2N^{1.002}\rfloor$. Suppose two distinct prime powers
+$n,m\le N^{.001}/2$, both coprime to $N$, have positive cofactors $t,s$ with
+$W<pt,ps<2W$ and
+\[
+  pt\equiv\epsilon n,\qquad ps\equiv\eta m\pmod N,\qquad
+  \epsilon,\eta\in\{-1,1\}.
+\]
+Then $\epsilon=\eta$ and there is an integer $k\ge1$ such that
+\[
+  t=nk,\qquad s=mk,\qquad pk\equiv\epsilon\pmod N .
+\]
+Thus in the part of each input row $n$ with $n\nmid t$, a prime mark
+occurs in at most one row per packet. This applies to the full range
+$2\le n\le2A$ of \cref{thm:small-input-gram} for all sufficiently large $N$.
+\end{proposition}
+
+\begin{proof}
+By the cofactor bound in \cref{prop:critical-mark-cutoff},
+$t,s<N^{.999}$, so $sn+tm<N$. Multiplying the congruences by $s,t$
+gives $\epsilon sn\equiv\eta tm\pmod N$. Opposite signs would give
+$N\mid sn+tm$, while equal signs force $sn=tm$.
+The open packet gives $1/2<s/t=m/n<2$. Distinct positive powers
+of the same prime differ by a factor of at least two. Hence $n,m$ are
+coprime. It follows that $n\mid t$ and that $t=nk$, $s=mk$ with the same
+positive integer $k$. Cancelling the unit $n$ gives the last congruence.
+For $A=(\log N)^2(\log\log N)^4$ one has $4A\le N^{.001}$ eventually,
+since $(\log N)^6=o(N^{.001})$. All contributing small inputs are
+prime powers by the factor $\Lambda(n)$.
+\end{proof}
+
+This classifies how a prime can recur among the inputs before multiplication
+by the projection kernel $K_b(t_i,\log n)$. The part with $n\mid t$ still
+enters the signed count, and the disjointness of the other rows leaves
+their weighted norm to be estimated.
