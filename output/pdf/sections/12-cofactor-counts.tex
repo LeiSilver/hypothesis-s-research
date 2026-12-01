@@ -1668,6 +1668,23 @@ at most $\psi(U)-\vartheta(U)\le2\sqrt U\log U$ for $U\ge1$.
 Both errors are absorbed by $O(X^{982})$, proving
 \eqref{eq:critical-prime-inverse}. The empty interval contributes zero.
 
+For even $N$ the frequency estimate extends beyond this prime range.
+If $(u,N)=1$, $(h,N)\le X^{18}$ and $0\le L\le U\le 2X^{1002}$, then
+\[
+ \left|\sum_{\substack{L<p\le U,\ p\ {\rm prime}\\(p,N)=1}}
+  (\log p)e_N(hu\bar p)\right|\ll X^{983}.
+\]
+Indeed take the least power of two $A>X$ and put $M=AN$, $Y=M^{1/1000}$.
+Then $A\le2X$, and $M$ and $N$ have the same prime divisors. The least
+nonnegative representative of $u$ remains a unit modulo $M$, and
+$e_M(Ahu\bar p)=e_N(hu\bar p)$ with the respective inverses.
+Since $(M,Ah)=A(N,h)\le 2X^{19}\le Y^{20}$, the conductor is
+at least $Y^{980}$. Also $X^{1001}\le M\le2X^{1001}$, giving
+$X^{1002}\le Y^{1001}$ and $Y^{982}\le2X^{983}$.
+Apply \eqref{eq:critical-prime-inverse} at the enlarged modulus with
+this conductor. The two-class estimate in \cref{prop:critical-mark-cutoff}
+uses the original range and its stronger exponent.
+
 On $J\subset[R,2R]$ with $N^{.999}\le R\le N^{1.001}$, the earlier
 bilinear bound \eqref{eq:criticalgridinversebilinear} gives the stronger
 exponent $.97$ by a different choice of cutoff. Take both cutoffs to
@@ -2624,7 +2641,7 @@ whose absolute values are at most two on the sampled interval.
 \end{proof}
 
 \begin{proposition}[Cancellation above the critical-height prime cutoff]
-\label{prop:critical-mark-cutoff}
+\label[proposition]{prop:critical-mark-cutoff}
 Put $X=N^{1/1000}\ge2$ and $X^{1999}\le W\le X^{2001}$.
 Let $u,v$ be units modulo $N$, and let $g$ be the zero extension
 of a complex $H^1_0(1,2)$ test with $\|g'\|_2\le1$.

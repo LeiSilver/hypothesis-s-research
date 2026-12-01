@@ -75,6 +75,85 @@ theorem critical_prime_frequency :
 
 #print axioms critical_prime_frequency
 
+/-- On an even modulus, powers of two enlarge the ambient modulus without
+changing the primes screened out by the original coprimality condition. -/
+theorem stretched_prime_frequency :
+    ∃ C : ℝ, 0<C ∧ ∀ (N R U h : ℕ) [NeZero N], Even N → R≤U →
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    2≤X → (N.gcd h:ℝ)≤X^18 → (U:ℝ)≤2*X^1002 → ∀ u : ZMod N, IsUnit u →
+    ‖∑ p ∈ (Ioc R U).filter (fun p => p.Prime ∧ p.Coprime N),
+      (Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(u*(p:ZMod N)⁻¹))‖≤C*X^983 := by
+  classical
+  obtain ⟨C,cp,base⟩ := critical_prime_frequency
+  refine ⟨2*C,by positivity,?_⟩
+  intro N R U h inst en ru X x2 dh cap u hu
+  let l := Nat.log 2 ⌊X⌋₊+1
+  let A := 2^l
+  let M := A*N
+  have xp : 0<X := by linarith
+  have x1 : 1≤X := by linarith
+  have np := Nat.pos_of_ne_zero (NeZero.ne N)
+  have ap : 0<A := by dsimp [A]; positivity
+  have mp := Nat.mul_pos ap np
+  have : NeZero M := ⟨mp.ne'⟩
+  have xA : X≤(A:ℝ) := (Nat.lt_floor_add_one X).le.trans (by exact_mod_cast Nat.lt_pow_succ_log_self (by decide : 1<2) ⌊X⌋₊)
+  have ax : (A:ℝ)≤2*X := by
+    have pos := Nat.floor_pos.mpr x1
+    have h0 := Nat.pow_log_le_self 2 pos.ne'
+    dsimp only [A,l]; rw [pow_succ,Nat.cast_mul,Nat.cast_ofNat,mul_comm]
+    exact mul_le_mul_of_nonneg_left ((show ((2^Nat.log 2 ⌊X⌋₊:ℕ):ℝ)≤⌊X⌋₊ by exact_mod_cast h0).trans (Nat.floor_le xp.le)) (by norm_num)
+  have eqN : X^1000=(N:ℝ) := by dsimp only [X]; rw [← Real.rpow_mul_natCast (Nat.cast_nonneg _)]; norm_num
+  let Y := (M:ℝ)^((1:ℝ)/1000)
+  have eqM : Y^1000=(M:ℝ) := by dsimp only [Y]; rw [← Real.rpow_mul_natCast (Nat.cast_nonneg _)]; norm_num
+  have yn : 0≤Y := Real.rpow_nonneg (Nat.cast_nonneg _) _
+  have ml : X^1001≤(M:ℝ) := by
+    dsimp only [M]; rw [Nat.cast_mul,← eqN]
+    exact (show X^1001=X*X^1000 by ring).le.trans (mul_le_mul_of_nonneg_right xA (pow_nonneg xp.le _))
+  have mh : (M:ℝ)≤2*X^1001 := by
+    dsimp only [M]; rw [Nat.cast_mul,← eqN]
+    exact (mul_le_mul_of_nonneg_right ax (pow_nonneg xp.le _)).trans_eq (by ring)
+  have xy : X≤Y := by
+    apply le_of_pow_le_pow_left₀ (n:=1000) (by decide) yn
+    rw [eqM]; exact (pow_le_pow_right₀ x1 (by decide : 1000≤1001)).trans ml
+  have yl : X^1002≤Y^1001 := by
+    rw [show X^1002=X^1001*X by ring,show Y^1001=Y^1000*Y by ring,eqM]
+    exact mul_le_mul ml xy xp.le (Nat.cast_nonneg _)
+  have cost : Y^982≤2*X^983 := by
+    apply le_of_pow_le_pow_left₀ (n:=1000) (by decide) (by positivity)
+    calc
+      _ = (Y^1000)^982 := by ring
+      _ ≤ (2*X^1001)^982 := pow_le_pow_left₀ (by positivity) (eqM.le.trans mh) _
+      _ ≤ _ := by
+        rw [mul_pow,mul_pow,← pow_mul,← pow_mul]
+        exact mul_le_mul (pow_le_pow_right₀ (by norm_num) (by decide : 982≤1000))
+          (pow_le_pow_right₀ x1 (by decide)) (by positivity) (by positivity)
+  have nM : N∣M := dvd_mul_left ..
+  have two : 2∣N := even_iff_two_dvd.mp en
+  have lift (p : ℕ) : p.Coprime M ↔ p.Coprime N := by
+    constructor
+    · intro h; exact h.coprime_dvd_right nM
+    · intro h; exact Nat.coprime_mul_iff_right.mpr ⟨(h.coprime_dvd_right two).pow_right _,h⟩
+  let u' := (u.val:ZMod M)
+  have un : u.val.Coprime N := (ZMod.isUnit_iff_coprime _ _).mp (by simpa using hu)
+  have uu : IsUnit u' := (ZMod.isUnit_iff_coprime _ _).mpr ((lift _).mpr un)
+  have gd : ((M.gcd (A*h):ℕ):ℝ)≤Y^20 := by
+    dsimp only [M]; rw [Nat.gcd_mul_left,Nat.cast_mul]
+    exact (mul_le_mul ax dh (Nat.cast_nonneg _) (by positivity)).trans
+      ((show (2*X)*X^18=2*X^19 by ring).le.trans (((mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le 19)).trans_eq (show X*X^19=X^20 by ring)).trans (pow_le_pow_left₀ xp.le xy 20)))
+  have hh := base M R U (A*h) ru (x2.trans xy) gd (cap.trans (mul_le_mul_of_nonneg_left yl (by norm_num))) u' uu
+  have eqp (p : ℕ) (pc : p.Coprime N) :
+      ZMod.stdAddChar (((A*h:ℕ):ZMod M)*(u'*(p:ZMod M)⁻¹))=ZMod.stdAddChar ((h:ZMod N)*(u*(p:ZMod N)⁻¹)) := by
+    rw [scaled_character A h ap rfl nM,map_mul (ZMod.castHom nM (ZMod N)),project_inverse nM p ((lift p).mpr pc)]
+    simp [u']
+  have cond : (Ioc R U).filter (fun p => p.Prime ∧ p.Coprime M)=(Ioc R U).filter (fun p => p.Prime ∧ p.Coprime N) := by
+    apply filter_congr; intro p _; rw [lift]
+  rw [cond] at hh
+  have eqS := sum_congr (s₁:=(Ioc R U).filter (fun p => p.Prime ∧ p.Coprime N)) rfl
+    (fun p hp => congrArg (fun z : ℂ => (Real.log p:ℂ)*z) (eqp p (mem_filter.mp hp).2.2))
+  rw [← eqS]; exact hh.trans ((mul_le_mul_of_nonneg_left cost cp.le).trans_eq (by ring))
+
+#print axioms stretched_prime_frequency
+
 open MeasureTheory
 open scoped Interval
 
