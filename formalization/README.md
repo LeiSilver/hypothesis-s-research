@@ -22,6 +22,8 @@ Proposition 12.59 is in [SignedCofactor.lean](analysis/SignedCofactor.lean). `cr
 
 Proposition 12.60 is in [VaughanPacket.lean](analysis/VaughanPacket.lean). `critical_vaughan_prefix` and `critical_vaughan_energy` prove the two finite bounds with independent cutoffs. `critical_rough_vaughan_energy` checks the actual dyadic parameters, prime threshold, interval endpoints and normalized bound for the full set of surviving cofactors.
 
+Proposition 12.61 is in the same module. `product_band_energy` bounds the tested sum with $qb\le K$ for arbitrary positive cofactors. `critical_long_product_energy` bounds the difference between the ordinary-prime mark and the explicit $qb>K$ sum for the cutoffs of Proposition 12.60, including the floor in $K$.
+
 ## Checking the modules
 
 With Elan and Python 3 installed, prepare the pinned mathlib dependencies once. From `formalization/analysis`, run

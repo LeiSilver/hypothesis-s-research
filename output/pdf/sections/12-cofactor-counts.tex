@@ -1890,7 +1890,7 @@ $4\le D^{1/4}$ gives the height bound.
 \end{proof}
 
 \begin{proposition}[Number of prime factors left in a critical packet]
-\label{prop:critical-factor-count}
+\label[proposition]{prop:critical-factor-count}
 Use the unit class, samples and weights of Proposition~\ref{prop:packet-roughness-cutoff}.
 Suppose $N^2\le B\le4N^2$. Write $L=\lfloor\log_2 N\rfloor$ and
 $h=1+\lfloor\log_2 L\rfloor$, and assume $h\ge33$. Put
@@ -2222,9 +2222,50 @@ As $\sqrt W\ge N/2$, this implies $NT^4\le H$.
 The energy bound now gives $96/L^{15}$ using $\log Z\le4L$.
 \end{proof}
 
-In the $D=1$ test of \cref{thm:mixed-unique-mark} take $H=\lfloor P\rfloor$.
-Every surviving cofactor $q>1$ from \cref{prop:critical-factor-count}
-exceeds $2^k$, and $n>H$, $qn\le4N^2$ imply $q\le4N^2/(H+1)$.
-Thus the comparison includes composite cofactors and the pair $v=-u$
-for each even modulus. Estimating the remaining signed sum with
-weight $V_T(n)$ is the open step on this range.
+The variable $b$ carrying $\Lambda$ can be restricted further when its
+product with the cofactor is small.
+
+\begin{proposition}[Cancellation for short products in the bilinear sum]
+\label[proposition]{prop:critical-product-band}
+Under the hypotheses of the first estimate in \cref{prop:critical-vaughan},
+put $K=\lfloor N/(TL^{16})\rfloor$. In $V_T(n)$ retain only the terms
+with $qb>K$, and denote the resulting sum by $V_{T,K}(q,n)$. Then
+\[
+ \frac1N\left|\sum_{q\in Q}\ \sum_{1\le qn<2W}\chi_{u,v}(qn)
+ g(qn/W)\mathbf1_{n>H}
+ \bigl(\mathbf1_{n\ {\rm prime}}\log n-V_{T,K}(q,n)\bigr)\right|
+ \le \frac{100}{L^{15}} .
+\]
+More generally, take integers $T\ge1$ and $H,K\ge0$, a real $W\ge1$,
+a finite set $Q$ of positive integers and a modulus $N\ge1$.
+The contribution of $qb\le K$ to the tested bilinear class difference
+has absolute value at most $2T\sum_{t=1}^K\log t$ before division by $N$.
+Here $u,v$ are units and $g$ satisfies the same derivative and support
+conditions as above.
+\end{proposition}
+
+\begin{proof}
+Fix $q,b$ with $b>T$. For $a>T$ the coefficient of $\Lambda(b)$
+is $-\sum_{d\mid a,\,d\le T}\mu(d)$, since $a>1$.
+In each sharp prefix $qab\le j$, imposing $a>T$ and $ab>H$
+leaves an interval in $a$. For a fixed $d\le T$ write $a=ds$.
+When $qbd$ is invertible modulo $N$, the two resulting progressions
+in $s$ differ in count by at most one. Otherwise both are empty.
+The prefix difference for the fixed pair is therefore bounded by
+$T\Lambda(b)$. Summation by parts as in \cref{prop:critical-long-mark}
+bounds its tested contribution by $2T\Lambda(b)$.
+Grouping the pairs by $t=qb$ now costs at most
+\[
+ 2T\sum_{t\le K}\sum_{b\mid t}\Lambda(b)=2T\sum_{t=1}^K\log t ,
+\]
+since $b$ determines $q$ for each $t$. For the stated choice of $K$,
+use $KTL^{16}\le N$ and $\log N\le2L$. The discarded contribution
+divided by $N$ is at most $4/L^{15}$, which adds to the error in
+\cref{prop:critical-vaughan}.
+\end{proof}
+
+For the $D=1$ test of \cref{thm:mixed-unique-mark}, take $H=\lfloor P\rfloor$.
+Each surviving $q>1$ exceeds $2^k$ by \cref{prop:critical-factor-count},
+and $n>H$, $qn\le4N^2$ imply $q\le4N^2/(H+1)$. The remaining
+signed sum for $v=-u$ has $qb>K$ and hence $a\le4N^2/(K+1)$.
+Cancellation on this complementary range remains open.

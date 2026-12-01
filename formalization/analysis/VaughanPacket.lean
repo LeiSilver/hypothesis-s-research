@@ -161,6 +161,14 @@ private lemma typeI_bound {N : ℕ} (lo : ℕ → ℕ) (B K : ℕ) (Q : Finset �
       rw [← mul_sub,abs_mul]; exact row q hq d hd
     _ = _ := by simp [nsmul_eq_mul]; ring
 
+private lemma zeta_grid {N : ℕ} (A B q d : ℕ) (z : ZMod N) : (∑ k ∈ quotientGrid A B q d z, (ζ : ArithmeticFunction ℝ) k)=
+    (gridCount (A/q/d) (B/q/d) (q*d) z : ℝ) := by
+  change _ = ((quotientGrid A B q d z).card:ℝ)
+  have ct : (∑ _k ∈ quotientGrid A B q d z, (1:ℝ))=((quotientGrid A B q d z).card:ℝ) := by simp
+  rw [← ct]; apply sum_congr rfl; intro k hk
+  have nz := ((Nat.zero_le _).trans_lt (mem_Ioc.mp (mem_filter.mp hk).1).1).ne'
+  simp [natCoe_apply,zeta_apply_ne nz]
+
 private lemma two_typeI_errors {N : ℕ} (hn : 0<N) (lo : ℕ → ℕ) (B T Z : ℕ) (height : B≤Z)
     (tz : T*T≤Z) (hz : 1≤Z) (Q : Finset ℕ) (u v : ZMod N) (hu : IsUnit u) (hv : IsUnit v) :
     let a := smallPart T (μ : ArithmeticFunction ℝ)
@@ -186,14 +194,7 @@ private lemma two_typeI_errors {N : ℕ} (hn : 0<N) (lo : ℕ → ℕ) (B T Z : 
   · apply typeI_bound
     · intro d hd; exact (mixed_short_coefficient T T d).2 hd
     · intro q _ d hd
-      have ones (z : ZMod N) : (∑ k ∈ quotientGrid (lo q) B q d z, (ζ : ArithmeticFunction ℝ) k)=
-          (gridCount (lo q/q/d) (B/q/d) (q*d) z : ℝ) := by
-        change _ = ((quotientGrid (lo q) B q d z).card:ℝ)
-        have ct : (∑ _k ∈ quotientGrid (lo q) B q d z, (1:ℝ))=((quotientGrid (lo q) B q d z).card:ℝ) := by simp
-        rw [← ct]; apply sum_congr rfl; intro k hk
-        have nz := ((Nat.zero_le _).trans_lt (mem_Ioc.mp (mem_filter.mp hk).1).1).ne'
-        simp [natCoe_apply,zeta_apply_ne nz]
-      rw [ones,ones]
+      rw [zeta_grid,zeta_grid]
       have coeff := (mixed_short_coefficient T T d).1
       have cap : Real.log d≤Real.log Z := Real.log_le_log
         (by exact_mod_cast (mem_Icc.mp hd).1) (by exact_mod_cast (mem_Icc.mp hd).2.trans tz)
@@ -421,4 +422,249 @@ theorem critical_rough_vaughan_energy (N H : ℕ) (hn : 0<N) (W : ℝ)
     _ = _ := by field_simp; ring
 
 #print axioms critical_rough_vaughan_energy
+private lemma large_moebius_row (N A B c T : ℕ) (hn : 0<N) (tc : T*c≤A) (ht : 1≤T)
+    (u v : ZMod N) (hu : IsUnit u) (hv : IsUnit v) :
+    let α (a : ℕ) := ∑ d ∈ a.divisors.filter (fun d => T<d), (μ d:ℝ)
+    |(∑ a ∈ classFactors A B c u, α a)-(∑ a ∈ classFactors A B c v, α a)|≤T := by
+  intro α
+  by_cases cz : c=0
+  · simp [cz,classFactors]
+  have cp := Nat.pos_of_ne_zero cz
+  let M := smallPart T (μ : ArithmeticFunction ℝ)
+  have opposite (a : ℕ) (ha : T<a) : α a = -(M*(ζ : ArithmeticFunction ℝ)) a := by
+    have full := congrArg (fun f : ArithmeticFunction ℝ => f a) (coe_moebius_mul_coe_zeta (R:=ℝ))
+    have ne : a≠1 := by omega
+    change ((μ : ArithmeticFunction ℝ)*(ζ : ArithmeticFunction ℝ)) a=(1:ArithmeticFunction ℝ) a at full
+    rw [coe_mul_zeta_apply,one_apply_ne ne] at full
+    rw [coe_mul_zeta_apply]; dsimp only [α]
+    have e : (∑ d ∈ a.divisors, M d) = ∑ d ∈ a.divisors.filter (fun d => ¬ T<d), (μ d:ℝ) := by
+      rw [sum_filter]; apply sum_congr rfl; intro d _
+      change (if d≤T then (μ d:ℝ) else 0)=_; simp [not_lt]
+    rw [e]; have split := a.divisors.sum_filter_add_sum_filter_not (fun d => T<d) (fun d => (μ d:ℝ))
+    change (∑ d ∈ a.divisors, (μ d:ℝ))=0 at full
+    linarith
+  have reindex (z : ZMod N) : (∑ a ∈ classFactors A B c z, α a)=
+      -cofactorSliceSum (fun _ => A) B {c} z ⇑(M*(ζ : ArithmeticFunction ℝ)) := by
+    dsimp only [cofactorSliceSum]; rw [sum_singleton,← sum_neg_distrib]; apply sum_congr rfl
+    intro a ha; exact opposite a (((Nat.le_div_iff_mul_le cp).mpr tc).trans_lt (mem_Ioc.mp (mem_filter.mp ha).1).1)
+  have bound := typeI_bound (fun _ => A) B T {c} u v M (ζ : ArithmeticFunction ℝ)
+    (by intro d hd; simp [M,smallPart,not_le.mpr hd]) 1 (by
+      intro q _ d hd
+      rw [zeta_grid,zeta_grid]
+      have mu : |M d|≤1 := by
+        change |if d≤T then (μ d:ℝ) else 0|≤1
+        rw [ite_eq_left (mem_Icc.mp hd).2]; exact_mod_cast abs_moebius_le_one (n:=d)
+      simpa using mul_le_mul mu (grid_count_difference hn _ _ _ u v hu hv) (abs_nonneg _) zero_le_one)
+  rw [reindex,reindex,neg_sub_neg,abs_sub_comm]; simpa using bound
+
+@[expose] noncomputable def bandMark (T : ℕ) (S : Finset ℕ) (n : ℕ) : ℝ :=
+  ∑ b ∈ S, if b∣n ∧ T<n/b then
+    (∑ d ∈ (n/b).divisors.filter (fun d => T<d), (μ d:ℝ))*vonMangoldt b else 0
+
+private lemma band_rows (N A B T H q : ℕ) (qp : 0<q) (S : Finset ℕ) (sp : ∀ b ∈ S,0<b) (z : ZMod N) :
+    let α (a : ℕ) := ∑ d ∈ a.divisors.filter (fun d => T<d), (μ d:ℝ)
+    (∑ n ∈ classFactors A B q z, if H<n then bandMark T S n else 0)=
+    ∑ b ∈ S, (∑ a ∈ classFactors (max (max A (H*q)) (T*(q*b))) B (q*b) z, α a)*vonMangoldt b := by
+  intro α
+  let E := max A (H*q)
+  rw [← sum_filter,above_cutoff _ _ _ _ qp]
+  dsimp only [bandMark]; rw [sum_comm]; apply sum_congr rfl; intro b hb
+  let w (a : ℕ) := if T<a then α a*vonMangoldt b else 0
+  calc
+    _ = ∑ n ∈ (classFactors E B q z).filter (fun n => b∣n), w (n/b) := by
+      rw [sum_filter]; apply sum_congr rfl; intro n _
+      by_cases dv : b∣n <;> simp [dv,w,α]
+    _ = ∑ a ∈ classFactors E B (q*b) z,w a := by
+      rw [cofactor_divisor_row E B q b (sp b hb) z w]; simp only [classFactors,Nat.div_div_eq_div_mul]
+    _ = _ := by
+      dsimp [w]; rw [← sum_filter,above_cutoff _ _ _ _ (Nat.mul_pos qp (sp b hb)),sum_mul]
+
+private lemma band_prefix {N : ℕ} (hn : 0<N) (B T H q : ℕ) (ht : 1≤T) (qp : 0<q)
+    (S : Finset ℕ) (bs : ∀ b ∈ S,T<b) (u v : ZMod N) (hu : IsUnit u) (hv : IsUnit v) :
+    let f (n : ℕ) := if H<n then bandMark T S n else 0
+    |cofactorClassSum 0 B {q} u f-cofactorClassSum 0 B {q} v f|≤T*∑ b ∈ S,vonMangoldt b := by
+  intro f
+  have sp (b : ℕ) (hb : b∈S) := (Nat.zero_le _).trans_lt (bs b hb)
+  dsimp only [cofactorClassSum,f]; rw [sum_singleton,sum_singleton,
+    band_rows N 0 B T H q qp S sp u,band_rows N 0 B T H q qp S sp v,← sum_sub_distrib,mul_sum]
+  apply (abs_sum_le_sum_abs _ _).trans; apply sum_le_sum; intro b _
+  rw [← sub_mul,abs_mul,abs_of_nonneg vonMangoldt_nonneg]
+  apply mul_le_mul_of_nonneg_right _ vonMangoldt_nonneg
+  exact large_moebius_row N _ B (q*b) T hn (le_max_right _ _) ht u v hu hv
+
+private lemma product_band_mass (T K : ℕ) (Q : Finset ℕ) (qp : ∀ q ∈ Q,0<q) :
+    (∑ q ∈ Q, ∑ b ∈ Ioc T (K/q), vonMangoldt b) ≤ ∑ t ∈ Icc 1 K, Real.log t := by
+  classical
+  let D := Icc 1 K
+  let f (q t : ℕ) := if q∣t then vonMangoldt (t/q) else 0
+  have row (q : ℕ) (hq : q∈Q) : (∑ b ∈ Ioc T (K/q), vonMangoldt b) ≤ ∑ t ∈ D, f q t := by
+    let S := Ioc T (K/q)
+    have sub : S.image (fun b => b*q) ⊆ D := by
+      intro t ht
+      obtain ⟨b,hb,rfl⟩ := mem_image.mp ht
+      exact mem_Icc.mpr ⟨Nat.mul_pos ((Nat.zero_le _).trans_lt (mem_Ioc.mp hb).1) (qp q hq),
+        (Nat.le_div_iff_mul_le (qp q hq)).mp (mem_Ioc.mp hb).2⟩
+    calc
+      _ = ∑ t ∈ S.image (fun b => b*q), f q t := by
+        rw [sum_image (fun b _ c _ e => Nat.eq_of_mul_eq_mul_right (qp q hq) e)]
+        apply sum_congr rfl; intro b _; simp [f,Nat.mul_div_cancel _ (qp q hq)]
+      _ ≤ _ := sum_le_sum_of_subset_of_nonneg sub (by intro t _ _; dsimp [f]; split_ifs <;> simp [vonMangoldt_nonneg])
+  refine (sum_le_sum row).trans ?_
+  rw [sum_comm]; apply sum_le_sum; intro t ht
+  dsimp only [f]; rw [← sum_filter]
+  calc
+    _ ≤ ∑ q ∈ t.divisors, vonMangoldt (t/q) := by
+      apply sum_le_sum_of_subset_of_nonneg _ (by intros; exact vonMangoldt_nonneg)
+      intro q hq; exact Nat.mem_divisors.mpr ⟨(mem_filter.mp hq).2,Nat.ne_of_gt (mem_Icc.mp ht).1⟩
+    _ = _ := by rw [Nat.sum_div_divisors,vonMangoldt_sum]
+
+/-- Tested part of the physical bilinear mark with q*b ≤ K.  The divisor b
+carries von Mangoldt and the complementary divisor carries the Möbius sum. -/
+@[expose] noncomputable def testedProductBand {N : ℕ} (B T H K : ℕ) (W : ℝ)
+    (Q : Finset ℕ) (z : ZMod N) (g : ℝ → ℂ) : ℂ :=
+  ∑ q ∈ Q, testedCofactorSum B W {q} z g
+    (fun n => if H<n then bandMark T (Ioc T (K/q)) n else 0)
+
+/-- Signed energy of the hyperbolic band on any set of positive cofactors. -/
+theorem product_band_energy {N : ℕ} (hn : 0<N) (B T H K : ℕ) (ht : 1≤T)
+    (W : ℝ) (w1 : 1≤W) (edge : 2*W≤(B+1:ℕ) ∧ ((B+1:ℕ):ℝ)≤3*W)
+    (Q : Finset ℕ) (qp : ∀ q ∈ Q,0<q) (u v : ZMod N) (hu : IsUnit u) (hv : IsUnit v)
+    (g h : ℝ → ℂ) (hh : MemLp h 2 volume)
+    (primitive : ∀ a b, a≤b → g b-g a=∫ x in a..b,h x) (support : ∀ x, 2≤x → g x=0)
+    (unit : (∫ x, ‖h x‖^2)≤1) :
+    ‖testedProductBand B T H K W Q u g-testedProductBand B T H K W Q v g‖ ≤
+      2*T*(∑ t ∈ Icc 1 K, Real.log t) := by
+  dsimp only [testedProductBand]; rw [← sum_sub_distrib]
+  refine (norm_sum_le _ _).trans ?_
+  calc
+    _ ≤ ∑ q ∈ Q,(2*T)*(∑ b ∈ Ioc T (K/q),vonMangoldt b) := by
+      apply sum_le_sum; intro q hq
+      let S := Ioc T (K/q)
+      let f (n : ℕ) := if H<n then bandMark T S n else 0
+      have pos : ∀ j ∈ ({q}:Finset ℕ),0<j := by simpa using qp q hq
+      have bounds (j : ℕ) (_ : j≤B) :
+          |cofactorClassSum 0 j {q} u f-cofactorClassSum 0 j {q} v f|≤T*∑ b ∈ S,vonMangoldt b := by
+        exact band_prefix hn j T H q ht (qp q hq) S (fun _ hb => (mem_Ioc.mp hb).1) u v hu hv
+      have nonneg : 0≤(T:ℝ)*∑ b ∈ S,vonMangoldt b :=
+        mul_nonneg (Nat.cast_nonneg _) (sum_nonneg (fun _ _ => vonMangoldt_nonneg))
+      exact (cofactor_energy_of_prefix B W w1 edge {q} pos u v f _ nonneg bounds g h hh primitive support unit).trans_eq
+        (mul_assoc _ _ _).symm
+    _ ≤ _ := by rw [← mul_sum]; exact mul_le_mul_of_nonneg_left (product_band_mass T K Q qp) (by positivity)
+
+#print axioms product_band_energy
+
+
+/-- The complementary bilinear mark written with its von Mangoldt divisor b. -/
+@[expose] noncomputable def longProductMark (T K q n : ℕ) : ℝ :=
+  ∑ b ∈ n.divisors.filter (fun b => T<b ∧ T<n/b ∧ K<q*b),
+    (∑ d ∈ (n/b).divisors.filter (fun d => T<d), (μ d:ℝ))*vonMangoldt b
+
+private lemma product_partition (T K q n : ℕ) (qp : 0<q) (np : 0<n) :
+    bilinearMark T n = bandMark T (Ioc T (K/q)) n + longProductMark T K q n := by
+  let F (a b : ℕ) := if T<a ∧ T<b then
+    (∑ d ∈ a.divisors.filter (fun d => T<d), (μ d:ℝ))*vonMangoldt b else 0
+  have exchange : bilinearMark T n=∑ b ∈ n.divisors,F (n/b) b := by
+    rw [← Nat.sum_divisorsAntidiagonal' F,Nat.sum_divisorsAntidiagonal F]
+    simp only [bilinearMark,sum_filter,F]
+  have short : bandMark T (Ioc T (K/q)) n =
+      ∑ b ∈ n.divisors.filter (fun b => q*b≤K),F (n/b) b := by
+    dsimp only [bandMark]; rw [← sum_filter]
+    let S := (Ioc T (K/q)).filter (fun b => b∣n ∧ T<n/b)
+    have eq : S=((n.divisors.filter (fun b => q*b≤K)).filter (fun b => T<n/b ∧ T<b)) := by
+      ext b; simp only [S,mem_filter,mem_Ioc,Nat.mem_divisors,
+        Nat.le_div_iff_mul_le qp,Nat.mul_comm b q]; have := np.ne'; tauto
+    change (∑ b ∈ S,_) = _
+    rw [eq,sum_filter]
+  rw [exchange,short,← n.divisors.sum_filter_add_sum_filter_not (fun b => q*b≤K) (fun b => F (n/b) b)]
+  congr 1
+  dsimp only [longProductMark]; rw [sum_filter,sum_filter]; apply sum_congr rfl; intro b _
+  dsimp only [F]; split_ifs <;> first | rfl | omega
+
+/-- The signed replacement error, keeping only pairs with q*b > K. -/
+@[expose] noncomputable def testedLongProductError {N : ℕ} (B T H K : ℕ) (W : ℝ)
+    (Q : Finset ℕ) (z : ZMod N) (g : ℝ → ℂ) : ℂ :=
+  ∑ q ∈ Q, testedCofactorSum B W {q} z g
+    (fun n => if H<n then ordinaryMark n-longProductMark T K q n else 0)
+
+private lemma tested_partition {N : ℕ} (B T H K : ℕ) (W : ℝ) (Q : Finset ℕ)
+    (qp : ∀ q ∈ Q,0<q) (z : ZMod N) (g : ℝ → ℂ) :
+    testedLongProductError B T H K W Q z g =
+      testedCofactorSum B W Q z g (bilinearMarkError T H)+testedProductBand B T H K W Q z g := by
+  simp only [testedLongProductError,testedProductBand,testedCofactorSum,sum_singleton,← sum_add_distrib]
+  apply sum_congr rfl; intro q hq
+  apply sum_congr rfl; intro n hn
+  rw [← mul_add,← Complex.ofReal_add]
+  congr 2
+  have np := (Nat.zero_le _).trans_lt (mem_Ioc.mp (mem_filter.mp hn).1).1
+  by_cases cut : H<n
+  · simp only [bilinearMarkError,cut,ite_true,product_partition T K q n (qp q hq) np]; ring
+  · simp [bilinearMarkError,cut]
+
+/-- For the physical cutoffs in the critical packet the short product band
+costs at most four more inverse fifteenth powers of the dyadic logarithm. -/
+theorem critical_long_product_energy (N H : ℕ) (hn : 0<N) (W : ℝ)
+    (low : (N:ℝ)^2≤2*W) (high : 2*W≤4*(N:ℝ)^2+1)
+    (mark : ⌊(N:ℝ)^((1:ℝ)/100000)*Real.sqrt W⌋₊≤H)
+    (Q : Finset ℕ) (u v : ZMod N) (hu : IsUnit u) (hv : IsUnit v)
+    (g h : ℝ → ℂ) (hh : MemLp h 2 volume)
+    (primitive : ∀ a b, a≤b → g b-g a=∫ x in a..b,h x) (support : ∀ x, 2≤x → g x=0)
+    (unit : (∫ x, ‖h x‖^2)≤1) :
+    let L := Nat.log 2 N
+    let J := Nat.log 2 L+1
+    let k := L/(3200000*J)
+    let T := 2^(L/400000-1)
+    let K := N/(T*L^16)
+    let B := ⌈2*W⌉₊-1
+    64≤J → Q⊆Ioc (2^k) (4*N^2/(H+1)) →
+      ‖testedLongProductError B T H K W Q u g-testedLongProductError B T H K W Q v g‖/N ≤
+        100/(L:ℝ)^15 := by
+  intro L J k T K B big sector
+  have lp : 0<L := by
+    by_contra! e; have eq := Nat.eq_zero_of_le_zero e
+    dsimp only [J] at big; simp [eq] at big
+  have n2 : 2≤N := by
+    have e : 2≤2^L := (show 2^1≤2^L from Nat.pow_le_pow_right (by decide) lp)
+    exact e.trans (Nat.pow_log_le_self 2 hn.ne')
+  have w1 : 1≤W := by nlinarith [show (2:ℝ)≤N by exact_mod_cast n2]
+  have wp : 0<2*W := by linarith
+  have edge : 2*W≤(B+1:ℕ) ∧ ((B+1:ℕ):ℝ)≤3*W := by
+    have adj : B+1=⌈2*W⌉₊ := by dsimp only [B]; have := Nat.ceil_pos.mpr wp; omega
+    rw [adj]; exact ⟨Nat.le_ceil _,by linarith [(Nat.ceil_lt_add_one wp.le).le]⟩
+  have qp (q : ℕ) (hq : q∈Q) := (Nat.zero_le _).trans_lt (mem_Ioc.mp (sector hq)).1
+  have ht : 1≤T := Nat.two_pow_pos _
+  have band := product_band_energy hn B T H K ht W w1 edge Q qp u v hu hv g h hh primitive support unit
+  have old := critical_rough_vaughan_energy N H hn W low high mark Q u v hu hv g h hh primitive support unit big sector
+  have kn : K≤N := Nat.div_le_self _ _
+  have logN : Real.log (N:ℝ)≤2*L := by
+    have bound := Nat.lt_pow_succ_log_self (by decide : 1<2) N
+    have lg := Real.log_le_log (show 0<(N:ℝ) by exact_mod_cast hn)
+      (show (N:ℝ)≤(2:ℝ)^(L+1) by exact_mod_cast bound.le)
+    rw [Real.log_pow] at lg
+    have l2 := Real.log_le_sub_one_of_pos (show (0:ℝ)<2 by norm_num)
+    push_cast at lg
+    nlinarith [mul_nonneg (show 0≤(L:ℝ) by positivity) (show 0≤1-Real.log 2 by linarith),
+      (show 1≤(L:ℝ) by exact_mod_cast lp)]
+  have mass : (∑ t ∈ Icc 1 K,Real.log t)≤K*(2*L:ℝ) := calc
+    _ ≤ ∑ _t ∈ Icc 1 K, (2*L:ℝ) := sum_le_sum (fun t ht' =>
+      (Real.log_le_log (by exact_mod_cast (mem_Icc.mp ht').1 : 0<(t:ℝ))
+        (by exact_mod_cast (mem_Icc.mp ht').2.trans kn : (t:ℝ)≤N)).trans logN)
+    _ = _ := by simp [nsmul_eq_mul]
+  have cap : (K:ℝ)*(T*L^16)≤N := by exact_mod_cast Nat.div_mul_le_self N (T*L^16)
+  have lr : 0<(L:ℝ) := by exact_mod_cast lp
+  have nr : 0<(N:ℝ) := by exact_mod_cast hn
+  have cost : ‖testedProductBand B T H K W Q u g-testedProductBand B T H K W Q v g‖/N≤4/(L:ℝ)^15 := by
+    apply (div_le_div_iff₀ nr (pow_pos lr _)).mpr
+    calc
+      _ ≤ ((2*T)*(K*(2*L:ℝ)))*(L:ℝ)^15 := mul_le_mul_of_nonneg_right
+        (band.trans (mul_le_mul_of_nonneg_left mass (by positivity))) (by positivity)
+      _ = 4*((K:ℝ)*(T*L^16)) := by ring
+      _ ≤ _ := by linarith only [cap]
+  rw [tested_partition B T H K W Q qp u g,tested_partition B T H K W Q qp v g,
+    add_sub_add_comm]
+  refine (div_le_div_of_nonneg_right (norm_add_le _ _) nr.le).trans ?_
+  rw [add_div]
+  exact (add_le_add old cost).trans_eq (by ring)
+
+#print axioms critical_long_product_energy
+
 end HypothesisS
