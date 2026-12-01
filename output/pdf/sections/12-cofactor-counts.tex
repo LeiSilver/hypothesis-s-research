@@ -1889,15 +1889,64 @@ $y\le D$. Thus $Dy\le D^2\le\sqrt N\le B^{1/4}$, and
 $4\le D^{1/4}$ gives the height bound.
 \end{proof}
 
-Apply the proposition to the full positive marked count in
-\cref{thm:mixed-unique-mark}, with $B=\lceil2W\rceil-1$ and
-$D=\lfloor N^{1/100000}\rfloor$. In its critical packets satisfying
-the displayed size conditions, take all primes up to
-$y=\lfloor(\log D)^2/64\rfloor$. This raises the lower cutoff on the
-prime factors of the cofactor from a constant times $\log N$ to a
-constant times $(\log N)^2$. Indeed, $d=1$ gives the original count.
-Each other $d$ occurs once and $d\mid m$ is equivalent to $d\mid m/p$
-because the marked prime $p>D$. The sum of their absolute class
-discrepancies for the full marked interval is the small-divisor
-estimate of \cref{thm:mixed-unique-mark}. The difference of the two
-counts with all cofactor primes above $y$ still requires cancellation.
+\begin{proposition}[Number of prime factors left in a critical packet]
+\label{prop:critical-factor-count}
+Use the unit class, samples and weights of Proposition~\ref{prop:packet-roughness-cutoff}.
+Suppose $N^2\le B\le4N^2$. Write $L=\lfloor\log_2 N\rfloor$ and
+$h=1+\lfloor\log_2 L\rfloor$, and assume $h\ge33$. Put
+\[
+ k=\left\lfloor\frac{L}{3\,200\,000h}\right\rfloor,\qquad
+ y=2^k,\qquad r=32h,\qquad D=2^{kr}.
+\]
+Then $k\ge1$ and $D^{100000}\le N$. For every set $F$ of primes up to $y$,
+\[
+ \frac{1}{\sqrt B}\left|D(F)-
+    \sum_{\substack{d\mid P_F\\d\le D}}\mu(d)D_d\right|
+ \le \log B\left(\frac4{L^{16}}+\frac1{\sqrt N}\right).
+\]
+Every integer $1\le a\le B$ whose prime factors exceed $y$ satisfies
+$\Omega(a)\le 12\,800\,004h$, where $\Omega$ counts with multiplicity.
+\end{proposition}
+
+\begin{proof}
+For a squarefree boundary divisor $t>D$ supported on $F$, the inequality
+$t\le 2^{k\Omega(t)}$ gives $\Omega(t)>r$. The sum of the reciprocals
+of these divisors is therefore at most
+$2^{-r}\prod_{p\in F}(1+2/p)$. To bound the product, let $j\ge1$.
+Chebyshev's bound $\sum_{p\le2^{j+1}}\log p\le 2^{j+1}\log 4$ gives
+\[
+ \sum_{2^j<p\le2^{j+1}}\frac2p\le\frac8j
+       \le16\log\!\left(\frac{j+1}{j}\right).
+\]
+The last step follows from $\log x\ge1-1/x$. The prime $2$ contributes
+at most a factor of two. Summing the bound for $1\le j<k$ and using
+$1+x\le e^x$ gives $\prod_{p\in F}(1+2/p)\le2k^{16}$.
+The boundary-divisor count in the preceding proof now bounds the
+normalized weight error by
+\[
+  \log B\left(\frac{4k^{16}}{2^r}+\frac{Dy}{\sqrt B}\right),
+\]
+since $\sqrt B/N\le2$.
+
+For $h\ge33$, induction gives $3\,200\,000h\le2^{h-1}\le L$, so $k\ge1$.
+The definition of $k$ gives $100000kr\le L$, hence $D^{100000}\le N$.
+We have $k\le L<2^h$, so $k^{16}L^{16}\le2^r$. Also
+$Dy\le D^2\le\sqrt N$ and $N\le\sqrt B$. These bounds give the
+stated error.
+
+Finally $2^{k\Omega(a)}\le a\le4N^2\le2^{2L+4}$.
+The floor defining $k$ gives
+$L<3\,200\,000h(k+1)\le6\,400\,000hk$, which yields the factor bound.
+\end{proof}
+
+In the complete marked interval of \cref{thm:mixed-unique-mark} with
+$D=1$ in that theorem, take all primes up to $y$ in
+Proposition~\ref{prop:critical-factor-count}. The row of index one gives the
+original composite count. Each other row occurs once, and its index
+is at most $N^{1/100000}$. Since $m=pa$ has $p>N^{1/100000}$,
+these are the cofactor rows controlled in sum by the manuscript proof
+of \cref{thm:mixed-unique-mark}. Thus in packets with
+$N^2\le\lceil2W\rceil-1\le4N^2$ one can restrict the discrepancy
+to cofactors with $O(\log\log N)$ prime factors, all exceeding $2^k$.
+This still includes products $m=pa$ with $a$ prime. Their contribution
+to the difference of the two unit classes remains open.

@@ -12,6 +12,8 @@ Proposition 12.54 is in [SquarefreePacket.lean](analysis/SquarefreePacket.lean).
 
 Proposition 12.55 is `resieved_marked_packet` in [CutSieve.lean](analysis/CutSieve.lean). It compares the weighted count in one unit class with the signed sum of divisibility rows. The subset index in Lean represents its squarefree product of primes. `cutoff_mask_boundary` bounds the pointwise error and `rough_cutoff_packet` sums its absolute value over the class. The critical height interval and floor in the choice of $y$ are verified by `critical_roughness_parameters`.
 
+Proposition 12.56 is `critical_dyadic_roughness_packet` in the same module. Its statement uses the Möbius sum over the actual divisors of the sieve product and includes the divisor cutoff, the normalized error for arbitrary complex sample weights, and the bound on the length of the prime factor list with multiplicity. The underlying estimate for arbitrary dyadic sieve parameters is `dyadic_roughness_packet`.
+
 ## Checking the modules
 
 With Elan and Python 3 installed, prepare the pinned mathlib dependencies once. From `formalization/analysis`, run

@@ -131,16 +131,109 @@ private lemma sieve_euler_bound (F : Finset ℕ) (y : ℕ) (pr : ∀ p ∈ F, p.
     _ = Real.exp (∑ p ∈ F, 1/Real.sqrt p) := (Real.exp_sum _ _).symm
     _ ≤ _ := Real.exp_le_exp.mpr cost
 
-theorem rough_cutoff_packet (B N D y : ℕ) (hN : 0<N) (hD : 0<D)
-    (F : Finset ℕ) (pr : ∀ p ∈ F, p.Prime ∧ p≤y) (u : ZMod N) (hu : IsUnit u)
+private lemma reciprocal_dyadic_block (F : Finset ℕ) (k : ℕ) (hk : 0<k)
+    (pr : ∀ p ∈ F, p.Prime ∧ 2^k<p ∧ p≤2^(k+1)) :
+    (∑ p ∈ F, 2/(p:ℝ)) ≤ 8/k := by
+  have kp : 0<(k:ℝ) := by exact_mod_cast hk
+  have lp : 0<Real.log 2 := Real.log_pos (by norm_num)
+  have cap : (∑ p ∈ F, Real.log p) ≤ Real.log 4*(2:ℝ)^(k+1) := by
+    have sub : F⊆Nat.primesLE (2^(k+1)) := fun p h => Nat.mem_primesLE.mpr ⟨(pr p h).2.2,(pr p h).1⟩
+    refine (sum_le_sum_of_subset_of_nonneg sub (fun p h _ =>
+      Real.log_nonneg (by exact_mod_cast (Nat.prime_of_mem_primesLE h).pos))).trans ?_
+    rw [← Chebyshev.theta_eq_sum_primesLE_log]
+    simpa using Chebyshev.theta_le_log4_mul_x (x:=((2^(k+1):ℕ):ℝ)) (by positivity)
+  have block (p : ℕ) (hp : p∈F) :
+      2/(p:ℝ) ≤ 2*Real.log p/((2:ℝ)^k*(k*Real.log 2)) := by
+    have lo : (2:ℝ)^k≤p := by exact_mod_cast (pr p hp).2.1.le
+    have pp : (0:ℝ)<p := by exact_mod_cast (pr p hp).1.pos
+    have lg := Real.log_le_log (by positivity : 0<(2:ℝ)^k) lo
+    rw [Real.log_pow] at lg
+    have mult := mul_le_mul lo lg (by positivity) pp.le
+    apply (div_le_div_iff₀ pp (by positivity)).mpr
+    linarith
+  refine (sum_le_sum block).trans ?_
+  rw [← sum_div,← mul_sum]
+  have log4 : Real.log 4=2*Real.log 2 := by
+    rw [show (4:ℝ) = 2^2 by norm_num,Real.log_pow]; norm_num
+  calc
+    _ ≤ 2*(Real.log 4*(2:ℝ)^(k+1))/((2:ℝ)^k*(k*Real.log 2)) := by gcongr
+    _ = _ := by rw [log4,pow_succ]; field_simp; ring
+
+private lemma dyadic_euler_bound (k : ℕ) (hk : 0<k) (F : Finset ℕ)
+    (pr : ∀ p ∈ F, p.Prime ∧ p≤2^k) :
+    (∏ p ∈ F, (1+2/(p:ℝ)))≤2*(k:ℝ)^16 := by
+  induction k, hk using Nat.le_induction generalizing F with
+  | base =>
+    have sub : F⊆{2} := by
+      intro p hp; have h := (pr p hp).1.two_le; have u := (pr p hp).2
+      simp only [pow_one] at u; simp [show p=2 by omega]
+    by_cases h : 2∈F
+    · have eq : F={2} := le_antisymm sub (singleton_subset_iff.mpr h)
+      norm_num [eq]
+    · have eq : F=∅ := eq_empty_iff_forall_notMem.mpr (fun p hp =>
+        h ((mem_singleton.mp (sub hp)) ▸ hp))
+      norm_num [eq]
+  | succ k hk ih =>
+    let A := F.filter (fun p => p≤2^k)
+    let C := F.filter (fun p => ¬p≤2^k)
+    have old := ih A (fun p h => ⟨(pr p (mem_filter.mp h).1).1,(mem_filter.mp h).2⟩)
+    have cost := reciprocal_dyadic_block C k hk (fun p h =>
+      ⟨(pr p (mem_filter.mp h).1).1,lt_of_not_ge (mem_filter.mp h).2,(pr p (mem_filter.mp h).1).2⟩)
+    have kp : (0:ℝ)<k := by exact_mod_cast hk
+    have k1 : (1:ℝ)≤k := by exact_mod_cast hk
+    have lp := Real.one_sub_inv_le_log_of_pos (x:=((k:ℝ)+1)/k) (by positivity)
+    have rat : 8/(k:ℝ) ≤ 16*(1-(((k:ℝ)+1)/k)⁻¹) := by
+      rw [inv_div]; field_simp; linarith
+    have newblock : (∏ p ∈ C, (1+2/(p:ℝ)))≤(((k:ℝ)+1)/k)^16 := calc
+      _ ≤ ∏ p ∈ C, Real.exp (2/(p:ℝ)) := by
+        apply prod_le_prod₀ (fun _ _ => by positivity)
+        intro p _; linarith [Real.add_one_le_exp (2/(p:ℝ))]
+      _ = _ := (Real.exp_sum _ _).symm
+      _ ≤ Real.exp (16*Real.log (((k:ℝ)+1)/k)) := by
+        exact Real.exp_le_exp.mpr (cost.trans (rat.trans (by linarith)))
+      _ = _ := by
+        nth_rw 2 [← Real.exp_log (by positivity : 0<((k:ℝ)+1)/k)]
+        rw [← Real.exp_nat_mul]; norm_num
+    rw [← F.prod_filter_mul_prod_filter_not (fun p => p≤2^k) (fun p : ℕ => 1+2/(p:ℝ))]
+    refine (mul_le_mul old newblock (by positivity) (by positivity)).trans_eq ?_
+    rw [div_pow,Nat.cast_succ]; field_simp
+
+private lemma dyadic_boundary_mass (D k r : ℕ) (hk : 0<k) (level : 2^(k*r)≤D)
+    (F : Finset ℕ) (pr : ∀ q ∈ F, q.Prime ∧ q≤2^k)
+    (T : Finset (Finset ℕ)) (sub : T⊆F.powerset) (large : ∀ s ∈ T, D<sieveProduct s) :
+    (∑ s ∈ T, 1/(sieveProduct s:ℝ)) ≤ 2*(k:ℝ)^16/(2:ℝ)^r := by
+  refine (le_div_iff₀ (by positivity)).mpr ?_
+  rw [sum_mul]
+  refine le_trans ?_ (dyadic_euler_bound k hk F pr)
+  rw [prod_one_add]
+  refine (sum_le_sum ?_).trans (sum_le_sum_of_subset_of_nonneg sub (fun s _ _ => by positivity))
+  intro s hs
+  have hpow : sieveProduct s ≤ (2^k)^s.card :=
+    prod_le_pow_card s id _ (fun p h => (pr p (mem_powerset.mp (sub hs) h)).2)
+  have cards : r≤s.card := by
+    by_contra! lt
+    have := (hpow.trans (Nat.pow_le_pow_right (by positivity) lt.le))
+    rw [← pow_mul] at this
+    exact (Nat.not_lt_of_ge (this.trans level)) (large s hs)
+  rw [prod_div_distrib,prod_const]
+  change _ ≤ (2:ℝ)^s.card/∏ p ∈ s, (p:ℝ)
+  simp only [sieveProduct,Nat.cast_prod]
+  rw [one_div,inv_mul_eq_div]
+  gcongr
+  norm_num
+
+private lemma packet_from_mass (B N D y : ℕ) (hN : 0<N) (hD : 0<D)
+    (F : Finset ℕ) (pr : ∀ p ∈ F, p.Prime ∧ p≤y)
+    (M : ℝ) (bound : ∀ T ⊆ F.powerset, (∀ s ∈ T, D<sieveProduct s) →
+      (∑ s ∈ T, 1/(sieveProduct s:ℝ))≤M)
+    (u : ZMod N) (hu : IsUnit u)
     (E : Finset ℕ) (samples : ∀ m ∈ E, m≤B ∧ (m:ZMod N)=u) :
     (∑ m ∈ E, |cutMask F D m - (if ∀ q ∈ F, ¬q∣m then 1 else 0)|) ≤
-      (B:ℝ)/N*(Real.exp (2*Real.sqrt y)/Real.sqrt D)+D*y := by
+      (B:ℝ)/N*M+D*y := by
   classical
   let T := F.powerset.filter (fun s => D<sieveProduct s ∧ sieveProduct s≤D*y)
   have sub : T⊆F.powerset := filter_subset _ _
-  have mass := (boundary_mass D hD F T sub
-    (fun s h => (mem_filter.mp h).2.1)).trans (div_le_div_of_nonneg_right (sieve_euler_bound F y pr) (by positivity))
+  have mass := bound T sub (fun s h => (mem_filter.mp h).2.1)
   have ct : (T.card:ℝ)≤D*y := by
     have inj := card_le_card_of_injOn (s:=T) (t:=Icc 1 (D*y)) sieveProduct (by
       intro s h
@@ -180,25 +273,25 @@ theorem rough_cutoff_packet (B N D y : ℕ) (hN : 0<N) (hD : 0<D)
   simp only [sum_const,nsmul_eq_mul,mul_one]
   exact add_le_add (mul_le_mul_of_nonneg_left mass (by positivity)) ct
 
+theorem rough_cutoff_packet (B N D y : ℕ) (hN : 0<N) (hD : 0<D)
+    (F : Finset ℕ) (pr : ∀ p ∈ F, p.Prime ∧ p≤y) (u : ZMod N) (hu : IsUnit u)
+    (E : Finset ℕ) (samples : ∀ m ∈ E, m≤B ∧ (m:ZMod N)=u) :
+    (∑ m ∈ E, |cutMask F D m - (if ∀ q ∈ F, ¬q∣m then 1 else 0)|) ≤
+      (B:ℝ)/N*(Real.exp (2*Real.sqrt y)/Real.sqrt D)+D*y := by
+  refine packet_from_mass B N D y hN hD F pr _ ?_ u hu E samples
+  intro T sub large
+  exact (boundary_mass D hD F T sub large).trans
+    (div_le_div_of_nonneg_right (sieve_euler_bound F y pr) (by positivity))
+
 #print axioms rough_cutoff_packet
 
-/-- The weighted physical count, with a squared-logarithmic sieve limit and
-the normalization used for one mixed packet. -/
-theorem resieved_marked_packet (B N D y : ℕ) (hB : 1<B) (hN : 0<N) (hD : 0<D)
-    (level : 8*Real.sqrt y≤Real.log D) (height : (B:ℝ)≤(N:ℝ)^2*(D:ℝ)^((1:ℝ)/4))
-    (endpoint : (D:ℝ)*y≤(B:ℝ)^((1:ℝ)/4))
-    (F : Finset ℕ) (pr : ∀ q ∈ F, q.Prime ∧ q≤y) (u : ZMod N) (hu : IsUnit u)
-    (E : Finset ℕ) (samples : ∀ m ∈ E, m≤B ∧ (m:ZMod N)=u)
+private lemma weighted_cut_error (B D : ℕ) (F E : Finset ℕ)
     (w : ℕ → ℂ) (weights : ∀ m ∈ E, ‖w m‖≤Real.log B) :
     ‖(∑ m ∈ E.filter (fun m => ∀ q ∈ F, ¬q∣m), w m) -
       ∑ t ∈ F.powerset.filter (fun t => sieveProduct t≤D), (-1:ℂ)^t.card *
-        ∑ m ∈ E.filter (fun m => sieveProduct t∣m), w m‖ / Real.sqrt B ≤
-      Real.log B*((D:ℝ)^((-1:ℝ)/8)+(B:ℝ)^((-1:ℝ)/4)) := by
+        ∑ m ∈ E.filter (fun m => sieveProduct t∣m), w m‖ ≤
+      Real.log B*∑ m ∈ E, |cutMask F D m - (if ∀ q ∈ F, ¬q∣m then 1 else 0)| := by
   classical
-  have bp : 0<(B:ℝ) := by exact_mod_cast (by omega : 0<B)
-  have np : 0<(N:ℝ) := by exact_mod_cast hN
-  have dp : 0<(D:ℝ) := by exact_mod_cast hD
-  have logB := Real.log_nonneg (show 1≤(B:ℝ) by exact_mod_cast hB.le)
   have delta (m) (hm : m∈E) :
       ‖(if ∀ q ∈ F, ¬q∣m then w m else 0)-(cutMask F D m:ℂ)*w m‖ ≤
         Real.log B*|cutMask F D m-(if ∀ q ∈ F, ¬q∣m then 1 else 0)| := by
@@ -226,7 +319,26 @@ theorem resieved_marked_packet (B N D y : ℕ) (hB : 1<B) (hN : 0<N) (hD : 0<D)
   rw [sum_filter,← sum_sub_distrib]
   have absolute := (norm_sum_le _ _).trans (sum_le_sum delta)
   rw [← mul_sum] at absolute
-  have raw := absolute.trans (mul_le_mul_of_nonneg_left (rough_cutoff_packet B N D y hN hD F pr u hu E samples) logB)
+  exact absolute
+
+/-- The weighted physical count, with a squared-logarithmic sieve limit and
+the normalization used for one mixed packet. -/
+theorem resieved_marked_packet (B N D y : ℕ) (hB : 1<B) (hN : 0<N) (hD : 0<D)
+    (level : 8*Real.sqrt y≤Real.log D) (height : (B:ℝ)≤(N:ℝ)^2*(D:ℝ)^((1:ℝ)/4))
+    (endpoint : (D:ℝ)*y≤(B:ℝ)^((1:ℝ)/4))
+    (F : Finset ℕ) (pr : ∀ q ∈ F, q.Prime ∧ q≤y) (u : ZMod N) (hu : IsUnit u)
+    (E : Finset ℕ) (samples : ∀ m ∈ E, m≤B ∧ (m:ZMod N)=u)
+    (w : ℕ → ℂ) (weights : ∀ m ∈ E, ‖w m‖≤Real.log B) :
+    ‖(∑ m ∈ E.filter (fun m => ∀ q ∈ F, ¬q∣m), w m) -
+      ∑ t ∈ F.powerset.filter (fun t => sieveProduct t≤D), (-1:ℂ)^t.card *
+        ∑ m ∈ E.filter (fun m => sieveProduct t∣m), w m‖ / Real.sqrt B ≤
+      Real.log B*((D:ℝ)^((-1:ℝ)/8)+(B:ℝ)^((-1:ℝ)/4)) := by
+  classical
+  have bp : 0<(B:ℝ) := by exact_mod_cast (by omega : 0<B)
+  have np : 0<(N:ℝ) := by exact_mod_cast hN
+  have dp : 0<(D:ℝ) := by exact_mod_cast hD
+  have logB := Real.log_nonneg (show 1≤(B:ℝ) by exact_mod_cast hB.le)
+  have raw := (weighted_cut_error B D F E w weights).trans (mul_le_mul_of_nonneg_left (rough_cutoff_packet B N D y hN hD F pr u hu E samples) logB)
   have e : Real.exp (2*Real.sqrt y)≤(D:ℝ)^((1:ℝ)/4) := by
     rw [Real.rpow_def_of_pos dp]; apply Real.exp_le_exp.mpr; linarith
   have mass : Real.exp (2*Real.sqrt y)/Real.sqrt D≤(D:ℝ)^((-1:ℝ)/4) := calc
@@ -288,4 +400,188 @@ theorem critical_roughness_parameters (B N D : ℕ) (dlarge : 256≤D) (level : 
 
 #print axioms critical_roughness_parameters
 
+/-- On the critical interval the sieve endpoint may be exponential in k.
+The cutoff D pays for products of r primes up to that endpoint. -/
+theorem dyadic_roughness_packet (B N D k r : ℕ) (hB : 1<B) (hN : 0<N) (hk : 0<k)
+    (level : 2^(k*r)≤D) (height : B≤4*N^2)
+    (F : Finset ℕ) (pr : ∀ q ∈ F, q.Prime ∧ q≤2^k) (u : ZMod N) (hu : IsUnit u)
+    (E : Finset ℕ) (samples : ∀ m ∈ E, m≤B ∧ (m:ZMod N)=u)
+    (w : ℕ → ℂ) (weights : ∀ m ∈ E, ‖w m‖≤Real.log B) :
+    ‖(∑ m ∈ E.filter (fun m => ∀ q ∈ F, ¬q∣m), w m) -
+      ∑ t ∈ F.powerset.filter (fun t => sieveProduct t≤D), (-1:ℂ)^t.card *
+        ∑ m ∈ E.filter (fun m => sieveProduct t∣m), w m‖ / Real.sqrt B ≤
+      Real.log B*(4*(k:ℝ)^16/(2:ℝ)^r+(D:ℝ)*(2:ℝ)^k/Real.sqrt B) := by
+  have bp : 0<(B:ℝ) := by exact_mod_cast (by omega : 0<B)
+  have np : 0<(N:ℝ) := by exact_mod_cast hN
+  have logB := Real.log_nonneg (show 1≤(B:ℝ) by exact_mod_cast hB.le)
+  have hd : 0<D := lt_of_lt_of_le (by positivity) level
+  have count := packet_from_mass B N D (2^k) hN hd F pr _ (dyadic_boundary_mass D k r hk level F pr) u hu E samples
+  have raw := (weighted_cut_error B D F E w weights).trans (mul_le_mul_of_nonneg_left count logB)
+  have root : Real.sqrt B ≤ 2*N := Real.sqrt_le_iff.mpr ⟨by positivity,by
+    have H : (B:ℝ)≤4*(N:ℝ)^2 := by exact_mod_cast height
+    nlinarith⟩
+  refine (div_le_div_of_nonneg_right raw (by positivity)).trans ?_
+  rw [mul_div_assoc,add_div]
+  apply mul_le_mul_of_nonneg_left _ logB
+  push_cast
+  apply add_le_add_left
+  calc
+    _ = (Real.sqrt B/(N:ℝ))*(2*(k:ℝ)^16/(2:ℝ)^r) := by field_simp; rw [Real.sq_sqrt bp.le]
+    _ ≤ 2*(2*(k:ℝ)^16/(2:ℝ)^r) := by
+      exact mul_le_mul_of_nonneg_right ((div_le_iff₀ np).mpr root) (by positivity)
+    _ = _ := by ring
+
+#print axioms dyadic_roughness_packet
+
+section
+set_option exponentiation.threshold 100000
+
+/-- Integer parameters for a divisor cutoff within the short-row range of Theorem 12.50.
+The factor count uses multiplicity. -/
+private lemma critical_dyadic_sieve_parameters (N B : ℕ) (hN : 0<N)
+    (lo : N^2≤B) (hi : B≤4*N^2) (big : 32≤Nat.log 2 (Nat.log 2 N)) :
+    let L := Nat.log 2 N
+    let h := Nat.log 2 L+1
+    let k := L/(3200000*h)
+    let r := 32*h
+    let D : ℕ := 2^(k*r)
+    0<k ∧ D^100000≤N ∧
+      4*(k:ℝ)^16/(2:ℝ)^r+(D:ℝ)*(2:ℝ)^k/Real.sqrt B ≤ 4/(L:ℝ)^16+1/Real.sqrt N ∧
+      ∀ a : ℕ, 0<a → a≤B → (∀ p, p.Prime → p∣a → 2^k<p) →
+        a.primeFactorsList.length ≤ 12800004*h := by
+  intro L h k r D
+  have hp : 0<h := Nat.succ_pos _
+  have kl : k*(3200000*h)≤L := Nat.div_mul_le_self _ _
+  have lower (j : ℕ) (hj : 32≤j) : 3200000*(j+1)≤2^j := by
+    induction j, hj using Nat.le_induction with
+    | base => norm_num
+    | succ j hj ih => rw [pow_succ]; omega
+  have lp : 0<L := by
+    by_contra! eq
+    have bz : Nat.log 2 L=0 := by simp [Nat.eq_zero_of_le_zero eq]
+    change 32≤Nat.log 2 L at big
+    omega
+  have hk : 0<k := Nat.div_pos
+    ((lower _ big).trans (Nat.pow_log_le_self 2 lp.ne')) (by positivity)
+  have kL : k≤L := Nat.div_le_self _ _
+  have exponents : (k*r)*100000 = k*(3200000*h) := by dsimp only [r]; ring
+  have cutoff : (k*r)*100000≤L := exponents.le.trans kl
+  have dN : D^100000≤N := (pow_mul 2 (k*r) 100000).symm.le.trans
+    ((Nat.pow_le_pow_right (by decide : 0<2) cutoff).trans (Nat.pow_log_le_self 2 hN.ne'))
+  have yD : 2^k≤D := Nat.pow_le_pow_right (by decide) (Nat.le_mul_of_pos_right _ (by dsimp only [r]; positivity))
+  have dpos : 0<D := Nat.pow_pos (by decide : 0<2)
+  have cmp : D^4≤D^100000 := Nat.pow_le_pow_right dpos (by decide)
+  have D4 : D^4≤N := cmp.trans dN
+  have endpoint : (D:ℝ)*(2:ℝ)^k≤Real.sqrt N := by
+    apply (Real.le_sqrt (by positivity) (by positivity)).mpr
+    exact_mod_cast (calc
+      (D*2^k)^2 ≤ (D*D)^2 := Nat.pow_le_pow_left (Nat.mul_le_mul_left D yD) _
+      _ = D^4 := by ring
+      _ ≤ N := D4)
+  have np : 0<(N:ℝ) := by exact_mod_cast hN
+  have dim : (N:ℝ)≤Real.sqrt B := (Real.le_sqrt np.le (by positivity)).mpr (by exact_mod_cast lo)
+  have tail : (D:ℝ)*(2:ℝ)^k/Real.sqrt B≤1/Real.sqrt N := calc
+    _ ≤ Real.sqrt N/(N:ℝ) := div_le_div₀ (by positivity) endpoint np dim
+    _ = _ := by field_simp; rw [Real.sq_sqrt np.le]
+  have logs : (L:ℝ)≤(2:ℝ)^h := by exact_mod_cast (Nat.lt_pow_succ_log_self (by decide : 1<2) L).le
+  have Lreal : (0:ℝ)<L := by exact_mod_cast lp
+  have lead : 4*(k:ℝ)^16/(2:ℝ)^r≤4/(L:ℝ)^16 := by
+    apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
+    have kN : (k:ℝ)≤L := by exact_mod_cast kL
+    calc
+      _ ≤ 4*((L:ℝ)^16*L^16) := by rw [← mul_assoc]; gcongr
+      _ = 4*(L:ℝ)^32 := by ring
+      _ ≤ 4*((2:ℝ)^h)^32 := by gcongr
+      _ = _ := by rw [← pow_mul]; dsimp only [r]; rw [Nat.mul_comm h]
+  refine ⟨hk,dN,add_le_add lead tail,?_⟩
+  intro a ha hab rough
+  have fac := List.pow_length_le_prod a.primeFactorsList (2^k)
+    (fun q hq => (rough q (Nat.prime_of_mem_primeFactorsList hq) (Nat.dvd_of_mem_primeFactorsList hq)).le)
+  rw [Nat.prod_primeFactorsList ha.ne',← pow_mul] at fac
+  have Nhi : N≤2^(L+1) := (Nat.lt_pow_succ_log_self (by decide : 1<2) _).le
+  have upper : 4*N^2≤2^(2*L+4) := calc
+    _ ≤ 4*(2^(L+1))^2 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left Nhi _)
+    _ = _ := by rw [← pow_mul,show 2*L+4=(L+1)*2+2 by omega,pow_add]; ring
+  have ex : k*a.primeFactorsList.length≤2*L+4 :=
+    (Nat.pow_le_pow_iff_right (by decide : 1<2)).mp (fac.trans (hab.trans (hi.trans upper)))
+  have trunc : L<(k+1)*(3200000*h) := by simpa only [Nat.mul_comm (3200000*h),k] using Nat.lt_mul_div_succ L (by positivity : 0<3200000*h)
+  have lmax : L≤k*(6400000*h) := by
+    have m := Nat.mul_le_mul_right (3200000*h) (by omega : k+1≤k*2)
+    nlinarith only [trunc,m]
+  refine Nat.le_of_mul_le_mul_left ?_ hk
+  calc
+    k*a.primeFactorsList.length ≤ 2*L+4 := ex
+    _ ≤ k*(12800004*h) := by
+      have one : 1≤k*h := Nat.mul_pos hk hp
+      nlinarith only [lmax,one]
+
+open ArithmeticFunction
+open scoped ArithmeticFunction.Moebius
+
+private lemma sieve_moebius_rows (F : Finset ℕ) (D : ℕ) (pr : ∀ p ∈ F, p.Prime) (row : ℕ → ℂ) :
+    (∑ t ∈ F.powerset.filter (fun t => sieveProduct t≤D), (-1:ℂ)^t.card*row (sieveProduct t)) =
+      ∑ d ∈ (sieveProduct F).divisors.filter (fun d => d≤D), (μ d:ℂ)*row d := by
+  classical
+  have sf : Squarefree (sieveProduct F) := by
+    unfold sieveProduct
+    refine Finset.squarefree_prod_of_pairwise_isCoprime (fun p hp q hq pq => ?_) (fun p hp => (pr p hp).squarefree)
+    exact Nat.coprime_iff_isRelPrime.mp ((Nat.coprime_primes (pr p hp) (pr q hq)).mpr pq)
+  have inv (d : ℕ) (hd : d∣sieveProduct F) : sieveProduct d.primeFactors=d :=
+    Nat.prod_primeFactors_of_squarefree (sf.squarefree_of_dvd hd)
+  refine sum_bij' (fun t _ => sieveProduct t) (fun d _ => d.primeFactors) ?_ ?_ ?_ ?_ ?_
+  · intro t ht
+    obtain ⟨sub,le⟩ := mem_filter.mp ht
+    exact mem_filter.mpr ⟨Nat.mem_divisors.mpr ⟨prod_dvd_prod_of_subset _ _ id (mem_powerset.mp sub),sf.ne_zero⟩,le⟩
+  · intro d hd
+    obtain ⟨dv,le⟩ := mem_filter.mp hd
+    have dvd := (Nat.mem_divisors.mp dv).1
+    have sub := Nat.primeFactors_mono dvd sf.ne_zero
+    change d.primeFactors⊆(∏ p ∈ F, p).primeFactors at sub
+    rw [Nat.primeFactors_prod pr] at sub
+    exact mem_filter.mpr ⟨mem_powerset.mpr sub,(inv d dvd).le.trans le⟩
+  · intro t ht; exact Nat.primeFactors_prod (fun p h => pr p (mem_powerset.mp (mem_filter.mp ht).1 h))
+  · intro d hd; exact inv d (Nat.mem_divisors.mp (mem_filter.mp hd).1).1
+  · intro t ht
+    have prime : ∀ p ∈ t, p.Prime := fun p h => pr p (mem_powerset.mp (mem_filter.mp ht).1 h)
+    have sign : μ (sieveProduct t)=(-1:ℤ)^t.card := calc
+      _ = ∏ p ∈ t, μ p := isMultiplicative_moebius.map_prod_of_prime t prime
+      _ = ∏ _p ∈ t, (-1:ℤ) := prod_congr rfl (fun p hp => moebius_apply_prime (prime p hp))
+      _ = _ := prod_const _
+    rw [sign]; push_cast; rfl
+
+private lemma sieve_clean_iff (F : Finset ℕ) (pr : ∀ p ∈ F, p.Prime) (m : ℕ) :
+    (∀ q ∈ F, ¬q∣m) ↔ m.Coprime (sieveProduct F) := by
+  rw [sieveProduct,Nat.coprime_prod_right_iff]
+  exact forall_congr' (fun q => forall_congr' (fun h => (pr q h).coprime_iff_not_dvd.symm.trans Nat.coprime_comm))
+
+/-- Critical-height specialization, with the cofactor factor count and the full
+weighted error in every unit class at the same short-divisor cutoff. -/
+theorem critical_dyadic_roughness_packet (N B : ℕ) (hN : 0<N) (hB : 1<B)
+    (lo : N^2≤B) (hi : B≤4*N^2) (big : 32≤Nat.log 2 (Nat.log 2 N)) :
+    let L := Nat.log 2 N
+    let h := Nat.log 2 L+1
+    let k := L/(3200000*h)
+    let D : ℕ := 2^(k*(32*h))
+    0<k ∧ D^100000≤N ∧
+      (∀ a : ℕ, 0<a → a≤B → (∀ p, p.Prime → p∣a → 2^k<p) →
+        a.primeFactorsList.length≤12800004*h) ∧
+      ∀ (F : Finset ℕ), (∀ q ∈ F, q.Prime ∧ q≤2^k) → ∀ (u : ZMod N), IsUnit u →
+      ∀ (E : Finset ℕ), (∀ m ∈ E, m≤B ∧ (m:ZMod N)=u) →
+      ∀ (w : ℕ → ℂ), (∀ m ∈ E, ‖w m‖≤Real.log B) →
+        ‖(∑ m ∈ E.filter (fun m => m.Coprime (sieveProduct F)), w m) -
+          ∑ d ∈ (sieveProduct F).divisors.filter (fun d => d≤D), (μ d:ℂ) *
+            ∑ m ∈ E.filter (fun m => d∣m), w m‖ / Real.sqrt B ≤
+            Real.log B*(4/(L:ℝ)^16+1/Real.sqrt N) := by
+  intro L h k D
+  obtain ⟨hk,hd,rate,factors⟩ := critical_dyadic_sieve_parameters N B hN lo hi big
+  refine ⟨hk,hd,factors,?_⟩
+  intro F pr u hu E samples w weights
+  have prime : ∀ p ∈ F, p.Prime := fun p hp => (pr p hp).1
+  simp_rw [← sieve_clean_iff F prime]
+  rw [← sieve_moebius_rows F D prime (fun d => ∑ m ∈ E.filter (fun m => d∣m), w m)]
+  exact (dyadic_roughness_packet B N D k (32*h) hB hN hk le_rfl hi F pr u hu E samples w weights).trans
+    (mul_le_mul_of_nonneg_left rate (Real.log_nonneg (by exact_mod_cast hB.le)))
+
+#print axioms critical_dyadic_roughness_packet
+end
 end HypothesisS
