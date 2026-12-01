@@ -11,11 +11,15 @@ namespace HypothesisS
 private noncomputable def sample {N : ℕ} (p t : ℕ) (W : ℝ) (u : ZMod N) (g : ℝ → ℂ) : ℂ :=
   if (p:ZMod N)*t=u then g ((p:ℝ)*t/W) else 0
 
+/-- The rough cofactor row with an additional prescribed divisor. -/
+@[expose] noncomputable def roughDivisorGrid {N : ℕ} (R U F d : ℕ) (W : ℝ) (u : ZMod N) (g : ℝ → ℂ) : ℂ :=
+  ∑ p ∈ (Ioc R U).filter (fun p => p.Prime ∧ p.Coprime N), (Real.log p:ℂ)*
+    ∑ t ∈ (range (criticalGridEnd N R 1 W)).filter (fun t : ℕ => 1<t ∧ d∣t ∧ t.Coprime F ∧ (p:ZMod N)*t=u),
+      g ((p:ℝ)*t/W)
+
 /-- The original prime class count with the cofactor coprimality condition. -/
 @[expose] noncomputable def roughPrimeGrid {N : ℕ} (R U F : ℕ) (W : ℝ) (u : ZMod N) (g : ℝ → ℂ) : ℂ :=
-  ∑ p ∈ (Ioc R U).filter (fun p => p.Prime ∧ p.Coprime N), (Real.log p:ℂ)*
-    ∑ t ∈ (range (criticalGridEnd N R 1 W)).filter (fun t : ℕ => 1<t ∧ t.Coprime F ∧ (p:ZMod N)*t=u),
-      g ((p:ℝ)*t/W)
+  roughDivisorGrid R U F 1 W u g
 
 private lemma sample_tail {N R p d k : ℕ} [NeZero N] {W : ℝ} (u : ZMod N) (g : ℝ → ℂ)
     (rp : 0<R) (pr : R≤p) (dp : 0<d) (wp : 0<W) (right : ∀ x, 2≤x → g x=0)
@@ -56,11 +60,11 @@ private lemma multiples_row (D d : ℕ) (dp : 0<d) (f : ℕ → ℂ) (tail : ∀
       apply sum_subset (filter_subset _ _); intro k hk no
       exact tail _ (le_of_not_gt (fun lt => no (mem_filter.mpr ⟨hk,lt⟩)))
 
-private lemma rough_expand {N R U F : ℕ} [NeZero N] {W : ℝ} (u : ZMod N) (g : ℝ → ℂ)
+private lemma rough_divisor_expand (d₀ : ℕ) (d₀p : 0<d₀) {N R U F : ℕ} [NeZero N] {W : ℝ} (u : ZMod N) (g : ℝ → ℂ)
     (fp : 0<F) (rp : 0<R) (wp : 0<W) (uw : (U:ℝ)≤W) (left : ∀ x, x≤1 → g x=0) (right : ∀ x, 2≤x → g x=0) :
-    roughPrimeGrid R U F W u g=∑ d ∈ F.divisors, (μ d:ℂ)*criticalPrimeGrid R U d W u g := by
+    roughDivisorGrid R U F d₀ W u g=∑ d ∈ F.divisors, (μ d:ℂ)*criticalPrimeGrid R U (d₀.lcm d) W u g := by
   classical
-  unfold roughPrimeGrid criticalPrimeGrid
+  unfold roughDivisorGrid criticalPrimeGrid
   conv_rhs => enter [2,d]; rw [mul_sum]
   rw [sum_comm]
   apply sum_congr rfl; intro p hp
@@ -69,10 +73,9 @@ private lemma rough_expand {N R U F : ℕ} [NeZero N] {W : ℝ} (u : ZMod N) (g 
   let f := fun t => sample p t W u g
   have tail (t : ℕ) (ht : D≤t) : f t=0 := by
     simpa [f] using sample_tail u g rp pr (by decide : 0<1) wp right ht
-  have one (d : ℕ) (hd : d∈F.divisors) :
+  have one (d : ℕ) (dp : 0<d) :
       (∑ k ∈ (range (criticalGridEnd N R d W)).filter (fun k : ℕ => (d:ZMod N)*p*k=u),g ((p:ℝ)*(k*(d/W)))) =
       ∑ t ∈ (range D).filter (fun t => d∣t),f t := by
-    have dp := Nat.pos_of_dvd_of_pos (Nat.dvd_of_mem_divisors hd) fp
     rw [multiples_row D d dp f tail,sum_filter]
     calc
       _ = ∑ k ∈ range (criticalGridEnd N R d W),f (d*k) := by
@@ -86,7 +89,7 @@ private lemma rough_expand {N R U F : ℕ} [NeZero N] {W : ℝ} (u : ZMod N) (g 
   conv_rhs => enter [2,d]; rw [mul_left_comm]
   rw [← mul_sum]; congr 1
   calc
-    _ = ∑ t ∈ range D, (if t.Coprime F then (1:ℂ) else 0)*f t := by
+    _ = ∑ t ∈ range D, (if d₀∣t ∧ t.Coprime F then (1:ℂ) else 0)*f t := by
       rw [sum_filter]; apply sum_congr rfl; intro t _
       dsimp only [f,sample]
       by_cases ht : 1<t
@@ -95,14 +98,17 @@ private lemma rough_expand {N R U F : ℕ} [NeZero N] {W : ℝ} (u : ZMod N) (g 
         have pu : (p:ℝ)≤U := by exact_mod_cast (mem_Ioc.mp (mem_filter.mp hp).1).2
         have h := (mul_le_of_le_one_right (Nat.cast_nonneg p) t1).trans (pu.trans uw)
         simp [ht,left _ ((div_le_one wp).mpr h)]
-    _ = ∑ t ∈ range D, ∑ d ∈ F.divisors, (μ d:ℂ)*(if d∣t then f t else 0) := by
+    _ = ∑ t ∈ range D, ∑ d ∈ F.divisors, (μ d:ℂ)*(if (d₀.lcm d)∣t then f t else 0) := by
       apply sum_congr rfl; intro t _
-      have eq : (if t.Coprime F then (1:ℂ) else 0) = ∑ d ∈ F.divisors.filter (fun d => d∣t),(μ d:ℂ) := by
-        rw [← Int.cast_sum,coprime_sum F t fp]; split_ifs <;> simp
-      rw [eq,sum_mul,sum_filter]; apply sum_congr rfl; intro d _; split_ifs <;> simp
+      by_cases dv : d₀∣t
+      · simp only [Nat.lcm_dvd_iff,dv,true_and]
+        have eq : (if t.Coprime F then (1:ℂ) else 0) = ∑ d ∈ F.divisors.filter (fun d => d∣t),(μ d:ℂ) := by
+          rw [← Int.cast_sum,coprime_sum F t fp]; split_ifs <;> simp
+        rw [eq,sum_mul,sum_filter]; apply sum_congr rfl; intro d _; split_ifs <;> simp
+      · simp [Nat.lcm_dvd_iff,dv]
     _ = _ := by
       rw [sum_comm]; apply sum_congr rfl; intro d hd
-      rw [one d hd,sum_filter,mul_sum]
+      rw [one _ (Nat.lcm_pos d₀p (Nat.pos_of_mem_divisors hd)),sum_filter,mul_sum]
 
 private lemma nonunit_grid {N : ℕ} (R U d : ℕ) (W : ℝ) (u : ZMod N) (g : ℝ → ℂ)
     (hu : IsUnit u) (bad : ¬d.Coprime N) : criticalPrimeGrid R U d W u g=0 := by
@@ -115,8 +121,54 @@ private lemma nonunit_grid {N : ℕ} (R U d : ℕ) (W : ℝ) (u : ZMod N) (g : �
     exact bad ((ZMod.isUnit_iff_coprime _ _).mp (isUnit_of_mul_isUnit_left (isUnit_of_mul_isUnit_left hu)))
   rw [empty,sum_empty,mul_zero]
 
-/-- Critical-height discrepancy for the actual rough cofactor, with any
-positive sieve modulus up to the original primorial budget. -/
+/-- Prescribing k in the rough cofactor costs at most F divisor rows,
+provided every possible lcm is within the physical grid estimate. -/
+theorem divisor_prime_grid_of_range :
+    ∃ C : ℝ, 0<C ∧ ∀ (N R U F k : ℕ) [NeZero N] (W : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    2≤X → X^1999≤W → W≤X^2001 → X^999≤R → R≤U → InCriticalPrimeRange N U X →
+    0<F → 0<k → (k:ℝ)*F≤X → ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
+    MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
+    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
+    ‖roughDivisorGrid R U F k W a g-roughDivisorGrid R U F k W z g‖/Real.sqrt W ≤ F*(C/Real.sqrt X) := by
+  obtain ⟨C,cp,main⟩ := energy_prime_grid_of_range
+  refine ⟨C,cp,?_⟩
+  intro N R U F k inst W X x2 wl wh rl ru ux fp kp kF a z ua uz g v hv prim left right unit
+  have x1 : 1≤X := by linarith
+  have xp : 0<X := by linarith
+  have wp : 0<W := (pow_pos xp _).trans_le wl
+  have rp : 0<R := by exact_mod_cast (pow_pos xp _).trans_le rl
+  let A (d : ℕ) := criticalPrimeGrid R U (k.lcm d) W a g-criticalPrimeGrid R U (k.lcm d) W z g
+  have bound (d : ℕ) (hd : d∈F.divisors) : ‖(μ d:ℂ)*A d‖/Real.sqrt W≤C/Real.sqrt X := by
+    have dF := Nat.le_of_dvd fp (Nat.dvd_of_mem_divisors hd)
+    have dp := Nat.pos_of_mem_divisors hd
+    have upper : (k.lcm d:ℝ)≤X := by
+      have div := Nat.lcm_dvd (dvd_mul_right k d) (dvd_mul_left d k)
+      have le := (Nat.le_of_dvd (Nat.mul_pos kp dp) div).trans (Nat.mul_le_mul_left k dF)
+      exact (show (k.lcm d:ℝ)≤(k:ℝ)*F by exact_mod_cast le).trans kF
+    by_cases co : (k.lcm d).Coprime N
+    · have h := main N R U (k.lcm d) W x2 wl wh rl ru ux (Nat.lcm_pos kp dp) upper co a z ua uz g v hv prim left right unit
+      rw [norm_mul]; refine le_trans (div_le_div_of_nonneg_right ?_ (Real.sqrt_nonneg _)) h
+      exact (mul_le_mul_of_nonneg_right (show ‖(μ d:ℂ)‖≤1 by
+        rw [Complex.norm_intCast]; exact_mod_cast abs_moebius_le_one (n:=d)) (norm_nonneg _)).trans_eq (one_mul _)
+    · simp only [A,nonunit_grid R U (k.lcm d) W a g ua co,nonunit_grid R U (k.lcm d) W z g uz co,
+        sub_self,mul_zero,norm_zero,zero_div]; positivity
+  have cap : (U:ℝ)≤2*X^1002 := ux.elim
+    (fun h => h.trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ x1 (by decide : 1001≤1002)) (by norm_num))) And.right
+  have uw : (U:ℝ)≤W := cap.trans (((mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le 1002)).trans_eq
+    (show X*X^1002=X^1003 by ring)).trans ((pow_le_pow_right₀ x1 (by decide : 1003≤1999)).trans wl))
+  rw [rough_divisor_expand k kp a g fp rp wp uw left right,rough_divisor_expand k kp z g fp rp wp uw left right,← sum_sub_distrib]
+  simp_rw [← mul_sub]
+  calc
+    _ ≤ (∑ d ∈ F.divisors,‖(μ d:ℂ)*A d‖)/Real.sqrt W :=
+      div_le_div_of_nonneg_right (norm_sum_le _ _) (Real.sqrt_nonneg _)
+    _ ≤ F.divisors.card*(C/Real.sqrt X) := by
+      rw [sum_div]; exact (sum_le_sum bound).trans_eq (by simp)
+    _ ≤ F*(C/Real.sqrt X) := mul_le_mul_of_nonneg_right
+      (by exact_mod_cast Nat.card_divisors_le_self F) (by positivity)
+
+#print axioms divisor_prime_grid_of_range
+
 private lemma rough_grid_of_range :
     ∃ C : ℝ, 0<C ∧ ∀ (N R U F : ℕ) [NeZero N] (W : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
@@ -125,39 +177,17 @@ private lemma rough_grid_of_range :
     MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
     ‖roughPrimeGrid R U F W a g-roughPrimeGrid R U F W z g‖/Real.sqrt W ≤ C*X^((-49:ℝ)/100) := by
-  obtain ⟨C,cp,main⟩ := energy_prime_grid_of_range
+  obtain ⟨C,cp,h⟩ := divisor_prime_grid_of_range
   refine ⟨C,cp,?_⟩
   intro N R U F inst W X x2 wl wh rl ru ux fp fx a z ua uz g v hv prim left right unit
   have x1 : 1≤X := by linarith
   have xp : 0<X := by linarith
-  have wp : 0<W := (pow_pos xp _).trans_le wl
-  have rp : 0<R := by exact_mod_cast (pow_pos xp _).trans_le rl
-  have small : (F:ℝ)≤X := fx.trans (by simpa using Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (1:ℝ)/100≤1))
-  let A (d : ℕ) := criticalPrimeGrid R U d W a g-criticalPrimeGrid R U d W z g
-  have bound (d : ℕ) (hd : d∈F.divisors) : ‖(μ d:ℂ)*A d‖/Real.sqrt W≤C/Real.sqrt X := by
-    have dF := Nat.le_of_dvd fp (Nat.dvd_of_mem_divisors hd)
-    by_cases co : d.Coprime N
-    · have h := main N R U d W x2 wl wh rl ru ux (Nat.pos_of_mem_divisors hd)
-        ((show (d:ℝ)≤F by exact_mod_cast dF).trans small) co a z ua uz g v hv prim left right unit
-      rw [norm_mul]; refine le_trans (div_le_div_of_nonneg_right ?_ (Real.sqrt_nonneg _)) h
-      exact (mul_le_mul_of_nonneg_right (show ‖(μ d:ℂ)‖≤1 by
-        rw [Complex.norm_intCast]; exact_mod_cast abs_moebius_le_one (n:=d)) (norm_nonneg _)).trans_eq (one_mul _)
-    · simp only [A,nonunit_grid R U d W a g ua co,nonunit_grid R U d W z g uz co,
-        sub_self,mul_zero,norm_zero,zero_div]; positivity
-  have cap : (U:ℝ)≤2*X^1002 := ux.elim
-    (fun h => h.trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ x1 (by decide : 1001≤1002)) (by norm_num))) And.right
-  have uw : (U:ℝ)≤W := cap.trans (((mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le 1002)).trans_eq
-    (show X*X^1002=X^1003 by ring)).trans ((pow_le_pow_right₀ x1 (by decide : 1003≤1999)).trans wl))
-  rw [rough_expand a g fp rp wp uw left right,rough_expand z g fp rp wp uw left right,← sum_sub_distrib]
-  simp_rw [← mul_sub]
-  calc
-    _ ≤ (∑ d ∈ F.divisors,‖(μ d:ℂ)*A d‖)/Real.sqrt W :=
-      div_le_div_of_nonneg_right (norm_sum_le _ _) (Real.sqrt_nonneg _)
-    _ ≤ F.divisors.card*(C/Real.sqrt X) := by
-      rw [sum_div]; exact (sum_le_sum bound).trans_eq (by simp)
-    _ ≤ X^((1:ℝ)/100)*(C/Real.sqrt X) :=
-      mul_le_mul_of_nonneg_right ((show (F.divisors.card:ℝ)≤F by exact_mod_cast Nat.card_divisors_le_self F).trans fx) (by positivity)
-    _ = _ := by rw [Real.sqrt_eq_rpow,show (-49:ℝ)/100=1/100-1/2 by norm_num,Real.rpow_sub xp]; ring
+  have fX : (F:ℝ)≤X := fx.trans (by simpa using Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (1:ℝ)/100≤1))
+  have e := h N R U F 1 W x2 wl wh rl ru ux fp (by decide) (by simpa only [Nat.cast_one,one_mul] using fX) a z ua uz g v hv prim left right unit
+  have cost := mul_le_mul_of_nonneg_right fx (by positivity : 0≤C/Real.sqrt X)
+  have rate : X^((1:ℝ)/100)*(C/Real.sqrt X)=C*X^((-49:ℝ)/100) := by
+    rw [Real.sqrt_eq_rpow,show (-49:ℝ)/100=1/100-1/2 by norm_num,Real.rpow_sub xp]; ring
+  simpa [roughDivisorGrid,roughPrimeGrid] using e.trans (cost.trans_eq rate)
 
 theorem critical_rough_prime_grid :
     ∃ C : ℝ, 0<C ∧ ∀ (N R U F : ℕ) [NeZero N] (W : ℝ),
@@ -185,21 +215,11 @@ theorem even_rough_prime_grid :
 
 #print axioms even_rough_prime_grid
 
-/-- The original critical-height mark cutoff and its replacement.
-The first conclusion quantifies how far the new endpoint extends. -/
-private lemma mark_cutoff_at (e : ℕ) :
-    ∃ C : ℝ, 0<C ∧ ∀ (N F : ℕ) [NeZero N] (W : ℝ),
-    let X := (N:ℝ)^((1:ℝ)/1000)
+private lemma mark_window (e : ℕ) (W X : ℝ) (x2 : 2≤X) (wl : X^1999≤W) (wh : W≤X^2001) :
     let P := X^((1:ℝ)/100)*Real.sqrt W
     let Q := ⌊2*X^(1001+e)⌋₊
-    (e=0 ∨ Even N ∧ e=1) → 2≤X → X^1999≤W → W≤X^2001 → 0<F → (F:ℝ)≤X^((1:ℝ)/100) →
-    P*X^((49:ℝ)/100)*X^e≤Q ∧ ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
-    MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
-    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
-    ‖roughPrimeGrid ⌊P⌋₊ Q F W a g-roughPrimeGrid ⌊P⌋₊ Q F W z g‖/Real.sqrt W≤C*X^((-49:ℝ)/100) := by
-  obtain ⟨C,cp,main⟩ := rough_grid_of_range
-  refine ⟨C,cp,?_⟩
-  intro N F inst W X P Q valid x2 wl wh fp fx
+    X^999≤(⌊P⌋₊:ℝ) ∧ ⌊P⌋₊≤Q ∧ P*X^((49:ℝ)/100)*X^e≤Q := by
+  intro P Q
   have xp : 0<X := by linarith
   have x1 : 1≤X := by linarith
   have wp := (pow_pos xp 1999).trans_le wl
@@ -232,13 +252,30 @@ private lemma mark_cutoff_at (e : ℕ) :
   have pbig : X^999+1≤P := (by linarith only [xbig,root] : X^999+1≤Real.sqrt W).trans
     (le_mul_of_one_le_left (Real.sqrt_nonneg _) mark1)
   have pf := Nat.lt_floor_add_one P
+  exact ⟨by linarith only [pbig,pf],Nat.floor_mono (pcap.trans (by linarith only [qbig,mono])),
+    by dsimp only [Q]; linarith only [grow',qfloor,qbig,mono]⟩
+
+/-- The original critical-height mark cutoff and its replacement.
+The first conclusion quantifies how far the new endpoint extends. -/
+private lemma mark_cutoff_at (e : ℕ) :
+    ∃ C : ℝ, 0<C ∧ ∀ (N F : ℕ) [NeZero N] (W : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let P := X^((1:ℝ)/100)*Real.sqrt W
+    let Q := ⌊2*X^(1001+e)⌋₊
+    (e=0 ∨ Even N ∧ e=1) → 2≤X → X^1999≤W → W≤X^2001 → 0<F → (F:ℝ)≤X^((1:ℝ)/100) →
+    P*X^((49:ℝ)/100)*X^e≤Q ∧ ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
+    MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
+    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
+    ‖roughPrimeGrid ⌊P⌋₊ Q F W a g-roughPrimeGrid ⌊P⌋₊ Q F W z g‖/Real.sqrt W≤C*X^((-49:ℝ)/100) := by
+  obtain ⟨C,cp,main⟩ := rough_grid_of_range
+  refine ⟨C,cp,?_⟩
+  intro N F inst W X P Q valid x2 wl wh fp fx
+  obtain ⟨rl,ru,gain⟩ := mark_window e W X x2 wl wh
   have admiss : InCriticalPrimeRange N Q X := by
     rcases valid with rfl|⟨even,rfl⟩
     · exact .inl (Nat.floor_le (by positivity))
     · exact .inr ⟨even,Nat.floor_le (by positivity)⟩
-  refine ⟨by dsimp only [Q]; linarith only [grow',qfloor,qbig,mono],?_⟩
-  exact main N ⌊P⌋₊ Q F W x2 wl wh (by linarith only [pbig,pf])
-    (Nat.floor_mono (pcap.trans (by linarith only [qbig,mono]))) admiss fp fx
+  exact ⟨gain, main N ⌊P⌋₊ Q F W x2 wl wh rl ru admiss fp fx⟩
 
 theorem critical_mark_cutoff :
     ∃ C : ℝ, 0<C ∧ ∀ (N F : ℕ) [NeZero N] (W : ℝ),
@@ -274,7 +311,7 @@ private lemma rough_primorial_iff (m Z : ℕ) (hm : 1<m) :
 
 private lemma marked_rough {N R U Z : ℕ} (W : ℝ) (u : ZMod N) (g : ℝ → ℂ) (zr : Z≤R) :
     criticalMarkedBand R U Z W u g=roughPrimeGrid R U (primorial Z) W u g := by
-  unfold criticalMarkedBand roughPrimeGrid
+  unfold criticalMarkedBand roughPrimeGrid roughDivisorGrid
   apply sum_congr rfl; intro p hp; congr 1
   apply sum_congr _ (fun _ _ => rfl); apply filter_congr; intro t _
   have prime := (mem_filter.mp hp).2.1
@@ -282,25 +319,15 @@ private lemma marked_rough {N R U Z : ℕ} (W : ℝ) (u : ZMod N) (g : ℝ → �
   have pc := prime.coprime_iff_not_dvd.mpr (fun dv => zp.not_ge (prime.dvd_primorial_iff.mp dv))
   by_cases ht : 1<t
   · have pt := ht.trans_le (Nat.le_mul_of_pos_left t prime.pos)
-    simp only [ht,true_and,← rough_primorial_iff _ _ pt,Nat.coprime_mul_iff_left]; tauto
+    simp only [ht,true_and,← rough_primorial_iff _ _ pt,Nat.coprime_mul_iff_left,one_dvd]; tauto
   · simp [ht]
 
-/-- The cutoff estimate for the sieve and log-weighted composite count of
-Theorem 12.50 at D = 1, with the least prime factor tested on the product. -/
-private lemma original_mark_band_at (e : ℕ) :
-    ∃ C : ℝ, 0<C ∧ ∀ (N : ℕ) [NeZero N] (W : ℝ),
+private lemma mark_sieve_parameters (N : ℕ) [NeZero N] (W : ℝ) :
     let X := (N:ℝ)^((1:ℝ)/1000)
     let P := X^((1:ℝ)/100)*Real.sqrt W
-    let Q := ⌊2*X^(1001+e)⌋₊
     let Z := ⌊Real.log N/400000⌋₊
-    (e=0 ∨ Even N ∧ e=1) → 2≤X → X^1999≤W → W≤X^2001 →
-    P*X^((49:ℝ)/100)*X^e≤Q ∧ ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
-    MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
-    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
-    ‖criticalMarkedBand ⌊P⌋₊ Q Z W a g-criticalMarkedBand ⌊P⌋₊ Q Z W z g‖/Real.sqrt W≤C*X^((-49:ℝ)/100) := by
-  obtain ⟨C,cp,main⟩ := mark_cutoff_at e
-  refine ⟨C,cp,?_⟩
-  intro N inst W X P Q Z valid x2 wl wh
+    2≤X → X^1999≤W → ((primorial Z:ℕ):ℝ)≤X^((1:ℝ)/100) ∧ Z≤⌊P⌋₊ := by
+  intro X P Z x2 wl
   have xp : 0<X := by linarith
   have x1 : 1≤X := by linarith
   have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
@@ -321,6 +348,25 @@ private lemma original_mark_band_at (e : ℕ) :
     have xs : X≤Real.sqrt W := (Real.le_sqrt xp.le ((pow_pos xp 1999).trans_le wl).le).mpr
       ((pow_le_pow_right₀ x1 (by decide : 2≤1999)).trans wl)
     exact zx.trans (xs.trans (le_mul_of_one_le_left (Real.sqrt_nonneg _) (Real.one_le_rpow x1 (by norm_num))))
+  exact ⟨fm,zP⟩
+
+/-- The cutoff estimate for the sieve and log-weighted composite count of
+Theorem 12.50 at D = 1, with the least prime factor tested on the product. -/
+private lemma original_mark_band_at (e : ℕ) :
+    ∃ C : ℝ, 0<C ∧ ∀ (N : ℕ) [NeZero N] (W : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let P := X^((1:ℝ)/100)*Real.sqrt W
+    let Q := ⌊2*X^(1001+e)⌋₊
+    let Z := ⌊Real.log N/400000⌋₊
+    (e=0 ∨ Even N ∧ e=1) → 2≤X → X^1999≤W → W≤X^2001 →
+    P*X^((49:ℝ)/100)*X^e≤Q ∧ ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
+    MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
+    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
+    ‖criticalMarkedBand ⌊P⌋₊ Q Z W a g-criticalMarkedBand ⌊P⌋₊ Q Z W z g‖/Real.sqrt W≤C*X^((-49:ℝ)/100) := by
+  obtain ⟨C,cp,main⟩ := mark_cutoff_at e
+  refine ⟨C,cp,?_⟩
+  intro N inst W X P Q Z valid x2 wl wh
+  obtain ⟨fm,zP⟩ := mark_sieve_parameters N W x2 wl
   obtain ⟨gain,estimate⟩ := main N (primorial Z) W valid x2 wl wh (primorial_pos _) fm
   refine ⟨gain,?_⟩
   intro a z ua uz g v hv prim left right unit
@@ -430,5 +476,129 @@ theorem opposite_tail_marks_disjoint {N : ℕ} [NeZero N] (W : ℝ) (p t s : ℕ
   exact sum_lt.not_ge (Nat.le_of_dvd (by omega) zero)
 
 #print axioms opposite_tail_marks_disjoint
+
+
+/-- The contribution to the original K_W with its overall minus sign omitted.
+The cofactor must exceed D and carries the truncated Möbius divisor sum. -/
+@[expose] noncomputable def signedMarkedBand {N : ℕ} (R U Z : ℕ) (D W : ℝ)
+    (u : ZMod N) (g : ℝ → ℂ) : ℂ :=
+  ∑ p ∈ (Ioc R U).filter (fun p => p.Prime ∧ p.Coprime N), (Real.log p:ℂ)*
+    ∑ t ∈ (range (criticalGridEnd N R 1 W)).filter (fun t : ℕ => D<(t:ℝ) ∧ Z<(p*t).minFac ∧ (p:ZMod N)*t=u),
+      (∑ d ∈ (Icc 1 ⌊D⌋₊).filter (fun d => d∣t),(μ d:ℂ))*g ((p:ℝ)*t/W)
+
+private lemma signed_grid_expansion {N R U Z : ℕ} {D : ℝ} (W : ℝ) (u : ZMod N) (g : ℝ → ℂ)
+    (zr : Z≤R) (dp : 1≤D) (wp : 0<W) (ud : (U:ℝ)*D≤W) (left : ∀ x, x≤1 → g x=0) :
+    signedMarkedBand R U Z D W u g=
+      ∑ d ∈ Icc 1 ⌊D⌋₊,(μ d:ℂ)*roughDivisorGrid R U (primorial Z) d W u g := by
+  classical
+  unfold signedMarkedBand roughDivisorGrid
+  conv_rhs => enter [2,d]; rw [mul_sum]
+  rw [sum_comm]
+  apply sum_congr rfl; intro p hp
+  conv_rhs => enter [2,d]; rw [mul_left_comm]
+  rw [← mul_sum]; congr 1
+  conv_lhs => rw [sum_filter]
+  conv_rhs => enter [2,d]; rw [sum_filter,mul_sum]
+  rw [sum_comm (s:=Icc 1 ⌊D⌋₊)]
+  apply sum_congr rfl; intro t _
+  have prime := (mem_filter.mp hp).2.1
+  have zp := zr.trans_lt (mem_Ioc.mp (mem_filter.mp hp).1).1
+  have pc := prime.coprime_iff_not_dvd.mpr (fun dv => zp.not_ge (prime.dvd_primorial_iff.mp dv))
+  by_cases dt : D<(t:ℝ)
+  · have ht : 1<t := by exact_mod_cast dp.trans_lt dt
+    have pt := ht.trans_le (Nat.le_mul_of_pos_left t prime.pos)
+    have equiv : Z<(p*t).minFac ↔ t.Coprime (primorial Z) := by
+      rw [← rough_primorial_iff _ _ pt,Nat.coprime_mul_iff_left]; tauto
+    simp only [dt,true_and,equiv]
+    rw [sum_filter]
+    by_cases good : t.Coprime (primorial Z) ∧ (p:ZMod N)*t=u
+    · rw [ite_eq_left good,sum_mul]
+      apply sum_congr rfl; intro d _
+      by_cases dvt : d∣t <;> simp [ht,dvt,good.1,good.2]
+    · simp [good,ht]
+  · have pu := (mem_Ioc.mp (mem_filter.mp hp).1).2
+    have small : (p:ℝ)*t≤W := (mul_le_mul (by exact_mod_cast pu : (p:ℝ)≤U)
+      (le_of_not_gt dt) (Nat.cast_nonneg _) (Nat.cast_nonneg _)).trans ud
+    simp [dt,left _ ((div_le_one wp).mpr small)]
+
+
+/-- Sum of absolute discrepancies before any cancellation between divisors.
+The two classes, energy tests and bounded coefficients may vary with d. -/
+theorem critical_divisor_band_sum :
+    ∃ C : ℝ, 0<C ∧ ∀ (N R U F D : ℕ) [NeZero N] (W : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    2≤X → X^1999≤W → W≤X^2001 → X^999≤R → R≤U → InCriticalPrimeRange N U X →
+    0<F → (D:ℝ)*F≤X → ∀ (a z : ℕ → ZMod N) (g v : ℕ → ℝ → ℂ) (c : ℕ → ℂ),
+    (∀ d ∈ Icc 1 D, IsUnit (a d) ∧ IsUnit (z d) ∧ ‖c d‖≤1 ∧ MemLp (v d) 2 volume ∧
+      (∀ l r, l≤r → g d r-g d l=∫ x in l..r,v d x) ∧
+      (∀ x, x≤1 → g d x=0) ∧ (∀ x, 2≤x → g d x=0) ∧ (∫ x, ‖v d x‖^2)≤1) →
+    (∑ d ∈ Icc 1 D, ‖c d*(roughDivisorGrid R U F d W (a d) (g d)-
+      roughDivisorGrid R U F d W (z d) (g d))‖)/Real.sqrt W≤((D:ℝ)*F)*(C/Real.sqrt X) := by
+  obtain ⟨C,cp,rows⟩ := divisor_prime_grid_of_range
+  refine ⟨C,cp,?_⟩
+  intro N R U F D inst W X x2 wl wh rl ru cap fp small a z g v c tests
+  rw [sum_div,mul_assoc]
+  refine (sum_le_sum ?_).trans_eq (by simp : (∑ _d ∈ Icc 1 D, (F:ℝ)*(C/Real.sqrt X))=_)
+  intro d hd
+  obtain ⟨ua,uz,coeff,hv,prim,left,right,unit⟩ := tests d hd
+  have kF := (mul_le_mul_of_nonneg_right (by exact_mod_cast (mem_Icc.mp hd).2 : (d:ℝ)≤D) (Nat.cast_nonneg F)).trans small
+  have e := rows N R U F d W x2 wl wh rl ru cap fp (mem_Icc.mp hd).1 kF (a d) (z d) ua uz (g d) (v d) hv prim left right unit
+  rw [norm_mul]; refine le_trans (div_le_div_of_nonneg_right ?_ (Real.sqrt_nonneg _)) e
+  exact (mul_le_mul_of_nonneg_right coeff (norm_nonneg _)).trans_eq (one_mul _)
+
+#print axioms critical_divisor_band_sum
+
+/-- For all the D allowed by Theorem 12.50, cancellation of its actual signed
+mark between the original cutoff and the even-modulus endpoint. -/
+theorem even_signed_original_mark_band :
+    ∃ C : ℝ, 0<C ∧ ∀ (N : ℕ) [NeZero N] (W D : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let P := X^((1:ℝ)/100)*Real.sqrt W
+    let Q := ⌊2*X^1002⌋₊
+    let Z := ⌊Real.log N/400000⌋₊
+    Even N → 2≤X → X^1999≤W → W≤X^2001 → 1≤D → D≤X^((1:ℝ)/100) →
+    ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
+    MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
+    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
+    ‖signedMarkedBand ⌊P⌋₊ Q Z D W a g-signedMarkedBand ⌊P⌋₊ Q Z D W z g‖/Real.sqrt W≤C*X^((-48:ℝ)/100) := by
+  obtain ⟨C,cp,rows⟩ := critical_divisor_band_sum
+  refine ⟨C,cp,?_⟩
+  intro N inst W D X P Q Z even x2 wl wh dp dX a z ua uz g v hv prim left right unit
+  have x1 : 1≤X := by linarith
+  have xp : 0<X := by linarith
+  have wp := (pow_pos xp 1999).trans_le wl
+  let F := primorial Z
+  obtain ⟨fm,zP⟩ := mark_sieve_parameters N W x2 wl
+  obtain ⟨rl,ru,_⟩ := mark_window 1 W X x2 wl wh
+  have cap : (Q:ℝ)≤2*X^1002 := Nat.floor_le (by positivity)
+  have d1 : (D:ℝ)≤X := dX.trans (by simpa using Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (1:ℝ)/100≤1))
+  have qd : (Q:ℝ)*D≤W := calc
+    _ ≤ 2*X^1002*X := mul_le_mul cap d1 (by linarith) (by positivity)
+    _ = 2*X^1003 := by ring
+    _ ≤ X*X^1003 := mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le _)
+    _ = X^1004 := by ring
+    _ ≤ W := (pow_le_pow_right₀ x1 (by decide : 1004≤1999)).trans wl
+  have df : (D:ℝ)*F≤X^((2:ℝ)/100) := (mul_le_mul dX fm (Nat.cast_nonneg _) (by positivity)).trans_eq
+    (by rw [← Real.rpow_add xp]; norm_num)
+  have small : (D:ℝ)*F≤X := df.trans (by simpa using Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (2:ℝ)/100≤1))
+  have floor_le := Nat.floor_le (show 0≤D by linarith)
+  have floorDF := mul_le_mul_of_nonneg_right floor_le (Nat.cast_nonneg F)
+  let H (d : ℕ) (u : ZMod N) := roughDivisorGrid ⌊P⌋₊ Q F d W u g
+  have bound := rows N ⌊P⌋₊ Q F ⌊D⌋₊ W x2 wl wh rl ru (.inr ⟨even,cap⟩) (primorial_pos _) (floorDF.trans small)
+    (fun _ => a) (fun _ => z) (fun _ => g) (fun _ => v) (fun d => (μ d:ℂ)) (by
+      intro d _
+      refine ⟨ua,uz,?_,hv,prim,left,right,unit⟩
+      rw [Complex.norm_intCast]; exact_mod_cast abs_moebius_le_one (n:=d))
+  rw [signed_grid_expansion W a g zP dp wp qd left,signed_grid_expansion W z g zP dp wp qd left,← sum_sub_distrib]
+  simp_rw [← mul_sub]
+  calc
+    _ ≤ (∑ d ∈ Icc 1 ⌊D⌋₊,‖(μ d:ℂ)*(H d a-H d z)‖)/Real.sqrt W :=
+      div_le_div_of_nonneg_right (norm_sum_le _ _) (Real.sqrt_nonneg _)
+    _ ≤ ((⌊D⌋₊:ℝ)*F)*(C/Real.sqrt X) := bound
+    _ ≤ X^((2:ℝ)/100)*(C/Real.sqrt X) := mul_le_mul_of_nonneg_right (floorDF.trans df) (by positivity)
+    _ = C*X^((-48:ℝ)/100) := by
+      rw [Real.sqrt_eq_rpow,show (-48:ℝ)/100=2/100-1/2 by norm_num,Real.rpow_sub xp]; ring
+
+#print axioms even_signed_original_mark_band
 
 end HypothesisS

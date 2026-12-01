@@ -1396,7 +1396,7 @@ class difference against $g(m/W)$ with weight
 Then $\sum_{2\le d\le N^\eta}|T_d|\ll N^{-c}\|g\|_{H^1}$.
 
 At critical height, \cref{prop:critical-mark-cutoff} gives a larger
-cutoff for $D=1$.
+cutoff for every admissible $D$ on even moduli.
 
 Use a smooth bounded-overlap partition on the upper input of $j_k$,
 with intervals $[W,2W]$, and replace its prime weight by $K_W$ on
@@ -2667,6 +2667,22 @@ theorem: $F\le N^{1/100000}$ for sufficiently large $N$, and $P>z$.
 For every remaining prime, a contributing $t$ is the least nonnegative
 residue of $u\bar p$ modulo $N$. For even $N$ it satisfies $t<N^{.999}$,
 and no remaining prime contributes to both $u$ and $-u$.
+
+The same even-modulus endpoint applies to every real cutoff
+$1\le D\le N^{1/100000}$ in \cref{thm:mixed-unique-mark}.
+On $P<p\le Q$ keep $t>D$ and its signed weight
+$U_D(t)=\sum_{d\mid t,\,d\le D}\mu(d)$. The normalized two-class
+difference of this part of $K_W$ is $O(N^{-48/100000})$.
+
+More generally take positive integers $F,D$ with $DF\le X$ and keep the interval
+$(R,U]$ above. Write $B_{F,d}$ for $B_F$ with $d\mid t$ imposed.
+For each $d\le D$ choose a test $g_d$ and two units $u_d,v_d$
+under the same hypotheses. Then
+\[
+ \frac{1}{\sqrt W}\sum_{d=1}^D
+   |B_{F,d}(u_d;R,U)-B_{F,d}(v_d;R,U)|\ll \frac{DF}{\sqrt X},
+\]
+where both counts in row $d$ use $g_d$.
 \end{proposition}
 
 \begin{proof}
@@ -2721,4 +2737,16 @@ If $p>Q$, then $pt\le2W$ implies $t<N$ in the odd case and
 $t<X^{999}=N/X\le N/2$ in the even case. Positive cofactors in
 opposite classes would have a sum divisible by $N$; in the even case
 their sum lies strictly between $0$ and $N$.
+
+For the divisor assertion, expand the coprimality condition in each
+row $d$. The two divisibilities $e\mid t$ and $d\mid t$ are equivalent
+to $[d,e]\mid t$. Every modulus $b=[d,e]$ is at most $dF\le X$,
+and the preceding $O(X^{-1/2})$ bound is uniform in the class and test.
+There are at most $F$ sieve divisors per row. Summing the absolute
+differences over $d$ gives the stated bound. In the original signed
+count, $F$ is the primorial above, and $D,F\le X^{1/100}$. Samples
+with $t\le D$ vanish since $UD\le W$. Expansion of $U_D(t)$ therefore
+gives exactly these divisor rows with coefficients $\mu(d)$, up to
+the overall minus sign in $K_W$. Their normalized cost is
+$DF/\sqrt X\le X^{-48/100}$.
 \end{proof}
