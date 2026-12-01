@@ -1,6 +1,8 @@
 # What the Lean files prove
 
-The standalone files import Lean core. The tables below identify the result each one checks in the [manuscript](../output/pdf/hypothesis_s_paper.pdf). Theorems 12.48–12.50 have manuscript proofs only. The Hardy-space operator and the two limits in Theorem 12.2 remain outside the formalization.
+The standalone files import Lean core. The tables below identify the result each one checks in the [manuscript](../output/pdf/hypothesis_s_paper.pdf). The full proofs of Theorems 12.48–12.50 are in the manuscript. The Hardy-space operator and the two limits in Theorem 12.2 remain outside the formalization.
+
+[InverseCompletion.lean](analysis/InverseCompletion.lean) proves the alternative Type I estimate following Theorem 12.50. The declarations `critical_screened_type_one` and `critical_log_type_one` bound clipped inverse rows with the original coprimality condition, both with and without the logarithm on the free variable. The Type II estimate still relies on the manuscript proof.
 
 [CofactorRows.lean](analysis/CofactorRows.lean) uses mathlib to prove both estimates of Proposition 12.51. `packet_mark_discrepancy` gives the weighted bound for arbitrary pairs of residues and `fourth_power_mark_band` proves the normalized bound at $W=N^4$ with the stated ranges of $R$ and $Z$. The same file verifies enumeration of each residue class and vanishing of every omitted sample.
 

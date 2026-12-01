@@ -1,6 +1,6 @@
 name = "hypothesis_s_analysis"
 version = "0.1.0"
-defaultTargets = ["CofactorRows", "RoughPrimePacket", "SquarefreePacket", "CutSieve", "SemiprimePacket", "SemiprimeDensity", "SignedCofactor", "VaughanPacket", "PrimeProduct", "RoughComposite"]
+defaultTargets = ["CofactorRows", "RoughPrimePacket", "SquarefreePacket", "CutSieve", "SemiprimePacket", "SemiprimeDensity", "SignedCofactor", "VaughanPacket", "PrimeProduct", "RoughComposite", "InverseCompletion"]
 
 [[require]]
 name = "mathlib"
@@ -42,3 +42,6 @@ name = "PrimeProduct"
 
 [[lean_lib]]
 name = "RoughComposite"
+
+[[lean_lib]]
+name = "InverseCompletion"

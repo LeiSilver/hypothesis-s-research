@@ -1556,6 +1556,50 @@ is at least $2N^{2-\delta}$: the absolute small-side sum is
 $O(N^{c/4})$ and the upper packet sum costs $O(\sqrt L)$.
 \end{proof}
 
+\paragraph{A fourth-moment bound for the short inverse rows.}
+The Type~I step admits a separate formal check if the two Vaughan cutoffs
+are $N^{1/10}$. Their short products index at most $N^{1/5}$ rows.
+Let $N^{.98}\le q\le N$, $q\mid N$, and let $B\le N^{1.001}$ be a
+positive integer. For any set $\mathcal D$ of at most $N^{1/5}$ rows,
+choose intervals $I_d\subset[1,B]$ and units $c_d\bmod q$ independently.
+For $w(n)=1$ or $w(n)=\log n$ one has
+\[
+ \sum_{d\in\mathcal D}
+ \left|\sum_{\substack{n\in I_d\\(n,N)=1}}w(n)e_q(c_d\bar n)\right|
+ \ll N^{.973}
+ \begin{cases}1,&w=1,\\ \log B,&w=\log.\end{cases}
+\]
+Here $\bar n$ is the inverse modulo $q$. This estimate concerns the
+free integer variable. The prime inverse sum also uses the Type~II
+estimate above.
+
+For the underlying fourth-moment argument \cite{Kloosterman1926}, put
+$K(a,b;q)=\sum_{x\bmod q}^{*}e_q(ax+b\bar x)$. Orthogonality gives
+$\sum_{a,b}|K(a,b;q)|^4=q^2 E$, where $E$ counts unit quadruples
+$(x,y,u,v)$ with equal pair sums and equal inverse pair sums.
+Writing $s=x+y=u+v$, the latter condition gives
+$s(x-u)(x-v)=0\bmod q$. Each triple $(s,x-u,x-v)$ determines $2x$,
+hence has at most two preimages even when $q$ is even.
+A triple with product divisible by $q$ is covered by some
+$d_1d_2d_3=q$, with $d_i$ dividing its $i$th coordinate. There are
+at most $\tau(q)^2$ choices, each covering $q^2$ triples. Thus
+$E\le2q^2\tau(q)^2$. For unit $a$, the $\varphi(q)$ distinct pairs
+$(at,b\bar t)$ have the same sum. Since $q=\sum_{d\mid q}\varphi(d)
+\le\tau(q)\varphi(q)$, this gives $|K|^4\le2q^3\tau(q)^3$.
+
+For an interval of $T$ consecutive integers, Fourier completion costs at
+most $T/q+1+\log q$ times the largest complete sum with unit inverse
+coefficient. Indeed the zero frequency contributes $T/q$, and for
+$0<h\le q/2$ the geometric progression and
+$\sin(\pi h/q)\ge2h/q$ give a normalized coefficient at most $1/(2h)$.
+Pairing opposite frequencies gives the harmonic sum. Expanding
+$(n,N)=1$ over divisors of $N$ costs at most $\tau(N)$ such intervals;
+a divisor sharing a factor with $q$ contributes zero. With
+$X=N^{1/1000}$, one has $\tau(N),\tau(q)\ll X$, $|K|\ll X^{751}$,
+and $B/q+1+\log q\ll X^{21}$. Multiplication by $|\mathcal D|\le X^{200}$ gives $O(X^{973})$.
+Partial summation gives the logarithmic weight by summing terminal
+subintervals with nonnegative increments of $\log n$.
+
 \begin{proposition}[A smooth cofactor estimate for two residue classes]
 \label{prop:cofactor-curvature}
 Let $N\ge1$ be an integer, $W>0$, and let $g:\mathbb R\to\mathbb C$

@@ -29,7 +29,8 @@ private lemma exponent_envelope (k : ℕ) : ∃ C : ℕ, 1≤C ∧ ∀ e : ℕ, 
   · exact (Nat.pow_le_pow_left (by omega : e+1≤M+1) k).trans
       ((Nat.le_add_right _ _).trans (Nat.le_mul_of_pos_right _ (Nat.two_pow_pos _)))
 
-private lemma divisor_envelope (k : ℕ) : ∃ C : ℕ, ∀ n : ℕ, 0<n → n.divisors.card^k≤C*n := by
+/-- Uniform divisor bound with an integer exponent. -/
+theorem divisor_power_envelope (k : ℕ) : ∃ C : ℕ, ∀ n : ℕ, 0<n → n.divisors.card^k≤C*n := by
   obtain ⟨C,hC,localBd⟩ := exponent_envelope k
   refine ⟨C^(2^k),?_⟩
   intro n hn
@@ -56,6 +57,8 @@ private lemma divisor_envelope (k : ℕ) : ∃ C : ℕ, ∀ n : ℕ, 0<n → n.d
     change (∏ p ∈ S,w p) * (∏ p ∈ n.primeFactors,p^n.factorization p) ≤ _
     rw [← Nat.prod_primeFactors_pow_factorization hn.ne']
     exact Nat.mul_le_mul_right n boundC)
+
+#print axioms divisor_power_envelope
 
 /-- A square divisor with root above the given threshold. -/
 @[expose] def hasLargeSquare (Y m : ℕ) : Prop := ∃ d, Y<d ∧ d^2∣m
@@ -298,7 +301,7 @@ theorem square_hit_density :
     ∃ C : ℕ, 0<C ∧ ∀ N Y : ℕ, 0<N → 0<Y → Y^12≤N → ∀ (u : ZMod N), IsUnit u →
     ∀ E : Finset ℕ, (∀ m ∈ E, 0<m ∧ m≤4*N^2 ∧ (m:ZMod N)=u) →
     (∀ m ∈ E, hasLargeSquare Y m) → (E.card:ℝ)≤C*N/Y := by
-  obtain ⟨A,env⟩ := divisor_envelope 4
+  obtain ⟨A,env⟩ := divisor_power_envelope 4
   refine ⟨6+10*(A+1),by omega,?_⟩; intro N Y hn hy yn u hu E samples hits
   let B := 4*N^2
   let Z := (B/Y^2).sqrt
@@ -365,7 +368,7 @@ private lemma log_block (h : ℕ) (hh : 0<h) (L : ℕ) : L+1≤h*(L/h+1) := by
 -- On one dyadic block the elementary divisor estimate bounds every multiplicity by C U.
 private lemma block_envelope (h : ℕ) (hh : 0<h) : ∃ C : ℕ, 0<C ∧ ∀ N : ℕ, 0<N →
     ∀ t : ℕ, 0<t → t≤4*N^2 → t.divisors.card≤C*2^(Nat.log 2 N/h) := by
-  obtain ⟨A,env⟩ := divisor_envelope (2*h)
+  obtain ⟨A,env⟩ := divisor_power_envelope (2*h)
   let C := (A+1)*4*(2^h)^2
   have cp : 0<C := by dsimp [C]; positivity
   refine ⟨C,cp,?_⟩; intro N _ t tp size
