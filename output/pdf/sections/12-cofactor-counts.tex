@@ -1635,10 +1635,38 @@ prefix is at most $1$ at zero and $1/(2\min(h,q-h))$ for $0<h<q$.
 These majorants are independent of the endpoints and have sum
 $O(1+\log q)$. At each frequency the phase in $x$ and the normalized
 coefficient in $y$ separate, so the rectangular bound applies.
-This verifies the bilinear estimate for bounded coefficients at the
-alternative cutoffs. The prime band and the original energy test
-in the proof above also use the Vaughan coefficients and the
-Poisson summation estimates.
+
+To sum all blocks, let $0\le L\le U\le X^{1001}$ be integer endpoints
+and retain factors $x,y\ge X^{99}$, $x,y<q$, coprime to $q$.
+For any two such sets and any $|\alpha_x|,|\beta_y|\le1$, the sum
+with $L<xy\le U$ is $O(X^{980})$. Indeed, a pair in a nonempty
+dyadic block bounds the product of its two upper endpoints by $4U$.
+Use the shorter side for $M$, and clip the product interval in each row.
+There are at most $(1+\lfloor\log_2 U\rfloor)^2$ blocks for $U\ge1$;
+both $1+\log U$ and $3+\log q$ are $O(X)$.
+
+For the Type~II term of Vaughan's identity, write
+\[
+ b_T(n)=\sum_{\substack{xy=n\\x,y>T}}
+          \left(\sum_{\substack{d\mid x\\d>T}}\mu(d)\right)\Lambda(y).
+\]
+For any nonnegative integer $T$ with $T+1\ge X^{99}$, any positive
+multiple $F$ of $q$, and every unit $a\bmod q$, this gives
+\[
+ \left|\sum_{\substack{L<n\le U\\(n,F)=1}} b_T(n)e_q(a\bar n)\right|
+ \ll X^{982}.
+\]
+Indeed $x,y<q$ is automatic: a factor at least $q$ would give
+$xy\ge X^{1079}>U$. Coprimality with $F$ separates into the two
+factor sets. The first coefficient is at most $\tau(x)\ll X$ in
+absolute value and the second at most $\log y\ll X$. Dividing each
+by its uniform bound gives the preceding estimate with bounded
+coefficients. In particular $X=N^{1/1000}$ and
+$T=\lfloor N^{1/10}\rfloor$ give $O(N^{.982})$ for the whole
+Type~II term up to $U\le N^{1.001}$. The passage to the ordinary
+prime sum must also account for the short terms and proper prime
+powers; the transfer to the energy test uses the Poisson estimates
+in the proof of \cref{thm:mixed-unique-mark}.
 
 \begin{proposition}[A smooth cofactor estimate for two residue classes]
 \label{prop:cofactor-curvature}

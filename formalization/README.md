@@ -2,14 +2,14 @@
 
 The standalone files import Lean core. The tables below identify the result each one checks in the [manuscript](../output/pdf/hypothesis_s_paper.pdf). The full proofs of Theorems 12.48–12.50 are in the manuscript. The Hardy-space operator and the two limits in Theorem 12.2 remain outside the formalization.
 
-The alternative Vaughan cutoffs following Theorem 12.50 give two verified estimates.
+The following estimates use the alternative Vaughan cutoffs after Theorem 12.50.
 
 | Sum | Lean declaration | Uniformity |
 | --- | --- | --- |
 | Type I | `critical_screened_type_one`, `critical_log_type_one` in [InverseCompletion.lean](analysis/InverseCompletion.lean) | Each short row may be clipped independently, with the original coprimality condition and either weight $1$ or $\log n$. |
 | Type II | `critical_reciprocal_box`, `critical_clipped_reciprocal_box` in [InverseBox.lean](analysis/InverseBox.lean) | For the displayed ranges of $X,q,M,V$ and arbitrary bounded complex coefficients, the rectangle costs $O(X^{977})$. Independent row intervals cost $O((3+\log q)X^{977})$. |
 
-The Type II proof uses `reciprocal_energy_bound` and `reciprocal_box_fourth`; `residue_prefix_modes` supplies one Fourier majorant for all row endpoints. Applying the estimates to the entire prime sum also requires the Vaughan coefficients and summation over blocks. The transfer to the original energy test uses the manuscript's Poisson argument.
+[VaughanInverse.lean](analysis/VaughanInverse.lean) sums the dyadic rectangles over an entire product interval in `critical_product_boxes`. The theorem `critical_vaughan_inverse_tail` inserts the actual Möbius and von Mangoldt coefficients and reindexes each product as the divisor sum `bilinearMark` from Proposition 12.60. With $X=N^{1/1000}$ and $T=\lfloor N^{1/10}\rfloor$, the whole Type II term on any $(L,U]$ with $0\le L\le U\le N^{1.001}$ costs $O(N^{.982})$, screened for coprimality with any multiple of $q$. The ordinary-prime sum additionally requires the short terms and removal of proper powers. The transfer to the original energy test uses the manuscript’s Poisson argument.
 
 [CofactorRows.lean](analysis/CofactorRows.lean) uses mathlib to prove both estimates of Proposition 12.51. `packet_mark_discrepancy` gives the weighted bound for arbitrary pairs of residues and `fourth_power_mark_band` proves the normalized bound at $W=N^4$ with the stated ranges of $R$ and $Z$. The same file verifies enumeration of each residue class and vanishing of every omitted sample.
 
