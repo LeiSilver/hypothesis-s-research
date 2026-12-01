@@ -2264,8 +2264,76 @@ divided by $N$ is at most $4/L^{15}$, which adds to the error in
 \cref{prop:critical-vaughan}.
 \end{proof}
 
+\begin{proposition}[Prime factors in the complementary bilinear sum]
+\label[proposition]{prop:critical-prime-product}
+Set $L=\lfloor\log_2N\rfloor$, $U=2^{\lfloor L/6\,400\,000\rfloor}$,
+$T=2^{\lfloor L/400000\rfloor-1}$, $M=4N^2$ and $Y=U^5$.
+Delete a term $m=qab$, $a,b>T$, if $b$ is not prime or if
+$d^2\mid m$ for some $d>Y$. Write
+$\alpha_T(a)=\sum_{d\mid a,\,d>T}\mu(d)$.
+For $L\ge6\,400\,000$ and each unit class $u\bmod N$,
+\[
+ \frac1N\sum_{\substack{m\le M\\m\equiv u\bmod N}}
+ \ \sum_{\substack{qab=m,\ a,b>T\\{\rm deleted}}}
+ |\alpha_T(a)|\Lambda(b) \ll U^{-1}.
+\]
+Under the hypotheses of \cref{prop:critical-product-band}, impose these
+deletions in $V_{T,K}(q,n)$. The normalized error relative to the
+ordinary-prime mark is at most $100/L^{15}+C/U$ for an absolute $C$,
+uniformly in $W,H,Q,u,v$ and the test $g$ of that proposition.
+Every surviving $b$ is coprime to $qa$.
+\end{proposition}
+
+\begin{proof}
+Suppose a deleted term has $\Lambda(b)>0$ and $b$ is composite.
+Then $b=p^e$ with $e\ge2$, and $d=p^{\lfloor e/2\rfloor}$ satisfies
+$d^2\mid b$ and $b\le d^3$. The dyadic choices give $T\ge U^{15}=Y^3$.
+Thus $d>Y$ since $b>T$.
+Every deleted term of nonzero weight therefore lies at a product with
+one of the specified square divisors.
+
+Put $Z=\lfloor\sqrt{M/T}\rfloor$. For each $Y<d\le Z$ the class $u$ contains at most $M/(Nd^2)+1$ multiples
+of $d^2$ up to $M$. There are no such multiples if $(d,N)>1$, and otherwise
+division by $d^2$ gives a single class modulo $N$. Using
+$\sum_{d>Y}d^{-2}\le1/Y$, the number of products in this range is at most
+\[
+ \frac{M}{NY}+Z\le\frac{6N}{U^5}.
+\]
+For $d>Z$ write $m=r d^2$. Then $r\le T$ and $d\le2N$.
+For each fixed $r$ with a solution, $r$ is a unit modulo $N$. Let $c$
+be the least positive solution of $r x^2\equiv u\bmod N$ up to $2N$.
+Every other solution $x$ satisfies $N\mid(x-c)(x+c)$, so we can split
+$N=fg$ with $f\mid x-c$, $g\mid x+c$. The larger of $f,g$ is a
+divisor of $N$ at least $\sqrt N$ and fixes $x$ to one of the classes
+$c,-c$ modulo that divisor. Each of these classes supplies at most
+$2\sqrt N+3$ candidates. This gives at most
+$2T\tau(N)(2\sqrt N+3)$ products in the range $d>Z$.
+
+To restore multiplicities, put $D=\max_{1\le t\le M}\tau(t)$.
+For each $m$ there are at most $D$ choices at each of the steps
+$q\mid m$, $b\mid m/q$ and $d\mid m/(qb)$ in $\alpha_T$.
+The absolute weight is therefore at most $D^3\log M$ per product.
+
+For completeness, $\tau(t)^r\ll_r t$ for each fixed positive integer $r$.
+In the factorization of $t$, a prime $p\ge2^r$ satisfies
+$(e+1)^r\le p^e$ for every exponent $e$. Each of the finitely many
+smaller primes costs a bounded factor since $(e+1)^r/2^e$ is bounded.
+Take $h=6\,400\,000$, $r=2h$. Writing $s=\lfloor L/h\rfloor$
+gives $N<2^{h(s+1)}=2^hU^h$, so $D\ll U$ and $\log M\ll U$.
+The cutoffs satisfy $TU^6\le\sqrt N$, by comparing exponents of $2$.
+Consequently the count for $d>Z$ is also $O(N/U^5)$. Multiplying the
+two counts by $D^3\log M$ gives the absolute estimate.
+
+Restricting to $q\in Q$, $ab>H$, $qb>K$ and $m<2W$ can only decrease
+the deleted absolute mass. On $0\le x\le2$, Cauchy--Schwarz gives
+$|g(x)|\le\sqrt{2-x}\,\|g'\|_2$ since $g(2)=0$. Applying the estimate
+in both classes and using \cref{prop:critical-product-band} proves the
+tested bound. If a surviving prime $b$ divided $qa$, its square would
+also divide $m$, contrary to $b>T\ge Y$.
+\end{proof}
+
 For the $D=1$ test of \cref{thm:mixed-unique-mark}, take $H=\lfloor P\rfloor$.
 Each surviving $q>1$ exceeds $2^k$ by \cref{prop:critical-factor-count},
-and $n>H$, $qn\le4N^2$ imply $q\le4N^2/(H+1)$. The remaining
-signed sum for $v=-u$ has $qb>K$ and hence $a\le4N^2/(K+1)$.
-Cancellation on this complementary range remains open.
+and $n>H$, $qn\le4N^2$ imply $q\le4N^2/(H+1)$. It remains to bound
+the signed sum for $v=-u$ with $b$ prime, $qb>K$,
+$a\le4N^2/(K+1)$ and $d^2\nmid qab$ for every $d>Y$.

@@ -24,6 +24,8 @@ Proposition 12.60 is in [VaughanPacket.lean](analysis/VaughanPacket.lean). `crit
 
 Proposition 12.61 is in the same module. `product_band_energy` bounds the tested sum with $qb\le K$ for arbitrary positive cofactors. `critical_long_product_energy` bounds the difference between the ordinary-prime mark and the explicit $qb>K$ sum for the cutoffs of Proposition 12.60, including the floor in $K$.
 
+Proposition 12.62 is in [PrimeProduct.lean](analysis/PrimeProduct.lean). `critical_product_power_loss` bounds the total deleted absolute weight in each unit class, counting every factorization of the product. `critical_prime_product_energy` transfers this bound to the original tested ordinary-prime error with $b$ prime and all square divisors above the stated root threshold excluded, uniformly over both residue classes and the cofactor set. `prime_product_coprime` proves that the distinguished prime occurs exactly once in each surviving product.
+
 ## Checking the modules
 
 With Elan and Python 3 installed, prepare the pinned mathlib dependencies once. From `formalization/analysis`, run
