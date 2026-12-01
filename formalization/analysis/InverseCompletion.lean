@@ -451,7 +451,7 @@ private lemma inverse_interval (A B : ℕ) (a : ZMod q) :
   rw [← Ico_succ_succ_eq_Ioc, sum_Ico_eq_sum_range]
   simp only [Order.succ_eq_add_one,Nat.add_sub_add_right,intervalInverseSum,inverseSample,Nat.cast_add,Nat.cast_one]
 
-private lemma coprime_sum (F n : ℕ) (fp : 0<F) :
+lemma coprime_sum (F n : ℕ) (fp : 0<F) :
     (∑ d ∈ F.divisors.filter (fun d => d∣n), (μ d:ℤ))=if n.Coprime F then 1 else 0 := by
   have gp := Nat.gcd_pos_of_pos_right n fp
   have eq : F.divisors.filter (fun d => d∣n)=(n.gcd F).divisors := by
@@ -459,6 +459,8 @@ private lemma coprime_sum (F n : ℕ) (fp : 0<F) :
   rw [eq]
   have h := congrArg (fun f : ArithmeticFunction ℤ => f (n.gcd F)) coe_zeta_mul_moebius
   simpa only [coe_zeta_mul_apply,ArithmeticFunction.one_apply,Nat.Coprime] using h
+
+#print axioms coprime_sum
 
 private lemma divisor_interval (A B d : ℕ) (dp : 0<d) (a : ZMod q) :
     (∑ n ∈ (Ioc A B).filter (fun n => d∣n),inverseSample a n) =

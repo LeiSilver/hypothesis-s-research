@@ -2,14 +2,15 @@
 
 The standalone files import Lean core. The tables below identify the result each one checks in the [manuscript](../output/pdf/hypothesis_s_paper.pdf). The full proofs of Theorems 12.48–12.50 are in the manuscript. The Hardy-space operator and the two limits in Theorem 12.2 remain outside the formalization.
 
-The prime sum used in the critical range of Theorem 12.50 is `critical_prime_inverse` in [PrimeInverse.lean](analysis/PrimeInverse.lean). It bounds the **ordinary-prime** sum with its logarithmic weight, unit numerator and original coprimality screen by $O(N^{.982})$ on every interval with integer endpoints $0\le L\le U\le2N^{1.001}$. The dyadic endpoint includes every subinterval of $[R,2R]$ for $R\le N^{1.001}$. The same module checks the $O(N^{-1/500})$ exponent after the block and short-divisor counts in the paper’s Poisson argument.
+Proposition 12.65 removes the marks $N^{1/100000}\sqrt W<p\le\lfloor 2N^{1.001}\rfloor$ from the original $D=1$ class difference throughout $N^{1.999}\le W\le N^{2.001}$. The proof chain below starts with the ordinary-prime sum in (12.64) and ends with the actual least-prime-factor test on the composite $pt$.
 
-| Input | Formal proof |
+| Step | Lean statement and scope |
 | --- | --- |
-| Type I | `critical_screened_type_one_dyadic` and `critical_log_type_one_dyadic` allow independent endpoints and both row weights. [InverseCompletion.lean](analysis/InverseCompletion.lean) |
-| Type II | `critical_clipped_reciprocal_box` bounds a single rectangle with clipped rows. `critical_vaughan_inverse_tail_dyadic` sums the blocks with both arithmetic weights. [InverseBox.lean](analysis/InverseBox.lean) · [VaughanInverse.lean](analysis/VaughanInverse.lean) |
-
-The Poisson transfer for the original energy test is still in the manuscript. The separate $N^{.97}$ estimate there uses the earlier eighth-moment argument.
+| Type I and Type II | Independent screened rows with both weights, and the full Vaughan tail with the sharp product cutoff. [InverseCompletion.lean](analysis/InverseCompletion.lean) · [InverseBox.lean](analysis/InverseBox.lean) · [VaughanInverse.lean](analysis/VaughanInverse.lean) |
+| Ordinary primes | `critical_prime_inverse` proves the $O(N^{.982})$ logarithmically weighted sum for $q\mid N$, $q\ge N^{.98}$ and integer endpoints up to $2N^{1.001}$. The same module checks the exponent in the manuscript's alternative Poisson bound. [PrimeInverse.lean](analysis/PrimeInverse.lean) |
+| Frequencies modulo $N$ | `critical_prime_frequency` reduces each frequency to its conductor. `critical_tested_prime_frequency` permits any nonnegative dilation of the energy test. [PrimeFrequency.lean](analysis/PrimeFrequency.lean) |
+| Physical class sum | `critical_energy_prime_grid` bounds the difference for each cofactor divisor by $O(N^{-1/2000})$ after normalization. Six finite shifts and Parseval control all nonzero frequencies. [PrimeGrid.lean](analysis/PrimeGrid.lean) |
+| Rough cofactor and original cutoff | `critical_rough_prime_grid` includes the cofactor coprimality condition. `critical_mark_cutoff` checks both floors and the gain in the endpoint. `critical_original_mark_band` uses the paper's sieve threshold on the whole product, requires $t>1$, and proves the normalized $O(N^{-49/100000})$ estimate. `critical_tail_cofactor` identifies the only possible cofactor for each remaining prime and class. [RoughPrimeGrid.lean](analysis/RoughPrimeGrid.lean) |
 
 [CofactorRows.lean](analysis/CofactorRows.lean) uses mathlib to prove both estimates of Proposition 12.51. `packet_mark_discrepancy` gives the weighted bound for arbitrary pairs of residues and `fourth_power_mark_band` proves the normalized bound at $W=N^4$ with the stated ranges of $R$ and $Z$. The same file verifies enumeration of each residue class and vanishing of every omitted sample.
 

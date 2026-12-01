@@ -1395,6 +1395,9 @@ class difference against $g(m/W)$ with weight
 \]
 Then $\sum_{2\le d\le N^\eta}|T_d|\ll N^{-c}\|g\|_{H^1}$.
 
+At critical height, \cref{prop:critical-mark-cutoff} gives a larger
+cutoff for $D=1$.
+
 Use a smooth bounded-overlap partition on the upper input of $j_k$,
 with intervals $[W,2W]$, and replace its prime weight by $K_W$ on
 each piece. The new projected norm differs from $j_k$ by $O(N^{-c'})$
@@ -1440,16 +1443,9 @@ $b=[e,d]\le ED$, $e\mid E$, $d\le D$. Indeed $p>D,z$. The
 number of $(e,d)$ is at most $N^{2\eta}$. We prove the band
 estimate first in the critical range $N^{2-\delta}\le W\le N^{2+\delta}$.
 
-For $q\mid N$, $q\ge N^{.98}$, and $(a,q)=1$, the ordinary-prime
-estimate \eqref{eq:critical-prime-inverse} below gives
-\[
- \left|\sum_{\substack{p\in J\\(p,N)=1}}\log p\,e_q(a\bar p)\right|
- \ll N^{.982}
-\]
-on every interval $J\subset[R,2R]$ with $N^{.999}\le R\le N^{1.001}$.
-The factor $2$ in the upper endpoint of \eqref{eq:critical-prime-inverse}
-includes the last such dyadic block.
-
+On each dyadic block starting between $Y_0$ and $P$, use
+\eqref{eq:critical-prime-inverse} below. Its upper endpoint
+$2N^{1.001}$ covers the last block.
 Smooth the zero extension of $g$ at width $N^{-\omega}$,
 $\omega=1/200$. The uniform change is $O(N^{-\omega/2})$ by
 Cauchy--Schwarz. Before expansion the band weight per integer is
@@ -2625,4 +2621,84 @@ For the stated choice of $a$, one has $h\le64a$ and
 $8a2^{16a}\le2^{3+17a}\le2^h\le J$. Apply the second bound in both
 classes with the tests of \cref{prop:rough-composite-complement},
 whose absolute values are at most two on the sampled interval.
+\end{proof}
+
+\begin{proposition}[Cancellation above the critical-height prime cutoff]
+\label{prop:critical-mark-cutoff}
+Put $X=N^{1/1000}\ge2$ and $X^{1999}\le W\le X^{2001}$.
+Let $u,v$ be units modulo $N$, and let $g$ be the zero extension
+of a complex $H^1_0(1,2)$ test with $\|g'\|_2\le1$.
+For integers $X^{999}\le R\le U\le2X^{1001}$ and
+$1\le F\le X^{1/100}$ write
+\[
+ B_F(u;R,U)=
+ \sum_{\substack{R<p\le U,\ p\ {\rm prime}\\(p,N)=1}}\log p
+ \sum_{\substack{t>1,\ (t,F)=1\\pt\equiv u\ (N)}}g(pt/W).
+\]
+Then $|B_F(u;R,U)-B_F(v;R,U)|/\sqrt W\ll X^{-49/100}$.
+In particular, for the critical-height cutoff $P=N^{1/100000}\sqrt W$ of
+\cref{thm:mixed-unique-mark} and $Q=\lfloor 2N^{1.001}\rfloor$ one has
+\[
+ Q\ \ge\ N^{49/100000}P,\qquad
+ \frac{|B_F(u;\lfloor P\rfloor,Q)-B_F(v;\lfloor P\rfloor,Q)|}{\sqrt W}
+ \ll N^{-49/100000}.
+\]
+The implied constant is absolute. Taking $F=\prod_{\ell\le z}\ell$
+over primes gives precisely the discarded part of the $D=1$ count
+in that theorem, up to its overall minus sign. Indeed $F\le N^{1/100000}$
+for sufficiently large $N$, and $p>P>z$. For each surviving $p>Q$,
+any contributing cofactor in class $u$ is the least nonnegative residue
+of $u\bar p$ modulo $N$.
+\end{proposition}
+
+\begin{proof}
+First fix $1\le b\le X$ with $(b,N)=1$, put $s=b/W$,
+$E=\lceil2W/(RbN)\rceil$, and consider
+\[
+ A_b(u)=\sum_{R<p\le U}^{*}\log p
+ \sum_{\substack{0\le t<EN\\t\equiv u\bar b\bar p\ (N)}}g(pts).
+\]
+The star imposes primality and $(p,N)=1$. Samples with $t\ge EN$
+vanish. Average each inner row over six independent forward shifts
+of its residue by $j\in\{0,\ldots,K-1\}$, where $K=\lceil X^{985}\rceil$.
+Each original row has $E$ samples. A total shift of at most $6K$
+changes each test value by at most $(6KUs)^{1/2}$ by Cauchy--Schwarz.
+Terms crossing the endpoints vanish since $6KUs\le24X^{-12}\le1$
+and $RENs\ge2$. Since $E\le3X^2$ and $U\log U\ll X^{1002}$,
+the change in $A_b(u)$ is $O(X^{998})$.
+
+Write $m(h)=K^{-1}\sum_{0\le j<K}e_N(hj)$. The six shifts give
+the Fourier multiplier $m(h)^6$. Parseval gives $\sum_h|m(h)|^2=N/K$,
+and $|m(h)|\le1$. For $h\ne0$ the complete periods of length
+$N/(h,N)$ in the defining sum vanish. Consequently
+\[
+ \sum_h |m(h)|^6\le X^{15},\qquad
+ \sum_{\substack{h\ne0\\(h,N)>X^{20}}}|m(h)|^6
+ \le \left(\frac{N}{KX^{20}}\right)^4\frac NK\le X^{-5}.
+\]
+In the difference of two shifted counts the zero frequency cancels.
+If $(h,N)\le X^{20}$, the conductor $q=N/(h,N)$ is at least $X^{980}$.
+The reduced numerator of $e_N(hu\bar b\bar p)$ is a unit modulo $q$.
+For each $t$, partial summation in \eqref{eq:critical-prime-inverse}
+therefore bounds the sum with weight $g(pts)$ by $O(X^{982})$.
+This estimate is uniform in $t$: for $ts>0$ one truncates at $p\,ts\le2$,
+where the variation is at most $\int_0^2|g'|\le\sqrt2$.
+For $ts=0$ every sample vanishes. The other nonzero frequencies cost
+$O(U\log U)$ each. Fourier inversion contributes $1/N$ and there
+are $EN$ possible values of $t$. Thus the shifted difference is
+\[
+ \ll E\bigl(X^{15}X^{982}+X^{-5}X^{1002}\bigr)\ll X^{999}.
+\]
+Restoring the original rows and dividing by $\sqrt W\ge X^{999}\sqrt X$
+gives $O(X^{-1/2})$ per divisor $b$.
+
+Expand $\mathbf1_{(t,F)=1}$ as $\sum_{b\mid(t,F)}\mu(b)$ and put
+$t=bk$. Divisors sharing a factor with $N$ contribute nothing in a
+unit class. The samples at $t=0,1$ vanish since $U\le W$.
+All $b\mid F$ satisfy $b\le X$, so summing the preceding bound costs
+at most $F X^{-1/2}\le X^{-49/100}$. Finally
+$X^{999}+1\le\sqrt W\le P$ and $P X^{49/100}\le X^{1001}$.
+Since $X^{1001}\le\lfloor2X^{1001}\rfloor$, these inequalities give both endpoint bounds.
+For a surviving sample, $p>2X^{1001}$ and $pt\le2W\le2X^{2001}$,
+so $t<X^{1000}=N$. The congruence $pt\equiv u\pmod N$ now fixes $t$.
 \end{proof}
