@@ -1,6 +1,6 @@
 name = "hypothesis_s_analysis"
 version = "0.1.0"
-defaultTargets = ["CofactorRows", "RoughPrimePacket", "SemiprimeDensity", "RoughComposite", "CriticalRoughTail"]
+defaultTargets = ["CofactorRows", "RoughPrimePacket", "SemiprimeDensity", "RoughComposite", "CofactorVariance"]
 
 [[require]]
 name = "mathlib"
@@ -87,3 +87,6 @@ name = "ProductCellVariance"
 
 [[lean_lib]]
 name = "CriticalRoughTail"
+
+[[lean_lib]]
+name = "CofactorVariance"

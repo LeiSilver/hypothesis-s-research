@@ -384,7 +384,7 @@ theorem prime_count_on_grid (J a N R : ℕ) (hn : 0<N) (hr : 2≤R) (long : R^4�
 
 #print axioms prime_count_on_grid
 
-private lemma cofactor_prime_count (B N R q : ℕ) (hn : 0<N) (hr : 2≤R) (hq : 0<q)
+lemma cofactor_prime_count (B N R q : ℕ) (hn : 0<N) (hr : 2≤R) (hq : 0<q)
     (u : ZMod N) (hu : IsUnit u) (E : Finset ℕ) (p : ℕ → ℕ)
     (samples : ∀ m ∈ E, m≤B ∧ (m:ZMod N)=u ∧ q*p m=m ∧ (p m).Prime ∧ R<p m ∧ N*R^4≤p m) :
     (N.totient:ℝ)*Real.log ((R:ℝ)+1)*E.card ≤ 16*(B:ℝ)/q := by
@@ -438,6 +438,8 @@ private lemma cofactor_prime_count (B N R q : ℕ) (hn : 0<N) (hr : 2≤R) (hq :
     _ ≤ (N.totient:ℝ)*Real.log ((R:ℝ)+1)*P.card := mul_le_mul_of_nonneg_left ctr (mul_nonneg (by positivity) (Real.log_nonneg (by linarith [Nat.cast_nonneg (α:=ℝ) R])))
     _ ≤ 8*N*J := primebound
     _ ≤ _ := by apply (le_div_iff₀ (by exact_mod_cast hq : 0<(q:ℝ))).mpr; linarith
+
+#print axioms cofactor_prime_count
 
 /-- Absolute mass of large-prime records in one unit class with any prescribed set of cofactors. -/
 theorem critical_prime_cofactor_mass (B N R : ℕ) (hn : 0<N) (hb : 1<B) (hr : 2≤R) (height : B≤4*N^2)

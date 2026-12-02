@@ -3274,9 +3274,75 @@ applies to the common screened set at cutoff one with the same occupancy
 and weight bounds. It contributes the term $352/L^4$.
 \end{proof}
 
-For the projected test $F$ of \cref{thm:small-input-gram}, the coefficients
-are $\Lambda(n)F(\log n)/\sqrt n$ and the classes are $n,-n$.
-The remaining critical estimate is cancellation between these classes
-after summing with the projected coefficients. The variance in
-\cref{prop:product-cell-variance} and the screened counts in
-\cref{prop:critical-rough-tail} give two ways to test that estimate.
+\begin{proposition}[Pairs with the same cofactor in the screened variance]
+\label[proposition]{prop:same-cofactor-diagonal}
+Put $N=X^{1000}$ with $X\ge4$, $Q=\lfloor2X^{1002}\rfloor$, and take
+$Y\ge2$, $Z\ge0$ integral. For $1\le W\le X^{2001}$ use the common
+row of \cref{prop:critical-rough-tail} at screen $\max(Z,Y)$.
+Take $I\subset[1,Y]\cap\mathbb N$, two unit classes $u_n,v_n$ per input,
+and coefficients $|c_n|\le\Lambda(n)/\sqrt n$.
+For a class $a$ let $E_a(t)$ consist of its retained pairs $(p,t)$
+with the indicated cofactor. Form
+\[
+ D_W(f,g)=\left(\frac{\varphi(N)}N\right)^2\frac1W
+ \sum_t\left|\sum_{n\in I}c_n\left(
+ \sum_{(p,t)\in E_{u_n}(t)}\log p\,f_n(p,t)
+ -\sum_{(p,t)\in E_{v_n}(t)}\log p\,g_n(p,t)\right)\right|^2 .
+\]
+For arbitrary complex multipliers of modulus at most one on their rows,
+\[
+                         D_W(f,g)\ll \frac{W}{N^2\log Y}.
+\]
+In particular, assign each record a position $z_{p,t}$ and take both
+multipliers to be $k_y(z_{p,t})=\mathbf1_{y\le[z_{p,t}]}-([z_{p,t}]-1)$
+for $1<y\le2$, with $[z]=\max(1,\min(z,2))$.
+Write $\Delta_W=\int_1^2 D_W(k_y,k_y)\,\ud y$.
+At the cell positions of \cref{prop:product-cell-variance}, this is
+the part of $(\varphi(N)/N)^2 V^{(Y)}_{b}/W$ indexed by pairs of
+records with the same cofactor. For any finite set of heights
+$W_j=2^{j/2}\le\min(U,X^{2001})$, $j\ge0$ integral,
+\[
+                    \sum_j\sqrt{\Delta_{W_j}}
+                    \ll \frac{\sqrt U}{N\sqrt{\log Y}} .
+\]
+The inputs, coefficients, classes and positions may vary with $j$.
+\end{proposition}
+
+\begin{proof}
+Put $B=\lfloor2W\rfloor$ and $R=\lfloor\sqrt X\rfloor$. Every retained
+prime satisfies $p>Q\ge NR^4$. For a fixed $t$ occurring in a unit
+class $a$, the primes in $E_a(t)$ occupy the single class $a\bar t$.
+The progression sieve in the proof of \cref{prop:critical-semiprime-bands}
+gives
+\[
+ \varphi(N)\log(R+1)\,\#E_a(t)\le 16B/t .
+\]
+Here the progression has at least $R^4$ terms whenever the row is
+nonempty. Since $B\le X^{2002}$ and $R+1>\sqrt X$,
+the total $\log p$ weight in this slice is $O(W/(\varphi(N)t))$.
+Chebyshev's bound $\sum_{n\le x}\Lambda(n)\ll x$ on successive dyadic
+intervals gives $\sum_{n\in I}|c_n|\ll\sqrt Y$.
+Each retained $t>1$ has $P^-(t)>Y$. Chebyshev's prime bound summed
+over dyadic intervals gives $\sum_{p>Y}p^{-2}\ll1/(Y\log Y)$.
+Every composite $t$ in the sum exceeds $Y^2$, so these add at most
+$1/Y^2$ to $\sum_t t^{-2}$. Squaring the absolute slice bounds and
+summing over $t$ proves the first estimate.
+
+At cutoff one each record has weight $\log p$. Grouping the centered
+cell profile first by its product cell or first by its cofactor gives
+the same finite sum. Squaring the latter expansion selects exactly
+$\Delta_W$ when the two cofactor indices agree. Since $|k_y|\le1$ and
+the integration interval has length one, the first estimate bounds
+$\Delta_W$. Finally $\sqrt{W_j}=2^{j/4}$, so the sum of these square
+roots up to $U$ is at most $\sqrt U/(1-2^{-1/4})$.
+\end{proof}
+
+For the projected coefficients $\Lambda(n)F(\log n)/\sqrt n$, Sobolev
+point evaluation in \cref{thm:small-input-gram} bounds $|F(\log n)|$
+uniformly on the unit ball; this constant scales the square-root
+estimate. With $Y=\lfloor2A\rfloor$ and $U=N^2$, the sum is
+$O(1/\sqrt{\log Y})$ through every sufficiently large even $N$.
+Thus below this ceiling the remaining terms of the screened variance pair
+\emph{different} cofactors. Above it, the displayed bound decays only
+when $U/(N^2\log Y)\to0$. The noncritical mixed heights and the
+ordinary-prime form $P_N(A)$ also remain open.

@@ -56,7 +56,7 @@ private lemma weighted_prime_tail (j z : ℕ) (hz : 0<z) (S : Finset ℕ)
     refine (add_le_add block tail).trans_eq ?_
     push_cast; field_simp; ring
 
-private lemma prime_square_tail (z B : ℕ) (hz : 2≤z) (S : Finset ℕ)
+lemma prime_square_tail (z B : ℕ) (hz : 2≤z) (S : Finset ℕ)
     (hs : ∀ q ∈ S, q.Prime ∧ z<q ∧ q≤B) :
     (∑ q ∈ S, 1/(q:ℝ)^2) ≤ 4*Real.log 4/((z:ℝ)*Real.log z) := by
   have zp : (1:ℝ)<z := by exact_mod_cast (by omega : 1<z)
@@ -72,6 +72,8 @@ private lemma prime_square_tail (z B : ℕ) (hz : 2≤z) (S : Finset ℕ)
   have le : (z:ℝ)≤q := by exact_mod_cast (hs q h).2.1.le
   rw [one_div, mul_comm, ← div_eq_mul_inv]
   gcongr
+
+#print axioms prime_square_tail
 
 /-- Count multiples of a divisor coprime to the modulus in a single residue class. -/
 theorem divisor_row_card (B N d : ℕ) (hN : 0<N) (hd : 0<d) (hc : d.Coprime N)
