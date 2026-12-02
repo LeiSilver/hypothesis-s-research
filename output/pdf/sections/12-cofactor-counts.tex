@@ -3274,7 +3274,7 @@ applies to the common screened set at cutoff one with the same occupancy
 and weight bounds. It contributes the term $352/L^4$.
 \end{proof}
 
-\begin{proposition}[Pairs with the same cofactor in the screened variance]
+\begin{proposition}[Cofactor correlations in the screened variance]
 \label[proposition]{prop:same-cofactor-diagonal}
 Put $N=X^{1000}$ with $X\ge4$, $Q=\lfloor2X^{1002}\rfloor$, and take
 $Y\ge2$, $Z\ge0$ integral. For $1\le W\le X^{2001}$ use the common
@@ -3306,6 +3306,20 @@ $W_j=2^{j/2}\le\min(U,X^{2001})$, $j\ge0$ integral,
                     \ll \frac{\sqrt U}{N\sqrt{\log Y}} .
 \]
 The inputs, coefficients, classes and positions may vary with $j$.
+
+Let $M_t$ be the sum of $|c_n|\log p$ over all records with cofactor
+$t$ in both classes, counting both occurrences if the classes coincide. For any integer $T\ge1$, the absolute pair mass satisfies
+\[
+ G_{W,T}:=\left(\frac{\varphi(N)}N\right)^2\frac1W
+       \sum_{\substack{t,s\\(t,s)>T}} M_t M_s
+ \ll \frac{WY(1+\log\lfloor2W\rfloor)^2}{N^2T}.
+\]
+This sum includes pairs with $t=s$. With the actual input window
+$Y=\lfloor2A\rfloor$ of \cref{thm:small-input-gram} and
+$T=\lceil X^2\rceil$, for every sufficiently large even $N$,
+\[
+ \sum_{j:\,W_j\le X^{2001}}\sqrt{G_{W_j,T}}\ll X^{-48/100}.
+\]
 \end{proposition}
 
 \begin{proof}
@@ -3335,6 +3349,19 @@ $\Delta_W$ when the two cofactor indices agree. Since $|k_y|\le1$ and
 the integration interval has length one, the first estimate bounds
 $\Delta_W$. Finally $\sqrt{W_j}=2^{j/4}$, so the sum of these square
 roots up to $U$ is at most $\sqrt U/(1-2^{-1/4})$.
+
+For the last assertion the slice estimate above gives
+$\varphi(N)M_t\ll W\sqrt Y/t$. Summing over multiples of $d$ costs at
+most $(1+\log B)/d$ in the reciprocal sum. Every pair in $G_{W,T}$
+occurs at $d=(t,s)>T$. Positivity therefore gives
+\[
+ \varphi(N)^2\sum_{(t,s)>T}M_tM_s\le
+ \sum_{T<d\le B}\left(\varphi(N)\sum_{d\mid t}M_t\right)^2
+ \ll W^2Y(1+\log B)^2/T .
+\]
+Summing the square roots as above with $U=X^{2001}$ and $T\ge X^2$
+gives $O(\sqrt Y(1+2002\log X)/\sqrt X)$. For the stated $Y$,
+both $\sqrt Y$ and $1+\log X$ are $O(X^{1/100})$.
 \end{proof}
 
 For the projected coefficients $\Lambda(n)F(\log n)/\sqrt n$, Sobolev
@@ -3342,7 +3369,7 @@ point evaluation in \cref{thm:small-input-gram} bounds $|F(\log n)|$
 uniformly on the unit ball; this constant scales the square-root
 estimate. With $Y=\lfloor2A\rfloor$ and $U=N^2$, the sum is
 $O(1/\sqrt{\log Y})$ through every sufficiently large even $N$.
-Thus below this ceiling the remaining terms of the screened variance pair
-\emph{different} cofactors. Above it, the displayed bound decays only
-when $U/(N^2\log Y)\to0$. The noncritical mixed heights and the
-ordinary-prime form $P_N(A)$ also remain open.
+Throughout the critical range it now suffices to control correlations with
+$(t,s)\le\lceil X^2\rceil$. Below $N^2$ the two cofactors may also be
+taken distinct. Above $N^2$, the equal-cofactor bound still decays for
+$U=o(N^2\log Y)$. The noncritical mixed heights and $P_N(A)$ remain open.

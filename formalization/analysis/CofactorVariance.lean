@@ -3,7 +3,7 @@ public import CriticalRoughTail
 public import SemiprimePacket
 public import Mathlib.NumberTheory.Chebyshev
 
-/-! Same-cofactor pairs in the common screened prime rows. -/
+/-! Equal cofactors and cofactor pairs with large gcd in the common screened prime rows. -/
 public section
 open Finset ArithmeticFunction
 open scoped Classical
@@ -93,8 +93,6 @@ The two multipliers can depend on both the input and the individual record. -/
   ∑ t ∈ (Ioc 1 ⌊2*W⌋₊).filter (fun t => Y < t.minFac),
     ‖∑ n ∈ I, c n * (screenedCofactorRow Q Z Y W (u n) t (f n) -
       screenedCofactorRow Q Z Y W (v n) t (g n))‖^2
-
-
 
 /-- The screened cell profile from the preceding reduction, regrouped exactly by cofactor. -/
 theorem screened_profile_by_cofactor {N Q Z Y H : ℕ} {W : ℝ} (large : ⌊2*W⌋₊ ≤ Q^2)
@@ -237,31 +235,18 @@ private lemma projected_weight_sum (Y : ℕ) (I : Finset ℕ) (sub : I ⊆ Ioc 0
   dsimp only [C] at cp ⊢
   nlinarith only [mul_le_mul_of_nonneg_left scale (mul_nonneg (by norm_num : (0:ℝ)≤6) cp)]
 
-/-- Pointwise same-cofactor energy for the projected small-input weights.
-Valid for every unit-class pair up to the top critical height. -/
-theorem projected_same_cofactor_energy :
-    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) [NeZero N] (X W : ℝ) (Z Y : ℕ),
-    4 ≤ X → X^1000 = N → 1 ≤ W → W ≤ X^2001 → 2 ≤ Y →
+private lemma critical_cofactor_sieve_parameters {N : ℕ} [NeZero N] {X W : ℝ}
+    (x4 : 4≤X) (scale : X^1000 = N) (w1 : 1≤W) (wh : W≤X^2001) :
     let Q := ⌊2*X^1002⌋₊
-    ∀ (I : Finset ℕ), I ⊆ Ioc 0 Y → ∀ (c : ℕ → ℂ),
-    (∀ n ∈ I, ‖c n‖ ≤ vonMangoldt n / Real.sqrt n) →
-    ∀ u v : ℕ → ZMod N, (∀ n ∈ I, IsUnit (u n)) → (∀ n ∈ I, IsUnit (v n)) →
-    ∀ f g : ℕ → ℕ × ℕ → ℂ,
-    (∀ n ∈ I, ∀ x ∈ markedTailPairs Q (max Z Y) 1 W (u n), ‖f n x‖ ≤ 1) →
-    (∀ n ∈ I, ∀ x ∈ markedTailPairs Q (max Z Y) 1 W (v n), ‖g n x‖ ≤ 1) →
-    ((N.totient:ℝ)/N)^2 * sameCofactorEnergy Q Z Y W I c u v f g / W ≤
-      C * W / ((N:ℝ)^2 * Real.log Y) := by
-  let D := 2*128128*(12*(Real.log 4+4))
-  refine ⟨D^2*(4*Real.log 4+1),by dsimp [D]; positivity,?_⟩
-  intro N inst X W Z Y x4 scale w1 wh hy Q I sub c hc u v hu hv f g hf hg
+    let R := ⌊Real.sqrt X⌋₊
+    2≤R ∧ R≤Q ∧ N*R^4≤Q ∧ ⌊2*W⌋₊≤Q^2 ∧
+      16*(⌊2*W⌋₊:ℝ)*(Real.log ⌊2*W⌋₊/Real.log ((R:ℝ)+1)) ≤ 128128*W := by
+  intro Q
   let R := ⌊Real.sqrt X⌋₊
   let B := ⌊2*W⌋₊
   have xp : 0<X := by linarith
   have x2 : 2≤X := by linarith
   have wp : 0<W := by linarith
-  have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
-  have yp : (1:ℝ)<Y := by exact_mod_cast (by omega : 1<Y)
-  have lp := Real.log_pos yp
   have hr : 2≤R := Nat.le_floor (by norm_num; exact (Real.le_sqrt (by norm_num) xp.le).mpr (by linarith))
   have rr : (R:ℝ) ≤ Real.sqrt X := Nat.floor_le (Real.sqrt_nonneg _)
   have level : N*R^4 ≤ Q := by
@@ -288,7 +273,31 @@ theorem projected_same_cofactor_energy :
   have cost : 16*(B:ℝ)*(Real.log B / Real.log ((R:ℝ)+1)) ≤ 128128*W := calc
     _ ≤ 16*(2*W)*4004 := by gcongr
     _ = _ := by ring
-  have main := cofactor_energy_bound hy hr rq level (critical_tail_cutoff x2 wp wh)
+  exact ⟨hr,rq,level,critical_tail_cutoff x2 wp wh,cost⟩
+
+/-- Pointwise same-cofactor energy for the projected small-input weights.
+Valid for every unit-class pair up to the top critical height. -/
+theorem projected_same_cofactor_energy :
+    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) [NeZero N] (X W : ℝ) (Z Y : ℕ),
+    4 ≤ X → X^1000 = N → 1 ≤ W → W ≤ X^2001 → 2 ≤ Y →
+    let Q := ⌊2*X^1002⌋₊
+    ∀ (I : Finset ℕ), I ⊆ Ioc 0 Y → ∀ (c : ℕ → ℂ),
+    (∀ n ∈ I, ‖c n‖ ≤ vonMangoldt n / Real.sqrt n) →
+    ∀ u v : ℕ → ZMod N, (∀ n ∈ I, IsUnit (u n)) → (∀ n ∈ I, IsUnit (v n)) →
+    ∀ f g : ℕ → ℕ × ℕ → ℂ,
+    (∀ n ∈ I, ∀ x ∈ markedTailPairs Q (max Z Y) 1 W (u n), ‖f n x‖ ≤ 1) →
+    (∀ n ∈ I, ∀ x ∈ markedTailPairs Q (max Z Y) 1 W (v n), ‖g n x‖ ≤ 1) →
+    ((N.totient:ℝ)/N)^2 * sameCofactorEnergy Q Z Y W I c u v f g / W ≤
+      C * W / ((N:ℝ)^2 * Real.log Y) := by
+  let D := 2*128128*(12*(Real.log 4+4))
+  refine ⟨D^2*(4*Real.log 4+1),by dsimp [D]; positivity,?_⟩
+  intro N inst X W Z Y x4 scale w1 wh hy Q I sub c hc u v hu hv f g hf hg
+  have wp : 0<W := by linarith
+  have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
+  have yp : (1:ℝ)<Y := by exact_mod_cast (by omega : 1<Y)
+  have lp := Real.log_pos yp
+  obtain ⟨hr,rq,level,large,cost⟩ := critical_cofactor_sieve_parameters x4 scale w1 wh
+  have main := cofactor_energy_bound hy hr rq level large
     cost I c u v hu hv f g hf hg
   have coef := (sum_le_sum hc).trans (projected_weight_sum Y I sub)
   have upper : 2*(128128*W)*(∑ n ∈ I, ‖c n‖) ≤ (D*W)*Real.sqrt Y := by
@@ -331,7 +340,6 @@ private lemma sum_half_heights {U : ℝ} (J : Finset ℕ)
       _ ≤ _ := mul_le_mul_of_nonneg_left top (div_nonneg ap.le (sub_nonneg.mpr a1.le))
   · rw [not_nonempty_iff_eq_empty.mp nonempty,sum_empty]
     exact mul_nonneg (div_nonneg ap.le (sub_nonneg.mpr a1.le)) (Real.sqrt_nonneg U)
-
 
 private lemma packet_step_bound (x y : ℝ) : ‖packetStep x y‖ ≤ 1 := by
   let z := max 1 (min x 2)
@@ -405,5 +413,269 @@ theorem projected_same_cofactor_packets :
     _ = _ := by dsimp only [B]; ring
 
 #print axioms projected_same_cofactor_packets
+
+private lemma multiple_mass_bound (B d : ℕ) (dp : 0 < d) (m : ℕ → ℝ) {K : ℝ}
+    (kp : 0 ≤ K) (size : ∀ t ∈ Icc 1 B, m t ≤ K / t) :
+    (∑ t ∈ (Icc 1 B).filter (fun t => d∣t), m t) ≤ K*(1+Real.log B)/d := by
+  let A := (Icc 1 B).filter (fun t => d∣t)
+  have cover (t) (ht : t∈A) : t/d ∈ Icc 1 B := by
+    obtain ⟨pos,cap⟩ := mem_Icc.mp (mem_filter.mp ht).1
+    have ge := Nat.le_of_dvd pos (mem_filter.mp ht).2
+    exact mem_Icc.mpr ⟨Nat.div_pos ge dp,(Nat.div_le_self t d).trans cap⟩
+  have harm := harmonic_le_one_add_log B
+  simp only [harmonic_eq_sum_Icc,Rat.cast_sum,Rat.cast_inv,Rat.cast_natCast] at harm
+  have inj : Set.InjOn (·/d) ↑A := by
+    intro t ht s hs eq
+    simpa only [Nat.div_mul_cancel (mem_filter.mp ht).2,Nat.div_mul_cancel (mem_filter.mp hs).2] using congrArg (·*d) eq
+  calc
+    _ ≤ ∑ t ∈ A,K/d*((((t/d:ℕ):ℝ))⁻¹) := by
+      apply sum_le_sum; intro t ht
+      refine (size t (mem_filter.mp ht).1).trans_eq ?_
+      have recover : (((t/d:ℕ):ℝ))*(d:ℝ)=t := by exact_mod_cast Nat.div_mul_cancel (mem_filter.mp ht).2
+      nth_rw 1 [←recover]; ring
+    _ = (K/d)*(∑ a ∈ A.image (·/d), (a:ℝ)⁻¹) := by rw [sum_image inj,mul_sum]
+    _ ≤ (K/d)*(∑ a ∈ Icc 1 B, (a:ℝ)⁻¹) := by
+      apply mul_le_mul_of_nonneg_left _ (by positivity)
+      apply sum_le_sum_of_subset_of_nonneg _ (fun _ _ _ => by positivity)
+      intro a ha; obtain ⟨t,ht,rfl⟩ := mem_image.mp ha; exact cover t ht
+    _ ≤ _ := (mul_le_mul_of_nonneg_left harm (by positivity : 0 ≤ K/d)).trans_eq (by ring)
+
+private lemma shared_divisor_energy (B T : ℕ) (tp : 0<T) (m : ℕ → ℝ) {K : ℝ}
+    (kp : 0 ≤ K) (pos : ∀ t ∈ Icc 1 B, 0 ≤ m t)
+    (size : ∀ t ∈ Icc 1 B, m t ≤ K/t) :
+    (∑ d ∈ Ioc T B, (∑ t ∈ (Icc 1 B).filter (fun t => d∣t), m t)^2)
+      ≤ (K*(1+Real.log B))^2/T := by
+  have tail : (∑ d ∈ Ioc T B,1/(d:ℝ)^2) ≤ 1/(T:ℝ) := by
+    by_cases h : T≤B
+    · simp only [one_div]; exact (sum_Ioc_inv_sq_le_sub (α:=ℝ) tp.ne' h).trans (sub_le_self _ (by positivity))
+    · rw [Ioc_eq_empty (by omega),sum_empty]; positivity
+  calc
+    _ ≤ ∑ d ∈ Ioc T B,(K*(1+Real.log B))^2*(1/(d:ℝ)^2) := by
+      apply sum_le_sum; intro d hd
+      have per := multiple_mass_bound B d (tp.trans (mem_Ioc.mp hd).1) m kp size
+      exact (pow_le_pow_left₀ (sum_nonneg (fun t ht => pos t (mem_filter.mp ht).1)) per 2).trans_eq (by ring)
+    _ ≤ _ := by rw [←mul_sum]; exact (mul_le_mul_of_nonneg_left tail (sq_nonneg _)).trans_eq (by ring)
+
+private lemma gcd_pairs_le_divisor_squares (B T : ℕ) (m : ℕ → ℝ)
+    (pos : ∀ t ∈ Icc 1 B, 0 ≤ m t) :
+    let S := Icc 1 B
+    let P := (S ×ˢ S).filter (fun x => T < x.1.gcd x.2)
+    (∑ x ∈ P,m x.1*m x.2) ≤
+      ∑ d ∈ Ioc T B,(∑ t ∈ S.filter (fun t => d∣t),m t)^2 := by
+  intro S P
+  let g (x : ℕ × ℕ) := x.1.gcd x.2
+  have mem (x) (hx : x∈P) := mem_product.mp (mem_filter.mp hx).1
+  have cover (x) (hx : x∈P) : g x ∈ Ioc T B := mem_Ioc.mpr ⟨(mem_filter.mp hx).2,
+    (Nat.le_of_dvd (mem_Icc.mp (mem x hx).1).1 (Nat.gcd_dvd_left ..)).trans (mem_Icc.mp (mem x hx).1).2⟩
+  rw [←sum_fiberwise_of_maps_to cover (fun x => m x.1*m x.2)]
+  apply sum_le_sum; intro d _
+  let A := S.filter (fun t => d∣t)
+  have sub : P.filter (fun x => g x=d) ⊆ A ×ˢ A := by
+    intro x hx; obtain ⟨h,e⟩ := mem_filter.mp hx
+    change x ∈ S.filter (fun t => d∣t) ×ˢ S.filter (fun t => d∣t)
+    rw [←e]
+    exact mem_product.mpr ⟨mem_filter.mpr ⟨(mem x h).1,Nat.gcd_dvd_left ..⟩,
+      mem_filter.mpr ⟨(mem x h).2,Nat.gcd_dvd_right ..⟩⟩
+  calc
+    _ ≤ ∑ x ∈ A ×ˢ A,m x.1*m x.2 := sum_le_sum_of_subset_of_nonneg sub (fun x hx _ =>
+      mul_nonneg (pos _ (mem_filter.mp (mem_product.mp hx).1).1) (pos _ (mem_filter.mp (mem_product.mp hx).2).1))
+    _ = _ := by rw [sum_product, sq, sum_mul]; apply sum_congr rfl; intros; rw [mul_sum]
+
+/-- The constant test records the absolute mass of every prime occurrence in the slice. -/
+lemma screened_cofactor_log_mass {N : ℕ} (Q Z Y : ℕ) (W : ℝ) (u : ZMod N) (t : ℕ) :
+    ‖screenedCofactorRow Q Z Y W u t (fun _ => 1)‖ =
+      ∑ x ∈ (markedTailPairs Q (max Z Y) 1 W u).filter (fun x => x.2=t), Real.log x.1 := by
+  unfold screenedCofactorRow
+  simp only [mul_one, ←Complex.ofReal_sum, Complex.norm_real, Real.norm_eq_abs]
+  exact abs_of_nonneg (sum_nonneg (fun x _ => Real.log_natCast_nonneg x.1))
+
+#print axioms screened_cofactor_log_mass
+
+/-- Positive logarithmic mass of all projected samples with cofactor t, in both classes. -/
+@[expose] noncomputable def cofactorWeightMass {N : ℕ} (Q Z Y : ℕ) (W : ℝ)
+    (I : Finset ℕ) (c : ℕ → ℂ) (u v : ℕ → ZMod N) (t : ℕ) : ℝ :=
+  ∑ n ∈ I, ‖c n‖*(‖screenedCofactorRow Q Z Y W (u n) t (fun _ => 1)‖ +
+    ‖screenedCofactorRow Q Z Y W (v n) t (fun _ => 1)‖)
+
+/-- Normalized absolute mass of all ordered cofactor pairs with gcd exceeding T. -/
+@[expose] noncomputable def largeGcdPairMass {N : ℕ} (Q Z Y T : ℕ) (W : ℝ)
+    (I : Finset ℕ) (c : ℕ → ℂ) (u v : ℕ → ZMod N) : ℝ :=
+  let S := Icc 1 ⌊2*W⌋₊
+  let m := cofactorWeightMass Q Z Y W I c u v
+  ((N.totient:ℝ)/N)^2/W *
+    ∑ x ∈ (S ×ˢ S).filter (fun x => T < x.1.gcd x.2), m x.1*m x.2
+
+/-- A common divisor larger than T costs one inverse power of the cutoff in the absolute pair mass. -/
+theorem projected_large_gcd_pairs :
+    ∃ C : ℝ, 0<C ∧ ∀ (N : ℕ) [NeZero N] (X W : ℝ) (Z Y T : ℕ),
+    4≤X → X^1000=N → 1≤W → W≤X^2001 → 0<T →
+    let Q := ⌊2*X^1002⌋₊
+    ∀ (I : Finset ℕ), I ⊆ Ioc 0 Y → ∀ (c : ℕ → ℂ),
+    (∀ n∈I, ‖c n‖ ≤ vonMangoldt n / Real.sqrt n) →
+    ∀ u v : ℕ → ZMod N, (∀ n∈I, IsUnit (u n)) → (∀ n∈I, IsUnit (v n)) →
+    largeGcdPairMass Q Z Y T W I c u v ≤
+      C * W * Y * (1+Real.log ⌊2*W⌋₊)^2 / ((N:ℝ)^2*T) := by
+  let D := 2*128128*(12*(Real.log 4+4))
+  refine ⟨D^2,by dsimp [D]; positivity,?_⟩
+  intro N inst X W Z Y T x4 scale w1 wh tp Q I sub c hc u v hu hv
+  let B := ⌊2*W⌋₊
+  let S := Icc 1 B
+  let φ : ℝ := N.totient
+  let m := cofactorWeightMass Q Z Y W I c u v
+  have wp : 0<W := by linarith
+  have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
+  have tr : 0<(T:ℝ) := by exact_mod_cast tp
+  have ph : 0≤φ := Nat.cast_nonneg _
+  obtain ⟨hr,rq,level,large,cost⟩ := critical_cofactor_sieve_parameters x4 scale w1 wh
+  have nonneg (t) : 0 ≤ m t := by dsimp only [m,cofactorWeightMass]; positivity
+  have coef := (sum_le_sum hc).trans (projected_weight_sum Y I sub)
+  have slice (t) (ht : t ∈ S) : φ*m t ≤ (D*W*Real.sqrt Y)/t := by
+    have tpos : 0<t := (mem_Icc.mp ht).1
+    have one (a : ZMod N) (ha : IsUnit a) :
+        φ*‖screenedCofactorRow Q Z Y W a t (fun _ => 1)‖ ≤ (128128*W)/t :=
+      (screened_row_bound hr rq level large a ha tpos _ (by simp)).trans
+        (div_le_div_of_nonneg_right cost (Nat.cast_nonneg _))
+    dsimp only [m,cofactorWeightMass]
+    rw [mul_sum]
+    calc
+      _ ≤ ∑ n ∈ I, ‖c n‖*((128128*W)/t+(128128*W)/t) := by
+        apply sum_le_sum; intro n hn
+        rw [mul_left_comm φ, mul_add]
+        exact mul_le_mul_of_nonneg_left (add_le_add (one _ (hu n hn)) (one _ (hv n hn))) (norm_nonneg _)
+      _ ≤ (12*(Real.log 4+4)*Real.sqrt Y)*((128128*W)/t+(128128*W)/t) := by rw [←sum_mul]; gcongr
+      _ = _ := by dsimp only [D]; ring
+  have kp : 0 ≤ D*W*Real.sqrt Y := by dsimp [D]; positivity
+  have pairs := (gcd_pairs_le_divisor_squares B T (fun t => φ*m t)
+    (fun t _ => mul_nonneg ph (nonneg t))).trans
+    (shared_divisor_energy B T tp _ kp (fun t _ => mul_nonneg ph (nonneg t)) slice)
+  let P := (S ×ˢ S).filter (fun x => T<x.1.gcd x.2)
+  have eq : φ^2*(∑ x ∈ P,m x.1*m x.2) = ∑ x ∈ P,(φ*m x.1)*(φ*m x.2) := by
+    rw [mul_sum]; apply sum_congr rfl; intros; ring
+  change (φ/N)^2/W*(∑ x ∈ P,m x.1*m x.2) ≤ _
+  calc
+    _ = (∑ x ∈ P,(φ*m x.1)*(φ*m x.2))/((N:ℝ)^2*W) := by rw [←eq]; ring
+    _ ≤ ((D*W*Real.sqrt Y)*(1+Real.log B))^2/T/((N:ℝ)^2*W) :=
+      div_le_div_of_nonneg_right pairs (by positivity)
+    _ = _ := by dsimp only [B]; rw [mul_pow,mul_pow _ (Real.sqrt _),Real.sq_sqrt (Nat.cast_nonneg _)]; field_simp
+
+#print axioms projected_large_gcd_pairs
+
+/-- Across the full critical range, pairs sharing a divisor above X² have vanishing
+absolute mass on the square-root scale for the actual small-input window. -/
+theorem projected_large_gcd_packets :
+    ∃ C : ℝ, 0<C ∧ ∀ (N : ℕ) [NeZero N] (X : ℝ) (Z Y T : ℕ),
+    4≤X → X^1000=N → X^2≤(T:ℝ) →
+    let Q := ⌊2*X^1002⌋₊
+    let W (j : ℕ) := (2:ℝ)^((j:ℝ)/2)
+    ∀ (J : Finset ℕ) (I : ℕ → Finset ℕ) (c : ℕ → ℕ → ℂ) (u v : ℕ → ℕ → ZMod N),
+    (∀ j ∈ J, W j ≤ X^2001 ∧ I j ⊆ Ioc 0 Y) →
+    (∀ j ∈ J, ∀ n ∈ I j, ‖c j n‖ ≤ vonMangoldt n / Real.sqrt n ∧
+      IsUnit (u j n) ∧ IsUnit (v j n)) →
+    (∑ j ∈ J, Real.sqrt (largeGcdPairMass Q Z Y T (W j) (I j) (c j) (u j) (v j))) ≤
+      C * Real.sqrt Y * (1+2002*Real.log X) / Real.sqrt X := by
+  obtain ⟨K,kp,bound⟩ := projected_large_gcd_pairs
+  let a := (2:ℝ)^((1:ℝ)/4)
+  have a1 : 1<a := Real.one_lt_rpow (by norm_num) (by norm_num)
+  refine ⟨Real.sqrt K*(a/(a-1)),mul_pos (Real.sqrt_pos.mpr kp) (div_pos (by linarith) (by linarith)),?_⟩
+  intro N inst X Z Y T x4 scale cut Q W J I c u v caps inputs
+  let L := 1+2002*Real.log X
+  have xp : 0<X := by linarith
+  have x2 : 2≤X := by linarith
+  have lp : 0 ≤ L := by dsimp [L]; have := Real.log_nonneg (by linarith : 1≤X); linarith
+  have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
+  have tp : 0<T := by exact_mod_cast (sq_pos_of_pos xp).trans_le cut
+  let A := Real.sqrt K*Real.sqrt Y*L / ((N:ℝ)*X)
+  have ap : 0≤A := by dsimp [A]; positivity
+  have one (j) (hj : j∈J) : Real.sqrt (largeGcdPairMass Q Z Y T (W j) (I j) (c j) (u j) (v j)) ≤ A*Real.sqrt (W j) := by
+    have w1 : 1≤W j := Real.one_le_rpow (by norm_num) (by positivity)
+    have wp : 0<W j := zero_lt_one.trans_le w1
+    have main := bound N X (W j) Z Y T x4 scale w1 (caps j hj).1 tp (I j) (caps j hj).2
+      (c j) (fun n hn => (inputs j hj n hn).1) (u j) (v j)
+      (fun n hn => (inputs j hj n hn).2.1) (fun n hn => (inputs j hj n hn).2.2)
+    let B := ⌊2*W j⌋₊
+    have bpos : 1≤B := Nat.le_floor (by push_cast; linarith)
+    have bb : (B:ℝ)≤2*W j := Nat.floor_le (by positivity)
+    have bcap : (B:ℝ)≤X^2002 := bb.trans ((mul_le_mul x2 (caps j hj).1 wp.le xp.le).trans_eq (by ring))
+    have lg := Real.log_le_log (by exact_mod_cast bpos : 0<(B:ℝ)) bcap
+    rw [Real.log_pow] at lg
+    have lc : 1+Real.log B ≤ L := by dsimp [L]; push_cast at lg; linarith
+    have sl := Real.sqrt_le_sqrt cut
+    rw [Real.sqrt_sq xp.le] at sl
+    refine (Real.sqrt_le_sqrt main).trans ?_
+    change Real.sqrt (K*W j*Y*(1+Real.log B)^2/((N:ℝ)^2*T)) ≤ _
+    rw [Real.sqrt_div (by positivity),Real.sqrt_mul (by positivity : 0≤K*W j*Y),
+      Real.sqrt_mul (by positivity : 0≤K*W j),Real.sqrt_mul kp.le,
+      Real.sqrt_sq (by linarith only [Real.log_natCast_nonneg B]),
+      Real.sqrt_mul (sq_nonneg _),Real.sqrt_sq np.le]
+    calc
+      _ ≤ (Real.sqrt K*Real.sqrt (W j)*Real.sqrt Y)*L / ((N:ℝ)*X) := by gcongr
+      _ = _ := by dsimp only [A]; ring
+  have ht := sum_half_heights J (fun j hj => (caps j hj).1)
+  have split : Real.sqrt (X^2001) = (N:ℝ)*Real.sqrt X := by
+    rw [show X^2001=(X^1000)^2*X by ring,Real.sqrt_mul (sq_nonneg _),
+      Real.sqrt_sq (pow_nonneg xp.le _),scale]
+  rw [split] at ht
+  calc
+    _ ≤ ∑ j ∈ J, A*Real.sqrt (W j) := sum_le_sum one
+    _ ≤ A*((a/(a-1))*((N:ℝ)*Real.sqrt X)) := by rw [←mul_sum]; exact mul_le_mul_of_nonneg_left ht ap
+    _ = _ := by
+      have rs : Real.sqrt X/X = 1/Real.sqrt X := by
+        field_simp; nlinarith only [Real.sq_sqrt xp.le]
+      calc
+        _ = (Real.sqrt K*(a/(a-1))*Real.sqrt Y*L)*(Real.sqrt X/X) := by
+          dsimp only [A]; field_simp
+        _ = _ := by rw [rs]; dsimp only [L]; ring
+
+#print axioms projected_large_gcd_packets
+
+open Filter
+
+/-- Power saving for the actual input window and all critical heights, at each large modulus. -/
+theorem critical_large_gcd_pairs :
+    ∃ C : ℝ, 0<C ∧ ∀ᶠ N : ℕ in atTop, ∀ [NeZero N],
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let Y := ⌊2*((Real.log N)^2*(Real.log (Real.log N))^4)⌋₊
+    let Q := ⌊2*X^1002⌋₊
+    let T := ⌈X^2⌉₊
+    let W (j : ℕ) := (2:ℝ)^((j:ℝ)/2)
+    ∀ (Z : ℕ) (J : Finset ℕ) (I : ℕ → Finset ℕ) (c : ℕ → ℕ → ℂ) (u v : ℕ → ℕ → ZMod N),
+    (∀ j ∈ J, W j ≤ X^2001 ∧ I j ⊆ Ioc 0 Y) →
+    (∀ j ∈ J, ∀ n ∈ I j, ‖c j n‖ ≤ vonMangoldt n / Real.sqrt n ∧
+      IsUnit (u j n) ∧ IsUnit (v j n)) →
+    (∑ j ∈ J, Real.sqrt (largeGcdPairMass Q Z Y T (W j) (I j) (c j) (u j) (v j))) ≤
+      C * X^((-48:ℝ)/100) := by
+  obtain ⟨K,kp,bound⟩ := projected_large_gcd_packets
+  refine ⟨K*200201,by positivity,?_⟩
+  have top := (tendsto_rpow_atTop (by norm_num : 0<(1:ℝ)/1000)).comp (tendsto_natCast_atTop_atTop (R:=ℝ))
+  filter_upwards [top.eventually_ge_atTop 4, mixed_labels_fit_power ((1:ℝ)/50000) (by norm_num)] with N x4 yc
+  intro inst X Y Q T W Z J I c u v caps inputs
+  change 4≤X at x4
+  have xp : 0<X := by linarith
+  have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
+  have scale : X^1000=N := by dsimp only [X]; rw [←Real.rpow_mul_natCast np.le]; norm_num
+  have main := bound N X Z Y T x4 scale (Nat.le_ceil _) J I c u v caps inputs
+  have fits : (Y:ℝ) ≤ X^((2:ℝ)/100) := by
+    have cap : (Y:ℝ) ≤ 2*((Real.log N)^2*(Real.log (Real.log N))^4) := Nat.floor_le (by positivity)
+    dsimp only [X]; rw [←Real.rpow_mul np.le]; norm_num
+    refine cap.trans (le_trans ?_ yc)
+    nlinarith only [mul_nonneg (sq_nonneg (Real.log N)) (pow_nonneg (sq_nonneg (Real.log (Real.log N))) 2)]
+  let r := X^((1:ℝ)/100)
+  have rp : 0<r := Real.rpow_pos_of_pos xp _
+  have root : Real.sqrt Y ≤ r := (Real.sqrt_le_iff.mpr ⟨rp.le,by
+    dsimp only [r]; rw [←Real.rpow_mul_natCast xp.le]; norm_num at fits ⊢; exact fits⟩)
+  have one : 1≤r := Real.one_le_rpow (by linarith) (by norm_num)
+  have logcost : 1+2002*Real.log X ≤ 200201*r := by
+    have logb := Real.log_le_rpow_div xp.le (by norm_num : 0<(1:ℝ)/100)
+    change Real.log X ≤ r/(1/100) at logb; linarith only [logb,one]
+  have log_nonneg := Real.log_nonneg (by linarith : 1≤X)
+  have base_nonneg : 0≤1+2002*Real.log X := by linarith
+  refine main.trans ?_
+  calc
+    _ ≤ K*r*(200201*r)/Real.sqrt X := by gcongr
+    _ = (K*200201)*(r*r/Real.sqrt X) := by ring
+    _ = _ := by
+      dsimp only [r]; rw [Real.sqrt_eq_rpow,←Real.rpow_add xp,←Real.rpow_sub xp]; norm_num
+
+#print axioms critical_large_gcd_pairs
 
 end HypothesisS
