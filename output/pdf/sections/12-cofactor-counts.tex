@@ -3044,5 +3044,68 @@ The small-input and packet counts each cost at most $X^{1/100}$.
 For a small prime-power input $n$, take $a$ to be its prime base.
 The remaining count differences $C_j(n\bar t)-C_j(-n\bar t)$ have
 $(n,t)=1$ and cubefree $t$ throughout the critical range, with
-squarefree $t$ available up to $W=N^{2.0004}$. Bounding their
-projection against $K_b(t_i,\log n)$ remains open.
+squarefree $t$ available up to $W=N^{2.0004}$.
+
+\begin{proposition}[Variance of the signed counts in one critical packet]
+\label[proposition]{prop:critical-packet-variance}
+Fix a packet of \cref{prop:power-free-tail}, a finite set of labels $I$,
+and complex coefficients $c_n$. For each $n\in I$ choose two unit classes
+$u_n,v_n$ and a divisor $2\le a_n\le X^{1/100}$. Let
+\[
+ \mathcal J_W(c)=\frac{1}{\sqrt W}
+     \sup_{\substack{g\in H^1_0(1,2)\\\|g'\|_2\le1}}
+       \left|\sum_{n\in I}c_n\big(S(u_n;g)-S(v_n;g)\big)\right|,
+\]
+where $S(u;g)$ is the original signed tail of \cref{prop:critical-block-counts}.
+Expand the combined block table
+$\sum_n c_n\mathcal B_{a_n,k}(u_n,v_n;g)=\sum_i b_i g(x_i)$.
+In this sum $i=(n,t,j)$ ranges over the retained cofactors and blocks, with
+\[
+ b_i=c_n U_D(t)\,[C_j(u_n\bar t)-C_j(v_n\bar t)]\log((j+1)L),
+ \qquad x_i=(j+1)Lt/W .
+\]
+Write $[x]=\max(1,\min(x,2))$. Define the cumulative count
+$H(y)=\sum_{i:\,y\le[x_i]} b_i$ on $1<y\le2$, its mean
+$\bar H=\sum_i b_i([x_i]-1)$, and $V=\int_1^2|H(y)-\bar H|^2\,\ud y$.
+Then
+\[
+ \left|\mathcal J_W(c)-\sqrt{V/W}\right|
+       \ll X^{-8/100}\sum_{n\in I}|c_n|.
+\]
+The normalized supremum for the combined block table equals $\sqrt{V/W}$
+exactly and is attained. With $z_m=[mL/W]$ and $M=\lfloor 2W/L\rfloor+1$,
+the variance is the finite sum
+\[
+ V=\sum_{\substack{0\le m<M\\ z_m<z_{m+1}}}
+       (z_{m+1}-z_m)\,|H(z_{m+1})-\bar H|^2 .
+\]
+For the full small-input window and critical half-dyadic packets of
+\cref{prop:power-free-tail}, the sum of the absolute norm discrepancies
+is $O(X^{-6/100})$ for all sufficiently large even $N$ when $|c_n|\le1$.
+The coefficients may depend on the packet.
+\end{proposition}
+
+\begin{proof}
+The zero traces give $g(x_i)=\int_1^{[x_i]}g'(y)\,\ud y$ and
+$\int_1^2g'=0$. Summing over the samples therefore gives
+$\sum_i b_i g(x_i)=\int_1^2 (H-\bar H)g'\,\ud y$.
+Cauchy--Schwarz bounds its absolute value by $\sqrt V$. For $V>0$ take
+the primitive starting at $1$ of $\overline{H-\bar H}/\sqrt V$ and
+extend by zero. Its right trace vanishes and its derivative has unit
+norm. For $V=0$ the zero test attains the supremum. Since
+$(j+1)t$ is an integer, the centered count is constant on every
+nonempty interval $(z_m,z_{m+1}]$, giving the finite formula.
+
+For every admissible $g$, \cref{prop:power-free-tail} bounds the normalized
+difference between the original and tabulated forms by
+$O(X^{-8/100}\sum_n|c_n|)$. Taking the supremum gives the upper bound.
+Inserting the maximizing table test in the original form gives the
+lower bound. For bounded coefficients the counts of small inputs and
+critical packets each cost at most $X^{1/100}$.
+\end{proof}
+
+For a fixed projected small-side test $F$ in \cref{thm:small-input-gram},
+the unit labels carry coefficients $\Lambda(n)F(\log n)/\sqrt n$ and classes
+$n,-n$. The variance combines their signed counts before taking absolute
+values. Its size for these coefficients, uniformly over $F$ and the
+even moduli, remains to be estimated.
