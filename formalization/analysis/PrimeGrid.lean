@@ -402,15 +402,15 @@ private lemma grid_rows {N : ℕ} (R U b : ℕ) (W : ℝ) (u : ZMod N) (g : ℝ 
 
 /-- Uniform two-class cancellation for the actual energy test on the critical
 prime band, including the part above the original mark cutoff. -/
-theorem energy_prime_grid_of_range :
+theorem energy_prime_grid_absolute :
     ∃ C : ℝ, 0<C ∧ ∀ (N R U b : ℕ) [NeZero N] (W : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
     2≤X → X^1999≤W → W≤X^2001 → X^999≤R → R≤U →
-    InCriticalPrimeRange N U X → 0<b → (b:ℝ)≤X → b.Coprime N →
+    InCriticalPrimeRange N U X → 0<b → (b:ℝ)≤X^2 → b.Coprime N →
     ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
     MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
-    ‖criticalPrimeGrid R U b W a g-criticalPrimeGrid R U b W z g‖/Real.sqrt W ≤ C/Real.sqrt X := by
+    ‖criticalPrimeGrid R U b W a g-criticalPrimeGrid R U b W z g‖ ≤ C*X^999 := by
   obtain ⟨C,cp,main⟩ := averaged_class_cost
   let C' := 6*(C+12)+180
   refine ⟨C',by dsimp [C']; linarith,?_⟩
@@ -455,8 +455,7 @@ theorem energy_prime_grid_of_range :
         _ = 2*X^2*(X^999*N) := by rw [← eqN]; ring
         _ ≤ _ := by gcongr
     rw [cancel] at h'
-    have b2 := bX.trans (by simpa using pow_le_pow_right₀ x1 (by decide : 1≤2))
-    linarith only [h',ratio,b2]
+    linarith only [h',ratio,bX]
   have periods : (E:ℝ)≤3*X^2 := (le_mul_of_one_le_right (Nat.cast_nonneg E) br).trans period_cost
   have mesh : (U:ℝ)*s≤2*b/X^997 := by
     dsimp only [s]; rw [← mul_div_assoc]
@@ -473,10 +472,10 @@ theorem energy_prime_grid_of_range :
     exact h.trans_eq (by field_simp; ring)
   have low : 6*(K:ℝ)*(U*s)≤1 := by
     apply six.trans; apply (div_le_one (pow_pos xp 10)).mpr
-    have h := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤2) x2 9
+    have h := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤2) x2 8
     norm_num at h
     exact (mul_le_mul_of_nonneg_left bX (by norm_num : (0:ℝ)≤24)).trans
-      ((mul_le_mul_of_nonneg_right (by linarith : 24≤X^9) xn).trans_eq (by ring))
+      ((mul_le_mul_of_nonneg_right (by linarith : 24≤X^8) (sq_nonneg X)).trans_eq (by ring))
   have step : 6*(K:ℝ)*(U*s)≤A^2 := six.trans (by
     dsimp only [A]; rw [div_pow,← pow_mul]
     apply div_le_div_of_nonneg_right _ (pow_nonneg xn _)
@@ -520,15 +519,33 @@ theorem energy_prime_grid_of_range :
         have k := norm_sub_le_norm_sub_add_norm_sub (sm a) (sm z) (f z)
         linarith only [h,k]
       _ ≤ _ := by rw [norm_sub_rev (f a)]; dsimp only [C']; linarith only [cost a,avg,cost z]
-  have xroot : 0<Real.sqrt X := Real.sqrt_pos.mpr xp
+  simpa only [grid_rows R U b W a g bc,grid_rows R U b W z g bc] using total
+
+#print axioms energy_prime_grid_absolute
+
+/-- The uniform normalized form on the original divisor range. -/
+theorem energy_prime_grid_of_range :
+    ∃ C : ℝ, 0<C ∧ ∀ (N R U b : ℕ) [NeZero N] (W : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    2≤X → X^1999≤W → W≤X^2001 → X^999≤R → R≤U →
+    InCriticalPrimeRange N U X → 0<b → (b:ℝ)≤X → b.Coprime N →
+    ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
+    MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
+    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
+    ‖criticalPrimeGrid R U b W a g-criticalPrimeGrid R U b W z g‖/Real.sqrt W ≤ C/Real.sqrt X := by
+  obtain ⟨C,cp,grid⟩ := energy_prime_grid_absolute
+  refine ⟨C,cp,?_⟩
+  intro N R U b inst W X x2 wlo whi rlo ru cap bp bx bc a z ua uz g v hv prim left right unit
+  have xp : 0<X := by linarith
+  have wp := (pow_pos xp 1999).trans_le wlo
+  have base := grid N R U b W x2 wlo whi rlo ru cap bp (bx.trans (by nlinarith [sq_nonneg (X-1)])) bc a z ua uz g v hv prim left right unit
   have spacing : X^999*Real.sqrt X≤Real.sqrt W := by
     apply le_of_pow_le_pow_left₀ (n:=2) (by decide) (Real.sqrt_nonneg _)
-    rw [mul_pow,Real.sq_sqrt xn,Real.sq_sqrt wp.le]
+    rw [mul_pow,Real.sq_sqrt xp.le,Real.sq_sqrt wp.le]
     exact (show (X^999)^2*X=X^1999 by ring).le.trans wlo
-  rw [grid_rows R U b W a g bc,grid_rows R U b W z g bc]
-  apply (div_le_div_iff₀ (Real.sqrt_pos.mpr wp) xroot).mpr
-  exact (mul_le_mul_of_nonneg_right total xroot.le).trans ((mul_assoc ..).le.trans
-    (mul_le_mul_of_nonneg_left spacing (by dsimp [C']; positivity)))
+  apply (div_le_div_iff₀ (Real.sqrt_pos.mpr wp) (Real.sqrt_pos.mpr xp)).mpr
+  exact (mul_le_mul_of_nonneg_right base (Real.sqrt_nonneg X)).trans ((mul_assoc ..).le.trans
+    (mul_le_mul_of_nonneg_left spacing cp.le))
 
 #print axioms energy_prime_grid_of_range
 

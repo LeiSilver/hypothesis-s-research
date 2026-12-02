@@ -317,19 +317,19 @@ theorem critical_signed_packet_variance :
     let B := ⌊2*W⌋₊
     let L := ⌊X⌋₊*N
     Even N → 2≤X → X^1999≤W → W≤X^2001 → 1≤D → D≤X^((1:ℝ)/100) →
-    s≤1 → (s=0 → W≤(N:ℝ)^2*X^((4:ℝ)/10)) →
+    s≤1 →
     ∀ (I : Finset ℕ) (c : ℕ → ℂ) (a : ℕ → ℕ) (u v : ℕ → ZMod N),
     (∀ n∈I,1<a n ∧ (a n:ℝ)≤X^((1:ℝ)/100) ∧ IsUnit (u n) ∧ IsUnit (v n)) →
     let T := weightedPowerTable Q B L Z (2+s) D W I c a u v
     |signedPacketNorm Q B Z D W I c u v - Real.sqrt (∫ y,‖T (fun x => packetStep x y)‖^2)/Real.sqrt W|≤
-      (∑ n∈I,‖c n‖)*(C*X^((-8:ℝ)/100)) := by
+      (∑ n∈I,‖c n‖)*(C*X^((-46:ℝ)/100)) := by
   obtain ⟨C,cp,row⟩ := critical_power_free_blocks
   refine ⟨C,cp,?_⟩
-  intro N s inst W D X Q Z B L even x2 wl wh d1 dx ss extra I c a u v data T
+  intro N s inst W D X Q Z B L even x2 wl wh d1 dx ss I c a u v data T
   let A (g : ℝ → ℂ) := ∑ n∈I,c n*(signedMarkedBand Q B Z D W (u n) g-signedMarkedBand Q B Z D W (v n) g)
   let r := Real.sqrt W
   let R := Real.sqrt (∫ y,‖T (fun x => packetStep x y)‖^2)
-  let E := (∑ n∈I,‖c n‖)*(C*X^((-8:ℝ)/100))
+  let E := (∑ n∈I,‖c n‖)*(C*X^((-46:ℝ)/100))
   have wp := (pow_pos (by linarith : 0<X) 1999).trans_le wl
   have rp : 0<r := Real.sqrt_pos.mpr wp
   have approx (g) (hg : packetEnergyTest g) : ‖A g-T g‖/r≤E := by
@@ -342,7 +342,7 @@ theorem critical_signed_packet_variance :
     apply sum_le_sum; intro n hn
     obtain ⟨ap,ax,hu,hv⟩ := data n hn
     rw [norm_mul,mul_div_assoc]
-    exact mul_le_mul_of_nonneg_left (row N (a n) s W D even x2 wl wh d1 dx ap ax ss extra
+    exact mul_le_mul_of_nonneg_left (row N (a n) s W D even x2 wl wh d1 dx ap ax ss
       (u n) (v n) hu hv g h hh prim left right unit) (norm_nonneg _)
   obtain ⟨upper,g,hg,hit⟩ := power_table_energy_norm Q B L Z (2+s) D W I c a u v
   change ‖T g‖=R at hit
@@ -365,11 +365,11 @@ theorem mixed_packet_variances :
     let W (j : ℕ) := (2:ℝ)^((j:ℝ)/2)
     Even N → ∀ (J : Finset ℕ) (D : ℕ → ℝ) (s : ℕ → ℕ) (a : ℕ → ℕ → ℕ)
       (c : ℕ → ℕ → ℂ) (u v : ℕ → ℕ → ZMod N),
-    (∀ j∈J,X^1999≤W j ∧ W j≤X^2001 ∧ 1≤D j ∧ D j≤X^((1:ℝ)/100) ∧ s j≤1 ∧ (s j=0 → W j≤(N:ℝ)^2*X^((4:ℝ)/10))) →
+    (∀ j∈J,X^1999≤W j ∧ W j≤X^2001 ∧ 1≤D j ∧ D j≤X^((1:ℝ)/100) ∧ s j≤1) →
     (∀ j∈J, ∀ n∈I,1<a j n ∧ a j n≤n ∧ ‖c j n‖≤1 ∧ IsUnit (u j n) ∧ IsUnit (v j n)) →
     let T (j : ℕ) := weightedPowerTable Q ⌊2*W j⌋₊ L Z (2+s j) (D j) (W j) I (c j) (a j) (u j) (v j)
     (∑ j∈J,|signedPacketNorm Q ⌊2*W j⌋₊ Z (D j) (W j) I (c j) (u j) (v j)-
-      Real.sqrt (∫ y,‖T j (fun x => packetStep x y)‖^2)/Real.sqrt (W j)|)≤C*X^((-6:ℝ)/100) := by
+      Real.sqrt (∫ y,‖T j (fun x => packetStep x y)‖^2)/Real.sqrt (W j)|)≤C*X^((-44:ℝ)/100) := by
   obtain ⟨C,cp,row⟩ := critical_signed_packet_variance
   refine ⟨C,cp,?_⟩
   have window := mixed_labels_fit_power ((1:ℝ)/100000) (by norm_num)
@@ -387,12 +387,12 @@ theorem mixed_packet_variances :
     exact (by exact_mod_cast raw : (I.card:ℝ)≤⌊2*A⌋₊).trans labels
   let E (j : ℕ) := |signedPacketNorm Q ⌊2*W j⌋₊ Z (D j) (W j) I (c j) (u j) (v j)-
       Real.sqrt (∫ y,‖T j (fun x => packetStep x y)‖^2)/Real.sqrt (W j)|
-  let f := X^((-40:ℝ)/100)
+  let f := X^((-2:ℝ)/100)
   have fp : 0<f := Real.rpow_pos_of_pos xp _
   have lift := heights J (fun j => E j*f) (fun j hj => (packets j hj).2.1)
   have each (j) (hj : j∈J) : E j*f≤C*X^((-47:ℝ)/100) := by
-    obtain ⟨wl,wh,d1,dx,ss,extra⟩ := packets j hj
-    have h := row N (s j) (W j) (D j) even big wl wh d1 dx ss extra I (c j) (a j) (u j) (v j) (by
+    obtain ⟨wl,wh,d1,dx,ss⟩ := packets j hj
+    have h := row N (s j) (W j) (D j) even big wl wh d1 dx ss I (c j) (a j) (u j) (v j) (by
       intro n hn; obtain ⟨ap,an,_,hu,hv⟩ := items j hj n hn
       exact ⟨ap,(show (a j n:ℝ)≤⌊2*A⌋₊ by exact_mod_cast an.trans (mem_Icc.mp hn).2).trans labels,hu,hv⟩)
     have count : (∑ n∈I,‖c j n‖)≤X^((1:ℝ)/100) := calc
@@ -406,7 +406,7 @@ theorem mixed_packet_variances :
   change (∑ j∈J,E j)≤_
   apply le_of_mul_le_mul_right (a:=f) _ fp
   refine total.trans_eq ?_
-  change C*X^((-46:ℝ)/100)=C*X^((-6:ℝ)/100)*X^((-40:ℝ)/100)
+  change C*X^((-46:ℝ)/100)=C*X^((-44:ℝ)/100)*X^((-2:ℝ)/100)
   rw [mul_assoc,←Real.rpow_add xp]; norm_num
 
 #print axioms mixed_packet_variances

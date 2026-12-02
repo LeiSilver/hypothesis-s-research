@@ -435,7 +435,7 @@ theorem critical_signed_block_table :
     let B := ⌊2*W⌋₊
     let L := ⌊X⌋₊*N
     Even N → 2≤X → X^1999≤W → W≤X^2001 → 1≤D → D≤X^((1:ℝ)/100) →
-    1<a → (a:ℝ)≤X^((98:ℝ)/100) →
+    1<a → (a:ℝ)≤X^((198:ℝ)/100) →
     ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
     MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
@@ -514,7 +514,8 @@ theorem mixed_block_table_packets :
   intro n hn big nx
   obtain ⟨sp,sn,hu,hv,hh,prim,left,right,unit⟩ := tests j hj n hn
   obtain ⟨wl,wh,d1,dx⟩ := packets j hj
-  exact row N (s j n) (W j) (D j) even big wl wh d1 dx sp ((by exact_mod_cast sn : (s j n:ℝ)≤n).trans nx)
+  exact row N (s j n) (W j) (D j) even big wl wh d1 dx sp (((by exact_mod_cast sn : (s j n:ℝ)≤n).trans nx).trans
+    (Real.rpow_le_rpow_of_exponent_le (by linarith : 1≤X) (by norm_num : (98:ℝ)/100≤198/100)))
     (u j n) (v j n) hu hv (g j n) (h j n) hh prim left right unit
 
 #print axioms mixed_block_table_packets

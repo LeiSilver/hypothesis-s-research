@@ -238,13 +238,13 @@ theorem critical_long_divisible_mangoldt :
     ∃ C : ℝ, 0<C ∧ ∀ (N b : ℕ) [NeZero N] (W : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
     let Q := ⌊2*X^1002⌋₊
-    Even N → 2≤X → X^1999≤W → W≤X^2001 → 0<b → (b:ℝ)≤X →
+    Even N → 2≤X → X^1999≤W → W≤X^2001 → 0<b → (b:ℝ)≤X^2 →
     ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
     MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
     ‖testedCofactorSum ⌊2*W⌋₊ W {b} u g (outerTail Q vonMangoldt)-
-     testedCofactorSum ⌊2*W⌋₊ W {b} v g (outerTail Q vonMangoldt)‖/Real.sqrt W≤C/Real.sqrt X := by
-  obtain ⟨G,gp,grid⟩ := energy_prime_grid_of_range
+     testedCofactorSum ⌊2*W⌋₊ W {b} v g (outerTail Q vonMangoldt)‖≤C*X^999 := by
+  obtain ⟨G,gp,grid⟩ := energy_prime_grid_absolute
   refine ⟨20000+G,by linarith,?_⟩
   intro N b inst W X Q even x2 wl wh bp bx u v hu hv g h hh prim left right unit
   let R := ⌈X^999⌉₊
@@ -253,12 +253,8 @@ theorem critical_long_divisible_mangoldt :
   have hn := Nat.pos_of_ne_zero (NeZero.ne N)
   have wp := (pow_pos xp 1999).trans_le wl
   have rp : 0<R := by exact_mod_cast (pow_pos xp 999).trans_le (Nat.le_ceil _)
-  obtain ⟨rq,bb,w1,edge,coeff,root⟩ := critical_low_constants X W x2 wl wh
+  obtain ⟨rq,bb,w1,edge,coeff,_⟩ := critical_low_constants X W x2 wl wh
   have low := (low_energy hn B R Q b bp bb W w1 edge u v hu hv g h hh prim right unit).trans coeff
-  have cost : ‖testedCofactorSum B W {b} u g (lowComplement R Q)-testedCofactorSum B W {b} v g (lowComplement R Q)‖/
-      Real.sqrt W≤20000/Real.sqrt X := by
-    rw [div_le_div_iff₀ (Real.sqrt_pos.mpr wp) (Real.sqrt_pos.mpr xp)]
-    exact (mul_le_mul_of_nonneg_right low (Real.sqrt_nonneg X)).trans (by nlinarith only [root])
   by_cases bc : b.Coprime N
   · have mid := grid N R Q b W x2 wl wh (Nat.le_ceil _) rq (.inr ⟨even,Nat.floor_le (by positivity)⟩)
       bp bx bc u v hu hv g h hh prim left right unit
@@ -271,13 +267,12 @@ theorem critical_long_divisible_mangoldt :
       rw [split_outer (R:=R) ((Nat.zero_le _).trans_lt (mem_Ioc.mp (mem_filter.mp hk).1).1),
         Complex.ofReal_sub,mul_sub]
     rw [split u hu,split v hv,sub_sub_sub_comm]
-    exact (div_le_div_of_nonneg_right (norm_sub_le ..) (Real.sqrt_nonneg _)).trans (by
-      rw [add_div,add_div]; exact add_le_add cost mid)
+    exact (norm_sub_le ..).trans ((add_le_add low mid).trans_eq (by ring))
   · have empty (z : ZMod N) (hz : IsUnit z) : classFactors 0 B b z=∅ := by
       apply eq_empty_iff_forall_notMem.mpr
       intro k hk
       exact bc ((ZMod.isUnit_iff_coprime b N).mp (isUnit_of_mul_isUnit_left ((mem_filter.mp hk).2 ▸ hz)))
-    simp [testedCofactorSum,empty u hu,empty v hv,B,div_nonneg,(show 0≤20000+G by linarith)]
+    simp [testedCofactorSum,empty u hu,empty v hv,B,mul_nonneg (show 0≤20000+G by linarith) (pow_nonneg xp.le 999)]
 
 #print axioms critical_long_divisible_mangoldt
 
@@ -366,16 +361,16 @@ private lemma long_prime_grid {N Q b : ℕ} [NeZero N] (W : ℝ) (wp : 0<W) (qp 
   simp only [middle,divisibilitySum,eq,outerTail,ordinaryMark,sum_filter]
 
 /-- Each long ordinary-prime row cancels uniformly after prescribing any
-cofactor divisor up to X, even on the portion beyond the inverse-prime range. -/
+cofactor divisor up to X squared, even on the portion beyond the inverse-prime range. -/
 theorem critical_long_prime_grid :
     ∃ C : ℝ, 0<C ∧ ∀ (N b : ℕ) [NeZero N] (W : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
     let Q := ⌊2*X^1002⌋₊
-    Even N → 2≤X → X^1999≤W → W≤X^2001 → 0<b → (b:ℝ)≤X →
+    Even N → 2≤X → X^1999≤W → W≤X^2001 → 0<b → (b:ℝ)≤X^2 →
     ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
     MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
-    ‖criticalPrimeGrid Q ⌊2*W⌋₊ b W u g-criticalPrimeGrid Q ⌊2*W⌋₊ b W v g‖/Real.sqrt W≤C/Real.sqrt X := by
+    ‖criticalPrimeGrid Q ⌊2*W⌋₊ b W u g-criticalPrimeGrid Q ⌊2*W⌋₊ b W v g‖/Real.sqrt W≤C*(X^999/Real.sqrt W) := by
   obtain ⟨G,gp,all⟩ := critical_long_divisible_mangoldt
   refine ⟨G+40000000,by linarith,?_⟩
   intro N b inst W X Q even x2 wl wh bp bx u v hu hv g h hh prim left right unit
@@ -387,12 +382,15 @@ theorem critical_long_prime_grid :
   let P (z : ZMod N) := testedCofactorSum ⌊2*W⌋₊ W {b} z g (outerTail Q ordinaryMark)
   have big := all N b W even x2 wl wh bp bx u v hu hv g h hh prim left right unit
   have e (z : ZMod N) (hz : IsUnit z) := prime_loss_in_grid W bp z hz g h hh prim right unit x2 wl wh
-  have den : Real.sqrt X≤X^107 := ((Real.sqrt_le_iff.mpr ⟨xp.le,by nlinarith only [x1,sq_nonneg (X-1)]⟩) : Real.sqrt X≤X).trans
-    (by simpa using (pow_le_pow_right₀ x1 (by decide : 1≤107)))
-  have ec (z : ZMod N) (hz : IsUnit z) : ‖A z-P z‖/Real.sqrt W≤20000000/Real.sqrt X := by
+  have height : Real.sqrt W≤X^1001 := (Real.sqrt_le_iff.mpr ⟨by positivity,
+    wh.trans ((pow_le_pow_right₀ x1 (by decide : 2001≤2002)).trans_eq (by ring))⟩)
+  have ec (z : ZMod N) (hz : IsUnit z) : ‖A z-P z‖/Real.sqrt W≤20000000*(X^999/Real.sqrt W) := by
     refine (e z hz).trans ?_
-    rw [← mul_div_assoc]; norm_num1
-    exact div_le_div_of_nonneg_left (by norm_num) (Real.sqrt_pos.mpr xp) den
+    rw [←mul_div_assoc,←mul_div_assoc]
+    apply (div_le_div_iff₀ (pow_pos xp _) (Real.sqrt_pos.mpr wp)).mpr
+    have room : Real.sqrt W≤X^999*X^107 := height.trans
+      ((pow_le_pow_right₀ x1 (by decide : 1001≤1106)).trans_eq (by ring))
+    nlinarith only [room]
   rw [long_prime_grid W wp qp bp u hu g left right,long_prime_grid W wp qp bp v hv g left right]
   change ‖P u-P v‖/_≤_
   have tri : ‖P u-P v‖≤‖A u-P u‖+‖A u-A v‖+‖A v-P v‖ := by
@@ -400,10 +398,12 @@ theorem critical_long_prime_grid :
       _ = ‖((P u-A u)+(A u-A v))+(A v-P v)‖ := by congr 1; abel
       _ ≤ _ := (norm_add_le ..).trans (by rw [norm_sub_rev (A u) (P u)]; linarith only [norm_add_le (P u-A u) (A u-A v)])
   refine (div_le_div_of_nonneg_right tri (Real.sqrt_nonneg _)).trans ?_
-  rw [add_div,add_div,add_div]
+  rw [add_div,add_div]
   change ‖A u-P u‖/_+‖A u-A v‖/_+‖A v-P v‖/_≤_
-  change ‖A u-A v‖/_≤G/_ at big
-  linarith only [big,ec u hu,ec v hv,show 40000000/Real.sqrt X=20000000/Real.sqrt X+20000000/Real.sqrt X by ring]
+  change ‖A u-A v‖≤G*X^999 at big
+  have scaled := div_le_div_of_nonneg_right big (Real.sqrt_nonneg W)
+  rw [mul_div_assoc] at scaled
+  linarith only [scaled,ec u hu,ec v hv]
 
 #print axioms critical_long_prime_grid
 
@@ -411,11 +411,11 @@ private lemma long_rough_rows :
     ∃ C : ℝ, 0<C ∧ ∀ (N F n : ℕ) [NeZero N] (W : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
     let Q := ⌊2*X^1002⌋₊
-    Even N → 2≤X → X^1999≤W → W≤X^2001 → 0<F → 1<n → (n:ℝ)*F≤X →
+    Even N → 2≤X → X^1999≤W → W≤X^2001 → 0<F → 1<n → (n:ℝ)*F≤X^2 →
     ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
     MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
-    ‖roughDivisorGrid Q ⌊2*W⌋₊ F n W u g-roughDivisorGrid Q ⌊2*W⌋₊ F n W v g‖/Real.sqrt W≤F*(C/Real.sqrt X) := by
+    ‖roughDivisorGrid Q ⌊2*W⌋₊ F n W u g-roughDivisorGrid Q ⌊2*W⌋₊ F n W v g‖/Real.sqrt W≤F*(C*(X^999/Real.sqrt W)) := by
   obtain ⟨C,cp,grid⟩ := critical_long_prime_grid
   refine ⟨C,cp,?_⟩
   intro N F n inst W X Q even x2 wl wh fp np nx u v hu hv g h hh prim left right unit
@@ -423,7 +423,7 @@ private lemma long_rough_rows :
   have wp := (pow_pos xp 1999).trans_le wl
   have qp : 0<Q := Nat.le_floor (by push_cast; linarith only [one_le_pow₀ (show 1≤X by linarith) (n:=1002)])
   let A (d : ℕ) := criticalPrimeGrid Q ⌊2*W⌋₊ (n.lcm d) W u g-criticalPrimeGrid Q ⌊2*W⌋₊ (n.lcm d) W v g
-  have each (d) (hd : d∈F.divisors) : ‖(μ d:ℂ)*A d‖/Real.sqrt W≤C/Real.sqrt X := by
+  have each (d) (hd : d∈F.divisors) : ‖(μ d:ℂ)*A d‖/Real.sqrt W≤C*(X^999/Real.sqrt W) := by
     have dp := Nat.pos_of_mem_divisors hd
     have bnd := (Nat.le_of_dvd (Nat.mul_pos (by omega : 0<n) dp)
       (Nat.lcm_dvd (dvd_mul_right n d) (dvd_mul_left d n))).trans
@@ -442,7 +442,7 @@ private lemma long_rough_rows :
     simpa using card_le_card sub
   calc
     _ ≤ (∑ d ∈ F.divisors,‖(μ d:ℂ)*A d‖)/Real.sqrt W := div_le_div_of_nonneg_right (norm_sum_le _ _) (Real.sqrt_nonneg _)
-    _ ≤ ∑ _d ∈ F.divisors,C/Real.sqrt X := by rw [sum_div]; exact sum_le_sum each
+    _ ≤ ∑ _d ∈ F.divisors,C*(X^999/Real.sqrt W) := by rw [sum_div]; exact sum_le_sum each
     _ ≤ _ := by simp only [sum_const,nsmul_eq_mul]; gcongr
 
 /-- The part of the original signed cofactor row where the input divides the
@@ -499,17 +499,17 @@ private lemma shared_expansion {N Q Z n : ℕ} {D W : ℝ} (u : ZMod N) (g : ℝ
 
 /-- In the original signed tail the entire part n ∣ t has a power-saving
 two-class discrepancy for each small input and every real cutoff D. -/
-theorem critical_shared_prime_cancellation :
+theorem critical_shared_prime_at_height :
     ∃ C : ℝ, 0<C ∧ ∀ (N n : ℕ) [NeZero N] (W D : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
     let Q := ⌊2*X^1002⌋₊
     let Z := ⌊Real.log N/400000⌋₊
     Even N → 2≤X → X^1999≤W → W≤X^2001 → 1≤D → D≤X^((1:ℝ)/100) →
-    1<n → (n:ℝ)≤X^((98:ℝ)/100) →
+    1<n → (n:ℝ)≤X^((198:ℝ)/100) →
     ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
     MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
-    ‖sharedPrimeTail Q Z n D W u g-sharedPrimeTail Q Z n D W v g‖/Real.sqrt W≤C*X^((-48:ℝ)/100) := by
+    ‖sharedPrimeTail Q Z n D W u g-sharedPrimeTail Q Z n D W v g‖/Real.sqrt W≤C*(X^((2:ℝ)/100)*(X^999/Real.sqrt W)) := by
   obtain ⟨C,cp,rows⟩ := long_rough_rows
   refine ⟨C,cp,?_⟩
   intro N n inst W D X Q Z even x2 wl wh d1 dx np nx u v hu hv g h hh prim left right unit
@@ -529,16 +529,16 @@ theorem critical_shared_prime_cancellation :
       _ ≤ 2*X^1002 := by linarith only [pow_le_pow_right₀ x1 (by decide : 1000≤1002),pow_nonneg xp.le 1002]
   have df : D*F≤X^((2:ℝ)/100) := (mul_le_mul dx fm (Nat.cast_nonneg _) (by positivity)).trans_eq
     (by rw [← Real.rpow_add xp]; norm_num)
-  have len : (n:ℝ)*(D*F)≤X := (mul_le_mul nx df (by positivity) (by positivity)).trans_eq
+  have len : (n:ℝ)*(D*F)≤X^2 := (mul_le_mul nx df (by positivity) (by positivity)).trans_eq
     (by rw [← Real.rpow_add xp]; norm_num)
   let H (d : ℕ) (z : ZMod N) := roughDivisorGrid Q ⌊2*W⌋₊ F (n.lcm d) W z g
-  have each (d) (hd : d∈Icc 1 ⌊D⌋₊) : ‖(μ d:ℂ)*(H d u-H d v)‖/Real.sqrt W≤F*(C/Real.sqrt X) := by
+  have each (d) (hd : d∈Icc 1 ⌊D⌋₊) : ‖(μ d:ℂ)*(H d u-H d v)‖/Real.sqrt W≤F*(C*(X^999/Real.sqrt W)) := by
     obtain ⟨positive,upper⟩ := mem_Icc.mp hd
     have maxb := Nat.le_of_dvd (Nat.mul_pos (by omega : 0<n) positive)
       (Nat.lcm_dvd (dvd_mul_right n d) (dvd_mul_left d n))
     have minb := Nat.le_of_dvd (Nat.lcm_pos (by omega : 0<n) positive) (Nat.dvd_lcm_left n d)
     have db := (show (d:ℝ)≤⌊D⌋₊ by exact_mod_cast upper).trans (Nat.floor_le dp)
-    have bound : (n.lcm d:ℝ)*F≤X := calc
+    have bound : (n.lcm d:ℝ)*F≤X^2 := calc
       _ ≤ ((n:ℝ)*d)*F := mul_le_mul_of_nonneg_right (by exact_mod_cast maxb) (Nat.cast_nonneg _)
       _ ≤ ((n:ℝ)*D)*F := by gcongr
       _ ≤ _ := by rwa [mul_assoc]
@@ -550,11 +550,37 @@ theorem critical_shared_prime_cancellation :
   rw [shared_expansion u g zq d1,shared_expansion v g zq d1,← sum_sub_distrib]; simp_rw [← mul_sub]
   calc
     _ ≤ (∑ d ∈ Icc 1 ⌊D⌋₊,‖(μ d:ℂ)*(H d u-H d v)‖)/Real.sqrt W := div_le_div_of_nonneg_right (norm_sum_le _ _) (Real.sqrt_nonneg _)
-    _ ≤ ∑ _d ∈ Icc 1 ⌊D⌋₊,F*(C/Real.sqrt X) := by rw [sum_div]; exact sum_le_sum each
-    _ = ((⌊D⌋₊:ℝ)*F)*(C/Real.sqrt X) := by simp [nsmul_eq_mul,mul_assoc]
-    _ ≤ X^((2:ℝ)/100)*(C/Real.sqrt X) := mul_le_mul_of_nonneg_right
+    _ ≤ ∑ _d ∈ Icc 1 ⌊D⌋₊,F*(C*(X^999/Real.sqrt W)) := by rw [sum_div]; exact sum_le_sum each
+    _ = ((⌊D⌋₊:ℝ)*F)*(C*(X^999/Real.sqrt W)) := by simp [nsmul_eq_mul,mul_assoc]
+    _ ≤ X^((2:ℝ)/100)*(C*(X^999/Real.sqrt W)) := mul_le_mul_of_nonneg_right
       ((mul_le_mul_of_nonneg_right (Nat.floor_le dp) (Nat.cast_nonneg F)).trans df) (by positivity)
-    _ = _ := by rw [Real.sqrt_eq_rpow,show (-48:ℝ)/100=2/100-1/2 by norm_num,Real.rpow_sub xp]; ring
+    _ = _ := by ring
+
+#print axioms critical_shared_prime_at_height
+
+/-- Uniform normalized consequence for all prescribed divisors up to the expanded cutoff. -/
+theorem critical_shared_prime_cancellation :
+    ∃ C : ℝ, 0<C ∧ ∀ (N n : ℕ) [NeZero N] (W D : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let Q := ⌊2*X^1002⌋₊
+    let Z := ⌊Real.log N/400000⌋₊
+    Even N → 2≤X → X^1999≤W → W≤X^2001 → 1≤D → D≤X^((1:ℝ)/100) →
+    1<n → (n:ℝ)≤X^((198:ℝ)/100) →
+    ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
+    MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
+    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
+    ‖sharedPrimeTail Q Z n D W u g-sharedPrimeTail Q Z n D W v g‖/Real.sqrt W≤C*X^((-48:ℝ)/100) := by
+  obtain ⟨C,cp,row⟩ := critical_shared_prime_at_height
+  refine ⟨C,cp,?_⟩
+  intro N n inst W D X Q Z even x2 wl wh d1 dx hd small u v hu hv g h hh prim left right unit
+  have xp : 0<X := by linarith
+  have x1 : 1≤X := by linarith
+  have wp := (pow_pos xp 1999).trans_le wl
+  have long := row N n W D even x2 wl wh d1 dx hd small u v hu hv g h hh prim left right unit
+  have root := (critical_low_constants X W x2 wl wh).2.2.2.2.2
+  have gain : X^999/Real.sqrt W≤1/Real.sqrt X := (div_le_div_iff₀ (Real.sqrt_pos.mpr wp) (Real.sqrt_pos.mpr xp)).mpr (by simpa using root)
+  refine long.trans (mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_left gain (Real.rpow_nonneg xp.le _)).trans_eq ?_) cp.le)
+  rw [Real.sqrt_eq_rpow,mul_one_div,←Real.rpow_sub xp]; norm_num
 
 #print axioms critical_shared_prime_cancellation
 
@@ -619,7 +645,8 @@ theorem mixed_shared_rows_vanish :
   apply lift
   intro n hn big nx
   obtain ⟨sp,sn,hu,hv,hh,prim,left,right,unit⟩ := data n hn
-  exact row N (s n) W D even big wl wh d1 dx sp ((by exact_mod_cast sn : (s n:ℝ)≤n).trans nx)
+  exact row N (s n) W D even big wl wh d1 dx sp (((by exact_mod_cast sn : (s n:ℝ)≤n).trans nx).trans
+    (Real.rpow_le_rpow_of_exponent_le (by linarith : 1≤X) (by norm_num : (98:ℝ)/100≤198/100)))
     (u n) (v n) hu hv (g n) (h n) hh prim left right unit
 
 #print axioms mixed_shared_rows_vanish

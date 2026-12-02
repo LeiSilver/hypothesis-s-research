@@ -96,6 +96,18 @@ private lemma pair_properties {N Q Z : ℕ} {D W : ℝ} {u : ZMod N}
     rw [← sq] at h; exact h.not_ge (cap.trans large)
   exact ⟨cut,pr,tp,side,by simpa only [Nat.cast_mul] using eq,cap⟩
 
+/-- A squarefree retained cofactor makes the physical product squarefree. -/
+lemma marked_squarefree_product {N Q Z : ℕ} {D W : ℝ} {u : ZMod N} {x : ℕ × ℕ}
+    (dp : 0≤D) (large : ⌊2*W⌋₊≤Q^2) (hx : x∈markedTailPairs Q Z D W u)
+    (free : cofactorPowerFree 2 x.2) : Squarefree (x.1*x.2) := by
+  obtain ⟨cut,pr,tp,side,_,_⟩ := pair_properties dp large x hx
+  have cop := pr.coprime_iff_not_dvd.mpr (fun dv => cut.not_ge ((Nat.le_of_dvd tp dv).trans side))
+  refine (Nat.squarefree_mul cop).mpr ⟨pr.squarefree, Nat.squarefree_iff_prime_squarefree.mpr ?_⟩
+  intro d prime dv
+  exact prime.one_lt.not_ge (free d (by simpa only [sq] using dv))
+
+#print axioms marked_squarefree_product
+
 /-- A product below the square of the large-prime cutoff determines its pair. -/
 lemma marked_product_injective {N Q Z : ℕ} {D W : ℝ} (u : ZMod N)
     (dp : 0≤D) (large : ⌊2*W⌋₊≤Q^2) :
@@ -256,57 +268,124 @@ private lemma split_power_rows {N : ℕ} (Q Z a k K H : ℕ) (D W : ℝ) (u : ZM
   rw [surviving_divisor _ _ _ _ _ _ _ _ wp right,Nat.lcm_one_right]
   simp [sharedPrimeTail,signedMarkedBand]
 
+private lemma power_sieve_cutoff (X W : ℝ) (N s : ℕ) (x2 : 2≤X) (scale : X^1000=(N:ℝ))
+    (wl : X^1999≤W) (wh : W≤X^2001) (ss : s≤1) :
+    ∃ K : ℕ, 1≤K ∧ K≤⌊X^600⌋₊ ∧
+      (K:ℝ)^(2+s)≤X^((196:ℝ)/100) ∧
+      (K:ℝ)*(X^((2:ℝ)/100)*(X^999/Real.sqrt W))≤X^((-48:ℝ)/100) ∧
+      Real.sqrt W/N≤4*X^((-48:ℝ)/100)*((K:ℝ)*(K:ℝ)^s) := by
+  have xp : 0<X := by linarith
+  have x1 : 1≤X := by linarith
+  have np : 0<(N:ℝ) := scale ▸ pow_pos xp _
+  have wp := (pow_pos xp 1999).trans_le wl
+  let r := Real.sqrt W
+  have rp : 0<r := Real.sqrt_pos.mpr wp
+  have rootexp (t : ℝ) : (X^t)^2=X^(t*2) := (Real.rpow_mul_natCast xp.le t 2).symm
+  have low : X^((1999:ℝ)/2)≤r := (Real.le_sqrt (by positivity) wp.le).mpr (by
+    rw [rootexp]; norm_num; exact wl)
+  have high : r≤X^((2001:ℝ)/2) := Real.sqrt_le_iff.mpr ⟨by positivity,by rw [rootexp]; norm_num; exact wh⟩
+  let q := X^((48:ℝ)/100)
+  let Y := max 1 (q*r/N)
+  let T := if s=0 then Y else Real.sqrt Y
+  let K := ⌊T⌋₊
+  have yp : 1≤Y := le_max_left ..
+  have tp : 1≤T := by
+    dsimp only [T]; split
+    · exact yp
+    · exact (Real.le_sqrt (by norm_num) (by linarith)).mpr (by simpa using yp)
+  have k1 : 1≤K := Nat.le_floor (by simpa using tp)
+  have kpos : (1:ℝ)≤K := by exact_mod_cast k1
+  have kt : (K:ℝ)≤T := Nat.floor_le (by linarith)
+  have tf : T≤2*(K:ℝ) := by linarith only [Nat.lt_floor_add_one T,kpos]
+  have kl : (K:ℝ)≤Y := kt.trans (by dsimp only [T]; split; exact le_rfl; exact Real.sqrt_le_iff.mpr ⟨by linarith,by nlinarith only [yp,sq_nonneg (Y-1)]⟩)
+  have ycap : Y≤X^((98:ℝ)/100) := by
+    refine max_le (Real.one_le_rpow x1 (by norm_num)) ((div_le_iff₀ np).mpr ?_)
+    refine (mul_le_mul_of_nonneg_left high (show 0≤q by positivity)).trans_eq ?_
+    dsimp only [q]; rw [←scale,←Real.rpow_natCast X 1000,←Real.rpow_add xp,←Real.rpow_add xp]; norm_num
+  have kc : K≤⌊X^600⌋₊ := Nat.le_floor ((kl.trans ycap).trans (by
+    rw [←Real.rpow_natCast X 600]; exact Real.rpow_le_rpow_of_exponent_le x1 (by norm_num)))
+  have short : (K:ℝ)^(2+s)≤Y^2 := by
+    by_cases zero : s=0
+    · rw [zero]; exact pow_le_pow_left₀ (Nat.cast_nonneg K) kl 2
+    · have one : s=1 := by omega
+      have bound : (K:ℝ)≤Real.sqrt Y := by simpa only [T,ite_eq_right zero] using kt
+      have ksq : (K:ℝ)^2≤Y := (pow_le_pow_left₀ (Nat.cast_nonneg K) bound 2).trans_eq (Real.sq_sqrt (by linarith))
+      rw [one]; change (K:ℝ)^3≤Y^2
+      rw [pow_succ,sq Y]
+      exact mul_le_mul ksq kl (Nat.cast_nonneg _) (by linarith)
+  have factor : Y≤4*((K:ℝ)*(K:ℝ)^s) := by
+    by_cases zero : s=0
+    · have bound : Y≤2*(K:ℝ) := by simpa only [T,ite_eq_left zero] using tf
+      rw [zero,pow_zero,mul_one]; linarith
+    · have one : s=1 := by omega
+      have rt : Real.sqrt Y≤2*(K:ℝ) := by simpa only [T,ite_eq_right zero] using tf
+      have h := mul_self_le_mul_self (Real.sqrt_nonneg Y) rt
+      rw [Real.mul_self_sqrt (by linarith)] at h; rw [one,pow_one]; nlinarith only [h]
+  let M := X^((2:ℝ)/100)*(X^999/r)
+  have mp : 0≤M := by dsimp [M]; positivity
+  have mcap : M≤X^((-48:ℝ)/100) := by
+    dsimp only [M]; rw [←mul_div_assoc,div_le_iff₀ rp]
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left low (Real.rpow_nonneg xp.le _))
+    rw [←Real.rpow_natCast X 999,←Real.rpow_add xp,←Real.rpow_add xp]; norm_num
+  have ym : q*r/N*M≤X^((-48:ℝ)/100) := by
+    have eq : q*r/N*M=X^((-50:ℝ)/100) := by
+      dsimp only [q,M]
+      rw [show X^((48:ℝ)/100)*r/N*(X^((2:ℝ)/100)*(X^999/r))=
+        X^((48:ℝ)/100)*X^((2:ℝ)/100)*X^999/N by field_simp]
+      rw [←scale,←Real.rpow_natCast X 999,←Real.rpow_natCast X 1000,←Real.rpow_add xp,
+        ←Real.rpow_add xp,←Real.rpow_sub xp]; norm_num
+    exact eq.le.trans (Real.rpow_le_rpow_of_exponent_le x1 (by norm_num))
+  refine ⟨K,k1,kc,short.trans ((pow_le_pow_left₀ (by linarith) ycap 2).trans_eq (by rw [rootexp]; norm_num)),?_,?_⟩
+  · refine (mul_le_mul_of_nonneg_right kl mp).trans ?_
+    change max 1 (q*r/N)*M≤_; rw [max_mul_of_nonneg _ _ mp,one_mul]; exact max_le mcap ym
+  · have raw := (le_max_right 1 (q*r/N)).trans factor
+    have inv : X^((-48:ℝ)/100)*q=1 := by dsimp only [q]; rw [←Real.rpow_add xp]; norm_num
+    calc
+      r/N = X^((-48:ℝ)/100)*(q*r/N) := by rw [←mul_div_assoc,←mul_assoc,inv,one_mul]
+      _ ≤ _ := (mul_le_mul_of_nonneg_left raw (Real.rpow_nonneg xp.le _)).trans_eq (by ring)
+
 private lemma long_scale_bound (X W D : ℝ) (N B K H s : ℕ) (x2 : 2≤X) (wp : 0<W)
     (np : 0<(N:ℝ)) (dx : D≤X^((1:ℝ)/100))
-    (k1 : 1≤K) (ss : s≤1) (y : X^((3:ℝ)/10)≤2*K) (hcap : (H:ℝ)≤X^600)
+    (k1 : 1≤K) (hcap : (H:ℝ)≤X^600)
     (bcap : (B:ℝ)≤2*W) (logs : Real.log B≤200300*X^((1:ℝ)/100))
-    (height : Real.sqrt W≤N*X^((2:ℝ)/10)*(X^((3:ℝ)/10))^s)
+    (height : Real.sqrt W/N≤4*X^((-48:ℝ)/100)*((K:ℝ)*(K:ℝ)^s))
     (low : X^999≤Real.sqrt W) :
     (2*D*Real.log B)*((B:ℝ)/N/((K:ℝ)*(K:ℝ)^s)+H)/Real.sqrt W≤
-      4000000*X^((-8:ℝ)/100) := by
+      4000000*X^((-46:ℝ)/100) := by
   have xp : 0<X := by linarith
   have x1 : 1≤X := by linarith
   have kp : 0<(K:ℝ) := by exact_mod_cast k1
   have sw := Real.sqrt_pos.mpr wp
-  let Y := X^((3:ℝ)/10)
-  have ypos : 0<Y := Real.rpow_pos_of_pos xp _
-  have factor : Y*Y^s≤4*((K:ℝ)*(K:ℝ)^s) := by
-    interval_cases s
-    · simp; linarith only [y,kp]
-    · simp; nlinarith only [mul_self_le_mul_self ypos.le y]
-  have vol : (B:ℝ)/N/((K:ℝ)*(K:ℝ)^s)/Real.sqrt W≤8*X^((-1:ℝ)/10) := by
+  have vol : (B:ℝ)/N/((K:ℝ)*(K:ℝ)^s)/Real.sqrt W≤8*X^((-48:ℝ)/100) := by
     have S : (B:ℝ)/Real.sqrt W≤2*Real.sqrt W := (div_le_iff₀ sw).mpr (by nlinarith only [bcap,Real.sq_sqrt wp.le])
     have v : (B:ℝ)/N/((K:ℝ)*(K:ℝ)^s)/Real.sqrt W≤(2*Real.sqrt W/N)/((K:ℝ)*(K:ℝ)^s) := by
       rw [show (B:ℝ)/N/((K:ℝ)*(K:ℝ)^s)/Real.sqrt W=((B:ℝ)/Real.sqrt W/N)/((K:ℝ)*(K:ℝ)^s) by ring]
       gcongr
     apply v.trans
     apply (div_le_iff₀ (by positivity)).mpr
-    have kill : X^((-1:ℝ)/10)*Y=X^((2:ℝ)/10) := by dsimp [Y]; rw [←Real.rpow_add xp]; norm_num
-    have ht : 2*Real.sqrt W/N≤2*X^((2:ℝ)/10)*Y^s := (div_le_iff₀ np).mpr (by linarith only [height])
-    refine ht.trans ?_
-    rw [←kill]; linarith only [mul_le_mul_of_nonneg_left factor (by positivity : 0≤2*X^((-1:ℝ)/10))]
-  have edge : (H:ℝ)/Real.sqrt W≤X^((-1:ℝ)/10) := by
+    rw [mul_div_assoc 2]
+    exact (mul_le_mul_of_nonneg_left height (by norm_num : (0:ℝ)≤2)).trans_eq (by ring)
+  have edge : (H:ℝ)/Real.sqrt W≤X^((-48:ℝ)/100) := by
     apply (div_le_iff₀ sw).mpr
     calc
       _ ≤ X^600 := hcap
-      _ ≤ X^((-1:ℝ)/10)*X^999 := by
+      _ ≤ X^((-48:ℝ)/100)*X^999 := by
         rw [← Real.rpow_natCast X 600,← Real.rpow_natCast X 999,← Real.rpow_add xp]
         exact Real.rpow_le_rpow_of_exponent_le x1 (by norm_num)
       _ ≤ _ := by gcongr
   have pos : 0≤Real.log B := by exact Real.log_natCast_nonneg _
   have wt : 2*D*Real.log B≤400600*(X^((1:ℝ)/100)*X^((1:ℝ)/100)) := by
     have m := mul_le_mul dx logs pos (Real.rpow_nonneg xp.le _); linarith only [m]
-  have net : ((B:ℝ)/N/((K:ℝ)*(K:ℝ)^s)+H)/Real.sqrt W≤9*X^((-1:ℝ)/10) := by rw [add_div]; linarith only [vol,edge]
+  have net : ((B:ℝ)/N/((K:ℝ)*(K:ℝ)^s)+H)/Real.sqrt W≤9*X^((-48:ℝ)/100) := by rw [add_div]; linarith only [vol,edge]
   rw [mul_div_assoc]
   refine (mul_le_mul wt net (by positivity) (by positivity)).trans ?_
-  rw [show 400600*(X^((1:ℝ)/100)*X^((1:ℝ)/100))*(9*X^((-1:ℝ)/10))=
-    3605400*((X^((1:ℝ)/100)*X^((1:ℝ)/100))*X^((-1:ℝ)/10)) by ring,
+  rw [show 400600*(X^((1:ℝ)/100)*X^((1:ℝ)/100))*(9*X^((-48:ℝ)/100))=
+    3605400*((X^((1:ℝ)/100)*X^((1:ℝ)/100))*X^((-48:ℝ)/100)) by ring,
     ←Real.rpow_add xp,←Real.rpow_add xp]
   norm_num
   gcongr; norm_num
 
-/-- Squarefree cofactors in the central window and cubefree cofactors throughout
-the critical window. The large prime cutoff, Möbius weight and energy test
+/-- Squarefree or cubefree cofactors throughout the critical window. The large prime cutoff, Möbius weight and energy test
 are those of the original mixed row. -/
 theorem critical_power_free_tail :
     ∃ C : ℝ, 0<C ∧ ∀ (N a s : ℕ) [NeZero N] (W D : ℝ),
@@ -316,17 +395,18 @@ theorem critical_power_free_tail :
     let B := ⌊2*W⌋₊
     Even N → 2≤X → X^1999≤W → W≤X^2001 → 1≤D → D≤X^((1:ℝ)/100) →
     1<a → (a:ℝ)≤X^((1:ℝ)/100) → s≤1 →
-    Real.sqrt W≤N*X^((2:ℝ)/10)*(X^((3:ℝ)/10))^s →
     ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
     MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
     ‖(signedMarkedBand Q B Z D W u g-signedMarkedBand Q B Z D W v g)-
       (powerFreePrimeTail Q Z a (2+s) D W u g-powerFreePrimeTail Q Z a (2+s) D W v g)‖/Real.sqrt W≤
-      C*X^((-8:ℝ)/100) := by
-  obtain ⟨C,cp,row⟩ := critical_shared_prime_cancellation
+      C*X^((-46:ℝ)/100) := by
+  obtain ⟨C,cp,row⟩ := critical_shared_prime_at_height
   refine ⟨3*C+8000000,by linarith,?_⟩
-  intro N a s inst W D X Q Z B even x2 wl wh d1 dx ap ax ss height u v hu hv g h hh prim left right unit
-  let K := ⌊X^((3:ℝ)/10)⌋₊
+  intro N a s inst W D X Q Z B even x2 wl wh d1 dx ap ax ss u v hu hv g h hh prim left right unit
+  have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
+  have scale : X^1000=(N:ℝ) := by dsimp only [X]; rw [←Real.rpow_mul_natCast np.le]; norm_num
+  obtain ⟨K,k1,kh,kpow,kshort,klong⟩ := power_sieve_cutoff X W N s x2 scale wl wh ss
   let H := ⌊X^600⌋₊
   let E (z : ZMod N) := survivingPairs Q Z a D W z
   let w := markedPairWeight D W g
@@ -342,10 +422,6 @@ theorem critical_power_free_tail :
   have wp := (pow_pos xp 1999).trans_le wl
   have rp : 0<r := Real.sqrt_pos.mpr wp
   have dp : 0≤D := by linarith
-  have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
-  have kl : (K:ℝ)≤X^((3:ℝ)/10) := Nat.floor_le (by positivity)
-  have k1 : 1≤K := Nat.le_floor (by simpa using Real.one_le_rpow x1 (by norm_num : 0≤(3:ℝ)/10))
-  have kh : K≤H := Nat.floor_mono (by rw [←Real.rpow_natCast X 600]; exact Real.rpow_le_rpow_of_exponent_le x1 (by norm_num))
   have bb : (B:ℝ)≤2*W := Nat.floor_le (by positivity)
   have big : B≤Q^2 := critical_tail_cutoff x2 wp wh
   have Esub (z : ZMod N) : E z⊆markedTailPairs Q Z D W z := filter_subset ..
@@ -362,24 +438,25 @@ theorem critical_power_free_tail :
     exact Nat.le_floor (le_of_sq_le_sq sq (by positivity))
   have split (z : ZMod N) : V z=F z-S a z+(∑ d ∈ Ioc 1 K,R z d)+G z :=
     split_power_rows Q Z a _ K H D W z g (by omega) k1 kh wp right (data z)
-  have bound (b : ℕ) (bp : 1<b) (bx : (b:ℝ)≤X^((98:ℝ)/100)) :
-      ‖S b u-S b v‖/r≤C*X^((-48:ℝ)/100) :=
+  let M := X^((2:ℝ)/100)*(X^999/r)
+  have mp : 0≤M := by dsimp [M]; positivity
+  have bound (b : ℕ) (bp : 1<b) (bx : (b:ℝ)≤X^((198:ℝ)/100)) :
+      ‖S b u-S b v‖/r≤C*M :=
     row N b W D even x2 wl wh d1 dx bp bx u v hu hv g h hh prim left right unit
   have shared := bound a ap (ax.trans (Real.rpow_le_rpow_of_exponent_le x1 (by norm_num)))
-  have short (d : ℕ) (hd : d∈Ioc 1 K) : ‖R u d-R v d‖/r≤2*C*X^((-48:ℝ)/100) := by
+  have short (d : ℕ) (hd : d∈Ioc 1 K) : ‖R u d-R v d‖/r≤2*C*M := by
     obtain ⟨dpos,lim⟩ := mem_Ioc.mp hd
     let b := d^(2+s)
     have bp : 1<b := one_lt_pow₀ dpos (by omega)
-    have cube : (b:ℝ)≤X^((9:ℝ)/10) := calc
-      _ ≤ (d:ℝ)^3 := by dsimp only [b]; push_cast; exact pow_le_pow_right₀ (by exact_mod_cast dpos.le) (by omega)
-      _ ≤ (X^((3:ℝ)/10))^3 := pow_le_pow_left₀ (Nat.cast_nonneg _) ((by exact_mod_cast lim : (d:ℝ)≤K).trans kl) _
-      _ = _ := by rw [←Real.rpow_mul_natCast xp.le]; norm_num
-    have bx := cube.trans (Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (9:ℝ)/10≤98/100))
+    have power : (b:ℝ)≤X^((196:ℝ)/100) := by
+      dsimp only [b]; push_cast
+      exact (pow_le_pow_left₀ (Nat.cast_nonneg _) (by exact_mod_cast lim : (d:ℝ)≤K) _).trans kpow
+    have bx := power.trans (Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (196:ℝ)/100≤198/100))
     have lab := Nat.le_of_dvd (Nat.mul_pos (by omega : 0<a) (by omega : 0<b)) (Nat.lcm_dvd (dvd_mul_right a b) (dvd_mul_left b a))
     have lb : 1<a.lcm b := bp.trans_le (Nat.le_of_dvd (Nat.lcm_pos (by omega) (by omega)) (Nat.dvd_lcm_right a b))
-    have lx : ((a.lcm b:ℕ):ℝ)≤X^((98:ℝ)/100) := calc
+    have lx : ((a.lcm b:ℕ):ℝ)≤X^((198:ℝ)/100) := calc
       _ ≤ (a:ℝ)*b := by exact_mod_cast lab
-      _ ≤ X^((1:ℝ)/100)*X^((9:ℝ)/10) := mul_le_mul ax cube (Nat.cast_nonneg _) (by positivity)
+      _ ≤ X^((1:ℝ)/100)*X^((196:ℝ)/100) := mul_le_mul ax power (Nat.cast_nonneg _) (by positivity)
       _ ≤ _ := by rw [←Real.rpow_add xp]; exact Real.rpow_le_rpow_of_exponent_le x1 (by norm_num)
     have id : R u d-R v d=(μ d:ℂ)*((S b u-S b v)-(S (a.lcm b) u-S (a.lcm b) v)) := by
       dsimp only [R,E,w,S,b]; rw [surviving_divisor _ _ _ _ _ _ _ _ wp right,surviving_divisor _ _ _ _ _ _ _ _ wp right]; ring
@@ -389,12 +466,11 @@ theorem critical_power_free_tail :
     rw [add_div] at tri
     refine (mul_le_mul_of_nonneg_right m (by positivity)).trans ?_
     rw [one_mul]; linarith only [tri,bound b bp bx,bound _ lb lx]
-  have As : ‖A‖/r≤2*C*X^((-18:ℝ)/100) := calc
+  have As : ‖A‖/r≤2*C*X^((-48:ℝ)/100) := calc
     _ ≤ (∑ d ∈ Ioc 1 K,‖R u d-R v d‖)/r := div_le_div_of_nonneg_right (norm_sum_le ..) rp.le
-    _ ≤ ∑ _d ∈ Ioc 1 K,2*C*X^((-48:ℝ)/100) := by rw [sum_div]; exact sum_le_sum short
-    _ ≤ (K:ℝ)*(2*C*X^((-48:ℝ)/100)) := by simp only [sum_const,nsmul_eq_mul,Nat.card_Ioc]; gcongr; exact_mod_cast Nat.sub_le K 1
-    _ ≤ X^((3:ℝ)/10)*(2*C*X^((-48:ℝ)/100)) := by gcongr
-    _ = _ := by rw [mul_left_comm,←Real.rpow_add xp]; norm_num
+    _ ≤ ∑ _d ∈ Ioc 1 K,2*C*M := by rw [sum_div]; exact sum_le_sum short
+    _ ≤ (K:ℝ)*(2*C*M) := by simp only [sum_const,nsmul_eq_mul,Nat.card_Ioc]; gcongr; exact_mod_cast Nat.sub_le K 1
+    _ ≤ _ := by rw [mul_left_comm]; exact mul_le_mul_of_nonneg_left kshort (by positivity)
   have den : X^999≤r := (Real.le_sqrt (by positivity) wp.le).mpr ((by ring : (X^999)^2=X^1998).le.trans
     ((pow_le_pow_right₀ x1 (by decide : 1998≤1999)).trans wl))
   have logs : Real.log B≤200300*X^((1:ℝ)/100) := by
@@ -404,16 +480,13 @@ theorem critical_power_free_tail :
     rw [Real.log_pow] at lr
     have sm := Real.log_le_rpow_div xp.le (by norm_num : 0<(1:ℝ)/100)
     push_cast at lr; linarith only [lr,sm,Real.rpow_nonneg xp.le ((1:ℝ)/100)]
-  have bigcost (z : ZMod N) (hz : IsUnit z) : ‖G z‖/r≤4000000*X^((-8:ℝ)/100) := by
+  have bigcost (z : ZMod N) (hz : IsUnit z) : ‖G z‖/r≤4000000*X^((-46:ℝ)/100) := by
     have mpos := mul_nonneg (by positivity : 0≤2*D) (Real.log_natCast_nonneg B)
     have tail := large_power_rows z hz dp big (E z) (Esub z) w _ mpos
       (fun x hx => weight_cap g h hh prim right unit wp dp (Esub z hx)) K H s k1
     have Gnorm := (norm_sum_le (Ioc K H) (R z)).trans tail
-    refine (div_le_div_of_nonneg_right Gnorm rp.le).trans (long_scale_bound X W D N B K H s x2 wp np dx k1 ss
-      ?_ (Nat.floor_le (by positivity)) bb logs height den)
-    have floor := Nat.lt_floor_add_one (X^((3:ℝ)/10))
-    change X^((3:ℝ)/10)<(K:ℝ)+1 at floor
-    linarith only [floor,show (1:ℝ)≤K by exact_mod_cast k1]
+    exact (div_le_div_of_nonneg_right Gnorm rp.le).trans (long_scale_bound X W D N B K H s x2 wp np dx k1
+      (Nat.floor_le (by positivity)) bb logs klong den)
   have id : (F u-F v)-(V u-V v)=((S a u-S a v)-A)-(G u-G v) := by
     rw [split u,split v]; dsimp only [A]; rw [sum_sub_distrib]; ring
   change ‖(F u-F v)-(V u-V v)‖/r≤_
@@ -421,8 +494,10 @@ theorem critical_power_free_tail :
   have tri := (norm_sub_le ((S a u-S a v)-A) (G u-G v)).trans (add_le_add (norm_sub_le _ _) (norm_sub_le _ _))
   have raw := div_le_div_of_nonneg_right tri rp.le
   simp only [add_div] at raw
-  have first := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (-48:ℝ)/100≤-8/100)) cp.le
-  have second := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (-18:ℝ)/100≤-8/100)) (by positivity : 0≤2*C)
+  have rowSize : M≤X^((-48:ℝ)/100) := (le_mul_of_one_le_left mp (by exact_mod_cast k1 : (1:ℝ)≤K)).trans kshort
+  have cmp := Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (-48:ℝ)/100≤-46/100)
+  have first := mul_le_mul_of_nonneg_left (rowSize.trans cmp) cp.le
+  have second := mul_le_mul_of_nonneg_left cmp (show 0≤2*C by positivity)
   linarith only [raw,shared,As,bigcost u hu,bigcost v hv,first,second]
 
 #print axioms critical_power_free_tail
@@ -469,26 +544,8 @@ private lemma free_reindex {N : ℕ} [NeZero N] (Q Z a k : ℕ) (W D : ℝ) (u :
   apply sum_congr rfl; intro t _
   rw [mul_sum]; apply sum_congr rfl; intro p _; dsimp only [markedPairWeight]; ring
 
-private lemma height_of_power {N s : ℕ} [NeZero N] (W : ℝ) :
-    let X := (N:ℝ)^((1:ℝ)/1000)
-    s≤1 → W≤X^2001 → (s=0 → W≤(N:ℝ)^2*X^((4:ℝ)/10)) →
-    Real.sqrt W≤N*X^((2:ℝ)/10)*(X^((3:ℝ)/10))^s := by
-  intro X ss wh extra
-  have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
-  have xp := Real.rpow_pos_of_pos np ((1:ℝ)/1000)
-  change 0<X at xp
-  have scale : X^1000=(N:ℝ) := by dsimp only [X]; rw [←Real.rpow_mul_natCast np.le]; norm_num
-  apply Real.sqrt_le_iff.mpr; refine ⟨by positivity,?_⟩
-  interval_cases s
-  · simp only [mul_pow,←Real.rpow_mul_natCast xp.le]
-    convert extra rfl using 1; norm_num
-  · simp only [pow_one,mul_assoc,←Real.rpow_add xp,←scale,mul_pow]
-    refine wh.trans_eq ?_
-    rw [←Real.rpow_mul_natCast xp.le,←Real.rpow_natCast X 1000,←Real.rpow_mul_natCast xp.le,←Real.rpow_add xp,
-      ←Real.rpow_natCast X 2001]; norm_num
-
 /-- A uniform comparison of the original signed row with the filtered block
-table; s=1 covers every critical height and s=0 extends above N squared. -/
+table for squarefree and cubefree cofactors at every critical height. -/
 theorem critical_power_free_blocks :
     ∃ C : ℝ, 0<C ∧ ∀ (N a s : ℕ) [NeZero N] (W D : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
@@ -497,16 +554,16 @@ theorem critical_power_free_blocks :
     let B := ⌊2*W⌋₊
     let L := ⌊X⌋₊*N
     Even N → 2≤X → X^1999≤W → W≤X^2001 → 1≤D → D≤X^((1:ℝ)/100) →
-    1<a → (a:ℝ)≤X^((1:ℝ)/100) → s≤1 → (s=0 → W≤(N:ℝ)^2*X^((4:ℝ)/10)) →
+    1<a → (a:ℝ)≤X^((1:ℝ)/100) → s≤1 →
     ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
     MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
     ‖(signedMarkedBand Q B Z D W u g-signedMarkedBand Q B Z D W v g)-
       (powerFreeBlockTail Q B L Z a (2+s) D W u g-powerFreeBlockTail Q B L Z a (2+s) D W v g)‖/Real.sqrt W≤
-      C*X^((-8:ℝ)/100) := by
+      C*X^((-46:ℝ)/100) := by
   obtain ⟨C,cp,row⟩ := critical_power_free_tail
   refine ⟨C+6409600,by linarith,?_⟩
-  intro N a s inst W D X Q Z B L even x2 wl wh d1 dx ap ax ss extra u v hu hv g h hh prim left right unit
+  intro N a s inst W D X Q Z B L even x2 wl wh d1 dx ap ax ss u v hu hv g h hh prim left right unit
   have xp : 0<X := by linarith
   have x1 : 1≤X := by linarith
   have wp := (pow_pos xp 1999).trans_le wl
@@ -530,7 +587,7 @@ theorem critical_power_free_blocks :
     intro t ht
     obtain ⟨tp,lim⟩ := mem_Icc.mp (mem_filter.mp (mem_filter.mp ht).1).1
     exact ⟨tp,(Nat.le_div_iff_mul_le qp).mp lim,cofactorMu_bound (by linarith) t⟩
-  have primary := row N a s W D even x2 wl wh d1 dx ap ax ss (height_of_power W ss wh extra)
+  have primary := row N a s W D even x2 wl wh d1 dx ap ax ss
     u v hu hv g h hh prim left right unit
   change ‖(F u-F v)-(V u-V v)‖/Real.sqrt W≤_ at primary
   change ‖(F u-F v)-(M u-M v)‖/Real.sqrt W≤_
@@ -539,7 +596,7 @@ theorem critical_power_free_blocks :
   have tri := (norm_add_le ((F u-F v)-(V u-V v)) ((V u-M u)-(V v-M v))).trans (add_le_add (le_refl _) (norm_sub_le _ _))
   have raw := div_le_div_of_nonneg_right tri (Real.sqrt_nonneg W)
   simp only [add_div] at raw
-  have loss := Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (-48:ℝ)/100≤-8/100)
+  have loss := Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (-48:ℝ)/100≤-46/100)
   linarith only [raw,primary,one u hu,one v hv,loss]
 
 #print axioms critical_power_free_blocks
@@ -558,7 +615,7 @@ theorem mixed_power_free_packets :
     let W (j : ℕ) := (2:ℝ)^((j:ℝ)/2)
     Even N → ∀ (J : Finset ℕ) (D : ℕ → ℝ) (k : ℕ → ℕ) (s : ℕ → ℕ → ℕ)
       (u v : ℕ → ℕ → ZMod N) (g h : ℕ → ℕ → ℝ → ℂ),
-    (∀ j ∈ J, X^1999≤W j ∧ W j≤X^2001 ∧ 1≤D j ∧ D j≤X^((1:ℝ)/100) ∧ k j≤1 ∧ (k j=0 → W j≤(N:ℝ)^2*X^((4:ℝ)/10))) →
+    (∀ j ∈ J, X^1999≤W j ∧ W j≤X^2001 ∧ 1≤D j ∧ D j≤X^((1:ℝ)/100) ∧ k j≤1) →
     (∀ j ∈ J, ∀ n ∈ Icc 2 ⌊2*A⌋₊, 2≤s j n ∧ s j n≤n ∧ IsUnit (u j n) ∧ IsUnit (v j n) ∧
       MemLp (h j n) 2 volume ∧ (∀ l r, l≤r → g j n r-g j n l=∫ x in l..r,h j n x) ∧
       (∀ x, x≤1 → g j n x=0) ∧ (∀ x, 2≤x → g j n x=0) ∧ (∫ x, ‖h j n x‖^2)≤1) →
@@ -567,7 +624,7 @@ theorem mixed_power_free_packets :
          signedMarkedBand Q ⌊2*W j⌋₊ Z (D j) (W j) (v j n) (g j n))-
        (powerFreeBlockTail Q ⌊2*W j⌋₊ L Z (s j n) (2+k j) (D j) (W j) (u j n) (g j n)-
         powerFreeBlockTail Q ⌊2*W j⌋₊ L Z (s j n) (2+k j) (D j) (W j) (v j n) (g j n))‖/Real.sqrt (W j))
-      ≤ C*X^((-6:ℝ)/100) := by
+      ≤ C*X^((-44:ℝ)/100) := by
   obtain ⟨C,cp,row⟩ := critical_power_free_blocks
   refine ⟨C,cp,?_⟩
   have window := mixed_labels_fit_power ((1:ℝ)/100000) (by norm_num)
@@ -585,26 +642,26 @@ theorem mixed_power_free_packets :
        signedMarkedBand Q ⌊2*W j⌋₊ Z (D j) (W j) (v j n) (g j n))-
      (powerFreeBlockTail Q ⌊2*W j⌋₊ L Z (s j n) (2+k j) (D j) (W j) (u j n) (g j n)-
       powerFreeBlockTail Q ⌊2*W j⌋₊ L Z (s j n) (2+k j) (D j) (W j) (v j n) (g j n))‖/Real.sqrt (W j)
-  let f := X^((-40:ℝ)/100)
+  let f := X^((-2:ℝ)/100)
   have fp : 0<f := Real.rpow_pos_of_pos xp _
   have lift := heights J (fun j => ∑ n ∈ Icc 2 ⌊2*A⌋₊,E j n*f) (fun j hj => (packets j hj).2.1)
   have each (j) (hj : j∈J) : (∑ n ∈ Icc 2 ⌊2*A⌋₊,E j n*f)≤C*X^((-47:ℝ)/100) := by
     apply inputs
     intro n hn big _
     obtain ⟨sp,sn,hu,hv,hh,prim,left,right,unit⟩ := tests j hj n hn
-    obtain ⟨wl,wh,d1,dx,k1,extra⟩ := packets j hj
+    obtain ⟨wl,wh,d1,dx,k1⟩ := packets j hj
     have ax := (show (s j n:ℝ)≤⌊2*A⌋₊ by exact_mod_cast sn.trans (mem_Icc.mp hn).2).trans labels
-    have one := row N (s j n) (k j) (W j) (D j) even big wl wh d1 dx sp ax k1 extra
+    have one := row N (s j n) (k j) (W j) (D j) even big wl wh d1 dx sp ax k1
       (u j n) (v j n) hu hv (g j n) (h j n) hh prim left right unit
     refine (mul_le_mul_of_nonneg_right one fp.le).trans_eq ?_
-    change C*X^((-8:ℝ)/100)*X^((-40:ℝ)/100)=C*X^((-48:ℝ)/100)
+    change C*X^((-46:ℝ)/100)*X^((-2:ℝ)/100)=C*X^((-48:ℝ)/100)
     rw [mul_assoc,←Real.rpow_add xp]; norm_num
   have total := lift each
   simp_rw [←sum_mul] at total
   change (∑ j ∈ J,∑ n ∈ Icc 2 ⌊2*A⌋₊,E j n)≤_
   apply le_of_mul_le_mul_right (a:=f) _ fp
   refine total.trans_eq ?_
-  change C*X^((-46:ℝ)/100)=C*X^((-6:ℝ)/100)*X^((-40:ℝ)/100)
+  change C*X^((-46:ℝ)/100)=C*X^((-44:ℝ)/100)*X^((-2:ℝ)/100)
   rw [mul_assoc,←Real.rpow_add xp]; norm_num
 
 #print axioms mixed_power_free_packets

@@ -2686,7 +2686,7 @@ where both counts in row $d$ use $g_d$.
 \end{proposition}
 
 \begin{proof}
-For a divisor $1\le b\le X$ with $(b,N)=1$, put $s=b/W$,
+For a divisor $1\le b\le X^2$ with $(b,N)=1$, put $s=b/W$,
 $E=\lceil 2W/(RbN)\rceil$. The class sum on this divisor is
 \[
  A_b(u)=\sum_{R<p\le U}^{*}\log p
@@ -2725,7 +2725,7 @@ Thus the shifted difference is
 \[
  \ll E\bigl(X^{13}X^{983}+X^{-7}X^{1002}\bigr)\ll X^{998}.
 \]
-Restoring the rows and dividing by $\sqrt W\ge X^{999}\sqrt X$ gives
+Restoring the rows costs $O(X^{999})$ in absolute size for every $b\le X^2$. Dividing by $\sqrt W\ge X^{999}\sqrt X$ gives
 $O(X^{-1/2})$ per divisor.
 
 Expand $\mathbf1_{(t,F)=1}$ as $\sum_{b\mid(t,F)}\mu(b)$ and put $t=bk$.
@@ -2858,10 +2858,10 @@ additional divisor $a$ of the cofactor. With $z=(\log N)/400000$, write
              pt\equiv u\ (N),\ P^-(pt)>z}}
        (\log p) U_D(t)g(pt/W).
 \]
-For any integer $2\le a\le X^{98/100}$, any unit classes $u,v$ and
+For any integer $2\le a\le X^{198/100}$, any unit classes $u,v$ and
 $g\in H^1_0(1,2)$ with $\|g'\|_2\le1$, one has
 \[
-       |H_a(u)-H_a(v)|/\sqrt W\ll X^{-48/100}.
+       |H_a(u)-H_a(v)|/\sqrt W\ll X^{2/100}X^{999}/\sqrt W\le X^{-48/100}.
 \]
 Let $A=(\log N)^2(\log\log N)^4$ as in \cref{thm:small-input-gram}.
 For each label $2\le n\le2A$ choose $2\le a_n\le n$, two unit classes,
@@ -2880,7 +2880,7 @@ and cofactor. Several primes can belong to that class.
 
 \begin{proof}
 Put $B=\lfloor2W\rfloor$ and $R=\lceil X^{999}\rceil$. First prescribe
-$b\mid t$ with $1\le b\le X$, and allow every positive cofactor $t$ before sieving.
+$b\mid t$ with $1\le b\le X^2$, and allow every positive cofactor $t$ before sieving.
 For a product $m=bk$ the sum of the long Mangoldt marks is
 $\sum_{r\mid k,\ r>Q}\Lambda(r)$. By \cref{prop:shared-mark-complement}
 its replacement by ordinary prime marks in one unit class has absolute
@@ -2903,18 +2903,18 @@ Chebyshev's bounds $\psi(R)\ll R$ and
 $\psi(Q)-\vartheta(Q)\le2\sqrt Q\log Q$ make this $O(X^{999})$.
 For the primes set aside, writing $k=ph$ gives exactly the physical
 $b$-divisor row in the proof of \cref{prop:critical-mark-cutoff}.
-Its normalized two-class cost on $(R,Q]$ is $O(X^{-1/2})$. For nonunit
-$b$ the row is empty. Since $\sqrt W\ge X^{999}\sqrt X$, the full
-ordinary-prime difference above $Q$ with $b\mid t$ costs $O(X^{-1/2})$
-after normalization. When $b=1$ this auxiliary sum includes $t=1$.
+Its absolute two-class cost on $(R,Q]$ is $O(X^{999})$. For nonunit
+$b$ the row is empty. Also $X^{-107}\sqrt W\le X^{999}$ throughout the
+critical range. Thus the full ordinary-prime difference above $Q$ with
+$b\mid t$ has absolute size $O(X^{999})$. When $b=1$ this auxiliary sum includes $t=1$.
 
 Now let $F=\prod_{\ell\le z}\ell$ over primes, so $F\le X^{1/100}$.
 Since $p>Q>z$, the sieve on $pt$ is precisely $(t,F)=1$.
 For $a\mid t$ with $t>0$ one has $t\ge2$. When $t\le D$ its full
 divisor sum $U_D(t)$ vanishes. Expand the sieve over $e\mid F$ and
 $U_D$ over $d\le D$. The prescribed divisor in each term is
-$b=[a,d,e]\le aDF\le X$. Summing the absolute errors costs at most
-$DFX^{-1/2}\le X^{-48/100}$, up to an absolute constant.
+$b=[a,d,e]\le aDF\le X^2$. Summing the absolute errors and dividing
+by $\sqrt W$ gives $O(DFX^{999}/\sqrt W)$.
 Eventually $2A\le X^{1/100}$, and the number of half-dyadic critical
 packets is at most $X^{1/100}$ for large $N$, since their indices satisfy
 $j\le10\log N$. These bounds give the two sums.
@@ -2991,22 +2991,24 @@ and $\log(4W)\ll X^{1/100}$. The small-input and packet counts from
 \label[proposition]{prop:power-free-tail}
 In \cref{prop:critical-block-counts} take $2\le a\le X^{1/100}$.
 Let $\mathcal B_{a,k}(u,v)$ be its block sum restricted to cofactors
-$t$ for which $d^k\nmid t$ for every integer $d\ge2$. One may take
-$k=3$ throughout $X^{1999}\le W\le X^{2001}$. One may also take
-$k=2$ when $W\le N^2X^{4/10}$. In either case,
+$t$ for which $d^k\nmid t$ for every integer $d\ge2$. Both $k=2$ and $k=3$ are admissible
+throughout $X^{1999}\le W\le X^{2001}$, and
 \[
  \frac{|S(u)-S(v)-\mathcal B_{a,k}(u,v)|}{\sqrt W}
-       \ll X^{-8/100}.
+       \ll X^{-46/100}.
 \]
 For all sufficiently large even $N$, summing these absolute errors over
 every small input and every critical half-dyadic packet gives
-$O(X^{-6/100})$. The choice of $k$ may vary with the packet. The divisor,
+$O(X^{-44/100})$. The choice of $k$ may vary with the packet. The divisor,
 unit classes, tests and cutoffs have the same freedom as in
 \cref{prop:critical-block-counts}.
 \end{proposition}
 
 \begin{proof}
-Set $K=\lfloor X^{3/10}\rfloor$ and $H_*=\lfloor X^{600}\rfloor$.
+Put $H_*=\lfloor X^{600}\rfloor$ and choose the divisor cutoff at the packet height,
+\[
+ Y=\max\{1,X^{48/100}\sqrt W/N\},\qquad K=\lfloor Y^{1/(k-1)}\rfloor .
+\]
 First use actual primes and their original test values. Removing $a\mid t$
 costs $O(X^{-48/100})$ in the normalized class difference by
 \cref{prop:shared-row-cancellation}. On the remaining pairs expand
@@ -3017,9 +3019,10 @@ over primes. The term $d=1$ recovers the whole remaining row.
 
 For $2\le d\le K$, imposing $d^k\mid t$ and $a\nmid t$ gives the
 difference of the two prescribed-divisor rows for $d^k$ and $[a,d^k]$.
-Both divisors lie in $[2,X^{98/100}]$, since $aK^3\le X^{91/100}$.
-Thus the normalized two-class cost of these terms is
-$O(KX^{-48/100})=O(X^{-18/100})$.
+Since $\sqrt W/N\le X^{1/2}$, we have $Y\le X^{98/100}$ and
+$aK^k\le aY^2\le X^{197/100}$. Both divisors therefore lie in the
+range of \cref{prop:shared-row-cancellation}. Their total normalized
+two-class cost is $O(KX^{2/100}X^{999}/\sqrt W)=O(X^{-48/100})$. Here we use $K\le Y$, $\sqrt W\ge X^{999+1/2}$ and $N=X^{1000}$.
 
 For $d>K$ count in a single class. Every surviving product $m=pt\le B$
 determines its pair since $t<X^{999}<p$ and $p$ is prime. Also $d^2\le t$
@@ -3031,9 +3034,9 @@ $2D\log B$. Using $\sum_{d>K}d^{-k}\le K^{1-k}$, the normalized cost is
  \ll D\log B\left(\frac{\sqrt W}{NK^{k-1}}+
                           \frac{H_*}{\sqrt W}\right).
 \]
-For $k=3$ we have $\sqrt W/N\le X^{1/2}$, and for $k=2$ the extra
-height bound gives $\sqrt W/N\le X^{1/5}$. In both cases the first
-term in parentheses is $O(X^{-1/10})$. The second is at most $X^{-399}$.
+Since $Y^{1/(k-1)}\ge1$, its floor is at least half this value.
+Hence $K^{k-1}\ge Y/4$, and the first term in parentheses is
+at most $4X^{-48/100}$. The second is at most $X^{-399}$.
 Since $D\log B\ll X^{2/100}$ this gives the stated single-row loss.
 Freezing the surviving cofactors at the block endpoints costs
 $O(X^{-48/100})$ per class by the variation estimate in
@@ -3042,7 +3045,7 @@ The small-input and packet counts each cost at most $X^{1/100}$.
 \end{proof}
 
 For a small prime-power input $n$, take $a$ to be its prime base.
-This gives $(n,t)=1$ in the retained rows.
+Taking $k=2$ then leaves only squarefree products $pt$ with $(n,t)=1$, since $p>t$.
 
 \begin{proposition}[Variance of the signed counts in one critical packet]
 \label[proposition]{prop:critical-packet-variance}
@@ -3068,7 +3071,7 @@ $\bar H=\sum_i b_i([x_i]-1)$, and $V=\int_1^2|H(y)-\bar H|^2\,\ud y$.
 Then
 \[
  \left|\mathcal J_W(c)-\sqrt{V/W}\right|
-       \ll X^{-8/100}\sum_{n\in I}|c_n|.
+       \ll X^{-46/100}\sum_{n\in I}|c_n|.
 \]
 The normalized supremum for the combined block table equals $\sqrt{V/W}$
 exactly and is attained. With $z_m=[mL/W]$ and $M=\lfloor 2W/L\rfloor+1$,
@@ -3079,7 +3082,7 @@ the variance is the finite sum
 \]
 For the full small-input window and critical half-dyadic packets of
 \cref{prop:power-free-tail}, the sum of the absolute norm discrepancies
-is $O(X^{-6/100})$ for all sufficiently large even $N$ when $|c_n|\le1$.
+is $O(X^{-44/100})$ for all sufficiently large even $N$ when $|c_n|\le1$.
 The coefficients may depend on the packet.
 \end{proposition}
 
@@ -3096,7 +3099,7 @@ nonempty interval $(z_m,z_{m+1}]$, giving the finite formula.
 
 For every admissible $g$, \cref{prop:power-free-tail} bounds the normalized
 difference between the original and tabulated forms by
-$O(X^{-8/100}\sum_n|c_n|)$. Taking the supremum gives the upper bound.
+$O(X^{-46/100}\sum_n|c_n|)$. Taking the supremum gives the upper bound.
 Inserting the maximizing table test in the original form gives the
 lower bound. For bounded coefficients the counts of small inputs and
 critical packets each cost at most $X^{1/100}$.
