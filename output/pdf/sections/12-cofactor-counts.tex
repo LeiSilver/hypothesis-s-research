@@ -3177,11 +3177,33 @@ Uniformly for $X^{1999}\le W\le X^{2001}$ and $1\le D\le X^{1/100}$,
  \qquad
  \frac{|\Delta S_D-\Delta R_{a,y}|}{\sqrt W}\ll X^{-13/100}.
 \]
-For all sufficiently large even $N$, the second error summed over the
+For all sufficiently large even $N$, take $A=(\log N)^2(\log\log N)^4$
+and $Y=\lfloor2A\rfloor$. Let $C_Y(u)$ be the same positive count with
+$P^-(pt)>\max(z,Y)$ and no condition on $a$. The second estimate holds
+with $C_Y$ in place of $R_{a,y}$, uniformly in the two unit classes.
+For both comparisons, summing the absolute normalized errors over the
 small inputs and critical half-dyadic heights of
-\cref{prop:shared-row-cancellation} is $O(X^{-11/100})$.
-The cutoff may vary with the height, and the classes, test and divisor
-$2\le a\le n$ may vary with the height and small input $n$.
+\cref{prop:shared-row-cancellation} costs $O(X^{-11/100})$.
+The cutoff may vary with the height, and the classes, test and
+divisor $2\le a\le n$ may vary with both indices.
+
+In $C_Y$, each cofactor exceeds $Y$ and each product is coprime to
+every positive integer at most $Y$. If $pt\equiv\pm n\bmod N$,
+$1\le n\le Y$, and $hp\equiv\pm b\bmod N$ for $b\ge0$ and a positive
+integer $h$ with all prime factors at most $Y$, then
+\[
+                      bt+hn\ge N .
+\]
+Finally, form the product-cell variance $V^{(Y)}_{b,j}$ of
+\cref{prop:product-cell-variance} using the counts $C_Y$ at height $W_j$,
+and take $G=(\log N)^{12}$. With the same classes and coefficients in
+the original packet norm $\mathcal J_{W_j}$ and in the table,
+\[
+ \sum_j\left|\mathcal J_{W_j}(c_j)-
+       \sqrt{V^{(Y)}_{b,j}/W_j}\right|
+ \le C X^{-11/100}+\frac{352}{(\log N)^4}
+\]
+for an absolute $C$, every admissible choice of $D_j$, and $|c_{j,n}|\le1$.
 \end{proposition}
 
 \begin{proof}
@@ -3220,9 +3242,36 @@ $\exp(2\sqrt y)\le X^{1/100}$ and
 $T\ge \tfrac12 X^{32/100}\max(1,r^2/N^2)$, so
 $(r/N)\exp(2\sqrt y)/\sqrt T\le 2X^{-15/100}$.
 The endpoint term satisfies $Ty/r\le X^{4-999}$.
-Substituting these estimates and then using the first inequality gives
-the second. For large $N$ each of the two index sets in the final sum
-has size at most $X^{1/100}$ by \cref{prop:shared-row-cancellation}.
+Substitution gives the second estimate.
+
+To reach the full input window, put $\sigma=99/200$, $\beta=199/400$
+and $L=\log N$. In the omitted divisor sum use
+\[
+ \sum_{\substack{d\mid\prod_{\ell\le Y}\ell\\d>T}}\frac1d
+ \le T^{-\sigma}\prod_{\ell\le Y}(1+\ell^{\sigma-1}),
+\]
+where the products run over primes. The logarithm of the Euler product
+is at most $Y^\beta\sum_{m\ge1}m^{\sigma-1-\beta}$. This series converges.
+Eventually $Y\le L^{201/100}$, so $Y^\beta\le L^{39999/40000}=o(L)$.
+Since $T^{1/2-\sigma}\le X^{132/20000}$, the divisor mass is at most
+$X^{1/100}/\sqrt T$ for all sufficiently large $N$.
+Also $Y\le X^2$ eventually. These are the same two bounds used above for
+the density and endpoint errors. We may use $a=2$ throughout, since
+the screen now excludes every product divisible by $2$. Each index set
+in the aggregate error has size at most $X^{1/100}$ for large $N$.
+
+For a retained pair, $t>1$ and every prime factor of $pt$ exceeds $Y$.
+In particular $t\nmid hn$. The two congruences give
+$bt\equiv\pm hn\bmod N$. If $bt+hn<N$, the positive value $hn$ forces
+equality of the two absolute representatives, so $t\mid hn$, a contradiction.
+
+For a fixed packet, the triangle inequality bounds the difference of its
+two tested sums by the sum of the row errors weighted by $|c_{j,n}|$.
+This bound is uniform on the unit energy ball and hence also bounds the
+difference of the two norms. Summing over heights costs $O(X^{-11/100})$.
+The product-interval estimate in \cref{prop:product-cell-variance}
+applies to the common screened set at cutoff one with the same occupancy
+and weight bounds. It contributes the term $352/L^4$.
 \end{proof}
 
 For the projected test $F$ of \cref{thm:small-input-gram}, the coefficients

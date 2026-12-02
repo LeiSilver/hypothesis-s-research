@@ -22,6 +22,24 @@ private lemma short_signed_eq {N a b : ℕ} [NeZero N] (e f : Bool)
   · exact opposite (by linear_combination h)
   · exact same h
 
+/-- A mark with cofactor t can approach a signed rational class b/h only
+after the cross-products wrap around the modulus, unless t divides h*n. -/
+theorem marked_residue_separation {N : ℕ} [NeZero N] (p t n h b : ℕ) (e f : Bool)
+    (hp : 0<h) (np : 0<n) (indiv : ¬t∣h*n)
+    (row : (p:ZMod N)*t=(if e then (n:ZMod N) else -n))
+    (near : (p:ZMod N)*h=(if f then (b:ZMod N) else -b)) : N≤b*t+h*n := by
+  by_contra! short
+  have cross : (if e then ((h*n:ℕ):ZMod N) else -(h*n:ℕ))=
+      (if f then ((b*t:ℕ):ZMod N) else -(b*t:ℕ)) := by
+    calc
+      _ = (if e then (n:ZMod N) else -n)*h := by cases e <;> simp [mul_comm]
+      _ = (if f then (b:ZMod N) else -b)*t := by rw [←row,←near]; ring
+      _ = _ := by cases f <;> simp [mul_comm]
+  have eq := (short_signed_eq e f (Nat.mul_pos hp np) (by omega) cross).2
+  exact indiv (eq ▸ dvd_mul_left t b)
+
+#print axioms marked_residue_separation
+
 private lemma equal_base_gap {q i j : ℕ} (prime : q.Prime) (diff : i<j) : 2*q^i≤q^j := by
   calc
     _ ≤ q*q^i := Nat.mul_le_mul_right _ prime.two_le

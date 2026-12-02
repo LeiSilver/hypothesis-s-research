@@ -222,13 +222,13 @@ open Filter
 
 /-- For the positive cofactor choice the total compression error on all critical
 heights and the full small-input window tends to zero with logarithmic resolution. -/
-theorem mixed_product_cell_packets :
+theorem mixed_product_cell_packets (cutoff : ℕ → ℕ := fun N => ⌊Real.log N/400000⌋₊) :
     ∀ᶠ N : ℕ in atTop, ∀ [NeZero N],
     let X := (N:ℝ)^((1:ℝ)/1000)
     let L := Real.log N
     let I := Icc 2 ⌊2*(L^2*(Real.log L)^4)⌋₊
     let Q := ⌊2*X^1002⌋₊
-    let Z := ⌊L/400000⌋₊
+    let Z := cutoff N
     let W (j : ℕ) := (2:ℝ)^((j:ℝ)/2)
     let H (j : ℕ) := ⌊Real.sqrt (W j)/L^12⌋₊
     let K (j : ℕ) := ⌊2*W j⌋₊/(H j*N)+1

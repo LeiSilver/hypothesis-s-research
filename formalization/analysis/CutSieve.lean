@@ -1,6 +1,7 @@
 module
 
 public import SquarefreePacket
+public import Mathlib.Analysis.PSeries
 public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 
 /-! Cutting inclusion-exclusion by divisor size in a single unit progression. -/
@@ -130,6 +131,53 @@ private lemma sieve_euler_bound (F : Finset ℕ) (y : ℕ) (pr : ∀ p ∈ F, p.
       intro p _; linarith [Real.add_one_le_exp (1/Real.sqrt p)]
     _ = Real.exp (∑ p ∈ F, 1/Real.sqrt p) := (Real.exp_sum _ _).symm
     _ ≤ _ := Real.exp_le_exp.mpr cost
+
+
+/-- Reciprocal mass of divisors on the far side of the sieve cutoff. The
+constant is independent of the prime set and the two sieve parameters. -/
+theorem rankin_sieve_mass (s b : ℝ) (sp : 0≤s) (sb : s<b) :
+    ∃ K : ℝ, 0<K ∧ ∀ (D y : ℕ), 0<D → ∀ F : Finset ℕ,
+    (∀ p∈F, p.Prime ∧ p≤y) → ∀ S ⊆ F.powerset, (∀ t∈S, D<sieveProduct t) →
+      (∑ t∈S,1/(sieveProduct t:ℝ)) ≤ Real.exp (K*(y:ℝ)^b)/(D:ℝ)^s := by
+  let w (n : ℕ) := (n:ℝ)^(s-1-b)
+  have summ : Summable w := Real.summable_nat_rpow.mpr (by linarith)
+  have non (n : ℕ) : 0≤w n := Real.rpow_nonneg (Nat.cast_nonneg _) _
+  let K := 1+∑' n,w n
+  have kp : 0<K := by dsimp only [K]; linarith only [show 0≤∑' n,w n from tsum_nonneg non]
+  refine ⟨K,kp,?_⟩
+  intro D y dp F prime S sub large
+  have bp := sp.trans sb.le
+  have euler : (∏ p∈F, (1+(p:ℝ)^(s-1))) ≤ Real.exp (K*(y:ℝ)^b) := by
+    refine le_trans (b:=∏ p∈F, Real.exp ((p:ℝ)^(s-1))) ?_ ?_
+    · apply prod_le_prod₀ (fun p _ => by positivity)
+      intro p _; linarith only [Real.add_one_le_exp ((p:ℝ)^(s-1))]
+    rw [←Real.exp_sum]
+    apply Real.exp_le_exp.mpr
+    calc
+      _ ≤ ∑ p∈F,w p*(y:ℝ)^b := by
+        apply sum_le_sum; intro p hp
+        have pp : 0<(p:ℝ) := by exact_mod_cast (prime p hp).1.pos
+        calc
+          _ = w p*(p:ℝ)^b := by dsimp only [w]; rw [←Real.rpow_add pp]; congr 1; ring
+          _ ≤ _ := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow pp.le (by exact_mod_cast (prime p hp).2) bp) (non p)
+      _ ≤ K*(y:ℝ)^b := by
+        rw [←sum_mul]; apply mul_le_mul_of_nonneg_right _ (by positivity)
+        exact (summ.sum_le_tsum F (fun n _ => non n)).trans (by dsimp only [K]; linarith)
+  have dr : 0<(D:ℝ) := by exact_mod_cast dp
+  rw [le_div_iff₀ (Real.rpow_pos_of_pos dr _),sum_mul]
+  refine le_trans ?_ euler
+  rw [prod_one_add]
+  refine (sum_le_sum ?_).trans (sum_le_sum_of_subset_of_nonneg sub (fun _ _ _ => by positivity))
+  intro t ht
+  have tp : 0<(sieveProduct t:ℝ) := by exact_mod_cast dp.trans (large t ht)
+  rw [Real.finsetProd_rpow t (fun p : ℕ => (p:ℝ)) (fun _ _ => by positivity), ←Nat.cast_prod, ←sieveProduct]
+  calc
+    _ ≤ 1/(sieveProduct t:ℝ)*(sieveProduct t:ℝ)^s := by
+      apply mul_le_mul_of_nonneg_left _ (by positivity)
+      exact Real.rpow_le_rpow dr.le (by exact_mod_cast (large t ht).le) sp
+    _ = _ := by rw [Real.rpow_sub_one tp.ne']; ring
+
+#print axioms rankin_sieve_mass
 
 /-- Chebyshev's reciprocal-prime bound on one dyadic interval. -/
 theorem reciprocal_dyadic_block (F : Finset ℕ) (k : ℕ) (hk : 0<k)
@@ -276,6 +324,15 @@ private lemma packet_from_mass (B N D y : ℕ) (hN : 0<N) (hD : 0<D)
   simp only [sum_const,nsmul_eq_mul,mul_one]
   exact add_le_add (mul_le_mul_of_nonneg_left mass (by positivity)) ct
 
+theorem square_root_sieve_mass (D y : ℕ) (dp : 0<D) (F : Finset ℕ)
+    (pr : ∀ p∈F, p.Prime ∧ p≤y) (S : Finset (Finset ℕ)) (sub : S⊆F.powerset)
+    (large : ∀ t∈S, D<sieveProduct t) :
+    (∑ t∈S,1/(sieveProduct t:ℝ))≤Real.exp (2*Real.sqrt y)/Real.sqrt D :=
+  (boundary_mass D dp F S sub large).trans
+    (div_le_div_of_nonneg_right (sieve_euler_bound F y pr) (by positivity))
+
+#print axioms square_root_sieve_mass
+
 theorem rough_cutoff_packet (B N D y : ℕ) (hN : 0<N) (hD : 0<D)
     (F : Finset ℕ) (pr : ∀ p ∈ F, p.Prime ∧ p≤y) (u : ZMod N) (hu : IsUnit u)
     (E : Finset ℕ) (samples : ∀ m ∈ E, m≤B ∧ (m:ZMod N)=u) :
@@ -283,8 +340,7 @@ theorem rough_cutoff_packet (B N D y : ℕ) (hN : 0<N) (hD : 0<D)
       (B:ℝ)/N*(Real.exp (2*Real.sqrt y)/Real.sqrt D)+D*y := by
   refine packet_from_mass B N D y hN hD F pr _ ?_ u hu E samples
   intro T sub large
-  exact (boundary_mass D hD F T sub large).trans
-    (div_le_div_of_nonneg_right (sieve_euler_bound F y pr) (by positivity))
+  exact square_root_sieve_mass D y hD F pr T sub large
 
 #print axioms rough_cutoff_packet
 
@@ -559,6 +615,26 @@ private lemma sieve_clean_iff (F : Finset ℕ) (pr : ∀ p ∈ F, p.Prime) (m : 
 
 /-- Truncate the small-prime screen for a weighted family whose integer labels
 are distinct in one unit residue class. -/
+theorem indexed_sieve_rows_of_mass {ι : Type*} (B N T y : ℕ) (np : 0<N) (tp : 0<T)
+    (F : Finset ℕ) (prime : ∀ p∈F, p.Prime ∧ p≤y) (V : ℝ)
+    (mass : ∀ S ⊆ F.powerset, (∀ s∈S, T<sieveProduct s) → (∑ s∈S, 1/(sieveProduct s:ℝ))≤V) (u : ZMod N) (hu : IsUnit u)
+    (E : Finset ι) (f : ι → ℕ) (inj : Set.InjOn f ↑E)
+    (sample : ∀ i∈E, f i≤B ∧ (f i:ZMod N)=u) (w : ι → ℂ) (M : ℝ) (mp : 0≤M)
+    (weight : ∀ i∈E, ‖w i‖≤M) :
+    ‖(∑ i ∈ E.filter (fun i => ∀ p∈F, ¬p∣f i), w i) -
+      ∑ d ∈ (sieveProduct F).divisors.filter (fun d => d≤T), (μ d:ℂ) *
+        ∑ i ∈ E.filter (fun i => d∣f i), w i‖ ≤
+      M*((B:ℝ)/N*V+T*y) := by
+  classical
+  have e := weighted_cut_error M T F E f w weight
+  rw [sieve_moebius_rows F T (fun p hp => (prime p hp).1) (fun d => ∑ i ∈ E.filter (fun i => d∣f i), w i)] at e
+  have count := packet_from_mass B N T y np tp F prime V mass u hu (E.image f) (by
+    intro m hm; obtain ⟨i,hi,rfl⟩ := mem_image.mp hm; exact sample i hi)
+  rw [sum_image inj] at count
+  exact e.trans (mul_le_mul_of_nonneg_left count mp)
+
+#print axioms indexed_sieve_rows_of_mass
+
 theorem indexed_rough_sieve_rows {ι : Type*} (B N T y : ℕ) (np : 0<N) (tp : 0<T)
     (F : Finset ℕ) (prime : ∀ p∈F, p.Prime ∧ p≤y) (u : ZMod N) (hu : IsUnit u)
     (E : Finset ι) (f : ι → ℕ) (inj : Set.InjOn f ↑E)
@@ -568,13 +644,9 @@ theorem indexed_rough_sieve_rows {ι : Type*} (B N T y : ℕ) (np : 0<N) (tp : 0
       ∑ d ∈ (sieveProduct F).divisors.filter (fun d => d≤T), (μ d:ℂ) *
         ∑ i ∈ E.filter (fun i => d∣f i), w i‖ ≤
       M*((B:ℝ)/N*(Real.exp (2*Real.sqrt y)/Real.sqrt T)+T*y) := by
-  classical
-  have e := weighted_cut_error M T F E f w weight
-  rw [sieve_moebius_rows F T (fun p hp => (prime p hp).1) (fun d => ∑ i ∈ E.filter (fun i => d∣f i), w i)] at e
-  have count := rough_cutoff_packet B N T y np tp F prime u hu (E.image f) (by
-    intro m hm; obtain ⟨i,hi,rfl⟩ := mem_image.mp hm; exact sample i hi)
-  rw [sum_image inj] at count
-  exact e.trans (mul_le_mul_of_nonneg_left count mp)
+  apply indexed_sieve_rows_of_mass B N T y np tp F prime _ _ u hu E f inj sample w M mp weight
+  intro S sub large
+  exact square_root_sieve_mass T y tp F prime S sub large
 
 #print axioms indexed_rough_sieve_rows
 
