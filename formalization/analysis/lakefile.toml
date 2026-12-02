@@ -1,6 +1,6 @@
 name = "hypothesis_s_analysis"
 version = "0.1.0"
-defaultTargets = ["CofactorRows", "RoughPrimePacket", "SquarefreePacket", "CutSieve", "SemiprimePacket", "SemiprimeDensity", "SignedCofactor", "VaughanPacket", "PrimeProduct", "RoughComposite", "InverseCompletion", "InverseBox", "VaughanInverse", "PrimeInverse", "PacketVariance"]
+defaultTargets = ["CofactorRows", "RoughPrimePacket", "SemiprimeDensity", "RoughComposite", "ProductCellVariance"]
 
 [[require]]
 name = "mathlib"
@@ -81,3 +81,6 @@ name = "PowerFreePrimeTail"
 
 [[lean_lib]]
 name = "PacketVariance"
+
+[[lean_lib]]
+name = "ProductCellVariance"

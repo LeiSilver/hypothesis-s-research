@@ -37,38 +37,40 @@ private lemma block_count_cap {N : ℕ} [NeZero N] (Q H j : ℕ) (c : ZMod N) :
         _ = q := Nat.mod_add_div ..)
   simpa using cast
 
-private noncomputable def totalVar (f : ℕ → ℂ) (k : ℕ) : ℝ := ∑ i ∈ range k,‖f (i+1)-f i‖
+@[expose] noncomputable def gridVariation (f : ℕ → ℂ) (k : ℕ) : ℝ := ∑ i ∈ range k,‖f (i+1)-f i‖
 
-private lemma path_bound (f : ℕ → ℂ) {k l : ℕ} (kl : k≤l) :
-    ‖f l-f k‖≤totalVar f l-totalVar f k := by
+lemma grid_variation_path (f : ℕ → ℂ) {k l : ℕ} (kl : k≤l) :
+    ‖f l-f k‖≤gridVariation f l-gridVariation f k := by
   induction l,kl using Nat.le_induction with
   | base => simp
   | succ l _ ih =>
     have tri : ‖f (l+1)-f k‖≤‖f (l+1)-f l‖+‖f l-f k‖ := by
       simpa using norm_sub_le_norm_sub_add_norm_sub (f (l+1)) (f l) (f k)
-    simp only [totalVar,sum_range_succ] at ih ⊢
+    simp only [gridVariation,sum_range_succ] at ih ⊢
     linarith
+
+#print axioms grid_variation_path
 
 private lemma freeze_blocks {N : ℕ} [NeZero N] (Q H J : ℕ) (c : ZMod N) (f : ℕ → ℂ) :
     let L := H*N
     let P := criticalBlockPrimes Q L
     ‖(∑ j ∈ range J, ∑ p ∈ P j c,f p)-
-       ∑ j ∈ range J,((P j c).card:ℂ)*f ((j+1)*L)‖ ≤ (H+1:ℕ)*totalVar f (J*L) := by
+       ∑ j ∈ range J,((P j c).card:ℂ)*f ((j+1)*L)‖ ≤ (H+1:ℕ)*gridVariation f (J*L) := by
   intro L P
-  have mono : Monotone (totalVar f) := by
+  have mono : Monotone (gridVariation f) := by
     intro a b le
     exact sum_le_sum_of_subset_of_nonneg (range_mono le) (fun _ _ _ => norm_nonneg _)
   have one (j : ℕ) : ‖(∑ p ∈ P j c,f p)-((P j c).card:ℂ)*f ((j+1)*L)‖≤
-      (H+1:ℕ)*(totalVar f ((j+1)*L)-totalVar f (j*L)) := by
+      (H+1:ℕ)*(gridVariation f ((j+1)*L)-gridVariation f (j*L)) := by
     rw [← nsmul_eq_mul,← sum_const,← sum_sub_distrib]
     have delta := sub_nonneg.mpr (mono (Nat.mul_le_mul_right L (Nat.le_succ j)))
     calc
       _ ≤ ∑ p ∈ P j c,‖f p-f ((j+1)*L)‖ := norm_sum_le _ _
-      _ ≤ ∑ _p ∈ P j c,(totalVar f ((j+1)*L)-totalVar f (j*L)) := by
+      _ ≤ ∑ _p ∈ P j c,(gridVariation f ((j+1)*L)-gridVariation f (j*L)) := by
         apply sum_le_sum; intro p hp
         have ⟨lo,hi⟩ := mem_Ioc.mp (mem_filter.mp hp).1
         rw [norm_sub_rev]
-        exact (path_bound f hi).trans (sub_le_sub_left (mono lo.le) _)
+        exact (grid_variation_path f hi).trans (sub_le_sub_left (mono lo.le) _)
       _ ≤ _ := by
         rw [sum_const,nsmul_eq_mul]
         exact mul_le_mul_of_nonneg_right (by exact_mod_cast block_count_cap Q H j c) delta
@@ -77,23 +79,34 @@ private lemma freeze_blocks {N : ℕ} [NeZero N] (Q H J : ℕ) (c : ZMod N) (f :
   rw [← mul_sum]
   congr 1
   induction J with
-  | zero => simp [totalVar]
+  | zero => simp [gridVariation]
   | succ j ih => rw [sum_range_succ,ih]; ring
+
+/-- Total variation of unit-energy samples on a grid of length at most four. -/
+lemma grid_variation_of_energy (g v : ℝ → ℂ) (hv : MemLp v 2 volume)
+    (prim : ∀ a b, a≤b → g b-g a=∫ x in a..b,v x)
+    (unit : (∫ x, ‖v x‖^2)≤1) (s : ℝ) (sn : 0≤s) (U : ℕ) (us : (U:ℝ)*s≤4) :
+    gridVariation (fun k => g ((k:ℝ)*s)) U≤2 := by
+  let b (k : ℕ) := g ((k:ℝ)*s)
+  change (∑ k ∈ range U, ‖b (k+1)-b k‖)≤2
+  have cs := sq_sum_le_card_mul_sum_sq (s:=range U) (f:=fun k => ‖b (k+1)-b k‖)
+  rw [card_range] at cs
+  have e := sampled_shift_energy g v hv prim U 0 s s sn le_rfl
+  have diff (k : ℕ) : ‖g (0+k*s+s)-g (0+k*s)‖=‖b (k+1)-b k‖ := by dsimp [b]; push_cast; ring_nf
+  simp_rw [diff] at e
+  have limit := (mul_le_mul_of_nonneg_left (e.trans ((mul_le_mul_of_nonneg_left unit sn).trans_eq (mul_one _))) (Nat.cast_nonneg U)).trans us
+  nlinarith only [cs,limit,sq_nonneg ((∑ k ∈ range U, ‖b (k+1)-b k‖)-2)]
+
+#print axioms grid_variation_of_energy
 
 private lemma log_test_variation (g v : ℝ → ℂ) (hv : MemLp v 2 volume)
     (prim : ∀ a b, a≤b → g b-g a=∫ x in a..b,v x) (right : ∀ x, 2≤x → g x=0)
     (unit : (∫ x, ‖v x‖^2)≤1) (s : ℝ) (sn : 0≤s) (U : ℕ) (up : 1≤U) (us : (U:ℝ)*s≤4) :
-    totalVar (fun p => (Real.log p:ℂ)*g ((p:ℝ)*s)) U ≤ 4*Real.log U := by
+    gridVariation (fun p => (Real.log p:ℂ)*g ((p:ℝ)*s)) U ≤ 4*Real.log U := by
   let a (k : ℕ) := Real.log k
   let b (k : ℕ) := g ((k:ℝ)*s)
-  have variation : ∑ k ∈ range U, ‖b (k+1)-b k‖≤2 := by
-    have cs := sq_sum_le_card_mul_sum_sq (s:=range U) (f:=fun k => ‖b (k+1)-b k‖)
-    rw [card_range] at cs
-    have e := sampled_shift_energy g v hv prim U 0 s s sn le_rfl
-    have diff (k : ℕ) : ‖g (0+k*s+s)-g (0+k*s)‖=‖b (k+1)-b k‖ := by dsimp [b]; push_cast; ring_nf
-    simp_rw [diff] at e
-    have limit := (mul_le_mul_of_nonneg_left (e.trans ((mul_le_mul_of_nonneg_left unit sn).trans_eq (mul_one _))) (Nat.cast_nonneg U)).trans us
-    nlinarith only [cs,limit,sq_nonneg ((∑ k ∈ range U, ‖b (k+1)-b k‖)-2)]
+  have variation : ∑ k ∈ range U, ‖b (k+1)-b k‖≤2 :=
+    grid_variation_of_energy g v hv prim unit s sn U us
   have inc (k : ℕ) : 0≤a (k+1)-a k := by
     by_cases hz : k=0
     · simp [a,hz]
@@ -189,10 +202,10 @@ theorem progression_block_error {N : ℕ} [NeZero N] (Q H t : ℕ) (W : ℝ) (c 
   change ‖(∑ p ∈ primeSlice Q U c,f p)-_‖≤_ at raw
   rw [← extend] at raw
   have variation := log_test_variation g v hv prim right unit ((t:ℝ)/W) (by positivity) U up us
-  have change : ‖ordinaryTailRow Q B t W c g-countTailRow Q B L t W c g‖≤((H+1:ℕ):ℝ)*totalVar f U := by
+  have change : ‖ordinaryTailRow Q B t W c g-countTailRow Q B L t W c g‖≤((H+1:ℕ):ℝ)*gridVariation f U := by
     simpa only [ordinaryTailRow,countTailRow,f,J,U,L,mul_assoc,mul_div_assoc] using raw
   have logs := Real.log_le_log (by exact_mod_cast up : 0<(U:ℝ)) ub
-  have vcap : totalVar f U≤4*Real.log (4*W) := variation.trans (mul_le_mul_of_nonneg_left logs (by norm_num))
+  have vcap : gridVariation f U≤4*Real.log (4*W) := variation.trans (mul_le_mul_of_nonneg_left logs (by norm_num))
   exact change.trans (by push_cast; exact mul_le_mul_of_nonneg_left vcap (by positivity))
 
 #print axioms progression_block_error

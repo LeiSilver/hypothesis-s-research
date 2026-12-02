@@ -2,7 +2,7 @@
 
 The standalone files import Lean core. The tables below identify the result each one checks in the [manuscript](../output/pdf/hypothesis_s_paper.pdf). The full proofs of Theorems 12.48–12.50 are in the manuscript. The Hardy-space operator and the two limits in Theorem 12.2 remain outside the formalization.
 
-## Critical prime cutoff and surviving marks (Propositions 12.65–12.71)
+## Critical prime cutoff and surviving marks (Propositions 12.65–12.72)
 
 | Step | Lean statement and scope |
 | --- | --- |
@@ -18,6 +18,7 @@ The standalone files import Lean core. The tables below identify the result each
 | Prime counts in fixed blocks | `surviving_band_by_cofactor` transposes the original surviving band. `critical_signed_block_table` bounds the two-class approximation error, and `mixed_block_table_packets` sums it over small inputs and critical heights. [CriticalPrimeBlocks.lean](analysis/CriticalPrimeBlocks.lean) |
 | Power-free cofactors | `critical_power_free_tail` estimates the signed row with an exact power-free sieve. `critical_power_free_blocks` gives the height ranges for squarefree and cubefree cofactors in the same table, and `mixed_power_free_packets` checks the total loss. [PowerFreePrimeTail.lean](analysis/PowerFreePrimeTail.lean) |
 | Packet variance | `packet_profile_duality` constructs a maximizing energy test. `power_table_product_grid` computes its squared table norm on the common product grid. `critical_signed_packet_variance` and `mixed_packet_variances` bound the discrepancy for the original signed tails. [PacketVariance.lean](analysis/PacketVariance.lean) |
+| Weighted counts in product intervals | `product_cell_freezing` bounds the sampling error on any subset of a physical row. `signed_product_cell_variance` controls the original packet norm and the number of intervals. `mixed_product_cell_packets` checks the logarithmic resolution and summed error over the full critical family at $D=1$. [ProductCellVariance.lean](analysis/ProductCellVariance.lean) |
 
 [CofactorRows.lean](analysis/CofactorRows.lean) uses mathlib to prove both estimates of Proposition 12.51. `packet_mark_discrepancy` gives the weighted bound for arbitrary pairs of residues and `fourth_power_mark_band` proves the normalized bound at $W=N^4$ with the stated ranges of $R$ and $Z$. The same file verifies enumeration of each residue class and vanishing of every omitted sample.
 

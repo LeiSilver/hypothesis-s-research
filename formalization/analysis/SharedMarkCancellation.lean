@@ -635,6 +635,30 @@ theorem mixed_prime_base_filter {n t : ℕ} (hn : IsPrimePow n) :
 
 #print axioms mixed_prime_base_filter
 
+/-- Number of half-dyadic heights under the upper critical cutoff. -/
+lemma critical_height_count (N : ℕ) (logpos : 1≤Real.log N) (J : Finset ℕ)
+    (heights : ∀ j∈J,(2:ℝ)^((j:ℝ)/2)≤((N:ℝ)^((1:ℝ)/1000))^2001) :
+    (J.card:ℝ)≤10*Real.log N+1 := by
+  let X := (N:ℝ)^((1:ℝ)/1000)
+  have np : 0<(N:ℝ) := by
+    by_contra! hz; have eq := le_antisymm hz (Nat.cast_nonneg N); rw [eq] at logpos; norm_num at logpos
+  have logX : Real.log X=Real.log N/1000 := by dsimp only [X]; rw [Real.log_rpow np]; ring
+  have half : (1:ℝ)/2≤Real.log 2 := by
+    have h := Real.log_le_sub_one_of_pos (by norm_num : 0<(2:ℝ)⁻¹)
+    rw [Real.log_inv] at h; linarith
+  have sub : J⊆range (⌊10*Real.log N⌋₊+1) := by
+    intro j hj
+    have log := Real.log_le_log (Real.rpow_pos_of_pos (by norm_num : (0:ℝ)<2) _) (heights j hj)
+    change Real.log ((2:ℝ)^((j:ℝ)/2))≤Real.log (X^2001) at log
+    rw [Real.log_rpow (by norm_num),Real.log_pow,logX] at log
+    have mul := mul_le_mul_of_nonneg_left half (div_nonneg (Nat.cast_nonneg j) (by norm_num : (0:ℝ)≤2))
+    exact mem_range.mpr (Nat.lt_succ_of_le (Nat.le_floor (by push_cast at log; linarith only [log,mul,logpos])))
+  have c : J.card≤⌊10*Real.log N⌋₊+1 := by simpa using card_le_card sub
+  have r : (J.card:ℝ)≤(⌊10*Real.log N⌋₊:ℝ)+1 := by exact_mod_cast c
+  linarith only [r,Nat.floor_le (by linarith : 0≤10*Real.log N)]
+
+#print axioms critical_height_count
+
 /-- Sum a uniform small-input error over the half-dyadic critical heights. -/
 theorem sum_mixed_packet_errors {C : ℝ} (cp : 0≤C) :
     ∀ᶠ N : ℕ in atTop, ∀ [NeZero N],
@@ -651,26 +675,13 @@ theorem sum_mixed_packet_errors {C : ℝ} (cp : 0≤C) :
   intro inst X W J E heights rows
   have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
   have xp : 0<X := Real.rpow_pos_of_pos np _
-  have logX : Real.log X=Real.log N/1000 := by dsimp only [X]; rw [Real.log_rpow np]; ring
-  have half : (1:ℝ)/2≤Real.log 2 := by
-    have h := Real.log_le_sub_one_of_pos (by norm_num : 0<(2:ℝ)⁻¹)
-    rw [Real.log_inv] at h; linarith
   have lc : Real.log N≤(1/20)*X^((1:ℝ)/100) := by
     change ‖Real.log N ^ (1:ℝ)‖≤1/20*‖(N:ℝ)^((1:ℝ)/100000)‖ at small
     rw [Real.rpow_one,Real.norm_eq_abs,abs_of_nonneg (by linarith),Real.norm_eq_abs,
       abs_of_nonneg (Real.rpow_nonneg np.le _)] at small
     dsimp only [X]; rw [← Real.rpow_mul np.le]; norm_num at small ⊢; exact small
-  have sub : J⊆range (⌊10*Real.log N⌋₊+1) := by
-    intro j hj
-    have log := Real.log_le_log (Real.rpow_pos_of_pos (by norm_num : (0:ℝ)<2) _) (heights j hj)
-    change Real.log ((2:ℝ)^((j:ℝ)/2))≤Real.log (X^2001) at log
-    rw [Real.log_rpow (by norm_num),Real.log_pow,logX] at log
-    have mul := mul_le_mul_of_nonneg_left half (div_nonneg (Nat.cast_nonneg j) (by norm_num : (0:ℝ)≤2))
-    exact mem_range.mpr (Nat.lt_succ_of_le (Nat.le_floor (by push_cast at log; linarith only [log,mul,logpos])))
   have card : (J.card:ℝ)≤X^((1:ℝ)/100) := by
-    have c : J.card≤⌊10*Real.log N⌋₊+1 := by simpa using card_le_card sub
-    have r : (J.card:ℝ)≤(⌊10*Real.log N⌋₊:ℝ)+1 := by exact_mod_cast c
-    linarith only [r,Nat.floor_le (by linarith : 0≤10*Real.log N),lc,logpos]
+    linarith only [critical_height_count N logpos J heights,lc,logpos]
   calc
     _ ≤ ∑ _j ∈ J,C*X^((-47:ℝ)/100) := sum_le_sum rows
     _ = (J.card:ℝ)*(C*X^((-47:ℝ)/100)) := by simp [nsmul_eq_mul]

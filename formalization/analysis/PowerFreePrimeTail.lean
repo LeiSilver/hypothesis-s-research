@@ -74,31 +74,52 @@ private lemma shared_as_pairs {N : ℕ} (Q Z a : ℕ) (D W : ℝ) (u : ZMod N) (
       fun h => ok ⟨h.1.1,h.2,h.1.2.1,h.1.2.2.1⟩
     simp [ok,fail]
 
+/-- The full signed prime row evaluated at its actual product locations. -/
+lemma signed_tail_as_pairs {N : ℕ} (Q Z : ℕ) (D W : ℝ) (u : ZMod N) (g : ℝ → ℂ)
+    (wp : 0<W) (right : ∀ x,2≤x → g x=0) :
+    signedMarkedBand Q ⌊2*W⌋₊ Z D W u g =
+      ∑ x ∈ markedTailPairs Q Z D W u, markedPairWeight D W g x := by
+  simpa [sharedPrimeTail,signedMarkedBand] using shared_as_pairs Q Z 1 D W u g wp right
+
+#print axioms signed_tail_as_pairs
+
+private lemma pair_properties {N Q Z : ℕ} {D W : ℝ} {u : ZMod N}
+    (dp : 0≤D) (large : ⌊2*W⌋₊≤Q^2) (x : ℕ × ℕ) (hx : x∈markedTailPairs Q Z D W u) :
+    Q<x.1 ∧ x.1.Prime ∧ 0<x.2 ∧ x.2≤Q ∧ ((x.1*x.2:ℕ):ZMod N)=u ∧ x.1*x.2≤⌊2*W⌋₊ := by
+  obtain ⟨rect,dt,_,eq,cap⟩ := mem_filter.mp hx
+  obtain ⟨bound,pr,_⟩ := mem_filter.mp (mem_product.mp rect).1
+  have cut := (mem_Ioc.mp bound).1
+  have tp : 0<x.2 := by exact_mod_cast dp.trans_lt dt
+  have side : x.2≤Q := by
+    by_contra! lt
+    have h := Nat.mul_lt_mul_of_lt_of_lt cut lt
+    rw [← sq] at h; exact h.not_ge (cap.trans large)
+  exact ⟨cut,pr,tp,side,by simpa only [Nat.cast_mul] using eq,cap⟩
+
+/-- A product below the square of the large-prime cutoff determines its pair. -/
+lemma marked_product_injective {N Q Z : ℕ} {D W : ℝ} (u : ZMod N)
+    (dp : 0≤D) (large : ⌊2*W⌋₊≤Q^2) :
+    Set.InjOn (fun x : ℕ × ℕ => x.1*x.2) ↑(markedTailPairs Q Z D W u) := by
+  have props := pair_properties (u:=u) (Z:=Z) dp large
+  intro x hx y hy eq
+  obtain ⟨cut,pr,_,_,_,_⟩ := props x hx
+  obtain ⟨_,other,_,side,_,_⟩ := props y hy
+  have dv : x.1∣y.1*y.2 := by change x.1*x.2=y.1*y.2 at eq; rw [← eq]; exact dvd_mul_right _ _
+  have same : x.1=y.1 := (Nat.prime_dvd_prime_iff_eq pr other).mp ((pr.dvd_mul.mp dv).resolve_right
+    (fun d => cut.not_ge ((Nat.le_of_dvd (props y hy).2.2.1 d).trans side)))
+  apply Prod.ext same
+  exact Nat.eq_of_mul_eq_mul_left pr.pos (by change x.1*x.2=y.1*y.2 at eq; rwa [← same] at eq)
+
+#print axioms marked_product_injective
+
 private lemma power_row_card {N Q Z m : ℕ} [NeZero N] {D W : ℝ} (u : ZMod N) (hu : IsUnit u)
     (dp : 0≤D) (mp : 0<m) (large : ⌊2*W⌋₊≤Q^2)
     (E : Finset (ℕ × ℕ)) (sub : E⊆markedTailPairs Q Z D W u) (divs : ∀ x∈E,m∣x.2) :
     (E.card:ℝ)≤(⌊2*W⌋₊:ℝ)/(N*m)+1 := by
   classical
   let f (x : ℕ × ℕ) := x.1*x.2
-  have props (x) (hx : x∈E) : Q<x.1 ∧ x.1.Prime ∧ 0<x.2 ∧ x.2≤Q ∧ (f x:ZMod N)=u ∧ f x≤⌊2*W⌋₊ := by
-    obtain ⟨rect,dt,_,eq,cap⟩ := mem_filter.mp (sub hx)
-    obtain ⟨bound,pr,_⟩ := mem_filter.mp (mem_product.mp rect).1
-    have cut := (mem_Ioc.mp bound).1
-    have tp : 0<x.2 := by exact_mod_cast dp.trans_lt dt
-    have side : x.2≤Q := by
-      by_contra! lt
-      have h := Nat.mul_lt_mul_of_lt_of_lt cut lt
-      rw [← sq] at h; exact h.not_ge (cap.trans large)
-    exact ⟨cut,pr,tp,side,by simpa [f] using eq,cap⟩
-  have inj : Set.InjOn f ↑E := by
-    intro x hx y hy eq
-    obtain ⟨cut,pr,_,_,_,_⟩ := props x hx
-    obtain ⟨_,other,_,side,_,_⟩ := props y hy
-    have dv : x.1∣y.1*y.2 := by change x.1∣f y; rw [← eq]; exact dvd_mul_right _ _
-    have same : x.1=y.1 := (Nat.prime_dvd_prime_iff_eq pr other).mp ((pr.dvd_mul.mp dv).resolve_right
-      (fun d => cut.not_ge ((Nat.le_of_dvd (props y hy).2.2.1 d).trans side)))
-    apply Prod.ext same
-    exact Nat.eq_of_mul_eq_mul_left pr.pos (by change x.1*x.2=y.1*y.2 at eq; rwa [← same] at eq)
+  have props (x) (hx : x∈E) := pair_properties dp large x (sub hx)
+  have inj : Set.InjOn f ↑E := (marked_product_injective u dp large).mono sub
   by_cases ne : E.Nonempty
   · obtain ⟨x,hx⟩ := ne
     have md (x) (hx : x∈E) := (divs x hx).trans (dvd_mul_left x.2 x.1)
@@ -184,6 +205,23 @@ private lemma power_expansion (E : Finset (ℕ × ℕ)) (w : ℕ × ℕ → ℂ)
 
 @[expose] noncomputable def survivingPairs {N : ℕ} (Q Z a : ℕ) (D W : ℝ) (u : ZMod N) :=
   (markedTailPairs Q Z D W u).filter (fun x => ¬a∣x.2)
+
+/-- The critical large-prime cutoff exceeds the square root of the whole packet. -/
+lemma critical_tail_cutoff {X W : ℝ} (x2 : 2≤X) (wp : 0<W) (wh : W≤X^2001) :
+    ⌊2*W⌋₊≤⌊2*X^1002⌋₊^2 := by
+  let Q := ⌊2*X^1002⌋₊
+  let B := ⌊2*W⌋₊
+  have x1 : 1≤X := by linarith
+  have xp : 0<X := by linarith
+  have qb : X^1002≤(Q:ℝ) := by
+    have cut := Nat.lt_floor_add_one (2*X^1002)
+    change 2*X^1002<(Q:ℝ)+1 at cut; linarith only [cut,one_le_pow₀ x1 (n:=1002)]
+  have bb : (B:ℝ)≤2*W := Nat.floor_le (by positivity)
+  have b2 : (B:ℝ)≤X^2002 := bb.trans ((mul_le_mul x2 wh wp.le xp.le).trans_eq (by ring))
+  have pq := pow_le_pow_left₀ (pow_nonneg xp.le 1002) qb 2
+  exact_mod_cast (b2.trans ((pow_le_pow_right₀ x1 (by decide : 2002≤2004)).trans ((by ring : X^2004=(X^1002)^2).le.trans pq)))
+
+#print axioms critical_tail_cutoff
 
 /-- The original signed prime tail in one class after removing shared cofactors
 and cofactors divisible by a nontrivial kth power. -/
@@ -308,14 +346,8 @@ theorem critical_power_free_tail :
   have kl : (K:ℝ)≤X^((3:ℝ)/10) := Nat.floor_le (by positivity)
   have k1 : 1≤K := Nat.le_floor (by simpa using Real.one_le_rpow x1 (by norm_num : 0≤(3:ℝ)/10))
   have kh : K≤H := Nat.floor_mono (by rw [←Real.rpow_natCast X 600]; exact Real.rpow_le_rpow_of_exponent_le x1 (by norm_num))
-  have qb : X^1002≤(Q:ℝ) := by
-    have cut := Nat.lt_floor_add_one (2*X^1002)
-    change 2*X^1002<(Q:ℝ)+1 at cut; linarith only [cut,one_le_pow₀ x1 (n:=1002)]
   have bb : (B:ℝ)≤2*W := Nat.floor_le (by positivity)
-  have big : B≤Q^2 := by
-    have b2 : (B:ℝ)≤X^2002 := bb.trans ((mul_le_mul x2 wh wp.le xp.le).trans_eq (by ring))
-    have pq := pow_le_pow_left₀ (pow_nonneg xp.le 1002) qb 2
-    exact_mod_cast (b2.trans ((pow_le_pow_right₀ x1 (by decide : 2002≤2004)).trans ((by ring : X^2004=(X^1002)^2).le.trans pq)))
+  have big : B≤Q^2 := critical_tail_cutoff x2 wp wh
   have Esub (z : ZMod N) : E z⊆markedTailPairs Q Z D W z := filter_subset ..
   have data (z : ZMod N) (x) (hx : x∈E z) : 0<x.2 ∧ ∀ d : ℕ, d^(2+s)∣x.2 → d≤H := by
     obtain ⟨rect,dt,_,_,cap⟩ := mem_filter.mp (Esub z hx)

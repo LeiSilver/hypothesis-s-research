@@ -3042,9 +3042,7 @@ The small-input and packet counts each cost at most $X^{1/100}$.
 \end{proof}
 
 For a small prime-power input $n$, take $a$ to be its prime base.
-The remaining count differences $C_j(n\bar t)-C_j(-n\bar t)$ have
-$(n,t)=1$ and cubefree $t$ throughout the critical range, with
-squarefree $t$ available up to $W=N^{2.0004}$.
+This gives $(n,t)=1$ in the retained rows.
 
 \begin{proposition}[Variance of the signed counts in one critical packet]
 \label[proposition]{prop:critical-packet-variance}
@@ -3104,8 +3102,62 @@ lower bound. For bounded coefficients the counts of small inputs and
 critical packets each cost at most $X^{1/100}$.
 \end{proof}
 
-For a fixed projected small-side test $F$ in \cref{thm:small-input-gram},
-the unit labels carry coefficients $\Lambda(n)F(\log n)/\sqrt n$ and classes
-$n,-n$. The variance combines their signed counts before taking absolute
-values. Its size for these coefficients, uniformly over $F$ and the
-even moduli, remains to be estimated.
+\begin{proposition}[Product intervals for the original signed tail]
+\label[proposition]{prop:product-cell-variance}
+In a critical packet of \cref{prop:critical-block-counts}, put
+$B=\lfloor 2W\rfloor$. Choose $0<G\le\sqrt W/2$ and set
+\[
+ H=\lfloor\sqrt W/G\rfloor,\qquad b=HN,\qquad K=\lfloor B/b\rfloor+1 .
+\]
+For each unit class $u$ let $M_j(u)$ be the sum of $(\log p)U_D(t)$
+over the pairs of the original tail $S(u;g)$ with
+$jb\le pt<(j+1)b$ and $pt\le B$. Use the coefficients and classes of
+$\mathcal J_W(c)$ from \cref{prop:critical-packet-variance}, and put
+\[
+ d_j=\sum_{n\in I}c_n\big(M_j(u_n)-M_j(v_n)\big),\qquad x_j=jb/W
+ \quad(0\le j<K).
+\]
+Let $V_b$ be the variance of the cumulative signed masses at these
+locations, with the same clipping and centering as in
+\cref{prop:critical-packet-variance}. Then
+\[
+ K\le 1+4G\,\frac{\sqrt W}{N},\qquad
+ \left|\mathcal J_W(c)-\sqrt{V_b/W}\right|
+ \le \frac{4D\log B}{G}\sum_{n\in I}|c_n| .
+\]
+In particular, take $D=1$, $L=\log N$ and $G=L^{12}$. For all
+sufficiently large even $N$, the sum of the absolute norm discrepancies
+over the critical half-dyadic heights is at most $352/L^4$, for the
+full small-input window and any packet-dependent $|c_n|\le1$.
+Each packet with $W\le N^2$ requires at most $1+4L^{12}$ masses.
+\end{proposition}
+
+\begin{proof}
+The bound $B\le Q^2$ makes the product map $(p,t)\mapsto pt$ injective:
+$p>Q$ is prime and $1\le t\le Q$. In one residue class a half-open
+interval of length $HN$ therefore contains at most $H$ retained pairs.
+This remains true for any subset of the row. The absolute weight of a
+pair is at most $D\log B$.
+
+Replace $g(pt/W)$ by $g(jb/W)$ within interval $j$. Its variation
+between these arguments is bounded by the variation of $g$ on
+$[jb/W,\min((j+1)b,B)/W]$ for every occupied interval. These intervals
+have disjoint interiors, and their total variation is at most
+$\sqrt{B/W}\,\|g'\|_2\le2$ by Cauchy--Schwarz. The error in a single
+class is at most $2HD\log B$. Subtracting two classes, summing with
+coefficients $c_n$ and using $H/\sqrt W\le1/G$ gives the norm error,
+since the exact norm of the rounded functional is $\sqrt{V_b/W}$ by
+the centered-step identity of \cref{prop:critical-packet-variance}.
+Also $H\ge\sqrt W/(2G)$, which gives the stated bound for $K$.
+
+For $G=L^{12}$ the condition $2G\le\sqrt W$ holds throughout the
+critical range for large $N$. There are at most $2L^6$ small inputs
+and $11L$ half-dyadic heights there, and $\log B\le4L$.
+Substitution gives $352/L^4$. If $W\le N^2$ then $\sqrt W/N\le1$.
+\end{proof}
+
+For the projected test $F$ in \cref{thm:small-input-gram}, the labels
+carry coefficients $\Lambda(n)F(\log n)/\sqrt n$ and classes $n,-n$.
+The unresolved estimate is the size of the variance for these coefficients,
+uniformly over $F$ and the even moduli. The masses $M_j$ retain the
+original prime and cofactor weights inside each product interval.

@@ -279,6 +279,34 @@ theorem power_table_product_grid {N : ℕ} (Q B L Z k : ℕ) (D W : ℝ) (I : Fi
 
 #print axioms power_table_product_grid
 
+/-- Transfer an attained energy norm through a uniform error on its tests. -/
+lemma packet_norm_comparison (A T : (ℝ → ℂ) → ℂ) {r R E : ℝ} (rp : 0<r)
+    (approx : ∀ g, packetEnergyTest g → ‖A g-T g‖/r≤E)
+    (upper : ∀ g, packetEnergyTest g → ‖T g‖≤R)
+    (attained : ∃ g, packetEnergyTest g ∧ ‖T g‖=R) :
+    |sSup {y : ℝ | ∃ g,packetEnergyTest g ∧ y=‖A g‖/r}-R/r|≤E := by
+  obtain ⟨g,hg,hit⟩ := attained
+  let V := {y : ℝ | ∃ g,packetEnergyTest g ∧ y=‖A g‖/r}
+  have ne : V.Nonempty := ⟨_,g,hg,rfl⟩
+  have close (f) (hf : packetEnergyTest f) : |‖A f‖/r-‖T f‖/r|≤E := by
+    rw [←sub_div,abs_div,abs_of_pos rp]
+    exact (div_le_div_of_nonneg_right (abs_norm_sub_norm_le ..) rp.le).trans (approx f hf)
+  have up : ∀ y∈V,y≤R/r+E := by
+    rintro y ⟨f,hf,rfl⟩
+    have raw := (abs_le.mp (close f hf)).2
+    have small := div_le_div_of_nonneg_right (upper f hf) rp.le
+    change ‖T f‖/r≤R/r at small
+    linarith
+  change |sSup V-R/r|≤E
+  apply abs_le.mpr
+  have hi := csSup_le ne up
+  have lo := le_csSup (show BddAbove V from ⟨_,up⟩) (show ‖A g‖/r∈V from ⟨g,hg,rfl⟩)
+  have lower := (abs_le.mp (close g hg)).1
+  rw [hit] at lower
+  constructor <;> linarith
+
+#print axioms packet_norm_comparison
+
 /-- A scalar packet variance with a uniform error for arbitrary projected
 small-input coefficients. Only the original prime tail occurs on the norm side. -/
 theorem critical_signed_packet_variance :
@@ -318,24 +346,7 @@ theorem critical_signed_packet_variance :
       (u n) (v n) hu hv g h hh prim left right unit) (norm_nonneg _)
   obtain ⟨upper,g,hg,hit⟩ := power_table_energy_norm Q B L Z (2+s) D W I c a u v
   change ‖T g‖=R at hit
-  let V := {y : ℝ | ∃ g,packetEnergyTest g ∧ y=‖A g‖/r}
-  have ne : V.Nonempty := ⟨_,g,hg,rfl⟩
-  have close (f) (hf : packetEnergyTest f) : |‖A f‖/r-‖T f‖/r|≤E := by
-    rw [←sub_div,abs_div,abs_of_pos rp]
-    exact (div_le_div_of_nonneg_right (abs_norm_sub_norm_le ..) rp.le).trans (approx f hf)
-  have up : ∀ y∈V,y≤R/r+E := by
-    rintro y ⟨f,hf,rfl⟩
-    have raw := (abs_le.mp (close f hf)).2
-    have small := div_le_div_of_nonneg_right (upper f hf) rp.le
-    change ‖T f‖/r≤R/r at small
-    linarith
-  change |sSup V-R/r|≤E
-  apply abs_le.mpr
-  have hi := csSup_le ne up
-  have lo := le_csSup (show BddAbove V from ⟨_,up⟩) (show ‖A g‖/r∈V from ⟨g,hg,rfl⟩)
-  have lower := (abs_le.mp (close g hg)).1
-  rw [hit] at lower
-  constructor <;> linarith
+  exact packet_norm_comparison A T rp approx upper ⟨g,hg,hit⟩
 
 #print axioms critical_signed_packet_variance
 
