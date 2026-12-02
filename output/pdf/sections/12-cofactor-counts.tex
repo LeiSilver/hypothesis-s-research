@@ -3474,7 +3474,11 @@ $d=(n,m)$ and some positive integer $\ell$,
 \]
 In particular, both $h$ and $k$ exceed $r$. For every such pair the
 sets of the first $\lfloor r\rfloor$ positive multiples of $p$ and of
-$q$ modulo $N$ are disjoint even up to sign.
+$q$ modulo $N$ are disjoint even up to sign. More precisely, throughout
+$1\le h,k\le r$ the reduced denominators of both fractions satisfy
+\[
+                 \frac{N}{\gcd(N,hp\pm kq)}>\frac{X}{2rY}.
+\]
 \end{proposition}
 
 \begin{proof}
@@ -3506,7 +3510,11 @@ and their sum is below $X^{1000}=N$, hence $hns=kmt$. Coprimality
 gives $t\mid h$ and $s\mid k$. Writing $h=ta$, $k=sb$ leaves
 $a(n/d)=b(m/d)$, which gives the claimed parametrization. Finally
 $Y\le r$ and $2r^2\le X$ eventually, so the whole square
-$1\le h,k\le r$ lies within the stated short range.
+$1\le h,k\le r$ lies within the stated short range. For either sign,
+let $a=N/\gcd(N,hp\pm kq)$. Then $ahp\equiv\mp akq\bmod N$.
+If $a\le X/(2rY)$, the same lifting argument for $ah,ak$ gives the
+integer equality $ahns=akmt$. Cancelling $a$ again forces $t\mid h$,
+contrary to $h\le r<t$.
 \end{proof}
 
 The remaining critical estimate concerns the signed correlations of

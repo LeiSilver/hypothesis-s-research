@@ -858,4 +858,69 @@ theorem mixed_disjoint_mark_multiples :
 
 #print axioms mixed_disjoint_mark_multiples
 
+/-- On large-cutoff primitive pairs both scaled sum and difference frequencies
+have a large reduced denominator at every critical height. -/
+theorem primitive_mark_additive_orders {N : ℕ} [NeZero N] (W D : ℝ) (Y n m h k : ℕ)
+    (e f : Bool) (x y : ℕ × ℕ) :
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let Q := ⌊2*X^1002⌋₊
+    let Z := ⌊Real.log N/400000⌋₊
+    2≤X → 0<W → W≤X^2001 → 1≤D → IsPrimePow n → IsPrimePow m → n≤Y → m≤Y →
+    x∈survivingPairs Q Z n.minFac D W (if e then (n:ZMod N) else -n) →
+    y∈survivingPairs Q Z m.minFac D W (if f then (m:ZMod N) else -m) →
+    x.2.Coprime y.2 → 0<h → 0<k → (h:ℝ)≤D → (k:ℝ)≤D →
+    let P := (h:ZMod N)*x.1
+    let R := (k:ZMod N)*y.1
+    let den (z : ZMod N) := N/N.gcd z.val
+    X/(2*D*Y)<(min (den (P-R)) (den (P+R)):ℕ) := by
+  intro X Q Z x2 wp wh d1 pn pm ny my hx hy cop hp kp hd kd P R den
+  have dp : 0≤D := by linarith
+  obtain ⟨xx,clean⟩ := mem_filter.mp hx
+  have dt : D<(x.2:ℝ) := (mem_filter.mp xx).2.1
+  obtain ⟨bn,bl,nt,_⟩ := mixed_prime_base_filter (t:=x.2) pn
+  have np : 0<n := (by decide : 0<2).trans_le (bn.trans bl)
+  have yp : 0<(Y:ℝ) := by exact_mod_cast np.trans_le ny
+  have bound (a : ℕ) (ap : 0<a) (rel : (a:ZMod N)*P=a*R ∨ (a:ZMod N)*P= -(a*R)) :
+      X/(2*D*Y)<a := by
+    by_contra! small
+    have small' := (le_div_iff₀ (by positivity : 0<2*D*Y)).mp small
+    have sz (i v : ℕ) (ir : (i:ℝ)≤D) (vy : v≤Y) : 2*(((a*i)*v:ℕ):ℝ)≤X := by
+      push_cast
+      calc
+        _ = 2*(a:ℝ)*((i:ℝ)*v) := by ring
+        _ ≤ 2*a*(D*Y) := mul_le_mul_of_nonneg_left
+          (mul_le_mul ir (by exact_mod_cast vy) (Nat.cast_nonneg _) dp) (by positivity)
+        _ ≤ _ := by linarith only [small']
+    have near : (((a*h:ℕ):ZMod N)*x.1=(a*k:ℕ)*y.1 ∨ ((a*h:ℕ):ZMod N)*x.1= -((a*k:ℕ)*y.1)) := by
+      simpa only [Nat.cast_mul,mul_assoc,P,R] using rel
+    obtain ⟨_,_,l,_,hl,kl⟩ := primitive_packet_mark_separation W D n m (a*h) (a*k) e f x y x2 wp wh d1
+      pn pm hx hy cop (Nat.mul_pos ap hp) (Nat.mul_pos ap kp) (sz h n hd ny) (sz k m kd my) near
+    let d := n.gcd m
+    have nd : n/d*d=n := Nat.div_mul_cancel (Nat.gcd_dvd_left ..)
+    have md : m/d*d=m := Nat.div_mul_cancel (Nat.gcd_dvd_right ..)
+    have swap : (m/d)*n=(n/d)*m := calc
+      _ = (m/d)*((n/d)*d) := by rw [nd]
+      _ = (n/d)*((m/d)*d) := by ring
+      _ = _ := by rw [md]
+    have eq : y.2*(h*n)=x.2*(k*m) := by
+      apply Nat.eq_of_mul_eq_mul_left ap
+      calc
+        a*(y.2*(h*n)) = (a*h)*(y.2*n) := by ring
+        _ = (x.2*y.2*l)*((m/d)*n) := by rw [hl]; dsimp only [d]; ring
+        _ = (x.2*y.2*l)*((n/d)*m) := by rw [swap]
+        _ = (a*k)*(x.2*m) := by rw [kl]; dsimp only [d]; ring
+        _ = _ := by ring
+    have th : x.2∣h := (nt.mpr clean).symm.dvd_of_dvd_mul_right
+      (cop.dvd_of_dvd_mul_left (eq.symm ▸ dvd_mul_right x.2 (k*m)))
+    exact (hd.trans_lt dt).not_ge (by exact_mod_cast Nat.le_of_dvd hp th)
+  have denom (z : ZMod N) : den z=addOrderOf z := by
+    dsimp only [den]; rw [←ZMod.addOrderOf_coe z.val (NeZero.ne N),ZMod.natCast_zmod_val]
+  rw [denom,denom,Nat.cast_min,lt_min_iff]
+  have kills (z : ZMod N) : (addOrderOf z:ZMod N)*z=0 := by
+    simpa only [nsmul_eq_mul] using addOrderOf_nsmul_eq_zero z
+  exact ⟨bound _ (addOrderOf_pos _) (Or.inl (by have zero := kills (P-R); rwa [mul_sub,sub_eq_zero] at zero)),
+    bound _ (addOrderOf_pos _) (Or.inr (by have zero := kills (P+R); rw [mul_add] at zero; exact eq_neg_of_add_eq_zero_left zero))⟩
+
+#print axioms primitive_mark_additive_orders
+
 end HypothesisS
