@@ -2987,8 +2987,62 @@ and $\log(4W)\ll X^{1/100}$. The small-input and packet counts from
 \cref{prop:shared-row-cancellation} give the aggregate bound.
 \end{proof}
 
+\begin{proposition}[Power-free cofactors in the critical prime table]
+\label[proposition]{prop:power-free-tail}
+In \cref{prop:critical-block-counts} take $2\le a\le X^{1/100}$.
+Let $\mathcal B_{a,k}(u,v)$ be its block sum restricted to cofactors
+$t$ for which $d^k\nmid t$ for every integer $d\ge2$. One may take
+$k=3$ throughout $X^{1999}\le W\le X^{2001}$. One may also take
+$k=2$ when $W\le N^2X^{4/10}$. In either case,
+\[
+ \frac{|S(u)-S(v)-\mathcal B_{a,k}(u,v)|}{\sqrt W}
+       \ll X^{-8/100}.
+\]
+For all sufficiently large even $N$, summing these absolute errors over
+every small input and every critical half-dyadic packet gives
+$O(X^{-6/100})$. The choice of $k$ may vary with the packet. The divisor,
+unit classes, tests and cutoffs have the same freedom as in
+\cref{prop:critical-block-counts}.
+\end{proposition}
+
+\begin{proof}
+Set $K=\lfloor X^{3/10}\rfloor$ and $H_*=\lfloor X^{600}\rfloor$.
+First use actual primes and their original test values. Removing $a\mid t$
+costs $O(X^{-48/100})$ in the normalized class difference by
+\cref{prop:shared-row-cancellation}. On the remaining pairs expand
+the indicator of the power-free cofactors as $\sum_{d^k\mid t}\mu(d)$.
+Indeed the admissible $d$ are exactly the divisors of
+$\prod_{\ell\mid t}\ell^{\lfloor v_\ell(t)/k\rfloor}$, with the product
+over primes. The term $d=1$ recovers the whole remaining row.
+
+For $2\le d\le K$, imposing $d^k\mid t$ and $a\nmid t$ gives the
+difference of the two prescribed-divisor rows for $d^k$ and $[a,d^k]$.
+Both divisors lie in $[2,X^{98/100}]$, since $aK^3\le X^{91/100}$.
+Thus the normalized two-class cost of these terms is
+$O(KX^{-48/100})=O(X^{-18/100})$.
+
+For $d>K$ count in a single class. Every surviving product $m=pt\le B$
+determines its pair since $t<X^{999}<p$ and $p$ is prime. Also $d^2\le t$
+implies $d\le H_*$. If $(d,N)>1$ the row is empty. Otherwise $m\equiv u
+\bmod N$ and $d^k\mid m$ select one class modulo $Nd^k$, containing at
+most $B/(Nd^k)+1$ products. Each carries absolute weight at most
+$2D\log B$. Using $\sum_{d>K}d^{-k}\le K^{1-k}$, the normalized cost is
+\[
+ \ll D\log B\left(\frac{\sqrt W}{NK^{k-1}}+
+                          \frac{H_*}{\sqrt W}\right).
+\]
+For $k=3$ we have $\sqrt W/N\le X^{1/2}$, and for $k=2$ the extra
+height bound gives $\sqrt W/N\le X^{1/5}$. In both cases the first
+term in parentheses is $O(X^{-1/10})$. The second is at most $X^{-399}$.
+Since $D\log B\ll X^{2/100}$ this gives the stated single-row loss.
+Freezing the surviving cofactors at the block endpoints costs
+$O(X^{-48/100})$ per class by the variation estimate in
+\cref{prop:critical-block-counts}, which applies to any subset of cofactors.
+The small-input and packet counts each cost at most $X^{1/100}$.
+\end{proof}
+
 For a small prime-power input $n$, take $a$ to be its prime base.
-The model for the actual signed row then uses only the integer differences
-$C_j(n\bar t)-C_j(-n\bar t)$ with $(n,t)=1$. Equal counts in a block
-cancel there exactly. Bounding the remaining differences after projection
-against $K_b(t_i,\log n)$ is still open.
+The remaining count differences $C_j(n\bar t)-C_j(-n\bar t)$ have
+$(n,t)=1$ and cubefree $t$ throughout the critical range, with
+squarefree $t$ available up to $W=N^{2.0004}$. Bounding their
+projection against $K_b(t_i,\log n)$ remains open.

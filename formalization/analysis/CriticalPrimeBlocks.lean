@@ -305,7 +305,7 @@ theorem critical_block_count_error {N : ℕ} [NeZero N] (W D : ℝ)
 @[expose] noncomputable def cofactorMu (D : ℝ) (t : ℕ) : ℂ :=
   ∑ d ∈ (Icc 1 ⌊D⌋₊).filter (fun d => d∣t),(μ d:ℂ)
 
-private lemma cofactorMu_le {D : ℝ} (dp : 0≤D) (t : ℕ) : ‖cofactorMu D t‖≤D := by
+theorem cofactorMu_bound {D : ℝ} (dp : 0≤D) (t : ℕ) : ‖cofactorMu D t‖≤D := by
   let ds := (Icc 1 ⌊D⌋₊).filter (fun d => d∣t)
   have cd : ds.card≤⌊D⌋₊ := (card_le_card (filter_subset ..)).trans_eq (by simp)
   calc
@@ -313,6 +313,8 @@ private lemma cofactorMu_le {D : ℝ} (dp : 0≤D) (t : ℕ) : ‖cofactorMu D t
     _ ≤ ∑ _d ∈ ds,(1:ℝ) := sum_le_sum (fun d _ => by rw [Complex.norm_intCast]; exact_mod_cast abs_moebius_le_one (n:=d))
     _ = (ds.card:ℝ) := by simp
     _ ≤ _ := (by exact_mod_cast cd : (ds.card:ℝ)≤⌊D⌋₊).trans (Nat.floor_le dp)
+
+#print axioms cofactorMu_bound
 
 private lemma supported_grid_mem {N Q p t : ℕ} [NeZero N] {W : ℝ} (qp : 0<Q)
     (lo : Q<p) (tp : 0<t) (pt : p*t≤⌊2*W⌋₊) (wp : 0<W) :
@@ -331,6 +333,34 @@ private lemma solve_class {N t p : ℕ} {u : ZMod N} (tc : t.Coprime N) :
   constructor
   · rintro rfl; rw [mul_assoc,inv,mul_one]
   · intro eq; rw [eq,mul_assoc,mul_comm _ (t:ZMod N),inv,mul_one]
+
+/-- The prime/cofactor support of the surviving row in both summation orders. -/
+theorem surviving_pair_iff {N : ℕ} [NeZero N] (Q Z a : ℕ) (W D : ℝ)
+    (u : ZMod N) (hu : IsUnit u) (wp : 0<W) (d1 : 1≤D) (qp : 0<Q) (zq : Z≤Q) (p t : ℕ) :
+    let B := ⌊2*W⌋₊
+    (p∈(Ioc Q B).filter (fun p => p.Prime ∧ p.Coprime N) ∧
+     t∈(range (criticalGridEnd N Q 1 W)).filter (fun t : ℕ => (D<(t:ℝ) ∧ Z<(p*t).minFac ∧ (p:ZMod N)*t=u) ∧ ¬a∣t ∧ p*t≤B)) ↔
+    p∈primeSlice Q (B/t) (u*(t:ZMod N)⁻¹) ∧ t∈markedCofactors N Q B Z a D := by
+  intro B
+  simp only [markedCofactors,primeSlice,mem_filter,mem_Ioc,mem_Icc,mem_range]
+  constructor
+  · rintro ⟨⟨⟨lo,_⟩,pr,_⟩,_,⟨dt,rough,row⟩,dv,pt⟩
+    have tp : 1<t := by exact_mod_cast d1.trans_lt dt
+    have tc := (ZMod.isUnit_iff_coprime t N).mp (isUnit_of_mul_isUnit_right (row ▸ hu))
+    have cp := ((rough_primorial_iff _ _ (tp.trans_le (Nat.le_mul_of_pos_left t pr.pos))).mpr rough).of_dvd_left (dvd_mul_left t p)
+    exact ⟨⟨⟨pr.pos,(Nat.le_div_iff_mul_le (by omega)).mpr pt⟩,lo,pr,(solve_class tc).mp row⟩,
+      ⟨by omega,(Nat.le_div_iff_mul_le qp).mpr (by rw [mul_comm]; exact (Nat.mul_le_mul_right t lo.le).trans pt)⟩,dt,dv,cp,tc⟩
+  · rintro ⟨⟨⟨_,pb⟩,lo,pr,res⟩,⟨tp,_⟩,dt,dv,cp,tc⟩
+    have pt := (Nat.le_div_iff_mul_le tp).mp pb
+    have row := (solve_class tc).mpr res
+    have pc := (ZMod.isUnit_iff_coprime p N).mp (isUnit_of_mul_isUnit_left (row ▸ hu))
+    have zp := zq.trans_lt lo
+    have pf := pr.coprime_iff_not_dvd.mpr (fun h => zp.not_ge (pr.dvd_primorial_iff.mp h))
+    have high : 1<p*t := pr.one_lt.trans_le (Nat.le_mul_of_pos_right p tp)
+    exact ⟨⟨⟨lo,(Nat.le_mul_of_pos_right p tp).trans pt⟩,pr,pc⟩,
+      supported_grid_mem qp lo tp pt wp,⟨dt,(rough_primorial_iff _ _ high).mp (pf.mul_left cp),row⟩,dv,pt⟩
+
+#print axioms surviving_pair_iff
 
 /-- Exact transposition of the surviving part of the manuscript's signed
 prime band. The last incomplete cofactor interval is cut at physical support. -/
@@ -369,24 +399,7 @@ theorem surviving_band_by_cofactor {N : ℕ} [NeZero N] (Q Z a : ℕ) (W D : ℝ
       · have bad : ¬(D<(t:ℝ) ∧ a∣t ∧ Z<(p*t).minFac ∧ (p:ZMod N)*t=u) := fun h => good ⟨h.1,h.2.2⟩
         simp [good,bad]
     _ = ∑ t ∈ markedCofactors N Q B Z a D, ∑ p ∈ primeSlice Q (B/t) (u*(t:ZMod N)⁻¹),M p t := by
-      apply sum_comm'; intro p t
-      simp only [P,S,V,markedCofactors,primeSlice,mem_filter,mem_Ioc,mem_Icc,mem_range,K]
-      constructor
-      · rintro ⟨⟨⟨lo,_⟩,pr,_⟩,_,⟨dt,rough,row⟩,dv,pt⟩
-        have tp : 1<t := by exact_mod_cast d1.trans_lt dt
-        have tc := (ZMod.isUnit_iff_coprime t N).mp (isUnit_of_mul_isUnit_right (row ▸ hu))
-        have cp := ((rough_primorial_iff _ _ (tp.trans_le (Nat.le_mul_of_pos_left t pr.pos))).mpr rough).of_dvd_left (dvd_mul_left t p)
-        exact ⟨⟨⟨pr.pos,(Nat.le_div_iff_mul_le (by omega)).mpr pt⟩,lo,pr,(solve_class tc).mp row⟩,
-          ⟨by omega,(Nat.le_div_iff_mul_le qp).mpr (by rw [mul_comm]; exact (Nat.mul_le_mul_right t lo.le).trans pt)⟩,dt,dv,cp,tc⟩
-      · rintro ⟨⟨⟨_,pb⟩,lo,pr,res⟩,⟨tp,_⟩,dt,dv,cp,tc⟩
-        have pt := (Nat.le_div_iff_mul_le tp).mp pb
-        have row := (solve_class tc).mpr res
-        have pc := (ZMod.isUnit_iff_coprime p N).mp (isUnit_of_mul_isUnit_left (row ▸ hu))
-        have zp := zq.trans_lt lo
-        have pf := pr.coprime_iff_not_dvd.mpr (fun h => zp.not_ge (pr.dvd_primorial_iff.mp h))
-        have high : 1<p*t := pr.one_lt.trans_le (Nat.le_mul_of_pos_right p tp)
-        exact ⟨⟨⟨lo,(Nat.le_mul_of_pos_right p tp).trans pt⟩,pr,pc⟩,
-          supported_grid_mem qp lo tp pt wp,⟨dt,(rough_primorial_iff _ _ high).mp (pf.mul_left cp),row⟩,dv,pt⟩
+      exact sum_comm' (surviving_pair_iff Q Z a W D u hu wp d1 qp zq)
     _ = _ := by
       unfold primeTailByCofactor ordinaryTailRow; apply sum_congr rfl; intro t _
       rw [mul_sum]; apply sum_congr rfl; intro p _; dsimp only [M]; ring
@@ -437,7 +450,7 @@ theorem critical_signed_block_table :
   let T := markedCofactors N Q B Z a D
   have sel (t) (ht : t∈T) : 0<t ∧ t*Q≤B ∧ ‖cofactorMu D t‖≤D := by
     obtain ⟨tp,tq⟩ := mem_Icc.mp (mem_filter.mp ht).1
-    exact ⟨tp,(Nat.le_div_iff_mul_le qp).mp tq,cofactorMu_le dp t⟩
+    exact ⟨tp,(Nat.le_div_iff_mul_le qp).mp tq,cofactorMu_bound dp t⟩
   have one (z : ZMod N) (hz : IsUnit z) : ‖A z-S z-M z‖/Real.sqrt W≤3204800*X^((-48:ℝ)/100) := by
     dsimp only [A,S,M,markedBlockTail]
     rw [surviving_band_by_cofactor Q Z a W D z hz g right wp d1 qp zq]
