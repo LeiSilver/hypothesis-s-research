@@ -414,7 +414,7 @@ theorem projected_same_cofactor_packets :
 
 #print axioms projected_same_cofactor_packets
 
-private lemma multiple_mass_bound (B d : ℕ) (dp : 0 < d) (m : ℕ → ℝ) {K : ℝ}
+lemma multiple_mass_bound (B d : ℕ) (dp : 0 < d) (m : ℕ → ℝ) {K : ℝ}
     (kp : 0 ≤ K) (size : ∀ t ∈ Icc 1 B, m t ≤ K / t) :
     (∑ t ∈ (Icc 1 B).filter (fun t => d∣t), m t) ≤ K*(1+Real.log B)/d := by
   let A := (Icc 1 B).filter (fun t => d∣t)
@@ -439,6 +439,8 @@ private lemma multiple_mass_bound (B d : ℕ) (dp : 0 < d) (m : ℕ → ℝ) {K 
       apply sum_le_sum_of_subset_of_nonneg _ (fun _ _ _ => by positivity)
       intro a ha; obtain ⟨t,ht,rfl⟩ := mem_image.mp ha; exact cover t ht
     _ ≤ _ := (mul_le_mul_of_nonneg_left harm (by positivity : 0 ≤ K/d)).trans_eq (by ring)
+
+#print axioms multiple_mass_bound
 
 private lemma shared_divisor_energy (B T : ℕ) (tp : 0<T) (m : ℕ → ℝ) {K : ℝ}
     (kp : 0 ≤ K) (pos : ∀ t ∈ Icc 1 B, 0 ≤ m t)

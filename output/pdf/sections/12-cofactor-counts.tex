@@ -3369,7 +3369,82 @@ point evaluation in \cref{thm:small-input-gram} bounds $|F(\log n)|$
 uniformly on the unit ball; this constant scales the square-root
 estimate. With $Y=\lfloor2A\rfloor$ and $U=N^2$, the sum is
 $O(1/\sqrt{\log Y})$ through every sufficiently large even $N$.
-Throughout the critical range it now suffices to control correlations with
+For the screened cell variance this leaves correlations with
 $(t,s)\le\lceil X^2\rceil$. Below $N^2$ the two cofactors may also be
 taken distinct. Above $N^2$, the equal-cofactor bound still decays for
-$U=o(N^2\log Y)$. The noncritical mixed heights and $P_N(A)$ remain open.
+$U=o(N^2\log Y)$.
+
+\begin{proposition}[Cancellation for pairs with noncoprime cofactors]
+\label[proposition]{prop:coprime-tested-packet}
+Let $N$ be even, $X=N^{1/1000}\ge2$, $r=X^{1/100}$ and
+$X^{1999}\le W\le X^{2001}$. Use the original prime cutoff $Q$,
+roughness cutoff $Z$ and weight $U_D$ of
+\cref{prop:shared-row-cancellation}, with $1\le D\le r$ and
+$B=\lfloor2W\rfloor$. For two unit classes $u_n,v_n$ per label,
+$\sum_n|c_n|\le r$ and a unit energy test $g$, write
+\[
+ S(g)=\sum_n c_n\big(S_D(u_n;g)-S_D(v_n;g)\big)=\sum_{t\le B}a_t(g),
+ \qquad H_d(g)=\sum_{d\mid t} a_t(g).
+\]
+Here $a_t(g)$ contains all records with cofactor $t$, tested at the
+original product locations $pt/W$. Write $\tau(d)$ for the divisor
+count. Uniformly in the data,
+\[
+ \frac1W\sum_{2\le d\le B}\tau(d)|H_d(g)|^2\ll X^{-90/100}.
+\]
+Consequently, for any complex $\beta$ with $|\beta(k)|\le1$ on $[1,B]$,
+\[
+ \frac1W\left|\sum_{t,s\le B}\beta\big((t,s)\big)a_t(g)\overline{a_s(g)}
+                    -\beta(1)|S(g)|^2\right|\ll X^{-90/100}.
+\]
+In particular, let $P_W(g)=\sum_{(t,s)=1}a_t(g)\overline{a_s(g)}$ and
+$\mathcal P_W(c)=\sup_g\sqrt{|P_W(g)|/W}$ on the same unit energy ball.
+For $Y=\lfloor2A\rfloor$ and every sufficiently large even $N$,
+\[
+ \sum_j \big|\mathcal J_{W_j}(c_j)-\mathcal P_{W_j}(c_j)\big|
+           \ll X^{-44/100}.
+\]
+The sum ranges over any critical half-dyadic heights $W_j=2^{j/2}$.
+The cutoff, label set in $[1,Y]$, coefficients $|c_{j,n}|\le1$ and
+unit classes may vary with $j$.
+\end{proposition}
+
+\begin{proof}
+Put $T=\lfloor r^{198}\rfloor$. For $2\le d\le T$,
+\cref{prop:shared-row-cancellation} bounds the difference of the
+two $d$-divisible rows for each label by $O(r^2X^{999})$.
+Thus $|H_d|\le U$ with $U\ll r^3X^{999}$.
+
+For every $d\ge1$ one also has $|H_d|\le V/d$, where
+$V\ll r^3W/N$. Indeed, $pt\le B\le Q^2$ makes $p$ the unique prime factor above $Q$.
+In a nonempty $d$-divisible row the distinct products $m=pt$ satisfy
+$d\mid m$ and $m\equiv u\bmod N$.
+The unit class gives $(d,N)=1$, and $Nd\le pt\le B$ since $p>Q\ge N$.
+There are at most $B/(Nd)+1\le2B/(Nd)$ products; each has weight at
+most $2D\log B$. Sum over both classes and use $\log B\ll r$.
+For $2\le d\le T$ multiply the two bounds for $|H_d|$; for $d>T$ use
+$|H_d|^2\le V^2/(Td)$. Summing $1/(km)$ over $km\le B$ gives
+$\sum_{d\le B}\tau(d)/d\le(1+\log B)^2$. It follows that
+\[
+ \frac1W\sum_{2\le d\le B}\tau(d)|H_d|^2
+ \ll (1+\log B)^2\left(\frac{UV}W+\frac{V^2}{TW}\right).
+\]
+Here $UV/W\ll r^6/X$ and $V^2/(TW)\ll r^6X/r^{198}$ because
+$W\le N^2 X$ and $T\ge r^{198}/2$. Since $X=r^{100}$, the claimed
+power follows.
+
+For $b=\mu*\beta$, divisor inversion gives
+$\beta((t,s))=\sum_{d\mid t,\,d\mid s}b(d)$. The weighted form is
+therefore $\sum_d b(d)|H_d|^2$. Its $d=1$ term is $\beta(1)|S|^2$,
+and $|b(d)|\le\tau(d)$ bounds the rest. Taking
+$\beta(k)=\mathbf1_{k=1}$ yields
+$\big||S|^2-|P_W(g)|\big|/W\ll X^{-90/100}$. The square roots
+differ by $O(X^{-45/100})$, uniformly in $g$, so their suprema obey
+the same bound. Eventually $Y\le r$ and there are $O(\log N)=O(r)$
+heights, proving the last estimate.
+\end{proof}
+
+For the critical part of the full-norm problem, the remaining estimate
+can therefore be sought directly on coprime cofactor pairs in the
+original signed rows, with the projected input coefficients. Its size
+on those pairs, the noncritical mixed heights and $P_N(A)$ remain open.

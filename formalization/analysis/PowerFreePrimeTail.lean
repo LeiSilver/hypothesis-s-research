@@ -53,7 +53,7 @@ private lemma power_indicator {t k H : ℕ} (tp : 0<t) (kp : 0<k)
 @[expose] noncomputable def markedPairWeight (D W : ℝ) (g : ℝ → ℂ) (x : ℕ × ℕ) : ℂ :=
   (Real.log x.1:ℂ)*(cofactorMu D x.2*g ((x.1:ℝ)*x.2/W))
 
-private lemma shared_as_pairs {N : ℕ} (Q Z a : ℕ) (D W : ℝ) (u : ZMod N) (g : ℝ → ℂ)
+lemma shared_as_pairs {N : ℕ} (Q Z a : ℕ) (D W : ℝ) (u : ZMod N) (g : ℝ → ℂ)
     (wp : 0<W) (right : ∀ x,2≤x → g x=0) :
     sharedPrimeTail Q Z a D W u g =
     ∑ x ∈ (markedTailPairs Q Z D W u).filter (fun x => a∣x.2), markedPairWeight D W g x := by
@@ -73,6 +73,8 @@ private lemma shared_as_pairs {N : ℕ} (Q Z a : ℕ) (D W : ℝ) (u : ZMod N) (
   · have fail : ¬((D<(t:ℝ) ∧ Z<(p*t).minFac ∧ (p:ZMod N)*t=u ∧ p*t≤⌊2*W⌋₊) ∧ a∣t) :=
       fun h => ok ⟨h.1.1,h.2,h.1.2.1,h.1.2.2.1⟩
     simp [ok,fail]
+
+#print axioms shared_as_pairs
 
 /-- The full signed prime row evaluated at its actual product locations. -/
 lemma signed_tail_as_pairs {N : ℕ} (Q Z : ℕ) (D W : ℝ) (u : ZMod N) (g : ℝ → ℂ)
@@ -126,7 +128,7 @@ lemma marked_product_injective {N Q Z : ℕ} {D W : ℝ} (u : ZMod N)
 
 #print axioms marked_product_injective
 
-private lemma power_row_card {N Q Z m : ℕ} [NeZero N] {D W : ℝ} (u : ZMod N) (hu : IsUnit u)
+lemma power_row_card {N Q Z m : ℕ} [NeZero N] {D W : ℝ} (u : ZMod N) (hu : IsUnit u)
     (dp : 0≤D) (mp : 0<m) (large : ⌊2*W⌋₊≤Q^2)
     (E : Finset (ℕ × ℕ)) (sub : E⊆markedTailPairs Q Z D W u) (divs : ∀ x∈E,m∣x.2) :
     (E.card:ℝ)≤(⌊2*W⌋₊:ℝ)/(N*m)+1 := by
@@ -143,6 +145,8 @@ private lemma power_row_card {N Q Z m : ℕ} [NeZero N] {D W : ℝ} (u : ZMod N)
     intro b hb; obtain ⟨y,hy,rfl⟩ := mem_image.mp hb
     exact ⟨(props y hy).2.2.2.2.2,(props y hy).2.2.2.2.1,md y hy⟩
   · rw [not_nonempty_iff_eq_empty.mp ne]; simp; positivity
+
+#print axioms power_row_card
 
 lemma marked_pair_weight_bound {N Q Z : ℕ} {D W : ℝ} {u : ZMod N} (g h : ℝ → ℂ)
     (hh : MemLp h 2 volume) (prim : ∀ l r,l≤r → g r-g l=∫ z in l..r,h z)
