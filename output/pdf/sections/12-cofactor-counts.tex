@@ -3444,7 +3444,71 @@ the same bound. Eventually $Y\le r$ and there are $O(\log N)=O(r)$
 heights, proving the last estimate.
 \end{proof}
 
-For the critical part of the full-norm problem, the remaining estimate
-can therefore be sought directly on coprime cofactor pairs in the
-original signed rows, with the projected input coefficients. Its size
-on those pairs, the noncritical mixed heights and $P_N(A)$ remain open.
+\begin{proposition}[Exclusion of short relations between prime marks]
+\label[proposition]{prop:primitive-mark-pairs}
+Use $X,r,Q,Z,Y$ and the critical half-dyadic heights of
+\cref{prop:coprime-tested-packet}. For each label $n$ at height $W_j$,
+choose a prime $b_{j,n}\le Y$. In both of its signed classes use
+the common cutoff $r=N^{1/100000}$, and keep the records with
+$b_{j,n}\nmid t$. Denote the resulting signed amplitude at cofactor $t$
+by $a'_t(g)$, including the label coefficients. Put
+\[
+ \mathcal P^*_{W_j}=\sup_g
+ \left(\frac1{W_j}\left|\sum_{(t,s)=1}a'_t(g)\overline{a'_s(g)}\right|\right)^{1/2}.
+\]
+For every sufficiently large even $N$, uniformly in the classes,
+coefficients, label sets and original cutoffs $1\le D_j\le r$ of
+\cref{prop:coprime-tested-packet},
+\[
+ \sum_j\left|\mathcal J_{W_j}(c_j)-\mathcal P^*_{W_j}\right|
+ \ll X^{-43/100}.
+\]
+
+For the projected prime-power labels take $b_{j,n}$ to be the prime
+base of $n$. Consider surviving records with $pt\equiv\pm n$,
+$qs\equiv\pm m\bmod N$ and $(t,s)=1$. If $h,k$ are positive integers
+with $2hn,2km\le X$ and $hp\equiv\pm kq\bmod N$, then, for
+$d=(n,m)$ and some positive integer $\ell$,
+\[
+              h=t(m/d)\ell,\qquad k=s(n/d)\ell .
+\]
+In particular, both $h$ and $k$ exceed $r$. For every such pair the
+sets of the first $\lfloor r\rfloor$ positive multiples of $p$ and of
+$q$ modulo $N$ are disjoint even up to sign.
+\end{proposition}
+
+\begin{proof}
+First use cutoff $r$ in all rows. Fix a test $g$ on the unit energy
+ball and let $H_d$ be the signed $d$-divisible sum for a single label
+with coefficient one. Write $E(H)=\sum_{2\le d\le B}\tau(d)|H_d|^2$.
+Removing the multiples of a prime $b$ makes the new row zero for
+$b\mid d$ and gives $H_d-H_{bd}$ otherwise. Rows beyond $B$ vanish.
+Since $d\mapsto bd$ is injective and $\tau(d)\le\tau(bd)$, the new
+energy is at most $4E(H)$. By \cref{prop:coprime-tested-packet},
+$E(H)/W\ll r^{-90}$. Cauchy--Schwarz over the labels, with
+$|c_n|\le1$ and $|I|\le Y\le r$ eventually, bounds the energy of
+the combined filtered rows by $O(Wr^{-88})$.
+
+Divisor inversion as in \cref{prop:coprime-tested-packet} now changes
+the normalized squared modulus of the filtered sum to its coprime-pair
+form with absolute error $O(r^{-88})$. Taking the modulus and square
+root costs $O(r^{-44})$. By \cref{prop:shared-row-cancellation}, the
+base deletion itself changes the normalized linear functional by
+$O(r^{-48})$ per label. Comparing $D_j$ and $r$ each to cutoff one
+by \cref{prop:critical-rough-tail} costs $O(r^{-47})$ per label.
+All bounds hold on the unit ball, so the same per-height bound
+$O(r^{-44})$ holds after taking suprema. There are $O(r)$ heights.
+
+For the assertion on marks, the surviving records have
+$(n,t)=(m,s)=(t,s)=1$ and $r<t,s<X^{999}$. The short relation
+implies $hns\equiv\pm kmt\bmod N$. Both cross-products are positive
+and their sum is below $X^{1000}=N$, hence $hns=kmt$. Coprimality
+gives $t\mid h$ and $s\mid k$. Writing $h=ta$, $k=sb$ leaves
+$a(n/d)=b(m/d)$, which gives the claimed parametrization. Finally
+$Y\le r$ and $2r^2\le X$ eventually, so the whole square
+$1\le h,k\le r$ lies within the stated short range.
+\end{proof}
+
+The remaining critical estimate concerns the signed correlations of
+these separated prime marks. The noncritical mixed heights and the
+ordinary-prime form $P_N(A)$ also remain open.

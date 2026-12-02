@@ -196,4 +196,60 @@ theorem mixed_labels_fit_critical :
 
 #print axioms mixed_labels_fit_critical
 
+/-- All short projective relations between two marks with primitive label/cofactor
+fractions and coprime cofactors lie on a single explicitly determined integer ray. -/
+theorem critical_short_mark_ratio {N : ℕ} [NeZero N] (p q t s n m h k : ℕ) (e f : Bool) :
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    ⌊2*X^1002⌋₊<p → ⌊2*X^1002⌋₊<q →
+    (p:ℝ)*t≤2*X^2001 → (q:ℝ)*s≤2*X^2001 →
+    0<t → 0<s → 0<n → 0<m → 0<h → 0<k →
+    2*((h*n:ℕ):ℝ)≤X → 2*((k*m:ℕ):ℝ)≤X →
+    n.Coprime t → m.Coprime s → t.Coprime s →
+    (p:ZMod N)*t=(if e then (n:ZMod N) else -n) →
+    (q:ZMod N)*s=(if f then (m:ZMod N) else -m) →
+    ((h:ZMod N)*p=k*q ∨ (h:ZMod N)*p= -(k*q)) →
+    ∃ l : ℕ, 0<l ∧ h=t*(m/n.gcd m)*l ∧ k=s*(n/n.gcd m)*l := by
+  intro X hp hq wt ws tp sp np mp hp' kp short₁ short₂ nt ms ts left right near
+  have tc := even_tail_cofactor_bound (X^2001) p t le_rfl hp wt
+  have sc := even_tail_cofactor_bound (X^2001) q s le_rfl hq ws
+  have r₁ : (((h*p:ℕ):ZMod N)*t)=(if e then ((h*n:ℕ):ZMod N) else -(h*n:ℕ)) := by
+    rw [Nat.cast_mul,mul_assoc,left]; cases e <;> simp
+  have r₂ : ((k:ZMod N)*q)*s=(if f then ((k*m:ℕ):ZMod N) else -(k*m:ℕ)) := by
+    rw [mul_assoc,right]; cases f <;> simp
+  have eq : s*(h*n)=t*(k*m) := by
+    rcases near with same|neg
+    · exact (critical_cross_labels (h*p) (h*n) (k*m) t s e f (Nat.mul_pos hp' np)
+        (Nat.mul_pos kp mp) sp short₁ short₂ tc sc r₁ (by rw [Nat.cast_mul,same]; exact r₂)).2
+    · apply (critical_cross_labels (h*p) (h*n) (k*m) t s e (!f) (Nat.mul_pos hp' np)
+        (Nat.mul_pos kp mp) sp short₁ short₂ tc sc r₁ _).2
+      rw [Nat.cast_mul,neg,neg_mul,r₂]; cases f <;> simp
+  have th : t∣h := nt.symm.dvd_of_dvd_mul_right (ts.dvd_of_dvd_mul_left (eq.symm ▸ dvd_mul_right t (k*m)))
+  have sk : s∣k := ms.symm.dvd_of_dvd_mul_right (ts.symm.dvd_of_dvd_mul_left (eq ▸ dvd_mul_right s (h*n)))
+  obtain ⟨a,ha⟩ := th
+  obtain ⟨b,kb⟩ := sk
+  have ratio : a*n=b*m := by
+    apply Nat.eq_of_mul_eq_mul_left (Nat.mul_pos sp tp)
+    calc
+      (s*t)*(a*n) = s*(h*n) := by rw [ha]; ring
+      _ = t*(k*m) := eq
+      _ = _ := by rw [kb]; ring
+  let d := n.gcd m
+  have dp : 0<d := Nat.gcd_pos_of_pos_left m np
+  have nd : n/d*d=n := Nat.div_mul_cancel (Nat.gcd_dvd_left ..)
+  have md : m/d*d=m := Nat.div_mul_cancel (Nat.gcd_dvd_right ..)
+  have nc : (n/d).Coprime (m/d) := Nat.coprime_div_gcd_div_gcd dp
+  have mp' : 0<m/d := Nat.div_pos (Nat.le_of_dvd mp (Nat.gcd_dvd_right ..)) dp
+  have reduced : a*(n/d)=b*(m/d) := by
+    apply Nat.eq_of_mul_eq_mul_right dp
+    simpa only [Nat.mul_assoc,nd,md] using ratio
+  have ma : m/d∣a := nc.symm.dvd_of_dvd_mul_right (reduced.symm ▸ dvd_mul_left (m/d) b)
+  obtain ⟨l,al⟩ := ma
+  have bl : b=n/d*l := by
+    apply Nat.eq_of_mul_eq_mul_right mp'
+    rw [←reduced,al]; ring
+  have lp : 0<l := Nat.pos_of_ne_zero (by intro z; rw [ha,al,z] at hp'; simp at hp')
+  exact ⟨l,lp,by rw [ha,al]; simp [d,Nat.mul_assoc],by rw [kb,bl]; simp [d,Nat.mul_assoc]⟩
+
+#print axioms critical_short_mark_ratio
+
 end HypothesisS

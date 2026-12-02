@@ -386,6 +386,25 @@ private lemma test_sup_distance (F G : (ℝ → ℂ) → ℝ) {e M : ℝ}
     linarith only [(abs_le.mp (err g hg)).1,le_csSup fb (show F g∈S F from ⟨g,hg,rfl⟩)]
   change |sSup (S F)-sSup (S G)|≤e; apply abs_le.mpr; constructor <;> linarith
 
+private lemma signed_test_mass {N : ℕ} (Q Z : ℕ) (D W : ℝ) (wp : 0<W) (dp : 0≤D)
+    (I : Finset ℕ) (c : ℕ → ℂ) (u v : ℕ → ZMod N) :
+    let B := ⌊2*W⌋₊
+    let M (z : ZMod N) := ((markedTailPairs Q Z D W z).card:ℝ)*(2*D*Real.log B)
+    ∀ g, packetEnergyTest g →
+      ‖∑ n∈I,c n*(signedMarkedBand Q B Z D W (u n) g-signedMarkedBand Q B Z D W (v n) g)‖/Real.sqrt W
+        ≤ (∑ n∈I, ‖c n‖*(M (u n)+M (v n)))/Real.sqrt W := by
+  intro B M g hg
+  obtain ⟨h,hh,prim,_,right,energy⟩ := hg
+  have mass (z : ZMod N) : ‖signedMarkedBand Q B Z D W z g‖≤M z := by
+    rw [signed_tail_as_pairs Q Z D W z g wp right]
+    refine (norm_sum_le ..).trans ((sum_le_sum (fun _ hx => marked_pair_weight_bound g h hh prim right energy wp
+      dp hx)).trans_eq ?_)
+    simp [M,B,nsmul_eq_mul]
+  apply div_le_div_of_nonneg_right _ (Real.sqrt_nonneg _)
+  refine (norm_sum_le ..).trans (sum_le_sum ?_)
+  intro n _; rw [norm_mul]; exact mul_le_mul_of_nonneg_left
+    ((norm_sub_le ..).trans (add_le_add (mass (u n)) (mass (v n)))) (norm_nonneg _)
+
 private lemma critical_coprime_norm :
     ∃ C : ℝ, 0<C ∧ ∀ (N : ℕ) [NeZero N] (D W : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
@@ -418,17 +437,39 @@ private lemma critical_coprime_norm :
     rw [div_pow,Real.sq_sqrt wp.le,Real.sq_sqrt (by positivity),div_pow,Real.sq_sqrt kp.le,
       ←pow_mul,show 45*2=90 by decide,←sub_div,abs_div,abs_of_pos wp,abs_sub_comm]
     exact close
-  · intro g hg
-    obtain ⟨h,hh,prim,_,right,energy⟩ := hg
-    have mass (z : ZMod N) : ‖signedMarkedBand Q B Z D W z g‖≤M z := by
-      rw [signed_tail_as_pairs Q Z D W z g wp right]
-      refine (norm_sum_le ..).trans ((sum_le_sum (fun _ hx => marked_pair_weight_bound g h hh prim right energy wp
-        (by linarith : 0≤D) hx)).trans_eq ?_)
-      simp [M,B,nsmul_eq_mul]
-    apply div_le_div_of_nonneg_right _ (Real.sqrt_nonneg _)
-    refine (norm_sum_le ..).trans (sum_le_sum ?_)
-    intro n _; rw [norm_mul]; exact mul_le_mul_of_nonneg_left
-      ((norm_sub_le ..).trans (add_le_add (mass (u n)) (mass (v n)))) (norm_nonneg _)
+  · exact signed_test_mass Q Z D W wp (by linarith) I c u v
+
+private lemma critical_window_sizes :
+    ∀ᶠ N : ℕ in atTop, ∀ [NeZero N],
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let r := X^((1:ℝ)/100)
+    let Y := ⌊2*((Real.log N)^2*(Real.log (Real.log N))^4)⌋₊
+    let W (j : ℕ) := (2:ℝ)^((j:ℝ)/2)
+    2≤X ∧ (Y:ℝ)≤r ∧ ∀ J : Finset ℕ, (∀ j∈J, W j≤X^2001) → (J.card:ℝ)≤1000001*r := by
+  have nt := tendsto_natCast_atTop_atTop (R:=ℝ)
+  have top := (tendsto_rpow_atTop (by norm_num : 0<(1:ℝ)/1000)).comp nt
+  filter_upwards [top.eventually_ge_atTop 2, mixed_labels_fit_power ((1:ℝ)/100000) (by norm_num),
+    (Real.tendsto_log_atTop.comp nt).eventually_ge_atTop 1] with N x2 labels l1
+  intro inst X r Y W
+  change 2≤X at x2
+  change 1≤Real.log N at l1
+  have xp : 0<X := by linarith
+  have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
+  have rp : 0<r := Real.rpow_pos_of_pos xp _
+  have r1 : 1≤r := Real.one_le_rpow (by linarith) (by norm_num)
+  have yc : (Y:ℝ) ≤ r := by
+    have f : (Y:ℝ) ≤ 2*((Real.log N)^2*(Real.log (Real.log N))^4) := Nat.floor_le (by positivity)
+    dsimp only [r,X]; rw [←Real.rpow_mul np.le]; norm_num
+    refine f.trans (le_trans ?_ labels)
+    nlinarith only [mul_nonneg (sq_nonneg (Real.log N)) (pow_nonneg (sq_nonneg (Real.log (Real.log N))) 2)]
+  refine ⟨x2,yc,?_⟩
+  intro J heights
+  have ct := critical_height_count N l1 J heights
+  have lg : Real.log X=Real.log N/1000 := by dsimp only [X]; rw [Real.log_rpow np]; ring
+  have cost := Real.log_le_rpow_div xp.le (by norm_num : 0<(1:ℝ)/100)
+  change Real.log X ≤ r/(1/100) at cost
+  show (J.card:ℝ) ≤ 1000001*r
+  linarith only [ct,lg,cost,r1]
 
 /-- Across all critical heights at every sufficiently large even modulus, the original
 mixed norms may be computed using only ordered pairs with coprime cofactors. -/
@@ -447,28 +488,16 @@ theorem mixed_coprime_packet_norms :
       coprimePacketNorm Q Z (D j) (W j) (I j) (c j) (u j) (v j)|) ≤ C*X^((-44:ℝ)/100) := by
   obtain ⟨K,kp,bound⟩ := critical_coprime_norm
   refine ⟨1000001*K,by positivity,?_⟩
-  have nt := tendsto_natCast_atTop_atTop (R:=ℝ)
-  have top := (tendsto_rpow_atTop (by norm_num : 0<(1:ℝ)/1000)).comp nt
-  filter_upwards [top.eventually_ge_atTop 2, mixed_labels_fit_power ((1:ℝ)/100000) (by norm_num),
-    (Real.tendsto_log_atTop.comp nt).eventually_ge_atTop 1] with N x2 labels l1
+  filter_upwards [critical_window_sizes] with N sizes
   intro inst X Q Z Y W even J D I c u v data inputs
-  change 2≤X at x2
-  change 1≤Real.log N at l1
   let r := X^((1:ℝ)/100)
+  obtain ⟨x2,yc,count⟩ := @sizes inst
+  change 2≤X at x2
+  change (Y:ℝ)≤r at yc
+  have jc := count J (fun j hj => (data j hj).2.1)
+  change (J.card:ℝ)≤1000001*r at jc
   have xp : 0<X := by linarith
-  have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
   have rp : 0<r := Real.rpow_pos_of_pos xp _
-  have r1 : 1≤r := Real.one_le_rpow (by linarith) (by norm_num)
-  have yc : (Y:ℝ) ≤ r := by
-    have f : (Y:ℝ) ≤ 2*((Real.log N)^2*(Real.log (Real.log N))^4) := Nat.floor_le (by positivity)
-    dsimp only [r,X]; rw [←Real.rpow_mul np.le]; norm_num
-    refine f.trans (le_trans ?_ labels)
-    nlinarith only [mul_nonneg (sq_nonneg (Real.log N)) (pow_nonneg (sq_nonneg (Real.log (Real.log N))) 2)]
-  have ct := critical_height_count N l1 J (fun j h => (data j h).2.1)
-  have lg : Real.log X=Real.log N/1000 := by dsimp only [X]; rw [Real.log_rpow np]; ring
-  have cost := Real.log_le_rpow_div xp.le (by norm_num : 0<(1:ℝ)/100)
-  change Real.log X ≤ r/(1/100) at cost
-  have jc : (J.card:ℝ) ≤ 1000001*r := by linarith only [ct,lg,cost,r1]
   calc
     _ ≤ ∑ _j ∈ J,K/r^45 := by
       apply sum_le_sum; intro j hj
@@ -488,5 +517,345 @@ theorem mixed_coprime_packet_norms :
       dsimp only [r]; rw [←Real.rpow_mul_natCast xp.le,one_div,←Real.rpow_neg xp.le]; norm_num
 
 #print axioms mixed_coprime_packet_norms
+
+/-- Keep the coprime-pair form after removing multiples of a prime chosen
+separately in each input. On prime-power inputs this prime can be the base. -/
+@[expose] noncomputable def baseFilteredCofactor {N : ℕ} (Q Z : ℕ) (D W : ℝ)
+    (I : Finset ℕ) (c : ℕ → ℂ) (u v : ℕ → ZMod N) (b : ℕ → ℕ) (g : ℝ → ℂ) (t : ℕ) : ℂ :=
+  ∑ n ∈ I, c n * (if b n ∣ t then 0 else
+    testedCofactor Q Z D W {n} (fun _ => 1) u v g t)
+
+private noncomputable def divisorSlice (B d : ℕ) (a : ℕ → ℂ) : ℂ :=
+  ∑ t ∈ (Icc 1 B).filter (fun t => d∣t), a t
+
+private lemma slice_filtered_prime (B d b : ℕ) (pr : b.Prime) (a : ℕ → ℂ) :
+    divisorSlice B d (fun t => if b∣t then 0 else a t) =
+    if b∣d then 0 else divisorSlice B d a - divisorSlice B (b*d) a := by
+  by_cases bd : b∣d
+  · rw [ite_eq_left bd]; apply sum_eq_zero; intro t ht
+    simp [bd.trans (mem_filter.mp ht).2]
+  · rw [ite_eq_right bd]; unfold divisorSlice
+    simp only [sum_filter,←sum_sub_distrib]
+    apply sum_congr rfl; intro t _
+    have eq : b*d∣t ↔ b∣t ∧ d∣t := by
+      rw [←(pr.coprime_iff_not_dvd.mpr bd).lcm_eq_mul,Nat.lcm_dvd_iff]
+    by_cases bt : b∣t <;> by_cases dt : d∣t <;> simp [eq,bt,dt]
+
+private lemma prime_filtered_energy (B b : ℕ) (pr : b.Prime) (a : ℕ → ℂ) :
+    let w (d : ℕ) := (d.divisors.card:ℝ)
+    let V := Ioc 1 B
+    (∑ d∈V, w d*‖divisorSlice B d (fun t => if b∣t then 0 else a t)‖^2) ≤
+      4*(∑ d∈V, w d*‖divisorSlice B d a‖^2) := by
+  intro w V
+  let F d := w d*‖divisorSlice B d a‖^2
+  have mono (d : ℕ) (dp : 0<d) : w d≤w (b*d) := by
+    apply Nat.cast_le.mpr; apply card_le_card
+    intro k hk; exact Nat.mem_divisors.mpr ⟨(Nat.dvd_of_mem_divisors hk).trans (dvd_mul_left _ _),
+      (Nat.mul_pos pr.pos dp).ne'⟩
+  have off (j : ℕ) (hj : B<j) : divisorSlice B j a=0 := by
+    apply sum_eq_zero; intro t ht
+    obtain ⟨h,dv⟩ := mem_filter.mp ht
+    exact False.elim (hj.not_ge ((Nat.le_of_dvd (mem_Icc.mp h).1 dv).trans (mem_Icc.mp h).2))
+  have mass : (∑ d∈V,F (b*d)) ≤ ∑ d∈V,F d := by
+    let T := V.filter (fun d => b*d≤B)
+    have eq : (∑ d∈V,F (b*d))=∑ d∈T,F (b*d) := by
+      rw [sum_filter]; apply sum_congr rfl; intro d _
+      by_cases h : b*d≤B
+      · simp [h]
+      · simp [h,F,off _ (lt_of_not_ge h)]
+    have inj : Set.InjOn (fun j : ℕ => b*j) ↑T := fun _ _ _ _ h => Nat.eq_of_mul_eq_mul_left pr.pos h
+    rw [eq,←sum_image (f:=F) inj]
+    apply sum_le_sum_of_subset_of_nonneg _ (fun _ _ _ => by dsimp only [F,w]; positivity)
+    intro j hj; obtain ⟨d,hd,rfl⟩ := mem_image.mp hj
+    exact mem_Ioc.mpr ⟨(mem_Ioc.mp (mem_filter.mp hd).1).1.trans_le (Nat.le_mul_of_pos_left _ pr.pos),(mem_filter.mp hd).2⟩
+  calc
+    _ ≤ ∑ d∈V, (2*F d+2*F (b*d)) := by
+      apply sum_le_sum; intro d hd; rw [slice_filtered_prime _ _ _ pr]
+      by_cases bd : b∣d
+      · simp only [ite_eq_left bd,norm_zero,zero_pow,ne_eq,OfNat.ofNat_ne_zero,not_false_eq_true,mul_zero]
+        dsimp only [F,w]; positivity
+      · rw [ite_eq_right bd]
+        let x := ‖divisorSlice B d a‖
+        let y := ‖divisorSlice B (b*d) a‖
+        have sqb : ‖divisorSlice B d a-divisorSlice B (b*d) a‖^2≤2*x^2+2*y^2 :=
+          (pow_le_pow_left₀ (norm_nonneg _) (norm_sub_le ..) 2).trans
+            (by change (x+y)^2≤_; nlinarith only [sq_nonneg (x-y)])
+        have inc := mul_le_mul_of_nonneg_right (mono d (zero_lt_one.trans (mem_Ioc.mp hd).1)) (sq_nonneg y)
+        have est := mul_le_mul_of_nonneg_left sqb (show 0≤w d by dsimp only [w]; positivity)
+        change _ ≤ 2*(w d*x^2)+2*(w (b*d)*y^2)
+        linarith only [est,inc]
+    _ ≤ _ := by rw [sum_add_distrib,←mul_sum,←mul_sum]; change _≤4*(∑ d∈V,F d); linarith only [mass]
+
+private lemma combined_slice_energy (B : ℕ) (I : Finset ℕ) (c : ℕ → ℂ) (a : ℕ → ℕ → ℂ)
+    (unit : ∀ n∈I, ‖c n‖≤1) {E : ℝ}
+    (each : ∀ n∈I, (∑ d∈Ioc 1 B,(d.divisors.card:ℝ)*‖divisorSlice B d (a n)‖^2) ≤ E) :
+    (∑ d∈Ioc 1 B,(d.divisors.card:ℝ)*‖divisorSlice B d (fun t => ∑ n∈I,c n*a n t)‖^2)
+      ≤ (I.card:ℝ)^2*E := by
+  let H d n := divisorSlice B d (a n)
+  have row d : divisorSlice B d (fun t => ∑ n∈I,c n*a n t) = ∑ n∈I,c n*H d n := by
+    unfold divisorSlice; rw [sum_comm]; simp only [H,divisorSlice,mul_sum]
+  have bound d : ‖∑ n∈I,c n*H d n‖^2 ≤ (I.card:ℝ)*∑ n∈I, ‖H d n‖^2 := by
+    have h : ‖∑ n∈I,c n*H d n‖ ≤ ∑ n∈I, ‖H d n‖ := (norm_sum_le ..).trans (sum_le_sum (fun n hn => by
+      rw [norm_mul]; simpa only [one_mul] using mul_le_mul_of_nonneg_right (unit n hn) (norm_nonneg (H d n))))
+    exact (pow_le_pow_left₀ (norm_nonneg _) h 2).trans (by
+      simpa using sum_mul_sq_le_sq_mul_sq I (fun _ => (1:ℝ)) (fun n => ‖H d n‖))
+  simp_rw [row]
+  calc
+    _ ≤ ∑ d∈Ioc 1 B,(I.card:ℝ)*(∑ n∈I,(d.divisors.card:ℝ)*‖H d n‖^2) := by
+      apply sum_le_sum; intro d _
+      exact (mul_le_mul_of_nonneg_left (bound d) (Nat.cast_nonneg _)).trans_eq (by rw [←mul_sum]; ring)
+    _ = (I.card:ℝ)*∑ n∈I,∑ d∈Ioc 1 B,(d.divisors.card:ℝ)*‖H d n‖^2 := by rw [←mul_sum,sum_comm]
+    _ ≤ (I.card:ℝ)*∑ _n∈I,E := mul_le_mul_of_nonneg_left (sum_le_sum each) (Nat.cast_nonneg _)
+    _ = _ := by simp [nsmul_eq_mul]; ring
+
+@[expose] noncomputable def baseFilteredPacketNorm {N : ℕ} (Q Z : ℕ) (D W : ℝ) (I : Finset ℕ)
+    (c : ℕ → ℂ) (u v : ℕ → ZMod N) (b : ℕ → ℕ) : ℝ :=
+  sSup {y : ℝ | ∃ g, packetEnergyTest g ∧
+    y=Real.sqrt (‖coprimePairForm ⌊2*W⌋₊ (baseFilteredCofactor Q Z D W I c u v b g)‖/W)}
+
+private lemma base_filtered_norm :
+    ∃ C : ℝ, 0<C ∧ ∀ (N : ℕ) [NeZero N] (D W : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let r := X^((1:ℝ)/100)
+    let Q := ⌊2*X^1002⌋₊
+    let Z := ⌊Real.log N/400000⌋₊
+    let B := ⌊2*W⌋₊
+    Even N → 2≤X → X^1999≤W → W≤X^2001 → 1≤D → D≤r →
+    ∀ (I : Finset ℕ) (c : ℕ → ℂ) (u v : ℕ → ZMod N) (b : ℕ → ℕ),
+    (I.card:ℝ)≤r → (∀ n∈I, ‖c n‖≤1 ∧ IsUnit (u n) ∧ IsUnit (v n) ∧ (b n).Prime ∧ (b n:ℝ)≤r) →
+    |signedPacketNorm Q B Z D W I c u v - baseFilteredPacketNorm Q Z D W I c u v b| ≤ C/r^44 := by
+  obtain ⟨K,kp,squares⟩ := critical_divisor_square_energy
+  obtain ⟨L,lp,shared⟩ := critical_shared_prime_cancellation
+  refine ⟨L+Real.sqrt (4*K),by positivity,?_⟩
+  intro N inst D W X r Q Z B even x2 wl wh d1 dx I c u v b cnt data
+  have xp : 0<X := by linarith
+  have x1 : 1≤X := by linarith
+  have w1 := (one_le_pow₀ x1 (n:=1999)).trans wl
+  have wp : 0<W := by linarith
+  have rp : 0<r := Real.rpow_pos_of_pos xp _
+  have r1 : 1≤r := Real.one_le_rpow x1 (by norm_num)
+  have bp : 1≤B := Nat.le_floor (by push_cast; linarith)
+  let F (g : ℝ → ℂ) := ∑ n ∈ I,c n*(signedMarkedBand Q B Z D W (u n) g-signedMarkedBand Q B Z D W (v n) g)
+  let A (g : ℝ → ℂ) := baseFilteredCofactor Q Z D W I c u v b g
+  let P (g : ℝ → ℂ) := coprimePairForm B (A g)
+  let M (z : ZMod N) := ((markedTailPairs Q Z D W z).card:ℝ)*(2*D*Real.log B)
+  apply test_sup_distance (fun g => ‖F g‖/Real.sqrt W) (fun g => Real.sqrt (‖P g‖/W)) (M:=(∑ n∈I, ‖c n‖*(M (u n)+M (v n)))/Real.sqrt W)
+  · intro g hg
+    obtain ⟨h,hh,prim,left,right,energy⟩ := hg
+    have test : packetEnergyTest g := ⟨h,hh,prim,left,right,energy⟩
+    let a n := testedCofactor Q Z D W {n} (fun _ => 1) u v g
+    let R d n := sharedPrimeTail Q Z d D W (u n) g-sharedPrimeTail Q Z d D W (v n) g
+    let S := divisorSlice B 1 (A g)
+    have row (d n) : divisorSlice B d (a n)=R d n := by
+      have eq := tested_divisor_as_slices (d:=d) (Z:=Z) (by linarith : 0≤D) wp
+        (critical_tail_cutoff x2 wp wh) {n} (fun _ => (1:ℂ)) u v g right
+      dsimp only [divisorSlice,B,a,R,Q]
+      simpa only [testedDivisor,sum_singleton,one_mul] using eq.symm
+    have loss : F g-S=∑ n∈I,c n*R (b n) n := by
+      have full n : R 1 n=signedMarkedBand Q B Z D W (u n) g-signedMarkedBand Q B Z D W (v n) g := by
+        simp [R,sharedPrimeTail,signedMarkedBand,B]
+      have eq : S=∑ n∈I,c n*(R 1 n-R (b n) n) := by
+        change (∑ t∈(Icc 1 B).filter (fun t => 1∣t), ∑ n∈I,c n*(if b n∣t then 0 else a n t))=_
+        rw [sum_comm]; apply sum_congr rfl; intro n hn
+        rw [←mul_sum]; congr 1
+        have pr := (data n hn).2.2.2.1
+        change divisorSlice B 1 (fun t => if b n∣t then 0 else a n t)=_
+        simpa only [Nat.dvd_one,pr.ne_one,ite_false,Nat.mul_one,row] using slice_filtered_prime B 1 (b n) pr (a n)
+      dsimp only [F]; rw [eq,←sum_sub_distrib]; apply sum_congr rfl; intro n _
+      rw [←full]; ring
+    have sharedError : ‖F g-S‖/Real.sqrt W ≤ L/r^47 := by
+      rw [loss]; apply (div_le_div_of_nonneg_right (norm_sum_le ..) (Real.sqrt_nonneg _)).trans
+      rw [sum_div]; calc
+        _ ≤ ∑ _n∈I,L/r^48 := by
+          apply sum_le_sum; intro n hn
+          obtain ⟨unit,hu,hv,pr,br⟩ := data n hn
+          have fit := br.trans (Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (1:ℝ)/100≤198/100))
+          have e := shared N (b n) W D even x2 wl wh d1 dx pr.one_lt fit (u n) (v n) hu hv g h hh prim left right energy
+          have iden : X^((-48:ℝ)/100)=1/r^48 := by
+            dsimp only [r]; rw [←Real.rpow_mul_natCast xp.le,one_div,←Real.rpow_neg xp.le]; norm_num
+          rw [norm_mul]; calc
+            _ ≤ ‖R (b n) n‖/Real.sqrt W := div_le_div_of_nonneg_right (by simpa using mul_le_mul_of_nonneg_right unit (norm_nonneg (R (b n) n))) (Real.sqrt_nonneg _)
+            _ ≤ _ := by change ‖R (b n) n‖/Real.sqrt W ≤ L*X^((-48:ℝ)/100) at e; rw [iden] at e; exact e.trans_eq (by ring)
+        _ = (I.card:ℝ)*(L/r^48) := by simp [nsmul_eq_mul]
+        _ ≤ r*(L/r^48) := mul_le_mul_of_nonneg_right cnt (by positivity)
+        _ = _ := by field_simp
+    have oneEnergy (n) (hn : n∈I) : (∑ d∈Ioc 1 B,(d.divisors.card:ℝ)*‖divisorSlice B d (a n)‖^2) ≤ K/r^90*W := by
+      obtain ⟨_,hu,hv,_⟩ := data n hn
+      have unit : ∀ m∈({n}:Finset ℕ),IsUnit (u m) ∧ IsUnit (v m) := by simpa using And.intro hu hv
+      have est := squares N D W even x2 wl wh d1 dx {n} (fun _ => (1:ℂ)) (by change (∑ _n∈({n}:Finset ℕ),‖(1:ℂ)‖)≤r; simpa only [sum_singleton,norm_one] using r1) u v unit g test
+      simp only [testedDivisor,sum_singleton,one_mul] at est
+      simp_rw [row]; exact (div_le_iff₀ wp).mp est
+    have combined := combined_slice_energy B I c (fun n t => if b n∣t then 0 else a n t)
+      (fun n hn => (data n hn).1) (fun n hn => (prime_filtered_energy B (b n) (data n hn).2.2.2.1 (a n)).trans
+        (mul_le_mul_of_nonneg_left (oneEnergy n hn) (by norm_num : (0:ℝ)≤4)))
+    have cap : ‖P g - S*conj S‖/W ≤ (4*K)/r^88 := by
+      have err := gcd_form_error bp (A g) 1 (by intro k _; rw [one_apply]; split_ifs <;> simp)
+      change ‖gcdPairForm B (A g) 1-(1:ArithmeticFunction ℂ) 1*(S*conj S)‖ ≤ ∑ d∈Ioc 1 B,(d.divisors.card:ℝ)*‖divisorSlice B d (A g)‖^2 at err
+      rw [one_one,one_mul,←coprime_form_eq] at err
+      apply (div_le_div_of_nonneg_right (err.trans combined) wp.le).trans
+      calc
+        _ ≤ r^2*(4*(K/r^90*W))/W := by gcongr
+        _ = _ := by field_simp
+    have dist := (div_le_div_of_nonneg_right (abs_norm_sub_norm_le (P g) (S*conj S)) wp.le).trans cap
+    rw [norm_mul,Complex.norm_conj,←sq] at dist
+    have after : |‖S‖/Real.sqrt W-Real.sqrt (‖P g‖/W)|≤Real.sqrt (4*K)/r^44 := by
+      apply sqrt_distance (by positivity) (by positivity) (by positivity)
+      rw [div_pow,Real.sq_sqrt wp.le,Real.sq_sqrt (by positivity),div_pow,Real.sq_sqrt (by positivity),
+        ←pow_mul,show 44*2=88 by decide,←sub_div,abs_div,abs_of_pos wp,abs_sub_comm]
+      exact dist
+    have before : |‖F g‖/Real.sqrt W-‖S‖/Real.sqrt W| ≤ L/r^44 := by
+      rw [←sub_div,abs_div,abs_of_nonneg (Real.sqrt_nonneg _)]
+      exact ((div_le_div_of_nonneg_right (abs_norm_sub_norm_le ..) (Real.sqrt_nonneg _)).trans sharedError).trans
+        (div_le_div_of_nonneg_left lp.le (pow_pos rp _) (pow_le_pow_right₀ r1 (by decide : 44≤47)))
+    exact (abs_sub_le _ (‖S‖/Real.sqrt W) _).trans ((add_le_add before after).trans_eq (by ring))
+  · exact signed_test_mass Q Z D W wp (by linarith) I c u v
+
+/-- The original critical norms, for independent input cutoffs, are recovered
+at the maximal cutoff with both label/cofactor and cofactor/cofactor restrictions. -/
+theorem mixed_base_filtered_packet_norms :
+    ∃ C : ℝ, 0<C ∧ ∀ᶠ N : ℕ in atTop, ∀ [NeZero N],
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let r := X^((1:ℝ)/100)
+    let Q := ⌊2*X^1002⌋₊
+    let Z := ⌊Real.log N/400000⌋₊
+    let Y := ⌊2*((Real.log N)^2*(Real.log (Real.log N))^4)⌋₊
+    let W (j : ℕ) := (2:ℝ)^((j:ℝ)/2)
+    Even N → ∀ (J : Finset ℕ) (D : ℕ → ℝ) (I : ℕ → Finset ℕ) (c : ℕ → ℕ → ℂ)
+      (u v : ℕ → ℕ → ZMod N) (b : ℕ → ℕ → ℕ),
+    (∀ j∈J, X^1999≤W j ∧ W j≤X^2001 ∧ 1≤D j ∧ D j≤r ∧ I j⊆Icc 1 Y) →
+    (∀ j∈J, ∀ n∈I j, ‖c j n‖≤1 ∧ IsUnit (u j n) ∧ IsUnit (v j n) ∧ (b j n).Prime ∧ b j n≤Y) →
+    (∑ j∈J, |signedPacketNorm Q ⌊2*W j⌋₊ Z (D j) (W j) (I j) (c j) (u j) (v j) -
+      baseFilteredPacketNorm Q Z r (W j) (I j) (c j) (u j) (v j) (b j)|) ≤ C*X^((-43:ℝ)/100) := by
+  obtain ⟨K,kp,bases⟩ := base_filtered_norm
+  obtain ⟨L,lp,cut⟩ := critical_prime_cutoff_stability
+  refine ⟨1000001*(2*L+K),by positivity,?_⟩
+  filter_upwards [critical_window_sizes] with N sizes
+  intro inst X r Q Z Y W even J D I c u v b data items
+  obtain ⟨x2,yc,count⟩ := @sizes inst
+  change 2≤X at x2
+  change (Y:ℝ)≤r at yc
+  have jc := count J (fun j hj => (data j hj).2.1)
+  change (J.card:ℝ)≤1000001*r at jc
+  have xp : 0<X := by linarith
+  have r1 : 1≤r := Real.one_le_rpow (by linarith : 1≤X) (by norm_num)
+  have rp : 0<r := Real.rpow_pos_of_pos xp _
+  calc
+    _ ≤ ∑ _j∈J,(2*L+K)/r^44 := by
+      apply sum_le_sum; intro j hj
+      obtain ⟨wl,wh,d1,dx,sub⟩ := data j hj
+      have wp := (pow_pos xp 1999).trans_le wl
+      have len := card_le_card sub
+      simp only [Nat.card_Icc,Nat.add_sub_cancel] at len
+      have cnt : ((I j).card:ℝ)≤r := (by exact_mod_cast len : ((I j).card:ℝ)≤Y).trans yc
+      let F (d : ℝ) := signedPacketNorm Q ⌊2*W j⌋₊ Z d (W j) (I j) (c j) (u j) (v j)
+      let P := baseFilteredPacketNorm Q Z r (W j) (I j) (c j) (u j) (v j) (b j)
+      have one (d : ℝ) (hd : 1≤d) (dr : d≤r) : |F d-F 1| ≤ L/r^44 := by
+        have estimate := screened_norm_error (Q:=Q) (Z:=Z) (Y:=Z) (D:=d) (e:=L*X^((-47:ℝ)/100))
+          wp (I j) (c j) (u j) (v j) (fun n hn => (items j hj n hn).1) (fun n hn g hg => by
+            obtain ⟨h,hh,prim,left,right,energy⟩ := hg
+            exact cut N (W j) d even x2 wl wh hd dr (u j n) (v j n) (items j hj n hn).2.1
+              (items j hj n hn).2.2.1 g h hh prim left right energy)
+        have iden : X^((-47:ℝ)/100)=1/r^47 := by
+          dsimp only [r]; rw [←Real.rpow_mul_natCast xp.le,one_div,←Real.rpow_neg xp.le]; norm_num
+        refine estimate.trans ?_; rw [iden]; simp only [sum_const,nsmul_eq_mul]
+        calc
+          _ ≤ r*(L*(1/r^47)) := mul_le_mul_of_nonneg_right cnt (by positivity)
+          _ = L/r^46 := by field_simp
+          _ ≤ _ := div_le_div_of_nonneg_left lp.le (pow_pos rp _) (pow_le_pow_right₀ r1 (by decide : 44≤46))
+      have base : |F r-P|≤K/r^44 := bases N r (W j) even x2 wl wh r1 le_rfl (I j) (c j)
+        (u j) (v j) (b j) cnt (fun n hn => by
+          obtain ⟨cc,hu,hv,pr,le⟩ := items j hj n hn
+          exact ⟨cc,hu,hv,pr,(by exact_mod_cast le : (b j n:ℝ)≤Y).trans yc⟩)
+      have left := one (D j) d1 dx
+      have right := one r r1 le_rfl
+      rw [abs_sub_comm] at right
+      change |F (D j)-P|≤_
+      exact (abs_sub_le _ (F r) _).trans ((add_le_add
+        ((abs_sub_le _ (F 1) _).trans (add_le_add left right)) base).trans_eq (by ring))
+    _ = (J.card:ℝ)*((2*L+K)/r^44) := by simp [nsmul_eq_mul]
+    _ ≤ (1000001*r)*((2*L+K)/r^44) := mul_le_mul_of_nonneg_right jc (by positivity)
+    _ = 1000001*(2*L+K)*(1/r^43) := by field_simp
+    _ = _ := by dsimp only [r]; rw [←Real.rpow_mul_natCast xp.le,one_div,←Real.rpow_neg xp.le]; norm_num
+
+#print axioms mixed_base_filtered_packet_norms
+
+/-- No short projective relation with a multiplier at or below the chosen cutoff
+can occur on the surviving primitive pairs of actual prime-power inputs. -/
+theorem primitive_packet_mark_separation {N : ℕ} [NeZero N] (W D : ℝ) (n m h k : ℕ)
+    (e f : Bool) (x y : ℕ × ℕ) :
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let Q := ⌊2*X^1002⌋₊
+    let Z := ⌊Real.log N/400000⌋₊
+    2≤X → 0<W → W≤X^2001 → 1≤D → IsPrimePow n → IsPrimePow m →
+    x∈survivingPairs Q Z n.minFac D W (if e then (n:ZMod N) else -n) →
+    y∈survivingPairs Q Z m.minFac D W (if f then (m:ZMod N) else -m) →
+    x.2.Coprime y.2 → 0<h → 0<k → 2*((h*n:ℕ):ℝ)≤X → 2*((k*m:ℕ):ℝ)≤X →
+    ((h:ZMod N)*x.1=k*y.1 ∨ (h:ZMod N)*x.1= -(k*y.1)) →
+    D<(h:ℝ) ∧ D<(k:ℝ) ∧
+      ∃ l : ℕ, 0<l ∧ h=x.2*(m/n.gcd m)*l ∧ k=y.2*(n/n.gcd m)*l := by
+  intro X Q Z x2 wp wh d1 pn pm hx hy cop hp kp short₁ short₂ near
+  have dp : 0≤D := by linarith
+  obtain ⟨xx,clean⟩ := mem_filter.mp hx
+  obtain ⟨yy,clean'⟩ := mem_filter.mp hy
+  obtain ⟨cut₁,_,tp,_,row₁,cap₁⟩ := marked_pair_properties dp (critical_tail_cutoff x2 wp wh) x xx
+  obtain ⟨cut₂,_,sp,_,row₂,cap₂⟩ := marked_pair_properties dp (critical_tail_cutoff x2 wp wh) y yy
+  have cap : (⌊2*W⌋₊:ℝ) ≤ 2*X^2001 := (Nat.floor_le (by positivity : 0≤2*W)).trans (by linarith only [wh])
+  have dt : D<(x.2:ℝ) := (mem_filter.mp xx).2.1
+  have ds : D<(y.2:ℝ) := (mem_filter.mp yy).2.1
+  have nt := (mixed_prime_base_filter (t:=x.2) pn).2.2.1.mpr clean
+  have ms := (mixed_prime_base_filter (t:=y.2) pm).2.2.1.mpr clean'
+  have np : 0<n := lt_of_lt_of_le (by decide : 0<2) ((mixed_prime_base_filter (t:=x.2) pn).1.trans (mixed_prime_base_filter (t:=x.2) pn).2.1)
+  have mp : 0<m := lt_of_lt_of_le (by decide : 0<2) ((mixed_prime_base_filter (t:=y.2) pm).1.trans (mixed_prime_base_filter (t:=y.2) pm).2.1)
+  push_cast at row₁ row₂
+  obtain ⟨l,lp,hl,kl⟩ := critical_short_mark_ratio x.1 y.1 x.2 y.2 n m h k e f cut₁ cut₂
+    ((by exact_mod_cast cap₁ : (x.1:ℝ)*x.2≤⌊2*W⌋₊).trans cap) ((by exact_mod_cast cap₂ : (y.1:ℝ)*y.2≤⌊2*W⌋₊).trans cap)
+    tp sp np mp hp kp short₁ short₂ nt ms cop row₁ row₂ near
+  have th : x.2∣h := ⟨(m/n.gcd m)*l,by rw [hl,Nat.mul_assoc]⟩
+  have sk : y.2∣k := ⟨(n/n.gcd m)*l,by rw [kl,Nat.mul_assoc]⟩
+  exact ⟨dt.trans_le (by exact_mod_cast Nat.le_of_dvd hp th),ds.trans_le (by exact_mod_cast Nat.le_of_dvd kp sk),l,lp,hl,kl⟩
+
+#print axioms primitive_packet_mark_separation
+
+/-- For the full input window, the first floor(N^(1/100000)) positive
+multiples of the two surviving mark classes are disjoint even up to sign. -/
+theorem mixed_disjoint_mark_multiples :
+    ∀ᶠ N : ℕ in atTop, ∀ [NeZero N],
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let r := X^((1:ℝ)/100)
+    let Q := ⌊2*X^1002⌋₊
+    let Z := ⌊Real.log N/400000⌋₊
+    let Y := ⌊2*((Real.log N)^2*(Real.log (Real.log N))^4)⌋₊
+    ∀ (W : ℝ), X^1999≤W → W≤X^2001 → ∀ (n m : ℕ) (e f : Bool) (x y : ℕ × ℕ),
+    IsPrimePow n → IsPrimePow m → n≤Y → m≤Y →
+    x∈survivingPairs Q Z n.minFac r W (if e then (n:ZMod N) else -n) →
+    y∈survivingPairs Q Z m.minFac r W (if f then (m:ZMod N) else -m) → x.2.Coprime y.2 →
+    ∀ h∈Icc 1 ⌊r⌋₊, ∀ k∈Icc 1 ⌊r⌋₊,
+    (h:ZMod N)*x.1 ≠ k*y.1 ∧ (h:ZMod N)*x.1 ≠ -(k*y.1) := by
+  have nt := tendsto_natCast_atTop_atTop (R:=ℝ)
+  have xt := (tendsto_rpow_atTop (by norm_num : 0<(1:ℝ)/1000)).comp nt
+  have rt := (tendsto_rpow_atTop (by norm_num : 0<(1:ℝ)/100)).comp xt
+  filter_upwards [critical_window_sizes,rt.eventually_ge_atTop 2] with N sizes r2
+  intro inst X r Q Z Y W wl wh n m e f x y pn pm ny my hx hy cop h hh k hk
+  obtain ⟨x2,yc,_⟩ := @sizes inst
+  change 2≤X at x2
+  change (Y:ℝ)≤r at yc
+  change 2≤r at r2
+  have xp : 0<X := by linarith
+  have rp : 0≤r := by linarith
+  have hp : (h:ℝ)≤r := (by exact_mod_cast (mem_Icc.mp hh).2 : (h:ℝ)≤⌊r⌋₊).trans (Nat.floor_le rp)
+  have kp : (k:ℝ)≤r := (by exact_mod_cast (mem_Icc.mp hk).2 : (k:ℝ)≤⌊r⌋₊).trans (Nat.floor_le rp)
+  have short (a b : ℕ) (ar : (a:ℝ)≤r) (br : b≤Y) : 2*((a*b:ℕ):ℝ)≤X := by
+    have bx := (by exact_mod_cast br : (b:ℝ)≤Y).trans yc
+    have iden : r^100=X := by dsimp only [r]; rw [←Real.rpow_mul_natCast xp.le]; norm_num
+    push_cast; calc
+      _ ≤ r*(r*r) := mul_le_mul r2 (mul_le_mul ar bx (Nat.cast_nonneg _) rp) (by positivity) rp
+      _ = r^3 := by ring
+      _ ≤ r^100 := pow_le_pow_right₀ (by linarith) (by decide)
+      _ = _ := iden
+  have forbid := primitive_packet_mark_separation W r n m h k e f x y x2 ((pow_pos xp _).trans_le wl)
+    wh (by linarith) pn pm hx hy cop (mem_Icc.mp hh).1 (mem_Icc.mp hk).1 (short h n hp ny) (short k m kp my)
+  exact ⟨fun eq => hp.not_gt ((forbid (Or.inl eq)).1),fun eq => hp.not_gt ((forbid (Or.inr eq)).1)⟩
+
+#print axioms mixed_disjoint_mark_multiples
 
 end HypothesisS

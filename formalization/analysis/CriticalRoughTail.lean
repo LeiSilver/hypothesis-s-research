@@ -679,7 +679,7 @@ private lemma tested_norm_stability (A B : (ℝ → ℂ) → ℂ) {r E M : ℝ} 
   change |sSup (V A)-sSup (V B)|≤E
   exact abs_le.mpr ⟨by linarith only [low],by linarith only [high]⟩
 
-private lemma screened_norm_error {N Q Z Y : ℕ} {W D e : ℝ} (wp : 0<W)
+lemma screened_norm_error {N Q Z Y : ℕ} {W D e : ℝ} (wp : 0<W)
     (I : Finset ℕ) (c : ℕ → ℂ) (u v : ℕ → ZMod N) (hc : ∀ n∈I,‖c n‖≤1)
     (row : ∀ n∈I, ∀ g,packetEnergyTest g →
       ‖(signedMarkedBand Q ⌊2*W⌋₊ Z D W (u n) g-signedMarkedBand Q ⌊2*W⌋₊ Z D W (v n) g)-
@@ -706,6 +706,8 @@ private lemma screened_norm_error {N Q Z Y : ℕ} {W D e : ℝ} (wp : 0<W)
     apply div_le_div_of_nonneg_right _ rp.le
     refine (norm_sum_le ..).trans (sum_le_sum (fun n _ => ?_))
     rw [norm_mul]; exact mul_le_mul_of_nonneg_left ((norm_sub_le ..).trans (add_le_add (cap _) (cap _))) (norm_nonneg _)
+
+#print axioms screened_norm_error
 
 /-- The critical operator with any admissible Möbius cutoff is approximated in
 energy norm by one table of log-prime masses screened at the entire input window. -/
