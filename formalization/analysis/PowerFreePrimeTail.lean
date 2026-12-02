@@ -83,7 +83,7 @@ lemma signed_tail_as_pairs {N : ℕ} (Q Z : ℕ) (D W : ℝ) (u : ZMod N) (g : �
 
 #print axioms signed_tail_as_pairs
 
-private lemma pair_properties {N Q Z : ℕ} {D W : ℝ} {u : ZMod N}
+lemma marked_pair_properties {N Q Z : ℕ} {D W : ℝ} {u : ZMod N}
     (dp : 0≤D) (large : ⌊2*W⌋₊≤Q^2) (x : ℕ × ℕ) (hx : x∈markedTailPairs Q Z D W u) :
     Q<x.1 ∧ x.1.Prime ∧ 0<x.2 ∧ x.2≤Q ∧ ((x.1*x.2:ℕ):ZMod N)=u ∧ x.1*x.2≤⌊2*W⌋₊ := by
   obtain ⟨rect,dt,_,eq,cap⟩ := mem_filter.mp hx
@@ -96,11 +96,13 @@ private lemma pair_properties {N Q Z : ℕ} {D W : ℝ} {u : ZMod N}
     rw [← sq] at h; exact h.not_ge (cap.trans large)
   exact ⟨cut,pr,tp,side,by simpa only [Nat.cast_mul] using eq,cap⟩
 
+#print axioms marked_pair_properties
+
 /-- A squarefree retained cofactor makes the physical product squarefree. -/
 lemma marked_squarefree_product {N Q Z : ℕ} {D W : ℝ} {u : ZMod N} {x : ℕ × ℕ}
     (dp : 0≤D) (large : ⌊2*W⌋₊≤Q^2) (hx : x∈markedTailPairs Q Z D W u)
     (free : cofactorPowerFree 2 x.2) : Squarefree (x.1*x.2) := by
-  obtain ⟨cut,pr,tp,side,_,_⟩ := pair_properties dp large x hx
+  obtain ⟨cut,pr,tp,side,_,_⟩ := marked_pair_properties dp large x hx
   have cop := pr.coprime_iff_not_dvd.mpr (fun dv => cut.not_ge ((Nat.le_of_dvd tp dv).trans side))
   refine (Nat.squarefree_mul cop).mpr ⟨pr.squarefree, Nat.squarefree_iff_prime_squarefree.mpr ?_⟩
   intro d prime dv
@@ -112,7 +114,7 @@ lemma marked_squarefree_product {N Q Z : ℕ} {D W : ℝ} {u : ZMod N} {x : ℕ 
 lemma marked_product_injective {N Q Z : ℕ} {D W : ℝ} (u : ZMod N)
     (dp : 0≤D) (large : ⌊2*W⌋₊≤Q^2) :
     Set.InjOn (fun x : ℕ × ℕ => x.1*x.2) ↑(markedTailPairs Q Z D W u) := by
-  have props := pair_properties (u:=u) (Z:=Z) dp large
+  have props := marked_pair_properties (u:=u) (Z:=Z) dp large
   intro x hx y hy eq
   obtain ⟨cut,pr,_,_,_,_⟩ := props x hx
   obtain ⟨_,other,_,side,_,_⟩ := props y hy
@@ -130,7 +132,7 @@ private lemma power_row_card {N Q Z m : ℕ} [NeZero N] {D W : ℝ} (u : ZMod N)
     (E.card:ℝ)≤(⌊2*W⌋₊:ℝ)/(N*m)+1 := by
   classical
   let f (x : ℕ × ℕ) := x.1*x.2
-  have props (x) (hx : x∈E) := pair_properties dp large x (sub hx)
+  have props (x) (hx : x∈E) := marked_pair_properties dp large x (sub hx)
   have inj : Set.InjOn f ↑E := (marked_product_injective u dp large).mono sub
   by_cases ne : E.Nonempty
   · obtain ⟨x,hx⟩ := ne
@@ -142,7 +144,7 @@ private lemma power_row_card {N Q Z m : ℕ} [NeZero N] {D W : ℝ} (u : ZMod N)
     exact ⟨(props y hy).2.2.2.2.2,(props y hy).2.2.2.2.1,md y hy⟩
   · rw [not_nonempty_iff_eq_empty.mp ne]; simp; positivity
 
-private lemma weight_cap {N Q Z : ℕ} {D W : ℝ} {u : ZMod N} (g h : ℝ → ℂ)
+lemma marked_pair_weight_bound {N Q Z : ℕ} {D W : ℝ} {u : ZMod N} (g h : ℝ → ℂ)
     (hh : MemLp h 2 volume) (prim : ∀ l r,l≤r → g r-g l=∫ z in l..r,h z)
     (right : ∀ x,2≤x → g x=0) (unit : (∫ x,‖h x‖^2)≤1) (wp : 0<W) (dp : 0≤D)
     {x : ℕ × ℕ} (hx : x∈markedTailPairs Q Z D W u) :
@@ -156,7 +158,9 @@ private lemma weight_cap {N Q Z : ℕ} {D W : ℝ} {u : ZMod N} (g h : ℝ → �
   exact (mul_le_mul logs (mul_le_mul (cofactorMu_bound dp _) gg (norm_nonneg _) dp)
     (by positivity) ((Real.log_nonneg (by exact_mod_cast pr.pos)).trans logs)).trans_eq (by ring)
 
-private noncomputable def divisorContribution (E : Finset (ℕ × ℕ)) (w : ℕ × ℕ → ℂ) (d : ℕ) :=
+#print axioms marked_pair_weight_bound
+
+@[expose] noncomputable def divisorContribution (E : Finset (ℕ × ℕ)) (w : ℕ × ℕ → ℂ) (d : ℕ) :=
   ∑ x ∈ E.filter (fun x => d∣x.2),w x
 
 private lemma large_power_rows {N Q Z : ℕ} [NeZero N] {D W : ℝ} (u : ZMod N) (hu : IsUnit u)
@@ -241,7 +245,7 @@ and cofactors divisible by a nontrivial kth power. -/
     (u : ZMod N) (g : ℝ → ℂ) : ℂ :=
   ∑ x ∈ (survivingPairs Q Z a D W u).filter (fun x => cofactorPowerFree k x.2),markedPairWeight D W g x
 
-private lemma surviving_divisor {N : ℕ} (Q Z a b : ℕ) (D W : ℝ) (u : ZMod N) (g : ℝ → ℂ)
+lemma surviving_divisor_row {N : ℕ} (Q Z a b : ℕ) (D W : ℝ) (u : ZMod N) (g : ℝ → ℂ)
     (wp : 0<W) (right : ∀ x,2≤x → g x=0) :
     divisorContribution (survivingPairs Q Z a D W u) (markedPairWeight D W g) b =
       sharedPrimeTail Q Z b D W u g-sharedPrimeTail Q Z (a.lcm b) D W u g := by
@@ -249,6 +253,8 @@ private lemma surviving_divisor {N : ℕ} (Q Z a b : ℕ) (D W : ℝ) (u : ZMod 
   simp only [divisorContribution,survivingPairs,filter_filter,sum_filter,←sum_sub_distrib]
   apply sum_congr rfl; intro x _
   by_cases av : a∣x.2 <;> by_cases bv : b∣x.2 <;> simp [av,bv,Nat.lcm_dvd_iff]
+
+#print axioms surviving_divisor_row
 
 private lemma split_power_rows {N : ℕ} (Q Z a k K H : ℕ) (D W : ℝ) (u : ZMod N) (g : ℝ → ℂ)
     (kp : 0<k) (k1 : 1≤K) (kh : K≤H) (wp : 0<W) (right : ∀ x,2≤x → g x=0)
@@ -265,7 +271,7 @@ private lemma split_power_rows {N : ℕ} (Q Z a k K H : ℕ) (D W : ℝ) (u : ZM
   rw [ident,sum_union disj,sum_insert (by simp)]
   congr 2
   simp only [R,one_pow,moebius_apply_one,Int.cast_one,one_mul]
-  rw [surviving_divisor _ _ _ _ _ _ _ _ wp right,Nat.lcm_one_right]
+  rw [surviving_divisor_row _ _ _ _ _ _ _ _ wp right,Nat.lcm_one_right]
   simp [sharedPrimeTail,signedMarkedBand]
 
 private lemma power_sieve_cutoff (X W : ℝ) (N s : ℕ) (x2 : 2≤X) (scale : X^1000=(N:ℝ))
@@ -459,7 +465,7 @@ theorem critical_power_free_tail :
       _ ≤ X^((1:ℝ)/100)*X^((196:ℝ)/100) := mul_le_mul ax power (Nat.cast_nonneg _) (by positivity)
       _ ≤ _ := by rw [←Real.rpow_add xp]; exact Real.rpow_le_rpow_of_exponent_le x1 (by norm_num)
     have id : R u d-R v d=(μ d:ℂ)*((S b u-S b v)-(S (a.lcm b) u-S (a.lcm b) v)) := by
-      dsimp only [R,E,w,S,b]; rw [surviving_divisor _ _ _ _ _ _ _ _ wp right,surviving_divisor _ _ _ _ _ _ _ _ wp right]; ring
+      dsimp only [R,E,w,S,b]; rw [surviving_divisor_row _ _ _ _ _ _ _ _ wp right,surviving_divisor_row _ _ _ _ _ _ _ _ wp right]; ring
     rw [id,norm_mul,mul_div_assoc]
     have m : ‖(μ d:ℂ)‖≤1 := by rw [Complex.norm_intCast]; exact_mod_cast abs_moebius_le_one (n:=d)
     have tri := div_le_div_of_nonneg_right (norm_sub_le (S b u-S b v) (S (a.lcm b) u-S (a.lcm b) v)) rp.le
@@ -483,7 +489,7 @@ theorem critical_power_free_tail :
   have bigcost (z : ZMod N) (hz : IsUnit z) : ‖G z‖/r≤4000000*X^((-46:ℝ)/100) := by
     have mpos := mul_nonneg (by positivity : 0≤2*D) (Real.log_natCast_nonneg B)
     have tail := large_power_rows z hz dp big (E z) (Esub z) w _ mpos
-      (fun x hx => weight_cap g h hh prim right unit wp dp (Esub z hx)) K H s k1
+      (fun x hx => marked_pair_weight_bound g h hh prim right unit wp dp (Esub z hx)) K H s k1
     have Gnorm := (norm_sum_le (Ioc K H) (R z)).trans tail
     exact (div_le_div_of_nonneg_right Gnorm rp.le).trans (long_scale_bound X W D N B K H s x2 wp np dx k1
       (Nat.floor_le (by positivity)) bb logs klong den)

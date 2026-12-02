@@ -497,6 +497,21 @@ private lemma shared_expansion {N Q Z n : ℕ} {D W : ℝ} (u : ZMod N) (g : ℝ
       exact good ⟨ht,nt,((rough_primorial_iff _ _ pt).mpr rough).of_dvd_left (dvd_mul_left t p),row⟩
     simp [fail,fail']
 
+/-- Exact dependence on the real Möbius cutoff. Each term on the right
+uses the cutoff one, so its cofactor weight is identically one. -/
+theorem signed_band_divisor_expansion {N : ℕ} {Q Z : ℕ} {D W : ℝ} (u : ZMod N) (g : ℝ → ℂ)
+    (zq : Z≤Q) (d1 : 1≤D) :
+    signedMarkedBand Q ⌊2*W⌋₊ Z D W u g =
+      ∑ d ∈ Icc 1 ⌊D⌋₊,(μ d:ℂ)*sharedPrimeTail Q Z d 1 W u g := by
+  have one (d : ℕ) : sharedPrimeTail Q Z d 1 W u g =
+      roughDivisorGrid Q ⌊2*W⌋₊ (primorial Z) d W u g := by
+    rw [shared_expansion u g zq (le_refl 1)]
+    simp
+  simp_rw [one]
+  simpa [sharedPrimeTail,signedMarkedBand] using shared_expansion (n:=1) u g zq d1
+
+#print axioms signed_band_divisor_expansion
+
 /-- In the original signed tail the entire part n ∣ t has a power-saving
 two-class discrepancy for each small input and every real cutoff D. -/
 theorem critical_shared_prime_at_height :

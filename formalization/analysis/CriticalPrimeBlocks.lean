@@ -318,6 +318,11 @@ theorem critical_block_count_error {N : ℕ} [NeZero N] (W D : ℝ)
 @[expose] noncomputable def cofactorMu (D : ℝ) (t : ℕ) : ℂ :=
   ∑ d ∈ (Icc 1 ⌊D⌋₊).filter (fun d => d∣t),(μ d:ℂ)
 
+@[simp]
+lemma cofactorMu_one (t : ℕ) : cofactorMu 1 t=1 := by simp [cofactorMu, sum_filter]
+
+#print axioms cofactorMu_one
+
 theorem cofactorMu_bound {D : ℝ} (dp : 0≤D) (t : ℕ) : ‖cofactorMu D t‖≤D := by
   let ds := (Icc 1 ⌊D⌋₊).filter (fun d => d∣t)
   have cd : ds.card≤⌊D⌋₊ := (card_le_card (filter_subset ..)).trans_eq (by simp)

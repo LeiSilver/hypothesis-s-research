@@ -3159,8 +3159,75 @@ and $11L$ half-dyadic heights there, and $\log B\le4L$.
 Substitution gives $352/L^4$. If $W\le N^2$ then $\sqrt W/N\le1$.
 \end{proof}
 
-For the projected test $F$ in \cref{thm:small-input-gram}, the labels
-carry coefficients $\Lambda(n)F(\log n)/\sqrt n$ and classes $n,-n$.
-The unresolved estimate is the size of the variance for these coefficients,
-uniformly over $F$ and the even moduli. The masses $M_j$ retain the
-original prime and cofactor weights inside each product interval.
+\begin{proposition}[Positive rough counts throughout the critical range]
+\label[proposition]{prop:critical-rough-tail}
+Assume the hypotheses of \cref{prop:shared-row-cancellation} for the modulus, height, cutoff and energy test.
+Write $S_D(u)$ for the full signed tail in \cref{prop:critical-block-counts},
+and $\Delta H=H(u)-H(v)$ for any class sum. Set
+$y=\lfloor(\log X/200)^2\rfloor$. For an integer $2\le a\le X^{1/100}$ put
+\[
+ R_{a,y}(u)=
+ \sum_{\substack{p>Q\ {\rm prime},\ t>1,\ a\nmid t\\
+                 pt\equiv u\ (N),\ P^-(pt)>\max(z,y)}}
+       (\log p)\,g(pt/W).
+\]
+Uniformly for $X^{1999}\le W\le X^{2001}$ and $1\le D\le X^{1/100}$,
+\[
+ \frac{|\Delta S_D-\Delta S_1|}{\sqrt W}\ll X^{-47/100},
+ \qquad
+ \frac{|\Delta S_D-\Delta R_{a,y}|}{\sqrt W}\ll X^{-13/100}.
+\]
+For all sufficiently large even $N$, the second error summed over the
+small inputs and critical half-dyadic heights of
+\cref{prop:shared-row-cancellation} is $O(X^{-11/100})$.
+The cutoff may vary with the height, and the classes, test and divisor
+$2\le a\le n$ may vary with the height and small input $n$.
+\end{proposition}
+
+\begin{proof}
+Let $H_d^{(1)}$ denote the prescribed-divisor row of
+\cref{prop:shared-row-cancellation} at cutoff one. For $1<t\le D$,
+$U_D(t)=\sum_{d\mid t}\mu(d)=0$. Extending the cofactor range to $t>1$
+therefore gives $S_D=\sum_{d\le D}\mu(d)H_d^{(1)}$. The $d=1$ term is
+$S_1$. Each other normalized two-class difference is $O(X^{-48/100})$.
+Summation gives the first estimate.
+
+For the second estimate put $r=\sqrt W$, $B=\lfloor2W\rfloor$ and
+\[
+ T=\left\lfloor X^{32/100}\max(1,W/N^2)\right\rfloor,\qquad
+ M=X^{2/100}X^{999}/r .
+\]
+Start with the cutoff-one pairs satisfying $a\nmid t$. Their products
+are distinct and at most $B$ by \cref{prop:product-cell-variance}.
+For each class truncate the inclusion-exclusion over primes up to $y$
+at divisors $d\le T$. The indicator error bound in the proof of
+Proposition~\ref{prop:packet-roughness-cutoff}, multiplied by the maximum weight,
+gives a normalized error
+\[
+ \ll \frac{X^{2/100}}r
+       \left(\frac BN\frac{\exp(2\sqrt y)}{\sqrt T}+Ty\right).
+\]
+Here $|g|\le2$ and $\log B\ll X^{1/100}$. Since $T\le X^{132/100}<Q<p$,
+the condition $d\mid pt$ is exactly $d\mid t$. Its contribution with
+$a\nmid t$ is $H_d^{(1)}-H_{[a,d]}^{(1)}$. The $d=1$ term recovers
+$S_1-H_a^{(1)}$. All other rows and the omitted $H_a^{(1)}$ cost
+$O(TM)$ together by \cref{prop:shared-row-cancellation}, since
+$[a,d]\le aT\le X^{133/100}$.
+
+The two endpoints $X^{1999/2}\le r\le X^{2001/2}$ give
+$TM\le X^{-16/100}$ on either side of $r=N$. Also
+$\exp(2\sqrt y)\le X^{1/100}$ and
+$T\ge \tfrac12 X^{32/100}\max(1,r^2/N^2)$, so
+$(r/N)\exp(2\sqrt y)/\sqrt T\le 2X^{-15/100}$.
+The endpoint term satisfies $Ty/r\le X^{4-999}$.
+Substituting these estimates and then using the first inequality gives
+the second. For large $N$ each of the two index sets in the final sum
+has size at most $X^{1/100}$ by \cref{prop:shared-row-cancellation}.
+\end{proof}
+
+For the projected test $F$ of \cref{thm:small-input-gram}, the coefficients
+are $\Lambda(n)F(\log n)/\sqrt n$ and the classes are $n,-n$.
+The remaining critical estimate is cancellation between these classes
+after summing with the projected coefficients. The variance in
+\cref{prop:product-cell-variance} and the screened counts in
+\cref{prop:critical-rough-tail} give two ways to test that estimate.

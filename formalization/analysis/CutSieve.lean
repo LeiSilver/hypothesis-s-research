@@ -8,7 +8,7 @@ public section
 open Finset
 namespace HypothesisS
 
-def sieveProduct (s : Finset ℕ) : ℕ := ∏ p ∈ s, p
+@[expose] def sieveProduct (s : Finset ℕ) : ℕ := ∏ p ∈ s, p
 
 noncomputable def cutMask (F : Finset ℕ) (D m : ℕ) : ℝ :=
   ∑ s ∈ F.powerset, if sieveProduct s≤D ∧ sieveProduct s∣m then (-1:ℝ)^s.card else 0
@@ -288,25 +288,25 @@ theorem rough_cutoff_packet (B N D y : ℕ) (hN : 0<N) (hD : 0<D)
 
 #print axioms rough_cutoff_packet
 
-private lemma weighted_cut_error (B D : ℕ) (F E : Finset ℕ)
-    (w : ℕ → ℂ) (weights : ∀ m ∈ E, ‖w m‖≤Real.log B) :
-    ‖(∑ m ∈ E.filter (fun m => ∀ q ∈ F, ¬q∣m), w m) -
+private lemma weighted_cut_error {ι : Type*} (M : ℝ) (D : ℕ) (F : Finset ℕ) (E : Finset ι) (f : ι → ℕ)
+    (w : ι → ℂ) (weights : ∀ m ∈ E, ‖w m‖≤M) :
+    ‖(∑ m ∈ E.filter (fun m => ∀ q ∈ F, ¬q∣f m), w m) -
       ∑ t ∈ F.powerset.filter (fun t => sieveProduct t≤D), (-1:ℂ)^t.card *
-        ∑ m ∈ E.filter (fun m => sieveProduct t∣m), w m‖ ≤
-      Real.log B*∑ m ∈ E, |cutMask F D m - (if ∀ q ∈ F, ¬q∣m then 1 else 0)| := by
+        ∑ m ∈ E.filter (fun m => sieveProduct t∣f m), w m‖ ≤
+      M*∑ m ∈ E, |cutMask F D (f m) - (if ∀ q ∈ F, ¬q∣f m then 1 else 0)| := by
   classical
   have delta (m) (hm : m∈E) :
-      ‖(if ∀ q ∈ F, ¬q∣m then w m else 0)-(cutMask F D m:ℂ)*w m‖ ≤
-        Real.log B*|cutMask F D m-(if ∀ q ∈ F, ¬q∣m then 1 else 0)| := by
-    let a : ℝ := if ∀ q ∈ F, ¬q∣m then 1 else 0
-    have eq : (if ∀ q ∈ F, ¬q∣m then w m else 0)-(cutMask F D m:ℂ)*w m =
-        ((a-cutMask F D m:ℝ):ℂ)*w m := by
+      ‖(if ∀ q ∈ F, ¬q∣f m then w m else 0)-(cutMask F D (f m):ℂ)*w m‖ ≤
+        M*|cutMask F D (f m)-(if ∀ q ∈ F, ¬q∣f m then 1 else 0)| := by
+    let a : ℝ := if ∀ q ∈ F, ¬q∣f m then 1 else 0
+    have eq : (if ∀ q ∈ F, ¬q∣f m then w m else 0)-(cutMask F D (f m):ℂ)*w m =
+        ((a-cutMask F D (f m):ℝ):ℂ)*w m := by
       dsimp [a]; split_ifs <;> push_cast <;> ring
     rw [eq,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_sub_comm,mul_comm]
     exact mul_le_mul_of_nonneg_right (weights _ hm) (abs_nonneg _)
   have rows : (∑ t ∈ F.powerset.filter (fun t => sieveProduct t≤D), (-1:ℂ)^t.card *
-        ∑ m ∈ E.filter (fun m => sieveProduct t∣m), w m) =
-        ∑ m ∈ E, (cutMask F D m:ℂ)*w m := by
+        ∑ m ∈ E.filter (fun m => sieveProduct t∣f m), w m) =
+        ∑ m ∈ E, (cutMask F D (f m):ℂ)*w m := by
     rw [sum_filter]
     simp_rw [sum_filter,mul_sum]
     unfold cutMask
@@ -316,7 +316,7 @@ private lemma weighted_cut_error (B D : ℕ) (F E : Finset ℕ)
     apply sum_congr rfl; intro t _
     by_cases ht : sieveProduct t≤D
     · rw [ite_eq_left ht]; apply sum_congr rfl; intro m _
-      by_cases hd : sieveProduct t∣m <;> simp [ht,hd]
+      by_cases hd : sieveProduct t∣f m <;> simp [ht,hd]
     · simp [ht]
   rw [rows]
   rw [sum_filter,← sum_sub_distrib]
@@ -341,7 +341,7 @@ theorem resieved_marked_packet (B N D y : ℕ) (hB : 1<B) (hN : 0<N) (hD : 0<D)
   have np : 0<(N:ℝ) := by exact_mod_cast hN
   have dp : 0<(D:ℝ) := by exact_mod_cast hD
   have logB := Real.log_nonneg (show 1≤(B:ℝ) by exact_mod_cast hB.le)
-  have raw := (weighted_cut_error B D F E w weights).trans (mul_le_mul_of_nonneg_left (rough_cutoff_packet B N D y hN hD F pr u hu E samples) logB)
+  have raw := (weighted_cut_error (Real.log B) D F E id w weights).trans (mul_le_mul_of_nonneg_left (rough_cutoff_packet B N D y hN hD F pr u hu E samples) logB)
   have e : Real.exp (2*Real.sqrt y)≤(D:ℝ)^((1:ℝ)/4) := by
     rw [Real.rpow_def_of_pos dp]; apply Real.exp_le_exp.mpr; linarith
   have mass : Real.exp (2*Real.sqrt y)/Real.sqrt D≤(D:ℝ)^((-1:ℝ)/4) := calc
@@ -419,7 +419,7 @@ theorem dyadic_roughness_packet (B N D k r : ℕ) (hB : 1<B) (hN : 0<N) (hk : 0<
   have logB := Real.log_nonneg (show 1≤(B:ℝ) by exact_mod_cast hB.le)
   have hd : 0<D := lt_of_lt_of_le (by positivity) level
   have count := packet_from_mass B N D (2^k) hN hd F pr _ (dyadic_boundary_mass D k r hk level F pr) u hu E samples
-  have raw := (weighted_cut_error B D F E w weights).trans (mul_le_mul_of_nonneg_left count logB)
+  have raw := (weighted_cut_error (Real.log B) D F E id w weights).trans (mul_le_mul_of_nonneg_left count logB)
   have root : Real.sqrt B ≤ 2*N := Real.sqrt_le_iff.mpr ⟨by positivity,by
     have H : (B:ℝ)≤4*(N:ℝ)^2 := by exact_mod_cast height
     nlinarith⟩
@@ -557,6 +557,27 @@ private lemma sieve_clean_iff (F : Finset ℕ) (pr : ∀ p ∈ F, p.Prime) (m : 
   rw [sieveProduct,Nat.coprime_prod_right_iff]
   exact forall_congr' (fun q => forall_congr' (fun h => (pr q h).coprime_iff_not_dvd.symm.trans Nat.coprime_comm))
 
+/-- Truncate the small-prime screen for a weighted family whose integer labels
+are distinct in one unit residue class. -/
+theorem indexed_rough_sieve_rows {ι : Type*} (B N T y : ℕ) (np : 0<N) (tp : 0<T)
+    (F : Finset ℕ) (prime : ∀ p∈F, p.Prime ∧ p≤y) (u : ZMod N) (hu : IsUnit u)
+    (E : Finset ι) (f : ι → ℕ) (inj : Set.InjOn f ↑E)
+    (sample : ∀ i∈E, f i≤B ∧ (f i:ZMod N)=u) (w : ι → ℂ) (M : ℝ) (mp : 0≤M)
+    (weight : ∀ i∈E, ‖w i‖≤M) :
+    ‖(∑ i ∈ E.filter (fun i => ∀ p∈F, ¬p∣f i), w i) -
+      ∑ d ∈ (sieveProduct F).divisors.filter (fun d => d≤T), (μ d:ℂ) *
+        ∑ i ∈ E.filter (fun i => d∣f i), w i‖ ≤
+      M*((B:ℝ)/N*(Real.exp (2*Real.sqrt y)/Real.sqrt T)+T*y) := by
+  classical
+  have e := weighted_cut_error M T F E f w weight
+  rw [sieve_moebius_rows F T (fun p hp => (prime p hp).1) (fun d => ∑ i ∈ E.filter (fun i => d∣f i), w i)] at e
+  have count := rough_cutoff_packet B N T y np tp F prime u hu (E.image f) (by
+    intro m hm; obtain ⟨i,hi,rfl⟩ := mem_image.mp hm; exact sample i hi)
+  rw [sum_image inj] at count
+  exact e.trans (mul_le_mul_of_nonneg_left count mp)
+
+#print axioms indexed_rough_sieve_rows
+
 /-- Divisor sieve at the actual row height. X controls the weight size independently. -/
 theorem dyadic_weighted_sieve_rows (B N D k r X : ℕ) (hn : 0<N) (hk : 0<k) (xp : 0<X)
     (level : 2^(k*r)≤D) (F : Finset ℕ) (pr : ∀ p ∈ F, p.Prime ∧ p≤2^k)
@@ -567,7 +588,8 @@ theorem dyadic_weighted_sieve_rows (B N D k r X : ℕ) (hn : 0<N) (hk : 0<k) (xp
         ∑ m ∈ E.filter (fun m => d∣m), w m‖ ≤
       Real.log X*((B:ℝ)/N*(2*(k:ℝ)^16/(2:ℝ)^r)+D*(2^k:ℕ)) := by
   classical
-  have err := weighted_cut_error X D F E w weights
+  have err := weighted_cut_error (Real.log X) D F E id w weights
+  simp only [id_eq] at err
   rw [sieve_moebius_rows F D (fun p hp => (pr p hp).1) (fun d => ∑ m ∈ E.filter (fun m => d∣m), w m)] at err
   exact err.trans (mul_le_mul_of_nonneg_left
     (packet_from_mass B N D (2^k) hn ((Nat.two_pow_pos _).trans_le level) F pr _
