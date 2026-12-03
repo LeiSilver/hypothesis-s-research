@@ -398,7 +398,7 @@ lemma test_sup_distance (F G : (ℝ → ℂ) → ℝ) {e M : ℝ}
 
 #print axioms test_sup_distance
 
-private lemma signed_test_mass {N : ℕ} (Q Z : ℕ) (D W : ℝ) (wp : 0<W) (dp : 0≤D)
+lemma signed_test_mass {N : ℕ} (Q Z : ℕ) (D W : ℝ) (wp : 0<W) (dp : 0≤D)
     (I : Finset ℕ) (c : ℕ → ℂ) (u v : ℕ → ZMod N) :
     let B := ⌊2*W⌋₊
     let M (z : ZMod N) := ((markedTailPairs Q Z D W z).card:ℝ)*(2*D*Real.log B)
@@ -416,6 +416,8 @@ private lemma signed_test_mass {N : ℕ} (Q Z : ℕ) (D W : ℝ) (wp : 0<W) (dp 
   refine (norm_sum_le ..).trans (sum_le_sum ?_)
   intro n _; rw [norm_mul]; exact mul_le_mul_of_nonneg_left
     ((norm_sub_le ..).trans (add_le_add (mass (u n)) (mass (v n)))) (norm_nonneg _)
+
+#print axioms signed_test_mass
 
 private lemma critical_coprime_norm :
     ∃ C : ℝ, 0<C ∧ ∀ (N : ℕ) [NeZero N] (D W : ℝ),

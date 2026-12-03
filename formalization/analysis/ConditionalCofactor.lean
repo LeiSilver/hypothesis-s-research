@@ -183,7 +183,7 @@ private lemma fixed_partner_inversion {B k : ℕ} (kp : 0<k) (a : ℕ → ℂ)
       exact (mul_le_mul_of_nonneg_right (by exact_mod_cast card_le_card (erase_subset 1 k.divisors) :
         ((k.divisors.erase 1).card:ℝ)≤k.divisors.card) (by positivity)).trans_eq (by ring)
 
-private lemma partner_divisor_count (A : ℕ) : ∃ L : ℝ, 0<L ∧ ∀ (N k : ℕ) [NeZero N],
+lemma partner_divisor_count (A : ℕ) : ∃ L : ℝ, 0<L ∧ ∀ (N k : ℕ) [NeZero N],
     0<k → k≤N^A → (k.divisors.card:ℝ)≤L*((N:ℝ)^((1:ℝ)/1000))^((1:ℝ)/100) := by
   let m := 100000*(A+1)
   obtain ⟨K,bound⟩ := divisor_power_envelope m
@@ -206,6 +206,8 @@ private lemma partner_divisor_count (A : ℕ) : ∃ L : ℝ, 0<L ∧ ∀ (N k : 
   have kn := size.trans (Nat.pow_le_pow_right (Nat.pos_of_ne_zero (NeZero.ne N)) (Nat.le_succ A))
   exact (by exact_mod_cast bound k kp : (k.divisors.card:ℝ)^m≤(K:ℝ)*k).trans
     (mul_le_mul kl (by exact_mod_cast kn) (Nat.cast_nonneg _) (by positivity))
+
+#print axioms partner_divisor_count
 
 /-- A single right record may choose any polynomial-size integer and any bounded
 complex function of its gcd with the left cofactor. Uniform before squaring. -/
@@ -245,18 +247,20 @@ theorem conditional_cofactor_discrepancy (A : ℕ) :
 @[expose] noncomputable def partnerPairForm (B : ℕ) (k : ℕ → ℕ) (a : ℕ → ℂ) : ℂ :=
   ∑ s∈Icc 1 B, partnerSlice B (k s) a*conj (a s)
 
-private lemma partner_one_weight (B k : ℕ) (a : ℕ → ℂ) :
+lemma partner_one_weight (B k : ℕ) (a : ℕ → ℂ) :
     (∑ t∈Icc 1 B,(1:ArithmeticFunction ℂ) (t.gcd k)*a t)=partnerSlice B k a := by
   unfold partnerSlice; rw [sum_filter]
   apply sum_congr rfl; intro t _
   by_cases cop : t.Coprime k <;> simp [one_apply,Nat.Coprime] at cop ⊢
+
+#print axioms partner_one_weight
 
 private lemma partner_self (B : ℕ) (a : ℕ → ℂ) : partnerPairForm B id a=coprimePairForm B a := by
   unfold partnerPairForm partnerSlice coprimePairForm
   simp only [sum_mul,sum_filter,ite_mul,zero_mul,id_eq]
   rw [sum_comm]
 
-private lemma critical_product_cap {N : ℕ} [NeZero N] {W : ℝ} (wp : 0<W)
+lemma critical_product_cap {N : ℕ} [NeZero N] {W : ℝ} (wp : 0<W)
     (wh : W≤((N:ℝ)^((1:ℝ)/1000))^2001) (x2 : 2≤(N:ℝ)^((1:ℝ)/1000)) :
     ⌊2*W⌋₊≤N^3 := by
   let X := (N:ℝ)^((1:ℝ)/1000)
@@ -268,6 +272,8 @@ private lemma critical_product_cap {N : ℕ} [NeZero N] {W : ℝ} (wp : 0<W)
     ((mul_le_mul x2 wh wp.le xp.le).trans_eq (by ring))
   exact_mod_cast (cap.trans ((pow_le_pow_right₀ (by linarith : 1≤X) (by decide : 2002≤3000)).trans_eq
     (by rw [←nval]; ring : X^3000=(N:ℝ)^3)))
+
+#print axioms critical_product_cap
 
 /-- Absolute errors summed over the right cofactors. For s dividing k(s)
 this bounds the signed contribution removed inside each primitive row separately. -/

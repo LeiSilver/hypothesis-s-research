@@ -32,7 +32,7 @@ private lemma squared_log_screen {X : ℝ} (x2 : 2≤X) :
   apply b.trans; apply div_le_div_of_nonneg_right _ (Real.sqrt_nonneg _)
   rw [Real.rpow_def_of_pos xp]; exact Real.exp_le_exp.mpr (by linarith)
 
-private lemma adaptive_roughness_level (X W : ℝ) (N : ℕ) (x2 : 2≤X) (scale : X^1000=(N:ℝ))
+lemma adaptive_roughness_level (X W : ℝ) (N : ℕ) (x2 : 2≤X) (scale : X^1000=(N:ℝ))
     (wl : X^1999≤W) (wh : W≤X^2001) :
     let T := ⌊X^((32:ℝ)/100)*max 1 (W/(N:ℝ)^2)⌋₊
     0<T ∧ (T:ℝ)≤X^((132:ℝ)/100) ∧
@@ -90,6 +90,8 @@ private lemma adaptive_roughness_level (X W : ℝ) (N : ℕ) (x2 : 2≤X) (scale
       _ ≤ (X^((-16:ℝ)/100)*(2*Real.sqrt T))*X^((1:ℝ)/100) := mul_le_mul_of_nonneg_right a (Real.rpow_nonneg xp.le _)
       _ = _ := by rw [show X^((-16:ℝ)/100)*(2*Real.sqrt T)*X^((1:ℝ)/100)=
           2*(X^((-16:ℝ)/100)*X^((1:ℝ)/100))*Real.sqrt T by ring,←Real.rpow_add xp]; norm_num
+
+#print axioms adaptive_roughness_level
 
 private lemma rough_tail_expansion {N : ℕ} [NeZero N] (Q Z a y T : ℕ) (X D W : ℝ)
     (u : ZMod N) (hu : IsUnit u) (g h : ℝ → ℂ) (dp : 0≤D) (wp : 0<W)

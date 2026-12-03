@@ -497,18 +497,27 @@ private lemma shared_expansion {N Q Z n : ℕ} {D W : ℝ} (u : ZMod N) (g : ℝ
       exact good ⟨ht,nt,((rough_primorial_iff _ _ pt).mpr rough).of_dvd_left (dvd_mul_left t p),row⟩
     simp [fail,fail']
 
+/-- The real cutoff expansion with a prescribed cofactor divisor. -/
+theorem shared_cutoff_divisors {N : ℕ} {Q Z a : ℕ} {D W : ℝ} (u : ZMod N) (g : ℝ → ℂ)
+    (zq : Z≤Q) (d1 : 1≤D) :
+    sharedPrimeTail Q Z a D W u g =
+      ∑ d∈Icc 1 ⌊D⌋₊,(μ d:ℂ)*sharedPrimeTail Q Z (a.lcm d) 1 W u g := by
+  have one (d : ℕ) : sharedPrimeTail Q Z d 1 W u g =
+      roughDivisorGrid Q ⌊2*W⌋₊ (primorial Z) d W u g := by
+    rw [shared_expansion u g zq (le_refl 1)]
+    simp
+  simp_rw [one]
+  exact shared_expansion u g zq d1
+
+#print axioms shared_cutoff_divisors
+
 /-- Exact dependence on the real Möbius cutoff. Each term on the right
 uses the cutoff one, so its cofactor weight is identically one. -/
 theorem signed_band_divisor_expansion {N : ℕ} {Q Z : ℕ} {D W : ℝ} (u : ZMod N) (g : ℝ → ℂ)
     (zq : Z≤Q) (d1 : 1≤D) :
     signedMarkedBand Q ⌊2*W⌋₊ Z D W u g =
       ∑ d ∈ Icc 1 ⌊D⌋₊,(μ d:ℂ)*sharedPrimeTail Q Z d 1 W u g := by
-  have one (d : ℕ) : sharedPrimeTail Q Z d 1 W u g =
-      roughDivisorGrid Q ⌊2*W⌋₊ (primorial Z) d W u g := by
-    rw [shared_expansion u g zq (le_refl 1)]
-    simp
-  simp_rw [one]
-  simpa [sharedPrimeTail,signedMarkedBand] using shared_expansion (n:=1) u g zq d1
+  simpa [sharedPrimeTail,signedMarkedBand] using shared_cutoff_divisors (a:=1) u g zq d1
 
 #print axioms signed_band_divisor_expansion
 

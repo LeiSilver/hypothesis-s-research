@@ -3581,6 +3581,88 @@ Every cofactor $t$ in the indicated interval divides $k_s$.
 The cutoff gives $t>r\ge1$, so such a $t$ cannot survive.
 \end{proof}
 
-The row estimate controls the signed contribution of the whole family
-removed when $s\mid k_s$. The size of the retained signed sum, the
-noncritical mixed heights and the ordinary-prime form $P_N(A)$ remain open.
+\begin{proposition}[A height-dependent cutoff and sparse cofactor pairs]
+\label[proposition]{prop:sparse-cofactor-pairs}
+Use the critical heights and small-input data of
+\cref{prop:conditional-cofactor}. Set $B=\lfloor2W\rfloor$ and
+\[
+ T=T(W)=\left\lfloor r^{32}\max(1,W/N^2)\right\rfloor .
+\]
+Write $a^{(d)}_t(g)$ for the signed amplitude at cofactor $t$ with cutoff
+$d$ and prime-base exclusions, and $F_D(g)$ for the original unfiltered
+signed sum with cutoff $D$. For every sufficiently large even $N$,
+uniformly in the height, in $1\le D,d\le T$, and on the energy unit ball,
+\[
+ \frac1{\sqrt W}\left|F_D(g)-\sum_{t\le B}a^{(d)}_t(g)\right|\ll r^{-15}.
+\]
+At cutoff $T$ every retained mark $q$ satisfies $q<2N^2/r^{32}$.
+
+For each left cofactor $t$ choose a set $E_t$ of at most $3r^8$ right
+cofactors. Let $A^{(d)}_t$ be the sum of absolute record weights at $t$,
+using both classes and absolute label coefficients before any base
+exclusions. Throughout the critical range,
+\[
+ \frac1W\sum_{t\le B} A^{(r)}_t\sum_{s\in E_t}A^{(T)}_s\ll r^{-18}.
+\]
+In particular $E_t$ may consist of exactly the $1\le s\le B$ with
+$|s-t|\le\lfloor r^8\rfloor$, where $r^8=N^{1/12500}$.
+
+Fix an integer $m\ge0$ and choose $1\le k_s\le N^m$ as in
+\cref{prop:conditional-cofactor}. Define
+\[
+ Q_W(g)=\sum_{\substack{t,s\le B\\(t,k_s)=1,\ s\notin E_t}}
+            a^{(r)}_t(g)\overline{a^{(T)}_s(g)},\qquad
+ \mathcal Q_W=\sup_g\sqrt{|Q_W(g)|/W}.
+\]
+For independent choices of these sets and integers at each height and
+the original cutoffs $1\le D_j\le r$,
+\[
+ \sum_j|\mathcal J_{W_j}(c_j)-\mathcal Q_{W_j}|\ll_m r^{-8}.
+\]
+Choosing $s\mid k_s$ retains the prime-mark separation of
+\cref{prop:primitive-mark-pairs} for projected prime-power inputs.
+\end{proposition}
+
+\begin{proof}
+Put $M=X^{2/100}X^{999}/\sqrt W$. The height estimates in the proof of
+\cref{prop:critical-rough-tail} give $r\le T\le r^{132}$ eventually,
+$TM\le r^{-16}$ and $W/(N^2T)\le4r^{-32}$.
+Expand a cutoff $d\le T$ by its M\"obius divisors $e\le d$ at cutoff
+one. For a single label the term $e=1$ recovers the original cutoff-one
+row. In the row removed by a prime base $b$ the prescribed divisor is
+$[b,e]$, including for $e=1$. All these divisors exceed one and are
+at most $r^{133}$, since $b\le Y\le r$. By
+\cref{prop:shared-row-cancellation} each such normalized two-class
+difference costs $O(M)$; the same bound applies to all $e>1$ in the
+unfiltered row. Comparing both cutoffs to one and summing against
+$\sum_n|c_n|\le r$ gives the first estimate. At cutoff $T$ a right
+record has $s>r^{32}\max(1,W/N^2)$ and $qs\le2W$, giving the upper
+bound for $q$. Since $T\ge r$, these records obey the cutoff-$r$
+support and base restrictions of \cref{prop:primitive-mark-pairs}.
+
+For either cutoff, $|U_d(t)|\le\tau(t)\ll r$ on $1\le t\le B\le N^3$.
+A single record therefore has absolute weight $O(r^2)$ before the
+label coefficient, since $\log B\ll r$ and $|g|\le2$. In a unit
+class the number of records with a prescribed divisor $v\mid t$ is
+$O(W/(Nv))$ whenever the row is occupied, by the progression count
+in \cref{prop:coprime-tested-packet}. Taking $v=1$ bounds
+$\sum_t A^{(d)}_t\ll r^3W/N$. Taking $v=s$ bounds a single occupied
+right cofactor by $A^{(T)}_s\ll r^3W/(NT)$ since $s>T$.
+Multiplying these bounds by the maximum $3r^8$ choices per left
+cofactor gives $O(r^{14}W/(N^2T))$ after division by $W$.
+
+Write $L=\sum_t a^{(r)}_t$ and $R=\sum_s a^{(T)}_s$. Applying
+\cref{prop:conditional-cofactor} separately at each $s$ on the
+left, then summing against $|a^{(T)}_s|$, changes
+$L\overline R/W$ by $O_m(r^{-90})$. Deleting the chosen pairs costs
+$O(r^{-18})$ by their absolute mass. Thus taking the square root of
+the modulus costs $O_m(r^{-9})$ per height. Also
+$\sqrt{|L\overline R|/W}$ lies between $|L|/\sqrt W$ and
+$|R|/\sqrt W$. The first estimate compares both endpoints with
+$|F_{D_j}|/\sqrt W$. Taking suprema and summing over $O(r)$ heights
+proves the norm comparison.
+\end{proof}
+
+The remaining critical estimate requires cancellation among the
+retained pairs outside the growing cofactor band. The noncritical
+mixed heights and the ordinary-prime form $P_N(A)$ also remain open.
