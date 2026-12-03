@@ -68,20 +68,24 @@ private lemma step_pair {g h : ℝ → ℂ} (hh : MemLp h 2 volume)
 @[expose] noncomputable def packetProfile {ι : Type*} (S : Finset ι) (x : ι → ℝ) (c : ι → ℂ) (y : ℝ) :=
   ∑ i ∈ S,c i*packetStep (x i) y
 
-private lemma profile_lp {ι : Type*} (S : Finset ι) (x : ι → ℝ) (c : ι → ℂ) (p : ENNReal) :
+lemma profile_lp {ι : Type*} (S : Finset ι) (x : ι → ℝ) (c : ι → ℂ) (p : ENNReal) :
     MemLp (packetProfile S x c) p volume := memLp_finsetSum S (fun i _ => (step_lp (x i) p).const_mul (c i))
+
+#print axioms profile_lp
 
 private lemma profile_int {ι : Type*} (S : Finset ι) (x : ι → ℝ) (c : ι → ℂ) :
     (∫ y,packetProfile S x c y)=0 := by
   unfold packetProfile; rw [integral_finsetSum S (fun i _ => ((memLp_one_iff_integrable.mp (step_lp (x i) 1)).const_mul (c i)))]
   simp_rw [integral_const_mul,step_zero,mul_zero]; simp
 
-private lemma profile_out {ι : Type*} (S : Finset ι) (x : ι → ℝ) (c : ι → ℂ) (y : ℝ)
+lemma profile_out {ι : Type*} (S : Finset ι) (x : ι → ℝ) (c : ι → ℂ) (y : ℝ)
     (out : y∉Set.Ioc (1:ℝ) 2) : packetProfile S x c y=0 := by
   have no (i : ι) : ¬(1<y ∧ y≤clip (x i)) := fun v => out ⟨v.1,v.2.trans (clip_hi _)⟩
   change ¬(1<y ∧ y≤2) at out
   unfold clip at no
   simp only [packetProfile,packetStep,ite_eq_right (no _),ite_eq_right out,sub_zero,mul_zero,sum_const_zero]
+
+#print axioms profile_out
 
 private lemma profile_pair {ι : Type*} (S : Finset ι) (x : ι → ℝ) (c : ι → ℂ) {g h : ℝ → ℂ}
     (hh : MemLp h 2 volume) (prim : ∀ a b,a≤b → g b-g a=∫ z in a..b,h z)

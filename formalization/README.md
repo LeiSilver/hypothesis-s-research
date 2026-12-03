@@ -2,7 +2,7 @@
 
 The standalone files import Lean core. The tables below identify the result each one checks in the [manuscript](../output/pdf/hypothesis_s_paper.pdf). The full proofs of Theorems 12.48–12.50 are in the manuscript. The Hardy-space operator and the two limits in Theorem 12.2 remain outside the formalization.
 
-## Critical prime rows and cofactor correlations (Propositions 12.65–12.78)
+## Critical prime rows and cofactor correlations (Propositions 12.65–12.79)
 
 | Step | Lean statement and scope |
 | --- | --- |
@@ -25,6 +25,7 @@ The standalone files import Lean core. The tables below identify the result each
 | Short relations between prime marks | `mixed_base_filtered_packet_norms` verifies the summed error for the common maximal cutoff and the simultaneous coprimality restrictions. `primitive_packet_mark_separation` and `mixed_disjoint_mark_multiples` verify the exact relation and the excluded multiplier range on the surviving records. `primitive_mark_additive_orders` bounds both reduced denominators of their scaled sums and differences. [CoprimePacket.lean](analysis/CoprimePacket.lean) · [Integer ratio proof](analysis/SharedPrimeMark.lean) |
 | Conditions chosen by each right cofactor | The module verifies the estimate for bounded divisor weights, the sum of absolute discrepancies over right cofactors, the comparison with the original critical norms and the fixed-width diagonal exclusion. [ConditionalCofactor.lean](analysis/ConditionalCofactor.lean) |
 | Height cutoff and sparse pairs | `critical_filtered_cutoff_comparison` bounds the change of the signed linear sum. `height_cutoff_mark_cap` bounds the surviving right primes. `sparse_cofactor_record_mass` sums absolute weights before any cancellation. `mixed_sparse_cofactor_packets` compares the remaining pair norms with the original ones at all critical heights. [SparseCofactorPairs.lean](analysis/SparseCofactorPairs.lean) |
+| Additive twists at a fixed modulus | `mixed_mark_twist_mean` places each energy supremum inside the twist average. `twist_exception_fraction` gives the exceptional proportion. `mixed_zero_mark_twist` compares the untwisted norm with the original critical norm. [AdditiveTwistPacket.lean](analysis/AdditiveTwistPacket.lean) |
 
 [CofactorRows.lean](analysis/CofactorRows.lean) uses mathlib to prove both estimates of Proposition 12.51. `packet_mark_discrepancy` gives the weighted bound for arbitrary pairs of residues and `fourth_power_mark_band` proves the normalized bound at $W=N^4$ with the stated ranges of $R$ and $Z$. The same file verifies enumeration of each residue class and vanishing of every omitted sample.
 

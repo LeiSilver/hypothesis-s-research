@@ -1,6 +1,6 @@
 name = "hypothesis_s_analysis"
 version = "0.1.0"
-defaultTargets = ["CofactorRows", "RoughPrimePacket", "SemiprimeDensity", "RoughComposite", "SparseCofactorPairs"]
+defaultTargets = ["CofactorRows", "RoughPrimePacket", "SemiprimeDensity", "RoughComposite", "AdditiveTwistPacket"]
 
 [[require]]
 name = "mathlib"
@@ -99,3 +99,6 @@ name = "ConditionalCofactor"
 
 [[lean_lib]]
 name = "SparseCofactorPairs"
+
+[[lean_lib]]
+name = "AdditiveTwistPacket"

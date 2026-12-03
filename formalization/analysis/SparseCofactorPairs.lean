@@ -10,7 +10,7 @@ namespace HypothesisS
 @[expose] noncomputable def heightCofactorCutoff (N : ℕ) (W : ℝ) : ℕ :=
   ⌊((N:ℝ)^((1:ℝ)/1000))^((32:ℝ)/100)*max 1 (W/(N:ℝ)^2)⌋₊
 
-private lemma critical_scales {N : ℕ} [NeZero N] {W : ℝ} :
+lemma critical_scales {N : ℕ} [NeZero N] {W : ℝ} :
     let X := (N:ℝ)^((1:ℝ)/1000)
     let r := X^((1:ℝ)/100)
     let T := heightCofactorCutoff N W
@@ -48,6 +48,8 @@ private lemma critical_scales {N : ℕ} [NeZero N] {W : ℝ} :
       _ = (W/(N:ℝ)^2*r^2/T)/r^2 := by field_simp
       _ ≤ (2*(1/r^15))^2/r^2 := div_le_div_of_nonneg_right sqb (sq_nonneg _)
       _ = _ := by field_simp; norm_num
+
+#print axioms critical_scales
 
 /-- Single-label error for changing to the height cutoff, with or without
 a prescribed prime base excluded. The estimates compare to the cutoff-one row. -/
@@ -155,7 +157,7 @@ private lemma cofactor_mu_divisors (D : ℝ) {t : ℕ} (tp : 0<t) :
 
 /-- Total record mass and the largest single cofactor mass after a real cutoff.
 The divisor bound for the truncated Möbius sum makes the constant independent of D. -/
-private lemma fiber_mass_bounds :
+lemma bounded_cofactor_mass :
     ∃ K : ℝ, 0<K ∧ ∀ (N : ℕ) [NeZero N] (D W : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
     let r := X^((1:ℝ)/100)
@@ -164,7 +166,7 @@ private lemma fiber_mass_bounds :
     let B := ⌊2*W⌋₊
     2≤X → X^1999≤W → W≤X^2001 → 1≤D →
     ∀ (I : Finset ℕ) (c : ℕ → ℂ) (u v : ℕ → ZMod N),
-    (∑ n∈I,‖c n‖)≤r → (∀ n∈I, IsUnit (u n) ∧ IsUnit (v n)) → ∀ g, packetEnergyTest g →
+    (∑ n∈I,‖c n‖)≤r → (∀ n∈I, IsUnit (u n) ∧ IsUnit (v n)) → ∀ g : ℝ → ℂ, (∀ x, 0≤x → ‖g x‖≤2) →
     let A := cofactorRecordMass Q Z D W I c u v g
     (∑ t∈Icc 1 B,A t)≤K*r^3*W/N ∧ ∀ t, A t≤K*r^3*W/(N*D) := by
   obtain ⟨L,lp,tau⟩ := partner_divisor_count 3
@@ -197,7 +199,6 @@ private lemma fiber_mass_bounds :
   have bt (z) (x) (hx : x∈E z) : 0<x.2 ∧ x.2≤B := by
     obtain ⟨_,pr,tp,_,_,cap⟩ := marked_pair_properties dp.le large x hx
     exact ⟨tp,(Nat.le_mul_of_pos_left _ pr.pos).trans cap⟩
-  obtain ⟨h,hh,prim,_,right,energy⟩ := test
   have weight (z) (x) (hx : x∈E z) : ‖w x‖≤G := by
     obtain ⟨_,pr,_,_,_,cap⟩ := marked_pair_properties dp.le large x hx
     obtain ⟨tp,tb⟩ := bt z x hx
@@ -205,7 +206,7 @@ private lemma fiber_mass_bounds :
     have pp : 0<(x.1:ℝ) := by exact_mod_cast pr.pos
     have logp := (Real.log_le_log pp pm).trans logs
     have wt := (cofactor_mu_divisors D tp).trans (tau N x.2 tp (tb.trans (critical_product_cap wp wh x2)))
-    have gg := energy_test_bound g h hh prim right energy ((x.1:ℝ)*x.2/W) (by positivity)
+    have gg := test ((x.1:ℝ)*x.2/W) (by positivity)
     change ‖markedPairWeight D W g x‖≤G
     rw [markedPairWeight,norm_mul,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (Real.log_nonneg (by exact_mod_cast pr.pos))]
     exact (mul_le_mul logp (mul_le_mul wt gg (norm_nonneg _) (by positivity)) (by positivity) (by positivity)).trans_eq (by dsimp only [G,r,X]; ring)
@@ -254,6 +255,26 @@ private lemma fiber_mass_bounds :
         (add_le_add (single _ (units n hn).1 t) (single _ (units n hn).2 t)) (norm_nonneg _))
       _ ≤ r*(U/D+U/D) := by rw [←sum_mul]; exact mul_le_mul_of_nonneg_right coeff (by positivity)
       _ = _ := by dsimp only [U,G,K]; ring
+
+#print axioms bounded_cofactor_mass
+
+private lemma fiber_mass_bounds :
+    ∃ K : ℝ, 0<K ∧ ∀ (N : ℕ) [NeZero N] (D W : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let r := X^((1:ℝ)/100)
+    let Q := ⌊2*X^1002⌋₊
+    let Z := ⌊Real.log N/400000⌋₊
+    let B := ⌊2*W⌋₊
+    2≤X → X^1999≤W → W≤X^2001 → 1≤D →
+    ∀ (I : Finset ℕ) (c : ℕ → ℂ) (u v : ℕ → ZMod N),
+    (∑ n∈I,‖c n‖)≤r → (∀ n∈I, IsUnit (u n) ∧ IsUnit (v n)) → ∀ g, packetEnergyTest g →
+    let A := cofactorRecordMass Q Z D W I c u v g
+    (∑ t∈Icc 1 B,A t)≤K*r^3*W/N ∧ ∀ t, A t≤K*r^3*W/(N*D) := by
+  obtain ⟨K,kp,mass⟩ := bounded_cofactor_mass
+  refine ⟨K,kp,?_⟩
+  intro N inst D W X r Q Z B x2 wl wh d1 I c u v coeff units g test A
+  obtain ⟨h,hh,prim,_,right,energy⟩ := test
+  exact mass N D W x2 wl wh d1 I c u v coeff units g (energy_test_bound g h hh prim right energy)
 
 /-- Any left cofactor may select up to 3 r^8 right cofactors, with no column
 degree condition. The sum of absolute record masses is small at every height. -/

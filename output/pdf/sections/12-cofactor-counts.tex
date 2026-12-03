@@ -3663,6 +3663,74 @@ $|F_{D_j}|/\sqrt W$. Taking suprema and summing over $O(r)$ heights
 proves the norm comparison.
 \end{proof}
 
-The remaining critical estimate requires cancellation among the
-retained pairs outside the growing cofactor band. The noncritical
-mixed heights and the ordinary-prime form $P_N(A)$ also remain open.
+\begin{proposition}[Mean square in additive twists at each modulus]
+\label[proposition]{prop:mark-twist-mean}
+Use the critical heights, unit classes and prime-base exclusions of
+\cref{prop:sparse-cofactor-pairs}. At height $W_j$ take cutoff
+$T(W_j)$ in both classes of every label $n$. Fix an integer
+$1\le b_{j,n}\le X$ for each label. For $\ell\bmod N$, multiply each
+surviving record $(p,t)$ of that label by
+$e_N(\ell b_{j,n}p)=\exp(2\pi i\ell b_{j,n}p/N)$. Let
+$\mathcal L_j(\ell)$ be the resulting signed packet norm: sum the two
+classes with opposite signs and coefficients $|c_{j,n}(\ell)|\le1$,
+divide by $\sqrt{W_j}$, and take the supremum of the modulus over the
+energy unit ball. Each height and twist may choose its own test and
+coefficients. For every sufficiently large even $N$,
+\[
+ \frac1N\sum_{\ell\bmod N}\left(\sum_j\mathcal L_j(\ell)\right)^2
+ \ll r^{-24},\qquad
+ \frac1N\#\left\{\ell\bmod N:\sum_j\mathcal L_j(\ell)\ge r^{-6}\right\}
+ \ll r^{-12}.
+\]
+At $\ell=0$, for the original cutoffs $1\le D_j\le r$,
+\[
+ \sum_j\big|\mathcal J_{W_j}(c_j(0))-\mathcal L_j(0)\big|\ll r^{-14}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix one unit class $u$, one height $W$, and a dilation $b$ in the
+stated range. If $pt\equiv qs\equiv u\bmod N$ and $bp\equiv bq\bmod N$,
+multiplication by $ts$ gives $bu s\equiv bu t\bmod N$.
+Cancel $u$. The cofactor bound $s,t<X^{999}$ and $b\le X$ give
+$bs,bt<N$, so $s=t$. This also covers dilations sharing a factor with $N$.
+
+Before the energy test, write $w_i=(\log p_i)U_T(t_i)$ and
+$x_i=p_it_i/W$ for each record of the class. The progression and
+divisor bounds in the proof of \cref{prop:sparse-cofactor-pairs}
+give total absolute mass $U\ll r^2W/N$ in this single class.
+At a fixed frequency $bp_i\bmod N$, all the records have the same
+cofactor $t_i>T$, so their absolute mass is at most
+$M\ll r^2W/(NT)$. These bounds include the base exclusion.
+
+For $1<y\le2$ let $K_x(y)=\mathbf1_{y\le[x]}-([x]-1)$ with
+$[x]=\max(1,\min(x,2))$, and put $K_x=0$ elsewhere. These are the
+centered steps of \cref{prop:critical-packet-variance}, and $|K_x|\le2$.
+Put $B_z(y)=\sum_{i:\,bp_i\equiv z}w_i K_{x_i}(y)$.
+The squared norm of the twisted class sum, divided by $W$, is
+$W^{-1}\int_1^2|\sum_z B_z(y)e_N(\ell z)|^2\,dy$ by energy duality.
+Apply finite Parseval at each $y$. The mean over $\ell$ of these squared
+normalized norms is
+\[
+ \frac1W\int_1^2\sum_z |B_z(y)|^2\,dy
+ \le \frac{4MU}{W}\ll \frac{r^4 W}{N^2T}\ll r^{-28}.
+\]
+There are at most $2r$ class sums per height and $O(r)$ heights.
+The triangle inequality bounds each twisted packet norm by the sum of
+its class norms, even for twist-dependent coefficients. Cauchy--Schwarz
+over the classes gives a mean square $O(r^{-26})$ per height; applying
+it over heights gives $O(r^{-24})$. The counting bound follows by
+restricting the square sum to the displayed exceptional set.
+
+At zero twist the character equals one. Grouping records by $t$
+recovers exactly the filtered linear sum at cutoff $T(W_j)$ in
+\cref{prop:sparse-cofactor-pairs}. Its uniform test error is
+$O(r^{-15})$ per height, which gives the last inequality after taking
+suprema and summing.
+\end{proof}
+
+The critical part of the full-norm criterion requires control of
+$\sum_j\mathcal L_j(0)$ at each sufficiently large even modulus.
+The exceptional-set bound still permits zero to be exceptional at
+every modulus. The noncritical mixed heights and the ordinary-prime
+form $P_N(A)$ also remain open.
