@@ -99,7 +99,7 @@ private lemma coprime_form_eq (B : ℕ) (a : ℕ → ℂ) : coprimePairForm B a 
     (I : Finset ℕ) (c : ℕ → ℂ) (u v : ℕ → ZMod N) (g : ℝ → ℂ) : ℂ :=
   ∑ n ∈ I,c n*(sharedPrimeTail Q Z d D W (u n) g - sharedPrimeTail Q Z d D W (v n) g)
 
-private lemma tested_divisor_as_slices {N Q Z d : ℕ} {D W : ℝ} (dp : 0≤D) (wp : 0<W)
+lemma tested_divisor_as_slices {N Q Z d : ℕ} {D W : ℝ} (dp : 0≤D) (wp : 0<W)
     (large : ⌊2*W⌋₊≤Q^2) (I : Finset ℕ) (c : ℕ → ℂ) (u v : ℕ → ZMod N)
     (g : ℝ → ℂ) (right : ∀ x,2≤x → g x=0) :
     testedDivisor Q Z d D W I c u v g =
@@ -126,16 +126,17 @@ private lemma tested_divisor_as_slices {N Q Z d : ℕ} {D W : ℝ} (dp : 0≤D) 
   apply sum_congr rfl; intro n _
   rw [row,row,←sum_sub_distrib,mul_sum]
 
-private lemma shared_physical_bound {N Q Z d : ℕ} [NeZero N] {D W : ℝ}
+#print axioms tested_divisor_as_slices
+
+lemma shared_physical_mass {N Q Z d : ℕ} [NeZero N] {D W : ℝ}
     (dp : 0≤D) (wp : 0<W) (dd : 0<d) (nq : N≤Q) (large : ⌊2*W⌋₊≤Q^2)
     (z : ZMod N) (unit : IsUnit z) (g : ℝ → ℂ) (test : packetEnergyTest g) :
-    ‖sharedPrimeTail Q Z d D W z g‖ ≤ 8*D*Real.log ⌊2*W⌋₊*W/((N:ℝ)*d) := by
+    (∑ x∈(markedTailPairs Q Z D W z).filter (fun x => d∣x.2), ‖markedPairWeight D W g x‖) ≤ 8*D*Real.log ⌊2*W⌋₊*W/((N:ℝ)*d) := by
   obtain ⟨h,hh,prim,_,right,energy⟩ := test
   let B := ⌊2*W⌋₊
   let E := (markedTailPairs Q Z D W z).filter (fun x => d∣x.2)
   let M := 2*D*Real.log B
   have mp : 0≤M := mul_nonneg (by positivity) (Real.log_natCast_nonneg _)
-  rw [shared_as_pairs _ _ _ _ _ _ _ wp right]
   by_cases ne : E.Nonempty
   · obtain ⟨x,hx⟩ := ne
     obtain ⟨pr,_,tp,_,_,cap⟩ := marked_pair_properties dp large x (mem_filter.mp hx).1
@@ -146,16 +147,23 @@ private lemma shared_physical_bound {N Q Z d : ℕ} [NeZero N] {D W : ℝ}
     have count := power_row_card z unit dp dd large E (filter_subset ..) (fun _ hx => (mem_filter.mp hx).2)
     have bb : (B:ℝ)≤2*W := Nat.floor_le (by positivity)
     calc
-      _ ≤ ∑ x ∈ E, ‖markedPairWeight D W g x‖ := norm_sum_le ..
       _ ≤ ∑ _x ∈ E,M := sum_le_sum (fun _ hx => marked_pair_weight_bound g h hh prim right energy wp dp (mem_filter.mp hx).1)
       _ = (E.card:ℝ)*M := by simp [nsmul_eq_mul]
       _ ≤ (2*((B:ℝ)/(N*d)))*M := mul_le_mul_of_nonneg_right (by change (E.card:ℝ)≤(B:ℝ)/(N*d)+1 at count; linarith only [count,one]) mp
       _ ≤ (2*((2*W)/(N*d)))*M := by gcongr
       _ = _ := by dsimp only [M,B]; ring
-  · change ‖∑ x ∈ E, _‖ ≤ _
-    rw [not_nonempty_iff_eq_empty.mp ne,sum_empty,norm_zero]
+  · change (∑ x ∈ E, _) ≤ _
+    rw [not_nonempty_iff_eq_empty.mp ne,sum_empty]
     exact div_nonneg (mul_nonneg (mul_nonneg (by positivity) (Real.log_natCast_nonneg _)) wp.le) (by positivity)
 
+#print axioms shared_physical_mass
+
+private lemma shared_physical_bound {N Q Z d : ℕ} [NeZero N] {D W : ℝ}
+    (dp : 0≤D) (wp : 0<W) (dd : 0<d) (nq : N≤Q) (large : ⌊2*W⌋₊≤Q^2)
+    (z : ZMod N) (unit : IsUnit z) (g : ℝ → ℂ) (test : packetEnergyTest g) :
+    ‖sharedPrimeTail Q Z d D W z g‖ ≤ 8*D*Real.log ⌊2*W⌋₊*W/((N:ℝ)*d) := by
+  rw [shared_as_pairs _ _ _ _ _ _ _ wp test.choose_spec.2.2.2.1]
+  exact (norm_sum_le ..).trans (shared_physical_mass dp wp dd nq large z unit g test)
 
 private lemma divisor_harmonic_square (B : ℕ) :
     (∑ d ∈ Icc 1 B,(d.divisors.card:ℝ)*(d:ℝ)⁻¹) ≤ (1+Real.log B)^2 := by
@@ -360,7 +368,7 @@ theorem critical_tested_gcd_form :
   sSup {y : ℝ | ∃ g, packetEnergyTest g ∧
     y=Real.sqrt (‖coprimePairForm ⌊2*W⌋₊ (testedCofactor Q Z D W I c u v g)‖/W)}
 
-private lemma sqrt_distance {x y e : ℝ} (xp : 0≤x) (yp : 0≤y) (ep : 0≤e) (err : |x^2-y^2|≤e^2) :
+lemma sqrt_distance {x y e : ℝ} (xp : 0≤x) (yp : 0≤y) (ep : 0≤e) (err : |x^2-y^2|≤e^2) :
     |x-y|≤e := by
   apply le_of_sq_le_sq _ ep
   rw [sq_abs]
@@ -369,7 +377,9 @@ private lemma sqrt_distance {x y e : ℝ} (xp : 0≤x) (yp : 0≤y) (ep : 0≤e)
   · nlinarith only [lo,mul_nonneg xp (sub_nonneg.mpr h)]
   · nlinarith only [hi,mul_nonneg yp (sub_nonneg.mpr h)]
 
-private lemma test_sup_distance (F G : (ℝ → ℂ) → ℝ) {e M : ℝ}
+#print axioms sqrt_distance
+
+lemma test_sup_distance (F G : (ℝ → ℂ) → ℝ) {e M : ℝ}
     (err : ∀ g, packetEnergyTest g → |F g-G g|≤e) (bound : ∀ g, packetEnergyTest g → F g≤M) :
     |sSup {y : ℝ | ∃ g, packetEnergyTest g ∧ y=F g} -
      sSup {y : ℝ | ∃ g, packetEnergyTest g ∧ y=G g}| ≤ e := by
@@ -385,6 +395,8 @@ private lemma test_sup_distance (F G : (ℝ → ℂ) → ℝ) {e M : ℝ}
     apply csSup_le (ne _); rintro _ ⟨g,hg,rfl⟩
     linarith only [(abs_le.mp (err g hg)).1,le_csSup fb (show F g∈S F from ⟨g,hg,rfl⟩)]
   change |sSup (S F)-sSup (S G)|≤e; apply abs_le.mpr; constructor <;> linarith
+
+#print axioms test_sup_distance
 
 private lemma signed_test_mass {N : ℕ} (Q Z : ℕ) (D W : ℝ) (wp : 0<W) (dp : 0≤D)
     (I : Finset ℕ) (c : ℕ → ℂ) (u v : ℕ → ZMod N) :
@@ -439,7 +451,7 @@ private lemma critical_coprime_norm :
     exact close
   · exact signed_test_mass Q Z D W wp (by linarith) I c u v
 
-private lemma critical_window_sizes :
+lemma critical_window_sizes :
     ∀ᶠ N : ℕ in atTop, ∀ [NeZero N],
     let X := (N:ℝ)^((1:ℝ)/1000)
     let r := X^((1:ℝ)/100)
@@ -470,6 +482,8 @@ private lemma critical_window_sizes :
   change Real.log X ≤ r/(1/100) at cost
   show (J.card:ℝ) ≤ 1000001*r
   linarith only [ct,lg,cost,r1]
+
+#print axioms critical_window_sizes
 
 /-- Across all critical heights at every sufficiently large even modulus, the original
 mixed norms may be computed using only ordered pairs with coprime cofactors. -/
@@ -525,10 +539,10 @@ separately in each input. On prime-power inputs this prime can be the base. -/
   ∑ n ∈ I, c n * (if b n ∣ t then 0 else
     testedCofactor Q Z D W {n} (fun _ => 1) u v g t)
 
-private noncomputable def divisorSlice (B d : ℕ) (a : ℕ → ℂ) : ℂ :=
+@[expose] noncomputable def divisorSlice (B d : ℕ) (a : ℕ → ℂ) : ℂ :=
   ∑ t ∈ (Icc 1 B).filter (fun t => d∣t), a t
 
-private lemma slice_filtered_prime (B d b : ℕ) (pr : b.Prime) (a : ℕ → ℂ) :
+lemma slice_filtered_prime (B d b : ℕ) (pr : b.Prime) (a : ℕ → ℂ) :
     divisorSlice B d (fun t => if b∣t then 0 else a t) =
     if b∣d then 0 else divisorSlice B d a - divisorSlice B (b*d) a := by
   by_cases bd : b∣d
@@ -540,6 +554,8 @@ private lemma slice_filtered_prime (B d b : ℕ) (pr : b.Prime) (a : ℕ → ℂ
     have eq : b*d∣t ↔ b∣t ∧ d∣t := by
       rw [←(pr.coprime_iff_not_dvd.mpr bd).lcm_eq_mul,Nat.lcm_dvd_iff]
     by_cases bt : b∣t <;> by_cases dt : d∣t <;> simp [eq,bt,dt]
+
+#print axioms slice_filtered_prime
 
 private lemma prime_filtered_energy (B b : ℕ) (pr : b.Prime) (a : ℕ → ℂ) :
     let w (d : ℕ) := (d.divisors.card:ℝ)

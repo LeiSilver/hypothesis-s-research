@@ -2,7 +2,7 @@
 
 The standalone files import Lean core. The tables below identify the result each one checks in the [manuscript](../output/pdf/hypothesis_s_paper.pdf). The full proofs of Theorems 12.48–12.50 are in the manuscript. The Hardy-space operator and the two limits in Theorem 12.2 remain outside the formalization.
 
-## Critical prime rows and cofactor correlations (Propositions 12.65–12.76)
+## Critical prime rows and cofactor correlations (Propositions 12.65–12.77)
 
 | Step | Lean statement and scope |
 | --- | --- |
@@ -23,6 +23,7 @@ The standalone files import Lean core. The tables below identify the result each
 | Cofactor correlations in the screened variance | `screened_profile_by_cofactor` regroups the product-cell profile exactly. `projected_same_cofactor_energy` bounds the squared cofactor slices with the projected weight envelope, and `projected_same_cofactor_packets` sums the square roots of their integrals over half-dyadic heights. `critical_large_gcd_pairs` checks the full-range power saving for the absolute contribution of pairs with gcd above $\lceil N^{0.002}\rceil$. [CofactorVariance.lean](analysis/CofactorVariance.lean) |
 | Coprime pairs in the original signed packets | `critical_divisor_square_energy` bounds divisor-row squares weighted by the divisor count. `critical_tested_gcd_form` handles every bounded function of the gcd. `mixed_coprime_packet_norms` verifies the sum of norm errors at every large even modulus for the original Möbius cutoffs and test positions. [CoprimePacket.lean](analysis/CoprimePacket.lean) |
 | Short relations between prime marks | `mixed_base_filtered_packet_norms` verifies the summed error for the common maximal cutoff and the simultaneous coprimality restrictions. `primitive_packet_mark_separation` and `mixed_disjoint_mark_multiples` verify the exact relation and the excluded multiplier range on the surviving records. `primitive_mark_additive_orders` bounds both reduced denominators of their scaled sums and differences. [CoprimePacket.lean](analysis/CoprimePacket.lean) · [Integer ratio proof](analysis/SharedPrimeMark.lean) |
+| Conditions chosen by each right cofactor | The module verifies the estimate for bounded divisor weights, the sum of absolute discrepancies over right cofactors, the comparison with the original critical norms and the fixed-width diagonal exclusion. [ConditionalCofactor.lean](analysis/ConditionalCofactor.lean) |
 
 [CofactorRows.lean](analysis/CofactorRows.lean) uses mathlib to prove both estimates of Proposition 12.51. `packet_mark_discrepancy` gives the weighted bound for arbitrary pairs of residues and `fourth_power_mark_band` proves the normalized bound at $W=N^4$ with the stated ranges of $R$ and $Z$. The same file verifies enumeration of each residue class and vanishing of every omitted sample.
 

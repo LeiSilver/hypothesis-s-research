@@ -3517,6 +3517,70 @@ integer equality $ahns=akmt$. Cancelling $a$ again forces $t\mid h$,
 contrary to $h\le r<t$.
 \end{proof}
 
-The remaining critical estimate concerns the signed correlations of
-these separated prime marks. The noncritical mixed heights and the
-ordinary-prime form $P_N(A)$ also remain open.
+\begin{proposition}[Cofactor cancellation for each fixed partner]
+\label[proposition]{prop:conditional-cofactor}
+Fix an integer $m\ge0$. Use the critical heights and data of
+\cref{prop:primitive-mark-pairs}. At a single height $W$, let
+$a_t=a'_t(g)$ be the base-filtered signed amplitudes at any common
+cutoff $1\le D\le r$, and write $B=\lfloor2W\rfloor$ and
+$S=\sum_{t\le B}a_t$. All cofactor sums run over positive integers.
+For every $1\le k\le N^m$ and every complex function $\beta$ on the
+divisors of $k$ with $|\beta|\le1$, uniformly on the energy unit ball,
+\[
+ \left|\sum_{t\le B}\beta((t,k))a_t-\beta(1)S\right|
+ \ll_m N/r^{93}.
+\]
+In particular put $L(k)=\sum_{t\le B,\,(t,k)=1}a_t$. At each height
+choose an integer $1\le k_s\le N^m$ for each $s\le B$. Then
+\[
+ \frac1W\sum_{s\le B}|a_s|\,|L(s)-L(k_s)|\ll_m r^{-90}.
+\]
+At cutoff $r$ let $\mathcal P_{W,k}$ denote the supremum on the same
+ball of $(|\sum_{s\le B}L(k_s)\overline{a_s}|/W)^{1/2}$. For every
+sufficiently large even $N$, allowing independent choices at each height,
+\[
+ \sum_j |\mathcal J_{W_j}(c_j)-\mathcal P_{W_j,k}|
+ \ll_m X^{-43/100}.
+\]
+For example, fix an integer $H\ge0$ and take $k_s$ to be the product
+of the integers $1\le v\le B$ with $|v-s|\le H$. The surviving pairs
+satisfy $(t,s)=1$ and $|t-s|>H$.
+\end{proposition}
+
+\begin{proof}
+Let $H_d=\sum_{d\mid t}a_t$ with $t\le B$. Before excluding a prime
+base or summing over labels, the absolute mass of a single class on
+$d\mid t$ is $O(r^2W/(Nd))$, by the progression count used in
+\cref{prop:coprime-tested-packet}, $D\le r$, and $\log B\ll r$.
+At $d=1$, summing over both classes and the labels gives
+$\sum_t|a_t|\ll r^3 W/N$ since $\sum_n|c_n|\le Y\le r$ eventually.
+
+For $1<d\le r^{198}$, \cref{prop:shared-row-cancellation} bounds the
+signed difference for a single label by $O(r^2 X^{999})=O(N/r^{98})$.
+For $d>r^{198}$ the absolute mass bound gives $O(N/r^{96})$, since
+$W\le N^2r^{100}$. Excluding multiples of the prime base $b$ gives
+zero if $b\mid d$ and otherwise subtracts the row for $bd$.
+After summing against the label coefficients, $|H_d|\ll N/r^{95}$
+for every $d>1$.
+
+On divisors of $k$ put $b_\beta=\mu*\beta$. Divisor inversion gives
+$\sum_t\beta((t,k))a_t=\sum_{d\mid k} b_\beta(d)H_d$. The term at
+one is $\beta(1)S$. The other terms have total modulus at most
+$\tau(k)^2\sup_{d>1}|H_d|$, because $|b_\beta(d)|\le\tau(d)$.
+The divisor bound $\tau(k)\ll_m r$ for $k\le N^m$ proves the first
+estimate. Take $\beta(d)=\mathbf1_{d=1}$ and apply it to both $s$ and
+$k_s$, using $B\le N^3$. Multiplication by $|a_s|$ and the absolute
+mass bound give the second estimate. The normalized pair sums thus
+differ by $O_m(r^{-90})$. Taking square roots of their moduli and
+then suprema costs $O_m(r^{-45})$ per height. Summing over $O(r)$
+heights and applying \cref{prop:primitive-mark-pairs} gives the stated
+comparison with $\mathcal J$.
+
+For the example, $s\mid k_s$ and $k_s\le B^{2H+1}\le N^{3(2H+1)}$.
+Every cofactor $t$ in the indicated interval divides $k_s$.
+The cutoff gives $t>r\ge1$, so such a $t$ cannot survive.
+\end{proof}
+
+The row estimate controls the signed contribution of the whole family
+removed when $s\mid k_s$. The size of the retained signed sum, the
+noncritical mixed heights and the ordinary-prime form $P_N(A)$ remain open.
