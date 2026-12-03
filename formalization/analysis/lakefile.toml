@@ -1,6 +1,6 @@
 name = "hypothesis_s_analysis"
 version = "0.1.0"
-defaultTargets = ["CofactorRows", "RoughPrimePacket", "SemiprimeDensity", "RoughComposite", "AdditiveTwistPacket"]
+defaultTargets = ["CofactorRows", "RoughPrimePacket", "SemiprimeDensity", "RoughComposite", "CriticalLongProduct"]
 
 [[require]]
 name = "mathlib"
@@ -102,3 +102,6 @@ name = "SparseCofactorPairs"
 
 [[lean_lib]]
 name = "AdditiveTwistPacket"
+
+[[lean_lib]]
+name = "CriticalLongProduct"

@@ -726,4 +726,70 @@ theorem vaughan_short_convolutions (T : ℕ) :
 
 #print axioms vaughan_short_convolutions
 
+private lemma sum_norm_of_subsets (S : Finset ℕ) (f : ℕ → ℂ) (C : ℝ)
+    (bound : ∀ A ⊆ S, ‖∑ i ∈ A, f i‖ ≤ C) : (∑ i ∈ S, ‖f i‖) ≤ 4*C := by
+  classical
+  have parts (x : ℕ → ℝ) (proj : ∀ A ⊆ S, |∑ i ∈ A, x i| ≤ C) :
+      (∑ i ∈ S, |x i|) ≤ 2*C := by
+    let P := S.filter (fun i => 0≤x i)
+    let M := S.filter (fun i => ¬0≤x i)
+    have hp := (abs_le.mp (proj P (filter_subset ..))).2
+    have hm := (abs_le.mp (proj M (filter_subset ..))).1
+    have sp : (∑ i ∈ P, |x i|) = ∑ i ∈ P, x i := sum_congr rfl (fun i hi => abs_of_nonneg (mem_filter.mp hi).2)
+    have sm : (∑ i ∈ M, |x i|) = -(∑ i ∈ M, x i) := by
+      rw [←sum_neg_distrib]; exact sum_congr rfl (fun i hi => abs_of_neg (lt_of_not_ge (mem_filter.mp hi).2))
+    have split : (∑ i ∈ P, |x i|)+(∑ i ∈ M, |x i|)=∑ i ∈ S, |x i| := sum_filter_add_sum_filter_not ..
+    linarith only [hp,hm,sp,sm,split]
+  calc
+    _ ≤ ∑ i ∈ S, (|(f i).re|+|(f i).im|) := sum_le_sum (fun i _ => Complex.norm_le_abs_re_add_abs_im _)
+    _ ≤ _ := by
+      rw [sum_add_distrib]
+      have re := parts (fun i => (f i).re) (fun A ha => by rw [←Complex.re_sum]; exact (Complex.abs_re_le_norm _).trans (bound A ha))
+      have im := parts (fun i => (f i).im) (fun A ha => by rw [←Complex.im_sum]; exact (Complex.abs_im_le_norm _).trans (bound A ha))
+      linarith
+
+/-- Total variation across cofactor rows for one common energy test. The
+proper-power loss is counted once per subset of cofactors, even when the
+rows will be multiplied by different signed or complex coefficients. -/
+theorem long_product_row_variation {N : ℕ} (hn : 0<N) (B U H K P : ℕ)
+    (hU : 1≤U) (uH : U≤H) (uB : U*U≤B) (p1 : 1≤P) (pB : P≤B) (kB : K≤B)
+    (W : ℝ) (w1 : 1≤W) (edge : 2*W≤(B+1:ℕ) ∧ ((B+1:ℕ):ℝ)≤3*W)
+    (S : Finset ℕ) (qs : ∀ q∈S, 0<q ∧ q<N ∧ B/q≤P)
+    (u v : ZMod N) (hu : IsUnit u) (hv : IsUnit v)
+    (g h : ℝ → ℂ) (hh : MemLp h 2 volume)
+    (prim : ∀ a b, a≤b → g b-g a=∫ x in a..b,h x) (supp : ∀ x, 2≤x → g x=0)
+    (unit : (∫ x, ‖h x‖^2)≤1) :
+    (∑ q∈S, ‖testedLongProductError B U H K W {q} u g -
+      testedLongProductError B U H K W {q} v g‖) ≤
+      8*(2*Real.sqrt P + S.card*(U:ℝ) + S.card*(U:ℝ)^2 + U*(K:ℝ))*Real.log B := by
+  let E := (2*Real.sqrt P + S.card*(U:ℝ) + S.card*(U:ℝ)^2)*Real.log B
+  have logB := Real.log_natCast_nonneg B
+  have e0 : 0≤E := by dsimp [E]; positivity
+  have bandMass : (∑ t∈Icc 1 K, Real.log t)≤K*Real.log B := calc
+    _ ≤ ∑ _t∈Icc 1 K, Real.log B := sum_le_sum (fun t ht => Real.log_le_log
+      (by exact_mod_cast (mem_Icc.mp ht).1) (by exact_mod_cast (mem_Icc.mp ht).2.trans kB))
+    _ = _ := by simp [nsmul_eq_mul]
+  let f q := testedLongProductError B U H K W {q} u g - testedLongProductError B U H K W {q} v g
+  have row (A : Finset ℕ) (sub : A⊆S) : ‖∑ q∈A, f q‖≤2*E+2*U*(K:ℝ)*Real.log B := by
+    have pos q (hq : q∈A) := (qs q (sub hq)).1
+    have pre (j : ℕ) (jb : j≤B) :
+        |cofactorClassSum 0 j A u (bilinearMarkError U H) - cofactorClassSum 0 j A v (bilinearMarkError U H)|≤E := by
+      have raw := sharp_bilinear_error hn 0 j U H P B uH p1 (p1.trans pB) jb uB A
+        (fun q hq => ⟨pos q hq,(qs q (sub hq)).2.1,(Nat.div_le_div_right jb).trans (qs q (sub hq)).2.2⟩) u v hu hv
+      have logP := Real.log_le_log (by exact_mod_cast p1 : 0<(P:ℝ)) (by exact_mod_cast pB : (P:ℝ)≤B)
+      have card : (A.card:ℝ)≤S.card := by exact_mod_cast card_le_card sub
+      apply raw.trans
+      dsimp only [E]; push_cast
+      simp only [add_mul,sq]
+      gcongr
+    have e := cofactor_energy_of_prefix B W w1 edge A pos u v _ E e0 pre g h hh prim supp unit
+    have b := product_band_energy hn B U H K hU W w1 edge A pos u v hu hv g h hh prim supp unit
+    have eq : (∑ q∈A, f q) = testedLongProductError B U H K W A u g - testedLongProductError B U H K W A v g := by
+      simp [f,testedLongProductError,sum_sub_distrib]
+    rw [eq,tested_partition B U H K W A pos u g,tested_partition B U H K W A pos v g,add_sub_add_comm]
+    exact (norm_add_le ..).trans (add_le_add e (b.trans ((mul_le_mul_of_nonneg_left bandMass (by positivity : 0≤2*(U:ℝ))).trans_eq (by ring))))
+  exact (sum_norm_of_subsets S f _ row).trans_eq (by dsimp [E]; ring)
+
+#print axioms long_product_row_variation
+
 end HypothesisS

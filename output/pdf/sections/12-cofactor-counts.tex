@@ -1250,6 +1250,8 @@ There are $O_b(L^2)$ packet pairs above scale one. Choose $B$ and
 then the line precision to obtain the claimed norm error.
 \end{proof}
 
+\subsection{Large factors in the mixed progression test}
+
 \begin{theorem}[Two large factors in the full mixed progression test]
 \label{thm:mixed-long-prime}
 Fix $0<\epsilon<1/8$, put $D=N^{1/2-\epsilon}$, and set
@@ -2639,6 +2641,8 @@ classes with the tests of \cref{prop:rough-composite-complement},
 whose absolute values are at most two on the sampled interval.
 \end{proof}
 
+\subsection{Prime marks throughout the critical window}
+
 \begin{proposition}[Cancellation above the critical-height prime cutoff]
 \label[proposition]{prop:critical-mark-cutoff}
 Put $X=N^{1/1000}\ge2$, $X^{1999}\le W\le X^{2001}$, and set
@@ -3274,6 +3278,8 @@ applies to the common screened set at cutoff one with the same occupancy
 and weight bounds. It contributes the term $352/L^4$.
 \end{proof}
 
+\subsection{Cofactor correlations and the untwisted norm}
+
 \begin{proposition}[Cofactor correlations in the screened variance]
 \label[proposition]{prop:same-cofactor-diagonal}
 Put $N=X^{1000}$ with $X\ge4$, $Q=\lfloor2X^{1002}\rfloor$, and take
@@ -3729,8 +3735,79 @@ $O(r^{-15})$ per height, which gives the last inequality after taking
 suprema and summing.
 \end{proof}
 
-The critical part of the full-norm criterion requires control of
-$\sum_j\mathcal L_j(0)$ at each sufficiently large even modulus.
-The exceptional-set bound still permits zero to be exceptional at
-every modulus. The noncritical mixed heights and the ordinary-prime
-form $P_N(A)$ also remain open.
+\begin{proposition}[Untwisted long products throughout the critical window]
+\label[proposition]{prop:critical-long-products}
+Use the heights, classes, label coefficients and prime-base exclusions of
+\cref{prop:sparse-cofactor-pairs}. Write $X=N^{1/1000}$,
+$r=X^{1/100}$, $Q=\lfloor2X^{1002}\rfloor$,
+$Z=\lfloor(\log N)/400000\rfloor$ and $U=\lfloor r^8\rfloor$. At height $W$ let
+\[
+ B=\lfloor2W\rfloor,\qquad K=\lfloor\sqrt W/r^{32}\rfloor,\qquad
+ \alpha_U(v)=\sum_{\substack{d\mid v\\ d>U}}\mu(d).
+\]
+For label $n$, retain the cofactors $T(W)<t\le B/(Q+1)$ in the
+original cofactor grid with $(t,\prod_{p\le Z}p)=1$ and $a_n\nmid t$.
+In each of its two unit classes $z$, use the row
+\[
+ \sum_t U_{T(W)}(t)
+ \sum_{\substack{v,b>U,\ vb>Q,\ tb>K\\
+                  tvb\le B,\ tvb\equiv z\bmod N}}
+       \alpha_U(v)\Lambda(b)\,g(tvb/W).
+\]
+Let $\mathcal V_W(c)$ be the supremum over the energy unit ball of
+the modulus of the signed, $c_n$-weighted sum of these rows divided
+by $\sqrt W$. For every sufficiently large even $N$ and every
+admissible family of critical heights and cutoffs $1\le D_j\le r$,
+\[
+ \sum_j\big|\mathcal J_{W_j}(c_j)-\mathcal V_{W_j}(c_j)\big|
+ \ll r^{-12}.
+\]
+\end{proposition}
+
+\begin{proof}
+Set $T=T(W)$. For a prime $p>Q\ge Z$, the
+roughness condition on $pt$ reduces to the one on $t$. In a unit
+class the congruence forces $(p,N)=1$. Grouping the records in
+\cref{prop:sparse-cofactor-pairs} by $t$ therefore gives the
+ordinary prime weight $\mathbf1_{m\ {\rm prime}}\log m$ on $m>Q$,
+sampled at $tm/W$ with the same cofactor weight $U_T(t)$.
+
+For one pair of unit classes and one test $g$, let $e_t$ be the
+difference between the ordinary row and the displayed long-product
+row, taking both class signs and omitting $U_T(t)$. Write
+$P=\max(1,\lfloor B/(T+1)\rfloor)$.
+For every subset $S$ of the eligible cofactors, the finite bound is
+\[
+ \sum_{t\in S}|e_t|
+ \le 8\big(2\sqrt P+|S|U+|S|U^2+UK\big)\log B.
+\]
+Indeed, for each subset of $S$, the ordinary mark and the full
+Vaughan bilinear mark differ on sharp product prefixes by at most
+$(2\sqrt P+|S|U+|S|U^2)\log B$. The first term counts proper prime
+powers across the entire subset. A fixed marked factor determines
+at most one cofactor $t<N$ in a unit class. The other terms are the
+two short Vaughan convolutions. Partial summation gives a factor
+of two for a common energy test. Removing the part $tb\le K$ costs
+at most $2U\sum_{1\le k\le K}\log k$ by \cref{prop:critical-product-band}. For complex row errors apply the subset bound on the
+positive and negative sets of each of their real and imaginary
+parts. This gives the factor four needed for the displayed sum of
+absolute values.
+
+Here $(T+1)\ge r^{32}$, so $\sqrt P\,r^{16}\le2\sqrt W$.
+Also $|S|X^{1002}\le W$ and $\sqrt W\le X^{1001}$, hence
+$|S|r^{100}\le\sqrt W$. The choices of $U,K$ give
+$UKr^{16}\le\sqrt W$. Since $\log B\le 200200r$, the normalized
+variation is at most $12000000/r^{15}$. The divisor bound gives
+$|U_T(t)|\le\tau(t)\ll r$ uniformly in the grid, and
+$\sum_n|c_n|\le r$. Thus the weighted replacement costs
+$O(r^{-13})$ per height. The original cutoff comparison costs
+$O(r^{-15})$ there. Both bounds hold for each unit test, so they
+also bound the difference of the two suprema. Summing over $O(r)$
+heights gives the claim.
+\end{proof}
+
+The critical contribution now requires cancellation in the displayed
+long-product sums at zero twist. The mean over twists in
+\cref{prop:mark-twist-mean} allows zero to be exceptional at every
+modulus. The noncritical mixed heights and the ordinary-prime form
+$P_N(A)$ remain open.

@@ -346,7 +346,7 @@ theorem mixed_mark_twist_mean :
 
 #print axioms mixed_mark_twist_mean
 
-private lemma zero_twist_sum {N : ℕ} [NeZero N] {Q Z : ℕ} {D W : ℝ} (dp : 0≤D)
+lemma zero_twist_sum {N : ℕ} [NeZero N] {Q Z : ℕ} {D W : ℝ} (dp : 0≤D)
     (big : ⌊2*W⌋₊≤Q^2) (I : Finset ℕ) (c : ℕ → ℂ) (u v : ℕ → ZMod N) (a b : ℕ → ℕ) (g : ℝ → ℂ) :
     twistedPacketSum Q Z D W I c u v a b 0 g =
       ∑ t∈Icc 1 ⌊2*W⌋₊,baseFilteredCofactor Q Z D W I c u v a g t := by
@@ -375,6 +375,8 @@ private lemma zero_twist_sum {N : ℕ} [NeZero N] {Q Z : ℕ} {D W : ℝ} (dp : 
   dsimp only [baseFilteredCofactor]
   apply sum_congr rfl; intro n _
   split_ifs <;> simp [V,testedCofactor,w]
+
+#print axioms zero_twist_sum
 
 /-- At zero twist the signed operator norms recover the original critical
 norms, summed over all heights, with the height-dependent cutoff on one side. -/

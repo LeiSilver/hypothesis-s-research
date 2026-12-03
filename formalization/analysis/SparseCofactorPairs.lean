@@ -146,7 +146,7 @@ private lemma filtered_le_record_mass {N : ℕ} (Q Z : ℕ) (D W : ℝ) (I : Fin
   · simp only [testedCofactor,sum_singleton,one_mul]
     exact (norm_sub_le ..).trans (add_le_add (norm_sum_le ..) (norm_sum_le ..))
 
-private lemma cofactor_mu_divisors (D : ℝ) {t : ℕ} (tp : 0<t) :
+lemma cofactor_mu_divisors (D : ℝ) {t : ℕ} (tp : 0<t) :
     ‖cofactorMu D t‖≤(t.divisors.card:ℝ) := by
   let S := (Icc 1 ⌊D⌋₊).filter (fun k => k∣t)
   have sub : S⊆t.divisors := fun k hk => Nat.mem_divisors.mpr ⟨(mem_filter.mp hk).2,tp.ne'⟩
@@ -154,6 +154,8 @@ private lemma cofactor_mu_divisors (D : ℝ) {t : ℕ} (tp : 0<t) :
     _ ≤ ∑ d∈S, ‖(μ d:ℂ)‖ := norm_sum_le ..
     _ ≤ ∑ _d∈S,(1:ℝ) := sum_le_sum (fun d _ => by rw [Complex.norm_intCast]; exact_mod_cast abs_moebius_le_one (n:=d))
     _ ≤ _ := by simp only [sum_const,nsmul_eq_mul,mul_one]; exact_mod_cast card_le_card sub
+
+#print axioms cofactor_mu_divisors
 
 /-- Total record mass and the largest single cofactor mass after a real cutoff.
 The divisor bound for the truncated Möbius sum makes the constant independent of D. -/
