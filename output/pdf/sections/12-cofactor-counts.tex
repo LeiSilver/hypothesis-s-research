@@ -4323,6 +4323,114 @@ This gives the second estimate. The support bounds follow from
 $p>2X^{1046}$, $t>X^4$ and $pt\le2W\le2X^{2001}$.
 \end{proof}
 
-Cancellation at zero twist in this remaining range is open.
+\begin{proposition}[Removing ordered cofactor pairs at zero twist]
+\label[proposition]{prop:joint-pair-deletion}
+Use the critical heights and data of \cref{prop:joint-cutoffs}, with
+$1\le D_j\le X^4$ and $Q\le H_j\le2X^{1046}$.
+At one such height write $W=W_j$, $B=\lfloor2W\rfloor$ and $H=H_j$.
+Let $a_t(g)$ be the contribution of cofactor $t$ to
+\[
+ F(g)=\sum_n c_n\big(S^{(H,X^4)}(u_n;g)-S^{(H,X^4)}(v_n;g)\big)
+     =\sum_{t=1}^B a_t(g).
+\]
+Use both classes of every label, with no prime-base exclusions.
+For each $t$ choose any set $E_t\subseteq\{1,\ldots,B\}$ with
+$|E_t|\le4r^2X^2$. Define
+\[
+ R_W(g)=\sum_{\substack{1\le t,s\le B\\s\notin E_t}}
+             a_t(g)\overline{a_s(g)},\qquad
+ \mathcal R_W=\sup_g\sqrt{|R_W(g)|/W}.
+\]
+The supremum uses the same energy unit ball as before. The deletion
+rule need not be symmetric. For all sufficiently large even $N$,
+uniformly in the independent choices at all heights,
+\[
+ \sum_j\left|\mathcal J_{W_j}^{(Q,D_j)}(c_j)
+             -\mathcal R_{W_j}\right|\ll r^{-45}.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $A_t$ for the absolute record mass at prime cutoff $Q$ and
+cofactor cutoff $X^4$, including $|c_n|$ and the absolute test values.
+Take absolute values before combining records or subtracting classes.
+The restriction $p>H$ can only decrease this mass, so $|a_t(g)|\le A_t$.
+The progression and divisor estimates of \cref{prop:sparse-cofactor-pairs}
+give
+\[
+ \sum_{t=1}^B A_t\ll r^3 W/N,\qquad
+ \max_t A_t\ll r^3 W/(NX^4).
+\]
+Indeed the number of labels is at most $r$ eventually, and
+$|U_{X^4}(t)|\le\tau(t)$ keeps the bound for each weight independent
+of the cutoff. At a fixed cofactor the count in one unit class is
+$O(W/(Nt))$, with $t>X^4$ whenever the mass is nonzero.
+It follows that
+\[
+ \frac{\big||F(g)|^2-R_W(g)\big|}{W}
+ \le\frac1W\sum_{t=1}^B A_t\sum_{s\in E_t} A_s
+ \ll r^8\frac{W}{N^2X^2}\le r^{-92},
+\]
+since $W\le N^2 X$ and $X=r^{100}$. Thus even for complex $R_W(g)$,
+the difference between $|F(g)|/\sqrt W$ and $\sqrt{|R_W(g)|/W}$
+is $O(r^{-46})$. Taking the two suprema and summing over $O(r)$
+heights gives $O(r^{-45})$. The cost of moving from $(Q,D_j)$ to
+$(H_j,X^4)$ is $O(r^{-46})$ in total by \cref{prop:joint-cutoffs}.
+\end{proof}
+
+\begin{corollary}[Separation of dilated prime frequencies]
+\label[corollary]{cor:frequency-exclusion}
+Take $H=\lfloor2X^{1046}\rfloor$ in \cref{prop:joint-pair-deletion}.
+At each height, for every residue $x\bmod N$ choose a list
+$\mathcal T(x)$ of at most $X^2$ pairs $(e,y)$ with
+$1\le e\le X^{45}$ an integer and $y\bmod N$ arbitrary.
+One can choose the sets $E_t$ so that every surviving ordered pair
+of records $(p,t),(q,s)$ satisfies
+\[
+      e q\not\equiv y\pmod N\qquad ((e,y)\in\mathcal T(p\bmod N)).
+\]
+The total norm error remains $O(r^{-45})$ at zero twist.
+
+In particular, at each height choose integers $L\ge1$, $K\ge0$ with
+$L^2(2K+1)\le X^2$. One can arrange simultaneously that
+\[
+ \big|b(e q-d p)-aN\big|>K
+ \qquad(a\in\mathbb Z,\ d,e,b\ge1,\ bd,be\le L),
+\]
+where $d,e,b$ are integers. The choice $L=\lfloor X\rfloor$, $K=0$
+excludes every coincidence $dp\equiv eq\bmod N$ for $1\le d,e\le X$.
+\end{corollary}
+
+\begin{proof}
+Let $\mathcal C$ be the set of unit classes in the packet, so
+$|\mathcal C|\le2r$ eventually. Write $\bar t$ for the inverse of $t$
+modulo $N$, assigning any fixed value on nonunits, which have no records.
+Put $s\in E_t$ exactly when $1\le s\le B$, $s<X^{955}$ and
+\[
+ ys\equiv ew\pmod N
+ \quad\text{for some } z,w\in\mathcal C,\quad
+ (e,y)\in\mathcal T(z\bar t).
+\]
+For fixed $t,z,w,e,y$ there is at most one such $s$. Two solutions
+$s,s'$ give $ews\equiv ews'\bmod N$ by cross multiplication.
+Cancel $w$. Both $es$ and $es'$ are strictly below $X^{45}X^{955}=N$,
+so $s=s'$ even if $e$ shares a factor with $N$. Hence
+$|E_t|\le|\mathcal C|^2 X^2\le4r^2X^2$.
+
+For actual records $pt\equiv z$ and $qs\equiv w\bmod N$, we have
+$p\equiv z\bar t$ and $s<X^{955}$ by \cref{prop:joint-cutoffs}.
+If $eq\equiv y$ for a listed target then $ys\equiv ew$, forcing
+$s\in E_t$. This proves the first assertion with the claimed error.
+
+For the second, take
+\[
+ \mathcal T(x)=\{(v,ux+h\bmod N):1\le u,v\le L,\ -K\le h\le K\}
+\]
+with integer indices. Its size is at most $L^2(2K+1)$ and
+$v\le L\le X$. A failure of separation would give a listed target
+with $u=bd$, $v=be$ and $h=b(eq-dp)-aN$.
+\end{proof}
+
+The remaining ordered pairs still require cancellation at zero twist.
 The noncritical mixed heights and the ordinary-prime form $P_N(A)$
 also remain open.

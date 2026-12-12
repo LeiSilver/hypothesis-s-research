@@ -2,7 +2,7 @@
 
 The standalone files import Lean core. The tables below identify the result each one checks in the [manuscript](../output/pdf/hypothesis_s_paper.pdf). The full proofs of Theorems 12.48–12.50 are in the manuscript. The Hardy-space operator and the two limits in Theorem 12.2 remain outside the formalization.
 
-## Critical prime rows and cofactor correlations (Propositions 12.65–12.87)
+## Critical prime rows and cofactor correlations (Propositions 12.65–12.89)
 
 | Step | Lean statement and scope |
 | --- | --- |
@@ -33,6 +33,8 @@ The standalone files import Lean core. The tables below identify the result each
 | Longer intervals at the original modulus | Propositions 12.84–12.85 use the sum of the row endpoints in [InverseCompletion.lean](analysis/InverseCompletion.lean). [InverseBox.lean](analysis/InverseBox.lean) and [VaughanInverse.lean](analysis/VaughanInverse.lean) give the scaled box bounds. In [PrimeInverse.lean](analysis/PrimeInverse.lean), `outer_vaughan_rows` handles the extra rows above the Vaughan cutoff and `long_prime_inverse` bounds every interval up to $2N^{1.064}$ by $O(N^{.995})$ for $q\mid N$, $q\ge N^{.92}$. [RoughPrimeGrid.lean](analysis/RoughPrimeGrid.lean) and [WidePrimeBand.lean](analysis/WidePrimeBand.lean) prove the signed and norm bounds up to this endpoint. |
 | Coincident frequencies in the remaining tail | In [WidePrimeBand.lean](analysis/WidePrimeBand.lean), `residual_cofactor_bound` and `residual_mark_collision` prove Corollary 12.86 for two independently chosen heights. The dilations can share factors with the modulus. |
 | Simultaneous cutoffs | For Proposition 12.87, [PrimeInverse.lean](analysis/PrimeInverse.lean) proves `inner_prime_inverse` and `middle_prime_inverse`. [PrimeGrid.lean](analysis/PrimeGrid.lean) handles prescribed divisors up to $X^6$. [SharedMarkCancellation.lean](analysis/SharedMarkCancellation.lean) proves `shifted_divisor_tail`. In [WidePrimeBand.lean](analysis/WidePrimeBand.lean), `shifted_cutoff_row`, `mixed_mobius_cutoffs`, `mixed_joint_cutoffs` and `joint_tail_support` give the two-class estimate, both summed norm comparisons and the strict support bounds. |
+| Ordered pair deletions at zero twist | In [FrequencyExclusion.lean](analysis/FrequencyExclusion.lean), `joint_sparse_mass` controls the absolute record mass and `mixed_pair_deletion` proves Proposition 12.88 for independently chosen sets at each height. |
+| Separation of dilated frequencies | In [FrequencyExclusion.lean](analysis/FrequencyExclusion.lean), `frequency_partner_count`, `remaining_frequencies` and `mixed_frequency_exclusion` give the list construction and total norm error of Corollary 12.89. `dilation_targets` and `mixed_dilation_exclusion` handle the interval of offsets. `remaining_dilations` and `remaining_zero_offset` give the separation inequality and the congruence exclusion. |
 
 [CofactorRows.lean](analysis/CofactorRows.lean) uses mathlib to prove both estimates of Proposition 12.51. `packet_mark_discrepancy` gives the weighted bound for arbitrary pairs of residues and `fourth_power_mark_band` proves the normalized bound at $W=N^4$ with the stated ranges of $R$ and $Z$. The same file verifies enumeration of each residue class and vanishing of every omitted sample.
 

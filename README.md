@@ -18,6 +18,8 @@ Propositions 12.82–12.85 prove cancellation at zero twist on $2N^{1.002}<p\le 
 
 Proposition 12.87 lets us change both the prime cutoff and the Möbius weight at the same total cost $O(N^{-0.00046})$. Taking the prime cutoff $2N^{1.046}$ and the cofactor cutoff $N^{0.004}$ leaves only $2N^{1.046}<p<2N^{1.997}$ and $N^{0.004}<t<N^{0.955}$. The new weight is $U_{N^{0.004}}(t)$ throughout this range. The larger prime cutoff in Proposition 12.85 applies with the smaller cofactor cutoff. [Proof, pp. 221–223](output/pdf/hypothesis_s_paper.pdf#page=221) · [Divisor estimates](formalization/analysis/SharedMarkCancellation.lean) · [Both cutoffs](formalization/analysis/WidePrimeBand.lean)
 
+Proposition 12.88 and Corollary 12.89 remove frequency coincidences from the ordered pair sum at zero twist. For $X=N^{1/1000}$, all pairs with $dp\equiv eq\bmod N$ for some $1\le d,e\le X$ can be excluded at once. The total norm error over the critical heights is $O(N^{-0.00045})$. One can also exclude offsets up to $K$ for dilations up to $L$ when $L^2(2K+1)\le X^2$. Cancellation among the surviving pairs remains open. [Proof, pp. 223–224](output/pdf/hypothesis_s_paper.pdf#page=223) · [Lean proof](formalization/analysis/FrequencyExclusion.lean)
+
 A concrete consequence of S is equation (3.6) of Theorem 3.2. For each fixed $0<a<b$, the count of prime pairs $(p,p+N)$ with $aN<p<bN$ must be asymptotic to $(b-a)N\mathfrak S(N)/(\log N)^2$ through **all** even $N$.
 
 ## Checking the evidence

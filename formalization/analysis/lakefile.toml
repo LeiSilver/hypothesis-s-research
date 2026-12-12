@@ -1,6 +1,6 @@
 name = "hypothesis_s_analysis"
 version = "0.1.0"
-defaultTargets = ["CofactorRows", "RoughPrimePacket", "SemiprimeDensity", "RoughComposite", "LongProductPowers", "WidePrimeBand"]
+defaultTargets = ["CofactorRows", "RoughPrimePacket", "SemiprimeDensity", "RoughComposite", "LongProductPowers", "WidePrimeBand", "FrequencyExclusion"]
 
 [[require]]
 name = "mathlib"
@@ -111,3 +111,6 @@ name = "LongProductPowers"
 
 [[lean_lib]]
 name = "WidePrimeBand"
+
+[[lean_lib]]
+name = "FrequencyExclusion"
