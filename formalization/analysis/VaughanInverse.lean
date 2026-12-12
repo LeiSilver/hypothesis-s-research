@@ -168,7 +168,7 @@ private lemma count_log_cells (X : ℝ) (U : ℕ) (x2 : 2≤X) (uX : (U:ℝ)≤2
 
 /-- Sum over an entire interval of products, with arbitrary bounded coefficients. -/
 theorem critical_product_boxes_dyadic :
-    ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q : ℕ) [NeZero q], 2≤X → X^980≤q → (q:ℝ)≤X^1000 →
+    ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q : ℕ) [NeZero q], 2≤X → X^920≤q → (q:ℝ)≤X^1000 →
     ∀ (L U : ℕ), L≤U → (U:ℝ)≤2*X^1001 → ∀ (a : ZMod q), IsUnit a →
     ∀ (A B : Finset ℕ) (α β : ℕ → ℂ),
     (∀ x ∈ A, X^99≤x ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1) →
@@ -195,7 +195,7 @@ theorem critical_product_boxes_dyadic :
 #print axioms critical_product_boxes_dyadic
 
 theorem critical_product_boxes :
-    ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q : ℕ) [NeZero q], 2≤X → X^980≤q → (q:ℝ)≤X^1000 →
+    ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q : ℕ) [NeZero q], 2≤X → X^920≤q → (q:ℝ)≤X^1000 →
     ∀ (L U : ℕ), L≤U → (U:ℝ)≤X^1001 → ∀ (a : ZMod q), IsUnit a →
     ∀ (A B : Finset ℕ) (α β : ℕ → ℂ),
     (∀ x ∈ A, X^99≤x ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1) →
@@ -246,7 +246,7 @@ private lemma product_scale (a : ZMod q) (A B : Finset ℕ) (α β : ℕ → ℂ
   split_ifs <;> field_simp [show (c:ℂ)≠0 by exact_mod_cast cp.ne',show (d:ℂ)≠0 by exact_mod_cast dp.ne']; ring
 
 private lemma weighted_blocks :
-    ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q : ℕ) [NeZero q], 2≤X → X^980≤q → (q:ℝ)≤X^1000 →
+    ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q : ℕ) [NeZero q], 2≤X → X^920≤q → (q:ℝ)≤X^1000 →
     ∀ (L U T : ℕ), L≤U → (U:ℝ)≤2*X^1001 → ∀ (a : ZMod q), IsUnit a →
     ∀ (A B : Finset ℕ), (∀ x ∈ A, X^99≤x ∧ x<q ∧ x.Coprime q) →
     (∀ y ∈ B, X^99≤y ∧ y<q ∧ y.Coprime q) →
@@ -279,7 +279,7 @@ private lemma weighted_blocks :
 the original coprimality screen. The same constant works for every interval. -/
 theorem critical_vaughan_inverse_tail_dyadic :
     ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (F q : ℕ) [NeZero q], 2≤X → q∣F →
-    X^980≤q → (q:ℝ)≤X^1000 → ∀ L U T : ℕ, L≤U → (U:ℝ)≤2*X^1001 →
+    X^920≤q → (q:ℝ)≤X^1000 → ∀ L U T : ℕ, L≤U → (U:ℝ)≤2*X^1001 →
     X^99≤((T+1:ℕ):ℝ) → ∀ a : ZMod q, IsUnit a →
     ‖∑ n ∈ (Ioc L U).filter (fun n => n.Coprime F), (bilinearMark T n:ℂ)*inverseSample a n‖≤C*X^982 := by
   obtain ⟨C,cp,bound⟩ := weighted_blocks
@@ -296,14 +296,14 @@ theorem critical_vaughan_inverse_tail_dyadic :
     exact ⟨tX.trans (by exact_mod_cast tx),xq,co.coprime_dvd_right qF⟩
   have factors {x y : ℕ} (tx : T<x) (ty : T<y) (h : x*y≤U) : x<q := by
     by_contra! le
-    have h1 : X^980≤x := qlo.trans (by exact_mod_cast le)
+    have h1 : X^920≤x := qlo.trans (by exact_mod_cast le)
     have h2 : X^99≤y := tX.trans (by exact_mod_cast ty)
     have xp : 1<X := by linarith
     have prod := mul_le_mul h1 h2 (pow_nonneg (by linarith : 0≤X) _) (Nat.cast_nonneg _)
     have cap := prod.trans ((show (x:ℝ)*y≤U by exact_mod_cast h).trans uX)
     rw [← pow_add] at cap
     have b : 2*X^1001≤X^1002 := by rw [show X^1002=X*X^1001 by ring]; exact mul_le_mul_of_nonneg_right x2 (pow_nonneg (by linarith : 0≤X) 1001)
-    exact (pow_lt_pow_right₀ xp (show 1002<980+99 by decide)).not_ge (cap.trans b)
+    exact (pow_lt_pow_right₀ xp (show 1002<920+99 by decide)).not_ge (cap.trans b)
   have maps (p : ℕ × ℕ) (hp : p∈P) : p.1*p.2∈I := by
     obtain ⟨ab,intv⟩ := mem_filter.mp hp; obtain ⟨x,y⟩ := mem_product.mp ab
     exact mem_filter.mpr ⟨mem_Ioc.mpr intv,(memS.mp x).2.2.mul_left (memS.mp y).2.2⟩
@@ -362,7 +362,7 @@ theorem critical_vaughan_inverse_tail_dyadic :
 
 theorem critical_vaughan_inverse_tail :
     ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (F q : ℕ) [NeZero q], 2≤X → q∣F →
-    X^980≤q → (q:ℝ)≤X^1000 → ∀ L U T : ℕ, L≤U → (U:ℝ)≤X^1001 →
+    X^920≤q → (q:ℝ)≤X^1000 → ∀ L U T : ℕ, L≤U → (U:ℝ)≤X^1001 →
     X^99≤((T+1:ℕ):ℝ) → ∀ a : ZMod q, IsUnit a →
     ‖∑ n ∈ (Ioc L U).filter (fun n => n.Coprime F), (bilinearMark T n:ℂ)*inverseSample a n‖≤C*X^982 := by
   obtain ⟨C,cp,h⟩ := critical_vaughan_inverse_tail_dyadic

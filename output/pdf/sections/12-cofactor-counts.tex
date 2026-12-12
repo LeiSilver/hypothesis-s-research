@@ -3971,6 +3971,81 @@ at most $r$ per height. The uniform test bound passes to the
 difference of suprema, and there are $O(r)$ heights.
 \end{proof}
 
-The prime tail above $\lfloor2X^{1006}\rfloor$ still requires
+\begin{proposition}[Cofactor support in Fourier inversion]
+\label[proposition]{prop:short-spectrum}
+The inverse estimate \eqref{eq:critical-prime-inverse} holds with
+$q\mid N$ and $N^{.92}\le q\le N$ under its other hypotheses.
+Both conclusions of \cref{prop:wide-prime-band} hold with the
+upper bounds on $U$ and $H_j$ increased to $2X^{1014}=2N^{1.014}$.
+The starting cutoff $Q$ and the two error bounds are unchanged.
+\end{proposition}
+
+\begin{proof}
+For Type~I keep the fourth moment and the completion length together.
+With $B\le 2X^{1001}$, let $S$ be the sum of the absolute unweighted
+row sums in the proof of \eqref{eq:critical-prime-inverse},
+using at most $X^{200}$ rows. The completion and divisor bounds there
+give
+\[
+ (qS)^4\ll q^3\tau(q)^3
+  \bigl(X^{200}\tau(N)(B+q(1+\log q))\bigr)^4
+  \ll q^3 X^{4811}.
+\]
+Thus $S^4\ll X^{4811-920}\le X^{4\cdot973}$. Partial summation
+retains the earlier logarithmic cost for weighted rows. In Type~II,
+$T=\lceil X^{700}\rceil<q$ still holds in the reciprocal energy
+argument. The estimate $q\le M X^{901}$ there uses only $q\le X^{1000}$
+and $M\ge X^{99}$. Both factors in the bilinear tail are below $q$,
+since $X^{920+99}>2X^{1001}$. All other estimates in that argument
+are unchanged. This proves the first assertion.
+
+For even $N$, lift to $AN$ with $A$ a power of two in
+$[X^{13},2X^{13}]$. When $(h,N)\le X^{30}$ the lifted gcd is
+at most $2X^{43}\le (AN)^{.08}$. Also
+$(AN)^{1.001}\ge X^{1014}$ and $(AN)^{.982}\ll X^{995}$.
+Consequently the tested inverse sums in the proof of
+\cref{prop:wide-prime-band} are $O(X^{995})$ in this frequency range.
+
+First suppose $U\le 2XR$. For a prescribed divisor $b\le X$ coprime
+to $N$ and $s=b/W$, put
+\[
+ L=\frac{W}{bR},\qquad T=\lceil 2L\rceil,\qquad
+ K=\lceil L/X^4\rceil .
+\]
+Then $X^{983}\le L\le N/2$, $T\le N$, $T/K\le3X^4$ and
+$X^{979}\le K\le N$. For the twelve shifts the argument of $g$
+changes by at most $12KUs\le48X^{-3}\le1$. By the injectivity
+argument in \cref{prop:wide-prime-band}, the normalized cost per
+class of restoring the original samples is
+\[
+ \ll \frac{(2W/N+1)\log U}{\sqrt W\,X^{3/2}}\ll X^{-1/2},
+\]
+since $\log U\ll\sqrt X$.
+
+In the Fourier expansion the shifts act on the residue indicator.
+The test at index $i$ is still $g(pis)$, which vanishes for $i\ge T$.
+Hence the factor from summing over cofactor indices and inverting
+is $T/N$. With the shift multiplier $m(h)$ of
+\cref{prop:wide-prime-band}, the mass of $|m(h)|^{12}$ on nonzero
+frequencies with $(h,N)>X^{30}$ is at most
+$(N/(KX^{30}))^{10}N/K\le X^{-90}N/K$.
+After cancellation of the constant mode the absolute two-class
+difference of the averaged rows is therefore
+\[
+ \ll \frac{T}{K}\bigl(X^{995}+X^{-90}U\bigr)\ll X^{999}.
+\]
+This gives $O(X^{-1/2})$ after normalization.
+
+Cut the general interval at the integers $\lfloor2X^{1002+k}\rfloor$
+for $0\le k<12$ that lie in its interior. Each of the at most
+thirteen pieces satisfies the local ratio bound, since
+$\lfloor2X^{1002+k}\rfloor\ge X^{1002+k}$. The single cofactor period
+is valid on all pieces. Summing their estimates and expanding the
+same sieve as in \cref{prop:wide-prime-band} costs $O(r^2/\sqrt X)$.
+Here $UD\le W$ continues to hold. The independent norm comparisons
+and sum over heights now give $O(r^{-46})$ as before.
+\end{proof}
+
+The prime tail above $\lfloor2X^{1014}\rfloor$ still requires
 cancellation at zero twist. The noncritical mixed heights and the
 ordinary-prime form $P_N(A)$ also remain open.

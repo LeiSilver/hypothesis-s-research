@@ -35,7 +35,7 @@ including nonunit frequencies. -/
 theorem critical_prime_frequency :
     ∃ C : ℝ, 0<C ∧ ∀ (N L U h : ℕ) [NeZero N], L≤U →
     let X := (N:ℝ)^((1:ℝ)/1000)
-    2≤X → ((N.gcd h:ℕ):ℝ)≤X^20 → (U:ℝ)≤2*X^1001 → ∀ b : ZMod N, IsUnit b →
+    2≤X → ((N.gcd h:ℕ):ℝ)≤X^80 → (U:ℝ)≤2*X^1001 → ∀ b : ZMod N, IsUnit b →
     ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
       (Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹))‖≤C*X^982 := by
   obtain ⟨C,cp,prime⟩ := critical_prime_inverse
@@ -58,10 +58,10 @@ theorem critical_prime_frequency :
   have xn : 0<X := by linarith
   have exactN : X^1000=(N:ℝ) := by
     dsimp only [X]; rw [← Real.rpow_mul_natCast (Nat.cast_nonneg _)]; norm_num
-  have qlo : X^980≤(q:ℝ) := by
-    apply le_of_mul_le_mul_right _ (show 0<X^20 from pow_pos xn _)
+  have qlo : X^920≤(q:ℝ) := by
+    apply le_of_mul_le_mul_right _ (show 0<X^80 from pow_pos xn _)
     calc
-      X^980*X^20 = (N:ℝ) := by rw [← pow_add]; exact exactN
+      X^920*X^80 = (N:ℝ) := by rw [← pow_add]; exact exactN
       _ = (q:ℝ)*g := by exact_mod_cast ((Nat.mul_comm q g).trans gq).symm
       _ ≤ _ := mul_le_mul_of_nonneg_left small (Nat.cast_nonneg _)
   have eqp (p : ℕ) (pc : p.Coprime N) :
@@ -77,7 +77,7 @@ theorem critical_prime_frequency :
 
 /-- On an even modulus, powers of two enlarge the ambient modulus without
 changing the primes screened out by the original coprimality condition. -/
-private lemma lift_prime_frequency (d e : ℕ) (de : d+e+1=20) :
+private lemma lift_prime_frequency (d e : ℕ) (de : d+e+1≤80) :
     ∃ C : ℝ, 0<C ∧ ∀ (N R U h : ℕ) [NeZero N], Even N → R≤U →
     let X := (N:ℝ)^((1:ℝ)/1000)
     2≤X → (N.gcd h:ℝ)≤X^e → (U:ℝ)≤2*X^(1000+d+1) → ∀ u : ZMod N, IsUnit u →
@@ -136,13 +136,14 @@ private lemma lift_prime_frequency (d e : ℕ) (de : d+e+1=20) :
   let u' := (u.val:ZMod M)
   have un : u.val.Coprime N := (ZMod.isUnit_iff_coprime _ _).mp (by simpa using hu)
   have uu : IsUnit u' := (ZMod.isUnit_iff_coprime _ _).mpr ((lift _).mpr un)
-  have gd : ((M.gcd (A*h):ℕ):ℝ)≤Y^20 := by
+  have gd : ((M.gcd (A*h):ℕ):ℝ)≤Y^80 := by
     dsimp only [M]; rw [Nat.gcd_mul_left,Nat.cast_mul]
     have h := mul_le_mul ax dh (Nat.cast_nonneg _) (by positivity)
     rw [mul_assoc,← pow_add] at h
     refine h.trans ((mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le _)).trans ?_)
-    rw [mul_comm,← pow_succ,de]
-    exact pow_le_pow_left₀ xp.le xy 20
+    rw [mul_comm,← pow_succ]
+    apply (pow_le_pow_right₀ x1 de).trans
+    exact pow_le_pow_left₀ xp.le xy 80
   have hh := base M R U (A*h) ru (x2.trans xy) gd (cap.trans (mul_le_mul_of_nonneg_left yl (by norm_num))) u' uu
   have eqp (p : ℕ) (pc : p.Coprime N) :
       ZMod.stdAddChar (((A*h:ℕ):ZMod M)*(u'*(p:ZMod M)⁻¹))=ZMod.stdAddChar ((h:ZMod N)*(u*(p:ZMod N)⁻¹)) := by
@@ -161,7 +162,7 @@ theorem stretched_prime_frequency :
     2≤X → (N.gcd h:ℝ)≤X^18 → (U:ℝ)≤2*X^1002 → ∀ u : ZMod N, IsUnit u →
     ‖∑ p ∈ (Ioc R U).filter (fun p => p.Prime ∧ p.Coprime N),
       (Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(u*(p:ZMod N)⁻¹))‖≤C*X^983 := by
-  exact lift_prime_frequency 1 18 rfl
+  exact lift_prime_frequency 1 18 (by decide)
 
 #print axioms stretched_prime_frequency
 
@@ -290,13 +291,13 @@ end
 theorem critical_tested_prime_frequency :
     ∃ C : ℝ, 0<C ∧ ∀ (N L U h : ℕ) [NeZero N],
     let X := (N:ℝ)^((1:ℝ)/1000)
-    2≤X → ((N.gcd h:ℕ):ℝ)≤X^20 → (U:ℝ)≤2*X^1001 → ∀ b : ZMod N, IsUnit b →
+    2≤X → ((N.gcd h:ℕ):ℝ)≤X^80 → (U:ℝ)≤2*X^1001 → ∀ b : ZMod N, IsUnit b →
     ∀ (g v : ℝ → ℂ), MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
     (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 → ∀ s : ℝ, 0≤s →
     ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
       g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹)))‖≤C*X^982 := by
   obtain ⟨C,cp,short⟩ := critical_prime_frequency
-  have pre := tested_from_prefixes (fun _ => True) 20 1001 982
+  have pre := tested_from_prefixes (fun _ => True) 80 1001 982
     ⟨C,cp,fun N L U h inst lu _ => short N L U h lu⟩
   obtain ⟨C',cp',result⟩ := pre
   exact ⟨C',cp',fun N L U h inst => result N L U h trivial⟩
@@ -327,9 +328,23 @@ theorem wide_tested_prime_frequency :
     (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 → ∀ s : ℝ, 0≤s →
     ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
       g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹)))‖≤C*X^987 := by
-  obtain ⟨C,cp,long⟩ := lift_prime_frequency 5 14 rfl
+  obtain ⟨C,cp,long⟩ := lift_prime_frequency 5 14 (by decide)
   exact tested_from_prefixes Even 14 1006 987 ⟨C,cp,fun N L U h inst lu even => long N L U h even lu⟩
 
 #print axioms wide_tested_prime_frequency
+
+/-- Longer primes with conductor at least X^970 after reduction. -/
+theorem extended_tested_prime_frequency :
+    ∃ C : ℝ, 0<C ∧ ∀ (N L U h : ℕ) [NeZero N],
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    Even N → 2≤X → ((N.gcd h:ℕ):ℝ)≤X^30 → (U:ℝ)≤2*X^1014 → ∀ b : ZMod N, IsUnit b →
+    ∀ (g v : ℝ → ℂ), MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
+    (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 → ∀ s : ℝ, 0≤s →
+    ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
+      g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹)))‖≤C*X^995 := by
+  obtain ⟨C,cp,long⟩ := lift_prime_frequency 13 30 (by decide)
+  exact tested_from_prefixes Even 30 1014 995 ⟨C,cp,fun N L U h inst lu even => long N L U h even lu⟩
+
+#print axioms extended_tested_prime_frequency
 
 end HypothesisS

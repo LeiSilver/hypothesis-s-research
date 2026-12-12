@@ -348,7 +348,7 @@ set_option maxRecDepth 12000 in
 and in the two bounded coefficient sequences. -/
 theorem critical_reciprocal_box :
     ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q M V : ℕ) [NeZero q], 2≤X →
-    X^980≤q → (q:ℝ)≤X^1000 → X^99≤M → M≤V → (M:ℝ)*V≤4*X^1001 →
+    X^920≤q → (q:ℝ)≤X^1000 → X^99≤M → M≤V → (M:ℝ)*V≤4*X^1001 →
     ∀ (a : ZMod q), IsUnit a → ∀ (A B : Finset ℕ) (α β : ℕ → ℂ),
     (∀ x ∈ A, 0<x ∧ x≤M ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1) →
     (∀ y ∈ B, 0<y ∧ y≤V ∧ y<q ∧ y.Coprime q ∧ ‖β y‖≤1) →
@@ -381,7 +381,7 @@ theorem critical_reciprocal_box :
   have tp : 0<T := by exact_mod_cast (lt_of_lt_of_le (pow_pos xp _) tt)
   have tq : T<q := by
     have h := mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le 700)
-    have strict := pow_lt_pow_right₀ (by linarith : 1<X) (show 701<980 by decide)
+    have strict := pow_lt_pow_right₀ (by linarith : 1<X) (show 701<920 by decide)
     have iden : X*X^700=X^701 := by ring
     exact_mod_cast (th.trans_lt (((h.trans_eq iden).trans_lt strict).trans_le qlo))
   have kh : (K:ℝ)≤2*X^300 := by
@@ -470,7 +470,7 @@ theorem critical_reciprocal_box :
 /-- The rectangular power saving persists with independently clipped rows. -/
 theorem critical_clipped_reciprocal_box :
     ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q M V : ℕ) [NeZero q], 2≤X →
-    X^980≤q → (q:ℝ)≤X^1000 → X^99≤M → M≤V → (M:ℝ)*V≤4*X^1001 →
+    X^920≤q → (q:ℝ)≤X^1000 → X^99≤M → M≤V → (M:ℝ)*V≤4*X^1001 →
     ∀ (a : ZMod q), IsUnit a → ∀ (A B : Finset ℕ) (α β : ℕ → ℂ) (lo hi : ℕ → ℕ),
     (∀ x ∈ A, 0<x ∧ x≤M ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1) →
     (∀ y ∈ B, 0<y ∧ y≤V ∧ y<q ∧ y.Coprime q ∧ ‖β y‖≤1) →

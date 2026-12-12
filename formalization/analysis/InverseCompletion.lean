@@ -550,7 +550,7 @@ theorem critical_screened_type_one_dyadic :
     ∀ (D : Finset ℕ) (lo hi : ℕ → ℕ) (c : ℕ → ZMod q),
     (∀ d ∈ D, IsUnit (c d)) → (∀ d ∈ D, hi d≤B) →
     let X := (N:ℝ)^((1:ℝ)/1000)
-    X^980≤q → (B:ℝ)≤2*X^1001 → (D.card:ℝ)≤X^200 →
+    X^920≤q → (B:ℝ)≤2*X^1001 → (D.card:ℝ)≤X^200 →
     (∑ d ∈ D, ‖screenedInverseSum N (lo d) (hi d) (c d)‖)≤C*X^973 := by
   obtain ⟨A,divisors⟩ := divisor_power_envelope 1000
   let K : ℝ := (A:ℝ)+1
@@ -575,42 +575,26 @@ theorem critical_screened_type_one_dyadic :
     have t := Real.log_le_log qpos qr
     rw [Real.log_pow] at t; push_cast at t
     linarith [Real.log_le_sub_one_of_pos (by linarith : 0<X)]
-  have x21 : X≤X^21 := le_self_pow₀ xp (by decide)
-  have time : (B:ℝ)+q*(1+Real.log q)≤q*(1003*X^21) := by
-    have bq := Bhi.trans (mul_le_mul_of_nonneg_left (calc
-      X^1001 = X^980*X^21 := by rw [← pow_add]
-      _ ≤ _ := mul_le_mul_of_nonneg_right qlo (pow_nonneg xn _)) (by norm_num : (0:ℝ)≤2))
-    have cost : 1+Real.log q≤1001*X^21 := by linarith
-    nlinarith only [bq,mul_le_mul_of_nonneg_left cost qpos.le]
-  have amp : amplitude q ≤ 2*K*X^751 := by
-    apply le_of_pow_le_pow_left₀ (n:=4) (by decide) (by positivity)
-    rw [amplitude_pow]
-    have dt := div q (Nat.pos_of_ne_zero (NeZero.ne q)) qn
-    have powbd := mul_le_mul (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ qpos.le qr 3) (by norm_num : (0:ℝ)≤2))
-      (pow_le_pow_left₀ (Nat.cast_nonneg _) dt 3) (pow_nonneg (Nat.cast_nonneg _) _) (by positivity)
-    refine powbd.trans ?_
-    have one : 1≤K*X := by nlinarith only [one_le_mul_of_one_le_of_one_le kp xp]
-    calc
-      2*(X^1000)^3*(K*X)^3 = 2*K^3*X^3003 := by ring
-      _ ≤ (2*K^3*X^3003)*(K*X) := le_mul_of_one_le_right (by positivity) one
-      _ = 2*(K^4*X^3004) := by ring
-      _ ≤ 16*(K^4*X^3004) := mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
-      _ = (2*K*X^751)^4 := by ring
-  have rows (d : ℕ) (hd : d∈D) :
-      ‖screenedInverseSum N (lo d) (hi d) (c d)‖≤(2006*K^2)*X^773 := by
-    have base := screened_bound N (lo d) (hi d) hn (c d) (unit d hd)
-    have ext : (hi d:ℝ)+q*(1+Real.log q)≤q*(1003*X^21) :=
-      (add_le_add_left (show (hi d:ℝ)≤B by exact_mod_cast cap d hd) _).trans time
-    have lg0 := Real.log_nonneg (show (1:ℝ)≤q by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q))
-    have nbd := mul_le_mul (div N hn le_rfl)
-      (mul_le_mul amp ext (by positivity) (by positivity)) (mul_nonneg (Real.sqrt_nonneg _) (by positivity)) (by positivity)
-    apply le_of_mul_le_mul_left (a:=(q:ℝ)) _ qpos
-    exact (base.trans nbd).trans_eq (by ring)
-  have total := sum_le_sum rows
-  rw [sum_const,nsmul_eq_mul] at total
+  -- Keep the q³ from the fourth moment until the q⁴ on the left
+  -- can absorb it. Bounding the amplitude and B/q separately loses here.
+  have time : (B:ℝ)+q*(1+Real.log q)≤1003*X^1001 := by
+    have cost : 1+Real.log q≤1001*X := by linarith
+    have lg0 := Real.log_natCast_nonneg q
+    have h := mul_le_mul qr cost (by positivity) (by positivity)
+    linarith only [h,Bhi]
+  have bound := screened_type_one_bound N B hn D lo hi c unit cap
+  have dt := div q (Nat.pos_of_ne_zero (NeZero.ne q)) qn
+  have dn := div N hn le_rfl
+  have lg0 := Real.log_natCast_nonneg q
+  apply le_of_mul_le_mul_left _ qpos
+  apply le_of_pow_le_pow_left₀ (n:=4) (by decide) (by positivity)
+  apply bound.trans
   calc
-    _ ≤ _ := total
-    _ ≤ X^200*((2006*K^2)*X^773) := mul_le_mul_of_nonneg_right Dhi (by positivity)
+    _ ≤ 2*(q:ℝ)^3*(K*X)^3*(X^200*(K*X)*(1003*X^1001))^4 := by gcongr
+    _ = 2*1003^4*(q:ℝ)^3*K^7*X^4811 := by ring
+    _ ≤ 2*1003^4*(q:ℝ)^3*K^8*(X^920*X^3892) := by
+      rw [←pow_add]; gcongr <;> norm_num
+    _ ≤ 2006^4*(q:ℝ)^3*K^8*(q*X^3892) := by gcongr; norm_num
     _ = _ := by ring
 
 #print axioms critical_screened_type_one_dyadic
@@ -620,7 +604,7 @@ theorem critical_screened_type_one :
     ∀ (D : Finset ℕ) (lo hi : ℕ → ℕ) (c : ℕ → ZMod q),
     (∀ d ∈ D, IsUnit (c d)) → (∀ d ∈ D, hi d≤B) →
     let X := (N:ℝ)^((1:ℝ)/1000)
-    X^980≤q → (B:ℝ)≤X^1001 → (D.card:ℝ)≤X^200 →
+    X^920≤q → (B:ℝ)≤X^1001 → (D.card:ℝ)≤X^200 →
     (∑ d ∈ D, ‖screenedInverseSum N (lo d) (hi d) (c d)‖)≤C*X^973 := by
   obtain ⟨C,cp,h⟩ := critical_screened_type_one_dyadic
   refine ⟨C,cp,?_⟩
@@ -667,7 +651,7 @@ theorem critical_log_type_one_dyadic :
     ∀ (D : Finset ℕ) (lo hi : ℕ → ℕ) (c : ℕ → ZMod q),
     (∀ d ∈ D, IsUnit (c d)) → (∀ d ∈ D, hi d≤B) →
     let X := (N:ℝ)^((1:ℝ)/1000)
-    X^980≤q → (B:ℝ)≤2*X^1001 → (D.card:ℝ)≤X^200 →
+    X^920≤q → (B:ℝ)≤2*X^1001 → (D.card:ℝ)≤X^200 →
     (∑ d ∈ D, ‖∑ n ∈ (Ioc (lo d) (hi d)).filter (fun n => n.Coprime N),
       (Real.log n:ℂ)*inverseSample (c d) n‖)≤C*X^973*Real.log B := by
   classical
@@ -697,7 +681,7 @@ theorem critical_log_type_one :
     ∀ (D : Finset ℕ) (lo hi : ℕ → ℕ) (c : ℕ → ZMod q),
     (∀ d ∈ D, IsUnit (c d)) → (∀ d ∈ D, hi d≤B) →
     let X := (N:ℝ)^((1:ℝ)/1000)
-    X^980≤q → (B:ℝ)≤X^1001 → (D.card:ℝ)≤X^200 →
+    X^920≤q → (B:ℝ)≤X^1001 → (D.card:ℝ)≤X^200 →
     (∑ d ∈ D, ‖∑ n ∈ (Ioc (lo d) (hi d)).filter (fun n => n.Coprime N),
       (Real.log n:ℂ)*inverseSample (c d) n‖)≤C*X^973*Real.log B := by
   obtain ⟨C,cp,h⟩ := critical_log_type_one_dyadic

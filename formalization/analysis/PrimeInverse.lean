@@ -128,7 +128,7 @@ private lemma critical_short_terms :
     (∀ d, |c d|≤1 ∧ (T<d → c d=0)) →
     (∀ d, |g d|≤Real.log d ∧ (T*T<d → g d=0)) →
     let X := (N:ℝ)^((1:ℝ)/1000)
-    2≤X → X^980≤q → 0<U → (U:ℝ)≤2*X^1001 → (T:ℝ)≤X^100 →
+    2≤X → X^920≤q → 0<U → (U:ℝ)≤2*X^1001 → (T:ℝ)≤X^100 →
     ‖weightedInverse N L U a ⇑(c*ArithmeticFunction.log)‖+
       ‖weightedInverse N L U a ⇑(g*(ζ : ArithmeticFunction ℝ))‖≤C*X^974 := by
   obtain ⟨C1,h1,logrows⟩ := critical_log_type_one_dyadic
@@ -211,7 +211,7 @@ height, the ordinary-prime inverse sum has a uniform power saving. -/
 theorem critical_prime_inverse :
     ∃ C : ℝ, 0<C ∧ ∀ (N q L U : ℕ) [NeZero q], 0<N → q∣N → L≤U →
     let X := (N:ℝ)^((1:ℝ)/1000)
-    2≤X → X^980≤q → (U:ℝ)≤2*X^1001 → ∀ a : ZMod q, IsUnit a →
+    2≤X → X^920≤q → (U:ℝ)≤2*X^1001 → ∀ a : ZMod q, IsUnit a →
     ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
       (Real.log p:ℂ)*ZMod.stdAddChar (a*(p:ZMod q)⁻¹)‖ ≤ C*X^982 := by
   classical
