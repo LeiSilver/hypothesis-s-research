@@ -32,13 +32,18 @@ private lemma project_inverse {N q : ℕ} (qN : q∣N) (p : ℕ) (pc : p.Coprime
 
 /-- Original-modulus version, uniform over frequencies of large conductor,
 including nonunit frequencies. -/
-theorem critical_prime_frequency :
+private lemma reduced_prime_frequency (u e : ℕ)
+    (base : ∃ C : ℝ, 0<C ∧ ∀ (N q L U : ℕ) [NeZero q], 0<N → q∣N → L≤U →
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    2≤X → X^920≤q → (U:ℝ)≤2*X^u → ∀ a : ZMod q, IsUnit a →
+    ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
+      (Real.log p:ℂ)*ZMod.stdAddChar (a*(p:ZMod q)⁻¹)‖ ≤ C*X^e) :
     ∃ C : ℝ, 0<C ∧ ∀ (N L U h : ℕ) [NeZero N], L≤U →
     let X := (N:ℝ)^((1:ℝ)/1000)
-    2≤X → ((N.gcd h:ℕ):ℝ)≤X^80 → (U:ℝ)≤2*X^1001 → ∀ b : ZMod N, IsUnit b →
+    2≤X → ((N.gcd h:ℕ):ℝ)≤X^80 → (U:ℝ)≤2*X^u → ∀ b : ZMod N, IsUnit b →
     ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
-      (Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹))‖≤C*X^982 := by
-  obtain ⟨C,cp,prime⟩ := critical_prime_inverse
+      (Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹))‖≤C*X^e := by
+  obtain ⟨C,cp,prime⟩ := base
   refine ⟨C,cp,?_⟩
   intro N L U h inst lu X x2 small cap b ub
   let g := N.gcd h
@@ -72,6 +77,14 @@ theorem critical_prime_frequency :
         (Real.log p:ℂ)*ZMod.stdAddChar (((k:ZMod q)*r b)*(p:ZMod q)⁻¹)‖ := by
       congr 1; apply sum_congr rfl; intro p hp; rw [eqp p (mem_filter.mp hp).2.2]
     _ ≤ _ := prime N q L U hn dv lu x2 qlo cap _ unit
+
+theorem critical_prime_frequency :
+    ∃ C : ℝ, 0<C ∧ ∀ (N L U h : ℕ) [NeZero N], L≤U →
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    2≤X → ((N.gcd h:ℕ):ℝ)≤X^80 → (U:ℝ)≤2*X^1001 → ∀ b : ZMod N, IsUnit b →
+    ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
+      (Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹))‖≤C*X^982 :=
+  reduced_prime_frequency 1001 982 critical_prime_inverse
 
 #print axioms critical_prime_frequency
 
@@ -333,17 +346,20 @@ theorem wide_tested_prime_frequency :
 
 #print axioms wide_tested_prime_frequency
 
-/-- Longer primes with conductor at least X^970 after reduction. -/
+/-- Energy testing on the longer interval without lifting the modulus. -/
 theorem extended_tested_prime_frequency :
     ∃ C : ℝ, 0<C ∧ ∀ (N L U h : ℕ) [NeZero N],
     let X := (N:ℝ)^((1:ℝ)/1000)
-    Even N → 2≤X → ((N.gcd h:ℕ):ℝ)≤X^30 → (U:ℝ)≤2*X^1014 → ∀ b : ZMod N, IsUnit b →
+    2≤X → ((N.gcd h:ℕ):ℝ)≤X^80 → (U:ℝ)≤2*X^1026 → ∀ b : ZMod N, IsUnit b →
     ∀ (g v : ℝ → ℂ), MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
     (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 → ∀ s : ℝ, 0≤s →
     ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
       g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹)))‖≤C*X^995 := by
-  obtain ⟨C,cp,long⟩ := lift_prime_frequency 13 30 (by decide)
-  exact tested_from_prefixes Even 30 1014 995 ⟨C,cp,fun N L U h inst lu even => long N L U h even lu⟩
+  obtain ⟨C,cp,short⟩ := reduced_prime_frequency 1026 995 long_prime_inverse
+  have pre := tested_from_prefixes (fun _ => True) 80 1026 995
+    ⟨C,cp,fun N L U h inst lu _ => short N L U h lu⟩
+  obtain ⟨C',cp',result⟩ := pre
+  exact ⟨C',cp',fun N L U h inst => result N L U h trivial⟩
 
 #print axioms extended_tested_prime_frequency
 

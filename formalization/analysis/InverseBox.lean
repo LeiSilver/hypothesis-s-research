@@ -343,16 +343,30 @@ theorem reciprocal_box_fourth (a : ZMod q) (ua : IsUnit a) (A B : Finset ℕ) (�
 
 #print axioms reciprocal_box_fourth
 
+/-- Exponents of the shorter side, product and resulting box estimate.
+The last inequality accounts for the single divisor loss in the fourth moment. -/
+structure InverseScale where
+  m : ℕ
+  u : ℕ
+  e : ℕ
+  short : m ≤ 120
+  height : u ≤ 1026
+  factors : u + 1 < 920 + m
+  fourth : 1001 + 3*u ≤ m + 4*e
+
+@[expose] def criticalScale : InverseScale := ⟨99,1001,977,by decide,by decide,by decide,by decide⟩
+@[expose] def longScale : InverseScale := ⟨120,1026,990,by decide,by decide,by decide,by decide⟩
+
 set_option maxRecDepth 12000 in
 /-- A power saving for rectangular Type II sums, uniform in the individual modulus
 and in the two bounded coefficient sequences. -/
-theorem critical_reciprocal_box :
+theorem scaled_reciprocal_box (P : InverseScale) :
     ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q M V : ℕ) [NeZero q], 2≤X →
-    X^920≤q → (q:ℝ)≤X^1000 → X^99≤M → M≤V → (M:ℝ)*V≤4*X^1001 →
+    X^920≤q → (q:ℝ)≤X^1000 → X^P.m≤M → M≤V → (M:ℝ)*V≤4*X^P.u →
     ∀ (a : ZMod q), IsUnit a → ∀ (A B : Finset ℕ) (α β : ℕ → ℂ),
     (∀ x ∈ A, 0<x ∧ x≤M ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1) →
     (∀ y ∈ B, 0<y ∧ y≤V ∧ y<q ∧ y.Coprime q ∧ ‖β y‖≤1) →
-    ‖reciprocalBox a A B α β‖ ≤ C*X^977 := by
+    ‖reciprocalBox a A B α β‖ ≤ C*X^P.e := by
   obtain ⟨c,divisors⟩ := divisor_power_envelope 5000
   let L : ℝ := (c:ℝ)+1
   have l1 : 1≤L := by dsimp [L]; linarith [Nat.cast_nonneg (α:=ℝ) c]
@@ -365,12 +379,12 @@ theorem critical_reciprocal_box :
   have qp : 0<(q:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q)
   have mp : 0≤(M:ℝ) := Nat.cast_nonneg _
   have vp : 0≤(V:ℝ) := Nat.cast_nonneg _
-  have mh : (M:ℝ)≤2*X^501 := by
+  have mh : (M:ℝ)≤2*X^513 := by
     apply le_of_pow_le_pow_left₀ (n:=2) (by decide) (by positivity)
     calc
       _ ≤ (M:ℝ)*V := by rw [sq]; exact mul_le_mul_of_nonneg_left (by exact_mod_cast mv) mp
       _ ≤ _ := prod
-      _ ≤ 4*X^1002 := mul_le_mul_of_nonneg_left (step 1001 1002 (by decide)) (by norm_num)
+      _ ≤ 4*X^1026 := mul_le_mul_of_nonneg_left (step P.u 1026 P.height) (by norm_num)
       _ = _ := by ring
   let T := ⌈X^700⌉₊
   let K := q/T+1
@@ -402,15 +416,15 @@ theorem critical_reciprocal_box :
     have raw : (n.divisors.card:ℝ)^5000≤(c:ℝ)*n := by exact_mod_cast divisors n hn
     have cl : (c:ℝ)≤L^5000 := (show (c:ℝ)≤L by dsimp [L]; linarith).trans (le_self_pow₀ l1 (by decide))
     exact raw.trans (mul_le_mul cl bd (Nat.cast_nonneg _) (by positivity))
-  have km : (K:ℝ)*M≤4*X^801 := (mul_le_mul kh mh mp (by positivity)).trans_eq (by ring)
+  have km : (K:ℝ)*M≤4*X^813 := (mul_le_mul kh mh mp (by positivity)).trans_eq (by ring)
   have envcap : ((K:ℝ)*M+T)^2≤X^5000 := by
-    have s := step 700 801 (by decide)
-    have six : (K:ℝ)*M+T≤6*X^801 := by linarith
+    have s := step 700 813 (by decide)
+    have six : (K:ℝ)*M+T≤6*X^813 := by linarith
     have sixX : (6:ℝ)≤X^3 := by
       have h := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤2) x2 3
       norm_num at h; linarith
-    have bd : (K:ℝ)*M+T≤X^804 := six.trans ((mul_le_mul_of_nonneg_right sixX (pow_nonneg xp.le 801)).trans_eq (by ring))
-    exact (pow_le_pow_left₀ (by positivity) bd 2).trans ((show (X^804)^2=X^1608 by ring).le.trans (step 1608 5000 (by decide)))
+    have bd : (K:ℝ)*M+T≤X^816 := six.trans ((mul_le_mul_of_nonneg_right sixX (pow_nonneg xp.le 813)).trans_eq (by ring))
+    exact (pow_le_pow_left₀ (by positivity) bd 2).trans ((show (X^816)^2=X^1632 by ring).le.trans (step 1632 5000 (by decide)))
   let D := ⌊L*X⌋₊
   have dh : (D:ℝ)≤L*X := Nat.floor_le (by positivity)
   have tauq := div q (Nat.pos_of_ne_zero (NeZero.ne q)) (qhi.trans (step 1000 5000 (by decide)))
@@ -422,22 +436,25 @@ theorem critical_reciprocal_box :
     exact_mod_cast (Nat.mul_comm q H ▸ Nat.div_mul_le_self (K*M^2+2*T*M) q)
   have castEn : (q:ℝ)*inverseEnergy q A ≤ M*((q.divisors.card:ℝ)*(2*M^2*T))+
       q*(M^2*((2*(H:ℝ)+1)*(2*D))) := by exact_mod_cast energy
-  have qM : (q:ℝ)≤M*X^901 := qhi.trans ((show X^1000=X^99*X^901 by ring).le.trans
-    (mul_le_mul_of_nonneg_right mlo (pow_nonneg xp.le 901)))
-  have b1 : (T:ℝ)≤2*X^901 := th.trans (mul_le_mul_of_nonneg_left (step 700 901 (by decide)) (by norm_num))
-  have b2 : (K:ℝ)*M≤4*X^901 := km.trans (mul_le_mul_of_nonneg_left (step 801 901 (by decide)) (by norm_num))
-  have modes : (q:ℝ)*(2*H+1)≤17*M*X^901 := by
+  let d := 1000-P.m
+  have eq : P.m+d=1000 := by dsimp [d]; have := P.short; omega
+  have big : 813≤d := by dsimp [d]; have := P.short; omega
+  have qM : (q:ℝ)≤M*X^d := qhi.trans ((show X^1000=X^P.m*X^d by rw [←pow_add,eq]).le.trans
+    (mul_le_mul_of_nonneg_right mlo (pow_nonneg xp.le d)))
+  have b1 : (T:ℝ)≤2*X^d := th.trans (mul_le_mul_of_nonneg_left (step 700 d (by omega)) (by norm_num))
+  have b2 : (K:ℝ)*M≤4*X^d := km.trans (mul_le_mul_of_nonneg_left (step 813 d big) (by norm_num))
+  have modes : (q:ℝ)*(2*H+1)≤17*M*X^d := by
     have k := mul_le_mul_of_nonneg_right b2 mp
     have t := mul_le_mul_of_nonneg_right b1 mp
     nlinarith only [hq,qM,k,t]
-  have eb : (q:ℝ)*inverseEnergy q A ≤ 38*L*M^3*X^902 := by
+  have eb : (q:ℝ)*inverseEnergy q A ≤ 38*L*M^3*X^(d+1) := by
     have b := mul_le_mul tauq b1 (Nat.cast_nonneg (α:=ℝ) T) (by positivity)
-    have d := mul_le_mul modes dh (Nat.cast_nonneg (α:=ℝ) D) (by positivity)
+    have modeBound := mul_le_mul modes dh (Nat.cast_nonneg (α:=ℝ) D) (by positivity)
     have l := mul_le_mul_of_nonneg_left b (by positivity : 0≤2*(M:ℝ)^3)
-    have r := mul_le_mul_of_nonneg_left d (by positivity : 0≤2*(M:ℝ)^2)
+    have r := mul_le_mul_of_nonneg_left modeBound (by positivity : 0≤2*(M:ℝ)^2)
     calc
       _ ≤ _ := castEn
-      _ ≤ 2*(M:ℝ)^3*((L*X)*(2*X^901))+2*M^2*((17*M*X^901)*(L*X)) := by linarith only [l,r]
+      _ ≤ 2*(M:ℝ)^3*((L*X)*(2*X^d))+2*M^2*((17*M*X^d)*(L*X)) := by linarith only [l,r]
       _ = _ := by ring
   have cardB : B.card≤V := by
     have sub : B⊆Icc 1 V := fun y hy => mem_Icc.mpr ⟨(hb y hy).1,(hb y hy).2.1⟩
@@ -451,13 +468,24 @@ theorem critical_reciprocal_box :
     _ ≤ _ := raw
     _ = (B.card:ℝ)^3*((q:ℝ)*inverseEnergy q A) := by ring
     _ ≤ _ := bd
-    _ = (38*L*X^902)*((M:ℝ)*V)^3 := by ring
-    _ ≤ (38*L*X^902)*(4*X^1001)^3 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) prod 3) (by positivity)
-    _ = (2432*L)*X^3905 := by ring
-    _ ≤ (4000*L)^4 * X^3908 := by
-      apply mul_le_mul _ (step 3905 3908 (by decide)) (by positivity) (by positivity)
+    _ = (38*L*X^(d+1))*((M:ℝ)*V)^3 := by ring
+    _ ≤ (38*L*X^(d+1))*(4*X^P.u)^3 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) prod 3) (by positivity)
+    _ = (2432*L)*X^(d+1+3*P.u) := by ring
+    _ ≤ (4000*L)^4 * X^(4*P.e) := by
+      apply mul_le_mul _ (step (d+1+3*P.u) (4*P.e) (by have := P.fourth; omega)) (by positivity) (by positivity)
       exact (show 2432*L≤4000*L by linarith).trans (le_self_pow₀ (by linarith) (by decide))
     _ = _ := by ring
+
+#print axioms scaled_reciprocal_box
+
+theorem critical_reciprocal_box :
+    ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q M V : ℕ) [NeZero q], 2≤X →
+    X^920≤q → (q:ℝ)≤X^1000 → X^99≤M → M≤V → (M:ℝ)*V≤4*X^1001 →
+    ∀ (a : ZMod q), IsUnit a → ∀ (A B : Finset ℕ) (α β : ℕ → ℂ),
+    (∀ x ∈ A, 0<x ∧ x≤M ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1) →
+    (∀ y ∈ B, 0<y ∧ y≤V ∧ y<q ∧ y.Coprime q ∧ ‖β y‖≤1) →
+    ‖reciprocalBox a A B α β‖ ≤ C*X^977 :=
+  scaled_reciprocal_box criticalScale
 
 #print axioms critical_reciprocal_box
 
@@ -468,15 +496,15 @@ theorem critical_reciprocal_box :
     α x*ZMod.stdAddChar ((x:ZMod q)⁻¹*(a*(y:ZMod q)⁻¹)) else 0
 
 /-- The rectangular power saving persists with independently clipped rows. -/
-theorem critical_clipped_reciprocal_box :
+theorem scaled_clipped_reciprocal_box (P : InverseScale) :
     ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q M V : ℕ) [NeZero q], 2≤X →
-    X^920≤q → (q:ℝ)≤X^1000 → X^99≤M → M≤V → (M:ℝ)*V≤4*X^1001 →
+    X^920≤q → (q:ℝ)≤X^1000 → X^P.m≤M → M≤V → (M:ℝ)*V≤4*X^P.u →
     ∀ (a : ZMod q), IsUnit a → ∀ (A B : Finset ℕ) (α β : ℕ → ℂ) (lo hi : ℕ → ℕ),
     (∀ x ∈ A, 0<x ∧ x≤M ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1) →
     (∀ y ∈ B, 0<y ∧ y≤V ∧ y<q ∧ y.Coprime q ∧ ‖β y‖≤1) →
     (∀ y ∈ B, lo y≤hi y ∧ hi y≤q) →
-    ‖clippedReciprocalBox a A B α β lo hi‖ ≤ C*(3+Real.log q)*X^977 := by
-  obtain ⟨C,cp,box⟩ := critical_reciprocal_box
+    ‖clippedReciprocalBox a A B α β lo hi‖ ≤ C*(3+Real.log q)*X^P.e := by
+  obtain ⟨C,cp,box⟩ := scaled_reciprocal_box P
   refine ⟨2*C,by positivity,?_⟩
   intro X q M V inst x2 qlo qhi mlo mv prod a ua A B α β lo hi ha hb ends
   classical
@@ -516,7 +544,7 @@ theorem critical_clipped_reciprocal_box :
       (add_le_add (amp _ el.2 h) (amp _ (el.1.trans el.2) h))
     dsimp only [g]; rw [norm_div,norm_mul,nv,div_le_one (vp h)]
     exact (mul_le_of_le_one_left (norm_nonneg _) (hb y hy).2.2.2.2).trans (by dsimp only [d]; linarith only [dc])
-  have uniform (h : ZMod q) : ‖reciprocalBox a A B (f h) (g h)‖≤C*X^977 := by
+  have uniform (h : ZMod q) : ‖reciprocalBox a A B (f h) (g h)‖≤C*X^P.e := by
     apply box X q M V x2 qlo qhi mlo mv prod a ua A B
     · intro x hx; obtain ⟨p,m,b,cop,weight⟩ := ha x hx
       refine ⟨p,m,b,cop,?_⟩; dsimp only [f]; rw [norm_mul,show ‖ZMod.stdAddChar (-(x:ZMod q)*h)‖=1 from Circle.norm_coe _,mul_one]; exact weight
@@ -526,11 +554,23 @@ theorem critical_clipped_reciprocal_box :
   calc
     _ = ‖(q:ℂ)*clippedReciprocalBox a A B α β lo hi‖ := by rw [norm_mul,Complex.norm_natCast]
     _ ≤ ∑ h : ZMod q, ‖v h*reciprocalBox a A B (f h) (g h)‖ := by rw [identity]; apply norm_sum_le
-    _ ≤ ∑ h : ZMod q, w h*(2*(C*X^977)) := by
+    _ ≤ ∑ h : ZMod q, w h*(2*(C*X^P.e)) := by
       apply sum_le_sum; intro h _; rw [norm_mul,nv]
       exact (mul_le_mul_of_nonneg_left (uniform h) (vp h).le).trans_eq (by ring)
-    _ ≤ ((q:ℝ)*(3+Real.log q))*(2*(C*X^977)) := by rw [← sum_mul]; exact mul_le_mul_of_nonneg_right total (by positivity)
+    _ ≤ ((q:ℝ)*(3+Real.log q))*(2*(C*X^P.e)) := by rw [← sum_mul]; exact mul_le_mul_of_nonneg_right total (by positivity)
     _ = _ := by ring
+
+#print axioms scaled_clipped_reciprocal_box
+
+theorem critical_clipped_reciprocal_box :
+    ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q M V : ℕ) [NeZero q], 2≤X →
+    X^920≤q → (q:ℝ)≤X^1000 → X^99≤M → M≤V → (M:ℝ)*V≤4*X^1001 →
+    ∀ (a : ZMod q), IsUnit a → ∀ (A B : Finset ℕ) (α β : ℕ → ℂ) (lo hi : ℕ → ℕ),
+    (∀ x ∈ A, 0<x ∧ x≤M ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1) →
+    (∀ y ∈ B, 0<y ∧ y≤V ∧ y<q ∧ y.Coprime q ∧ ‖β y‖≤1) →
+    (∀ y ∈ B, lo y≤hi y ∧ hi y≤q) →
+    ‖clippedReciprocalBox a A B α β lo hi‖ ≤ C*(3+Real.log q)*X^977 :=
+  scaled_clipped_reciprocal_box criticalScale
 
 #print axioms critical_clipped_reciprocal_box
 end HypothesisS

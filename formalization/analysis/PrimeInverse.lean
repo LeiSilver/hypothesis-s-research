@@ -122,18 +122,18 @@ private lemma weighted_row_norm (D : Finset ℕ) (f : ℕ → ℝ) (s : ℕ → 
   intro d hd; rw [norm_mul,Complex.norm_real,Real.norm_eq_abs]
   exact mul_le_mul_of_nonneg_right (cap d hd) (norm_nonneg _)
 
-private lemma critical_short_terms :
+private lemma critical_short_terms (t : ℕ) (tl : 110≤t) (th : t≤120) :
     ∃ C : ℝ, 0<C ∧ ∀ (N q L U T : ℕ) [NeZero q], 0<N → q∣N →
     ∀ (a : ZMod q), IsUnit a → ∀ c g : ArithmeticFunction ℝ,
     (∀ d, |c d|≤1 ∧ (T<d → c d=0)) →
     (∀ d, |g d|≤Real.log d ∧ (T*T<d → g d=0)) →
     let X := (N:ℝ)^((1:ℝ)/1000)
-    2≤X → X^920≤q → 0<U → (U:ℝ)≤2*X^1001 → (T:ℝ)≤X^100 →
+    2≤X → X^920≤q → 0<U → (U:ℝ)≤2*X^1026 → (T:ℝ)≤X^t →
     ‖weightedInverse N L U a ⇑(c*ArithmeticFunction.log)‖+
-      ‖weightedInverse N L U a ⇑(g*(ζ : ArithmeticFunction ℝ))‖≤C*X^974 := by
-  obtain ⟨C1,h1,logrows⟩ := critical_log_type_one_dyadic
-  obtain ⟨C2,h2,rows⟩ := critical_screened_type_one_dyadic
-  refine ⟨1002*C1+200*C2,by positivity,?_⟩
+      ‖weightedInverse N L U a ⇑(g*(ζ : ArithmeticFunction ℝ))‖≤C*X^(2*t+754) := by
+  obtain ⟨C1,h1,logrows⟩ := length_log_type_one (2*t)
+  obtain ⟨C2,h2,rows⟩ := length_type_one (2*t)
+  refine ⟨1027*C1+240*C2,by positivity,?_⟩
   intro N q L U T inst hn qN a ua c g cs gs X x2 qlo up uX tX
   let D (K : ℕ) := (Icc 1 K).filter (fun d => d.Coprime N)
   let coeff (d : ℕ) := a*(d:ZMod q)⁻¹
@@ -141,12 +141,44 @@ private lemma critical_short_terms :
   have xp : 1≤X := by linarith
   have xn : 0≤X := by linarith
   have card (K : ℕ) : (D K).card≤K := (card_filter_le _ _).trans_eq (by simp)
-  have tt : ((T*T:ℕ):ℝ)≤X^200 := by
+  have tt : ((T*T:ℕ):ℝ)≤X^(2*t) := by
     push_cast; exact (mul_le_mul tX tX (Nat.cast_nonneg _) (pow_nonneg xn _)).trans_eq (by ring)
-  have card1 : ((D T).card:ℝ)≤X^200 := (show ((D T).card:ℝ)≤T by exact_mod_cast card T).trans
-    (tX.trans (pow_le_pow_right₀ xp (by decide : 100≤200)))
+  have card1 : ((D T).card:ℝ)≤X^(2*t) := (show ((D T).card:ℝ)≤T by exact_mod_cast card T).trans
+    (tX.trans (pow_le_pow_right₀ xp (by omega : t≤2*t)))
   have card2 := (show ((D (T*T)).card:ℝ)≤T*T by exact_mod_cast card (T*T)).trans (by simpa using tt)
-  have ux2 : (U:ℝ)≤X^1002 := uX.trans (by rw [show X^1002=X*X^1001 by ring]; exact mul_le_mul_of_nonneg_right x2 (pow_nonneg xn 1001))
+  have ux2 : (U:ℝ)≤X^1027 := uX.trans (by rw [show X^1027=X*X^1026 by ring]; exact mul_le_mul_of_nonneg_right x2 (pow_nonneg xn 1026))
+  -- Only the rows d ≤ X^110 can cost more than one full period.
+  have lengths (K : ℕ) (small : ((D K).card:ℝ)≤X^(2*t)) :
+      (∑ d ∈ D K,((U/d:ℕ):ℝ))≤3*q*X^(2*t) := by
+    let F := (D K).filter (fun d : ℕ => (d:ℝ)≤X^110)
+    have sub : F⊆Icc 1 ⌊X^110⌋₊ := fun d hd =>
+      mem_Icc.mpr ⟨(mem_Icc.mp (mem_filter.mp (mem_filter.mp hd).1).1).1,
+        Nat.le_floor (mem_filter.mp hd).2⟩
+    have size : (F.card:ℝ)≤X^110 :=
+      (show (F.card:ℝ)≤⌊X^110⌋₊ by exact_mod_cast (card_le_card sub).trans_eq (by simp)).trans
+        (Nat.floor_le (by positivity))
+    have long (d : ℕ) (hd : d∈D K) :
+        ((U/d:ℕ):ℝ)≤(q:ℝ)+(if (d:ℝ)≤X^110 then (U:ℝ) else 0) := by
+      split_ifs with short
+      · exact (show ((U/d:ℕ):ℝ)≤U by exact_mod_cast Nat.div_le_self U d).trans
+          (le_add_of_nonneg_left (Nat.cast_nonneg _))
+      rw [add_zero]
+      have dp : 0<(d:ℝ) := by exact_mod_cast (mem_Icc.mp (mem_filter.mp hd).1).1
+      apply le_of_mul_le_mul_right _ dp
+      calc
+        _ ≤ (U:ℝ) := by exact_mod_cast Nat.div_mul_le_self U d
+        _ ≤ X^1027 := ux2
+        _ ≤ X^920*X^110 := by rw [←pow_add]; exact pow_le_pow_right₀ xp (by decide)
+        _ ≤ _ := mul_le_mul qlo (le_of_not_ge short) (by positivity) (by positivity)
+    have h : (F.card:ℝ)*U≤q*X^(2*t) := calc
+      _ ≤ X^110*X^1027 := mul_le_mul size ux2 (by positivity) (by positivity)
+      _ ≤ X^920*X^(2*t) := by rw [←pow_add,←pow_add]; exact pow_le_pow_right₀ xp (by omega)
+      _ ≤ _ := mul_le_mul_of_nonneg_right qlo (by positivity)
+    apply (sum_le_sum long).trans
+    rw [sum_add_distrib,←sum_filter,sum_const,sum_const,nsmul_eq_mul,nsmul_eq_mul]
+    change ((D K).card:ℝ)*q+F.card*U≤_
+    linarith only [h,mul_le_mul_of_nonneg_right small (Nat.cast_nonneg (α:=ℝ) q),
+      show 0≤(q:ℝ)*X^(2*t) by positivity]
   have lg (d k : ℕ) (dp : 0<d) (le : (d:ℝ)≤X^k) : Real.log d≤k*X := by
     have h := Real.log_le_log (by exact_mod_cast dp) le
     rw [Real.log_pow] at h
@@ -155,23 +187,23 @@ private lemma critical_short_terms :
   obtain ⟨gu,ge⟩ := inverse_convolution_rows N L U (T*T) qN a ua g (ζ : ArithmeticFunction ℝ) (fun d => (gs d).2)
   let z (d : ℕ) := screenedInverseSum N (L/d) (U/d) (coeff d)
   let logz (d : ℕ) := ∑ n ∈ (Ioc (L/d) (U/d)).filter (fun n => n.Coprime N),(Real.log n:ℂ)*inverseSample (coeff d) n
-  have le1 : ‖weightedInverse N L U a ⇑(c*ArithmeticFunction.log)‖ ≤ C1*X^973*Real.log U := by
+  have le1 : ‖weightedInverse N L U a ⇑(c*ArithmeticFunction.log)‖ ≤ C1*X^(2*t+753)*Real.log U := by
     unfold weightedInverse; rw [ce]
     change ‖∑ d ∈ D T,(c d:ℂ)*logz d‖≤_
     refine (weighted_row_norm _ _ _ 1 (fun d _ => (cs d).1)).trans ?_
     rw [one_mul]
-    exact logrows N q U hn qp _ _ _ coeff cu (fun d _ => Nat.div_le_self U d) qlo uX card1
+    exact logrows N q U hn qp _ _ _ coeff cu (fun d _ => Nat.div_le_self U d) card1 (lengths T card1)
   have eq2 : weightedInverse N L U a ⇑(g*(ζ : ArithmeticFunction ℝ))=∑ d ∈ D (T*T),(g d:ℂ)*z d := by
     unfold weightedInverse; rw [ge]; apply sum_congr rfl; intro d _; congr 1
     apply sum_congr rfl; intro k hk
     have nz := ((Nat.zero_le _).trans_lt (mem_Ioc.mp (mem_filter.mp hk).1).1).ne'
     simp [natCoe_apply,zeta_apply_ne nz,coeff]
-  have le2 : ‖weightedInverse N L U a ⇑(g*(ζ : ArithmeticFunction ℝ))‖ ≤ (200*X)*(C2*X^973) := by
-    rw [eq2]; refine (weighted_row_norm _ _ _ (200*X) ?_).trans ?_
+  have le2 : ‖weightedInverse N L U a ⇑(g*(ζ : ArithmeticFunction ℝ))‖ ≤ (240*X)*(C2*X^(2*t+753)) := by
+    rw [eq2]; refine (weighted_row_norm _ _ _ (240*X) ?_).trans ?_
     · intro d hd; obtain ⟨dp,dt⟩ := mem_Icc.mp (mem_filter.mp hd).1
-      exact (gs d).1.trans (lg d 200 dp ((show (d:ℝ)≤T*T by exact_mod_cast dt).trans (by simpa using tt)))
-    · exact mul_le_mul_of_nonneg_left (rows N q U hn qp _ _ _ coeff gu (fun d _ => Nat.div_le_self U d) qlo uX card2) (by positivity)
-  have ext := mul_le_mul_of_nonneg_left (lg U 1002 up ux2) (by positivity : 0≤C1*X^973)
+      exact (gs d).1.trans (lg d 240 dp ((show (d:ℝ)≤T*T by exact_mod_cast dt).trans ((by simpa using tt : (T:ℝ)*T≤X^(2*t)).trans (pow_le_pow_right₀ xp (by omega)))))
+    · exact mul_le_mul_of_nonneg_left (rows N q hn qp _ _ _ coeff gu card2 (lengths (T*T) card2)) (by positivity)
+  have ext := mul_le_mul_of_nonneg_left (lg U 1027 up ux2) (by positivity : 0≤C1*X^(2*t+753))
   exact (add_le_add (le1.trans ext) le2).trans_eq (by push_cast; ring)
 
 private lemma weighted_mangoldt_split (N L U T : ℕ) (a : ZMod q) (c g : ArithmeticFunction ℝ) (tl : T≤L)
@@ -208,16 +240,17 @@ private lemma ordinary_short_mass (N L U T : ℕ) (a : ZMod q) :
 /-- For every sufficiently large original modulus, every qualifying divisor
 and unit numerator, and every sharp subinterval up to twice the critical
 height, the ordinary-prime inverse sum has a uniform power saving. -/
-theorem critical_prime_inverse :
+private lemma prime_inverse_at (P : InverseScale) (t : ℕ) (tl : 110≤t) (tu : t≤120)
+    (tm : P.m≤t) (budget : 2*t+754≤P.e+5) :
     ∃ C : ℝ, 0<C ∧ ∀ (N q L U : ℕ) [NeZero q], 0<N → q∣N → L≤U →
     let X := (N:ℝ)^((1:ℝ)/1000)
-    2≤X → X^920≤q → (U:ℝ)≤2*X^1001 → ∀ a : ZMod q, IsUnit a →
+    2≤X → X^920≤q → (U:ℝ)≤2*X^P.u → ∀ a : ZMod q, IsUnit a →
     ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
-      (Real.log p:ℂ)*ZMod.stdAddChar (a*(p:ZMod q)⁻¹)‖ ≤ C*X^982 := by
+      (Real.log p:ℂ)*ZMod.stdAddChar (a*(p:ZMod q)⁻¹)‖ ≤ C*X^(P.e+5) := by
   classical
-  obtain ⟨C1,c1,short⟩ := critical_short_terms
-  obtain ⟨C2,c2,tail⟩ := critical_vaughan_inverse_tail_dyadic
-  refine ⟨C1+C2+2104,by positivity,?_⟩
+  obtain ⟨C1,c1,short⟩ := critical_short_terms t tl tu
+  obtain ⟨C2,c2,tail⟩ := scaled_vaughan_inverse_tail_dyadic P
+  refine ⟨C1+C2+2174,by positivity,?_⟩
   intro N q L U inst hn qN lu X x2 qlo uX a ua
   have xp : 1≤X := by linarith
   have xn : 0≤X := by linarith
@@ -225,16 +258,17 @@ theorem critical_prime_inverse :
   have qhi : (q:ℝ)≤X^1000 := by
     have eq : X^1000=(N:ℝ) := by dsimp only [X]; rw [← Real.rpow_mul_natCast (Nat.cast_nonneg _)]; norm_num
     rw [eq]; exact_mod_cast Nat.le_of_dvd hn qN
-  let T := ⌊X^100⌋₊
-  have th : (T:ℝ)≤X^100 := Nat.floor_le (pow_nonneg xn _)
-  have tcut : X^99≤((T+1:ℕ):ℝ) := (mono (by decide : 99≤100)).trans (by push_cast; exact (Nat.lt_floor_add_one _).le)
+  have cap := uX.trans (mul_le_mul_of_nonneg_left (mono P.height) (by norm_num))
+  let T := ⌊X^t⌋₊
+  have th : (T:ℝ)≤X^t := Nat.floor_le (pow_nonneg xn _)
+  have tcut : X^P.m≤((T+1:ℕ):ℝ) := (mono tm).trans (by push_cast; exact (Nat.lt_floor_add_one _).le)
   have tp : 0<T := Nat.floor_pos.mpr (one_le_pow₀ xp)
-  have thlog : Real.log T≤100*X := by
-    have h := Real.log_le_log (by exact_mod_cast tp) th; rw [Real.log_pow] at h
+  have thlog : Real.log T≤120*X := by
+    have h := Real.log_le_log (by exact_mod_cast tp) (th.trans (mono tu)); rw [Real.log_pow] at h
     push_cast at h; linarith [Real.log_le_sub_one_of_pos (by linarith : 0<X)]
-  have smallbd : (T:ℝ)*Real.log T≤100*X^982 := by
-    have bd := mul_le_mul th thlog (Real.log_nonneg (by exact_mod_cast tp)) (pow_nonneg xn _)
-    exact bd.trans ((show X^100*(100*X)=100*X^101 by ring).le.trans (mul_le_mul_of_nonneg_left (mono (by decide)) (by norm_num)))
+  have smallbd : (T:ℝ)*Real.log T≤120*X^(P.e+5) := by
+    have bd := mul_le_mul (th.trans (mono tu)) thlog (Real.log_nonneg (by exact_mod_cast tp)) (pow_nonneg xn _)
+    exact bd.trans ((show X^120*(120*X)=120*X^121 by ring).le.trans (mul_le_mul_of_nonneg_left (mono (by omega)) (by norm_num)))
   let I := (Ioc L U).filter (fun n => n.Coprime N)
   let f (n : ℕ) := (ordinaryMark n:ℂ)*inverseSample a n
   have primeEq : (∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
@@ -245,7 +279,7 @@ theorem critical_prime_inverse :
     · have unit := (ZMod.isUnit_iff_coprime _ _).mpr (co.coprime_dvd_right qN)
       by_cases pr : n.Prime <;> simp [unit,pr]
     · simp [co]
-  have big : ‖∑ n ∈ I.filter (fun n => ¬n≤T), f n‖≤(C1+C2+2004)*X^982 := by
+  have big : ‖∑ n ∈ I.filter (fun n => ¬n≤T), f n‖≤(C1+C2+2054)*X^(P.e+5) := by
     let H := max L T
     have rangeEq : I.filter (fun n => ¬n≤T)=(Ioc H U).filter (fun n => n.Coprime N) := by
       ext n; simp only [I,H,mem_filter,mem_Ioc,max_lt_iff]; omega
@@ -253,16 +287,16 @@ theorem critical_prime_inverse :
     by_cases hu : H<U
     · have up : 0<U := (Nat.zero_le H).trans_lt hu
       obtain ⟨c,g,cs,gs,id⟩ := vaughan_short_convolutions T
-      have k1 := short N q H U T hn qN a ua c g cs gs x2 qlo up uX th
+      have k1 := short N q H U T hn qN a ua c g cs gs x2 qlo up cap th
       have k2 := tail X N q x2 qN qlo qhi H U T hu.le uX tcut a ua
-      have bd : ‖weightedInverse N H U a vonMangoldt‖≤(C1+C2)*X^982 := by
+      have bd : ‖weightedInverse N H U a vonMangoldt‖≤(C1+C2)*X^(P.e+5) := by
         rw [weighted_mangoldt_split N H U T a c g (le_max_right L T) id]
         refine (norm_add_le _ _).trans ((add_le_add (norm_sub_le _ _) le_rfl).trans ?_)
-        exact (add_le_add (k1.trans (mul_le_mul_of_nonneg_left (mono (by decide : 974≤982)) c1.le)) k2).trans_eq (by ring)
-      have u2 : (U:ℝ)≤X^1002 := uX.trans (by rw [show X^1002=X*X^1001 by ring]; exact mul_le_mul_of_nonneg_right x2 (pow_nonneg xn 1001))
-      have sqrtU : Real.sqrt U≤X^501 := by
-        rw [Real.sqrt_le_iff]; exact ⟨pow_nonneg xn _,u2.trans_eq (by ring)⟩
-      have lg : Real.log U≤1002*X := by
+        exact (add_le_add (k1.trans (mul_le_mul_of_nonneg_left (mono budget) c1.le)) k2).trans_eq (by ring)
+      have u2 : (U:ℝ)≤X^1027 := cap.trans (by rw [show X^1027=X*X^1026 by ring]; exact mul_le_mul_of_nonneg_right x2 (pow_nonneg xn 1026))
+      have sqrtU : Real.sqrt U≤X^514 := by
+        rw [Real.sqrt_le_iff]; exact ⟨pow_nonneg xn _,u2.trans ((mono (by decide : 1027≤1028)).trans_eq (by ring))⟩
+      have lg : Real.log U≤1027*X := by
         have h := Real.log_le_log (by exact_mod_cast up) u2; rw [Real.log_pow] at h; push_cast at h
         linarith [Real.log_le_sub_one_of_pos (by linarith : 0<X)]
       have cost := mul_le_mul (mul_le_mul_of_nonneg_left sqrtU (by norm_num : (0:ℝ)≤2)) lg
@@ -273,15 +307,33 @@ theorem critical_prime_inverse :
       have tri := norm_sub_le (weightedInverse N H U a vonMangoldt)
         (weightedInverse N H U a vonMangoldt-weightedInverse N H U a ordinaryMark)
       rw [sub_sub_cancel] at tri
-      have ext := (pp.trans cost).trans ((show 2*X^501*(1002*X)=2004*X^502 by ring).le.trans
-        (mul_le_mul_of_nonneg_left (mono (by decide : 502≤982)) (by norm_num)))
+      have ext := (pp.trans cost).trans ((show 2*X^514*(1027*X)=2054*X^515 by ring).le.trans
+        (mul_le_mul_of_nonneg_left (mono (by omega : 515≤P.e+5)) (by norm_num)))
       exact tri.trans ((add_le_add bd ext).trans_eq (by ring))
     · rw [Ioc_eq_empty_of_le (by omega : U≤H),filter_empty,sum_empty,norm_zero]; positivity
   have small := (ordinary_short_mass N L U T a).trans smallbd
   rw [primeEq,← I.sum_filter_add_sum_filter_not (fun n => n≤T) f]
   exact (norm_add_le _ _).trans ((add_le_add small big).trans_eq (by ring))
 
+theorem critical_prime_inverse :
+    ∃ C : ℝ, 0<C ∧ ∀ (N q L U : ℕ) [NeZero q], 0<N → q∣N → L≤U →
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    2≤X → X^920≤q → (U:ℝ)≤2*X^1001 → ∀ a : ZMod q, IsUnit a →
+    ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
+      (Real.log p:ℂ)*ZMod.stdAddChar (a*(p:ZMod q)⁻¹)‖ ≤ C*X^982 :=
+  prime_inverse_at criticalScale 110 (by decide) (by decide) (by decide) (by decide)
+
 #print axioms critical_prime_inverse
+
+theorem long_prime_inverse :
+    ∃ C : ℝ, 0<C ∧ ∀ (N q L U : ℕ) [NeZero q], 0<N → q∣N → L≤U →
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    2≤X → X^920≤q → (U:ℝ)≤2*X^1026 → ∀ a : ZMod q, IsUnit a →
+    ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
+      (Real.log p:ℂ)*ZMod.stdAddChar (a*(p:ZMod q)⁻¹)‖ ≤ C*X^995 :=
+  prime_inverse_at longScale 120 (by decide) (by decide) (by decide) (by decide)
+
+#print axioms long_prime_inverse
 
 /-- Arithmetic of the Poisson error after multiplying by the number of
 short-divisor pairs and by the dyadic block count. -/

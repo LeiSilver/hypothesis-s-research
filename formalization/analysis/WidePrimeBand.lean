@@ -40,7 +40,7 @@ theorem mixed_wide_prime_cutoff :
     Even N → ∀ (J : Finset ℕ) (H : ℕ → ℕ) (D : ℕ → ℝ) (I : ℕ → Finset ℕ)
       (c : ℕ → ℕ → ℂ) (u v : ℕ → ℕ → ZMod N),
     (∀ j∈J, X^1999≤W j ∧ W j≤X^2001 ∧ 1≤D j ∧ D j≤r ∧ I j⊆Icc 1 Y) →
-    (∀ j∈J, Q≤H j ∧ (H j:ℝ)≤2*X^1014) →
+    (∀ j∈J, Q≤H j ∧ (H j:ℝ)≤2*X^1026) →
     (∀ j∈J, ∀ n∈I j, ‖c j n‖≤1 ∧ IsUnit (u j n) ∧ IsUnit (v j n)) →
     (∑ j∈J,|signedPacketNorm Q ⌊2*W j⌋₊ Z (D j) (W j) (I j) (c j) (u j) (v j) -
       signedPacketNorm (H j) ⌊2*W j⌋₊ Z (D j) (W j) (I j) (c j) (u j) (v j)|) ≤ C/r^46 := by
@@ -80,7 +80,7 @@ theorem mixed_wide_prime_cutoff :
         _ ≤ r := yc
       let B := ⌊2*W j⌋₊
       have hb : H j≤B := Nat.le_floor (cap.trans (mul_le_mul_of_nonneg_left
-        ((pow_le_pow_right₀ x1 (by decide : 1014≤1999)).trans wl) (by norm_num)))
+        ((pow_le_pow_right₀ x1 (by decide : 1026≤1999)).trans wl) (by norm_num)))
       have same := (one_period (W j) X x2 nn wp wh Q ql).trans
         (one_period (W j) X x2 nn wp wh (H j) (ql.trans (by exact_mod_cast qh))).symm
       let F (A : ℕ) (g : ℝ → ℂ) := ∑ n∈I j,c j n*(signedMarkedBand A B Z (D j) (W j) (u j n) g -

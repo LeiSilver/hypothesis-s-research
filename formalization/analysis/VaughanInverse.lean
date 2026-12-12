@@ -62,11 +62,11 @@ private lemma swap_block (a : ZMod q) (A B : Finset ℕ) (α β : ℕ → ℂ) (
   · rw [show (x:ZMod q)⁻¹*(a*(y:ZMod q)⁻¹)=(y:ZMod q)⁻¹*(a*(x:ZMod q)⁻¹) by ring]; ring
   · simp
 
-private lemma dyadic_raw (X : ℝ) (q : ℕ) [NeZero q] (x2 : 2≤X)
-    (L U : ℕ) (lu : L≤U) (uX : (U:ℝ)≤2*X^1001) (a : ZMod q) (A B : Finset ℕ)
-    (α β : ℕ → ℂ) (ha : ∀ x ∈ A, X^99≤x ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1)
-    (hb : ∀ x ∈ B, X^99≤x ∧ x<q ∧ x.Coprime q ∧ ‖β x‖≤1)
-    (C : ℝ) (cp : 0<C) (box : ∀ M V, X^99≤(M:ℕ) → M≤(V:ℕ) → (M:ℝ)*V≤4*X^1001 →
+private lemma dyadic_raw (cfg : InverseScale) (X : ℝ) (q : ℕ) [NeZero q] (x2 : 2≤X)
+    (L U : ℕ) (lu : L≤U) (uX : (U:ℝ)≤2*X^cfg.u) (a : ZMod q) (A B : Finset ℕ)
+    (α β : ℕ → ℂ) (ha : ∀ x ∈ A, X^cfg.m≤x ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1)
+    (hb : ∀ x ∈ B, X^cfg.m≤x ∧ x<q ∧ x.Coprime q ∧ ‖β x‖≤1)
+    (C : ℝ) (cp : 0<C) (box : ∀ M V, X^cfg.m≤(M:ℕ) → M≤(V:ℕ) → (M:ℝ)*V≤4*X^cfg.u →
       ∀ (A B : Finset ℕ) (α β : ℕ → ℂ) (lo hi : ℕ → ℕ),
       (∀ x ∈ A, 0<x ∧ x≤M ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1) →
       (∀ y ∈ B, 0<y ∧ y≤V ∧ y<q ∧ y.Coprime q ∧ ‖β y‖≤1) →
@@ -75,7 +75,7 @@ private lemma dyadic_raw (X : ℝ) (q : ℕ) [NeZero q] (x2 : 2≤X)
     ‖productBlock a A B α β L U‖≤((Nat.log 2 U+1:ℕ):ℝ)^2*C := by
   classical
   have xp : 0<X := by linarith
-  have pos {n : ℕ} (le : X^99≤n) : 0<n := by exact_mod_cast (lt_of_lt_of_le (pow_pos xp _) le)
+  have pos {n : ℕ} (le : X^cfg.m≤n) : 0<n := by exact_mod_cast (lt_of_lt_of_le (pow_pos xp _) le)
   let f (p : ℕ × ℕ) := if L<p.1*p.2 ∧ p.1*p.2≤U then
     β p.2*(α p.1*ZMod.stdAddChar ((p.1:ZMod q)⁻¹*(a*(p.2:ZMod q)⁻¹))) else 0
   let cells := range (Nat.log 2 U+1) ×ˢ range (Nat.log 2 U+1)
@@ -118,7 +118,7 @@ private lemma dyadic_raw (X : ℝ) (q : ℕ) [NeZero q] (x2 : 2≤X)
         apply sum_congr rfl; intro x _; dsimp only [f]; split_ifs <;> simp
       rw [ct]
       have side (P : Finset ℕ) (γ : ℕ → ℂ) (n : ℕ)
-          (hP : ∀ x ∈ P, X^99≤x ∧ x<q ∧ x.Coprime q ∧ ‖γ x‖≤1) :
+          (hP : ∀ x ∈ P, X^cfg.m≤x ∧ x<q ∧ x.Coprime q ∧ ‖γ x‖≤1) :
           ∀ x ∈ P.filter (fun x => Nat.log 2 x=Nat.log 2 n),
           0<x ∧ x≤2^(Nat.log 2 n+1) ∧ x<q ∧ x.Coprime q ∧ ‖γ x‖≤1 := by
         intro x h; obtain ⟨hm,ix⟩ := mem_filter.mp h; obtain ⟨xm,xq,c,w⟩ := hP _ hm
@@ -127,16 +127,16 @@ private lemma dyadic_raw (X : ℝ) (q : ℕ) [NeZero q] (x2 : 2≤X)
       have sb (y : ℕ) (hy : y∈T) : 0<y ∧ y≤V ∧ y<q ∧ y.Coprime q ∧ ‖β y‖≤1 := by
         obtain ⟨yb,_,yv⟩ := mem_filter.mp hy
         exact ⟨pos (hb _ yb).1,yv,(hb _ yb).2⟩
-      have m1 : X^99≤(M:ℝ) := (ha _ hx).1.trans (by exact_mod_cast (Nat.lt_pow_succ_log_self (by decide : 1<2) p.1).le)
+      have m1 : X^cfg.m≤(M:ℝ) := (ha _ hx).1.trans (by exact_mod_cast (Nat.lt_pow_succ_log_self (by decide : 1<2) p.1).le)
       have yV : p.2≤V := (Nat.le_div_iff_mul_le hpH).mpr (calc
         p.2*H = H*p.2 := Nat.mul_comm _ _
         _ ≤ p.1*p.2 := Nat.mul_le_mul_right _ (Nat.pow_log_le_self 2 (pos (ha _ hx).1).ne')
         _ ≤ U := le)
-      have v1 : X^99≤(V:ℝ) := (hb _ hy).1.trans (by exact_mod_cast yV)
+      have v1 : X^cfg.m≤(V:ℝ) := (hb _ hy).1.trans (by exact_mod_cast yV)
       have rawcap : M*V≤2*U := calc
         M*V = 2*((U/H)*H) := by dsimp [M,V,H]; rw [pow_succ]; ring
         _ ≤ _ := Nat.mul_le_mul_left 2 (Nat.div_mul_le_self U H)
-      have prod : (M:ℝ)*V≤4*X^1001 := by
+      have prod : (M:ℝ)*V≤4*X^cfg.u := by
         have h : (M:ℝ)*V≤2*U := by exact_mod_cast rawcap
         linarith
       rcases le_total M V with ord|ord
@@ -150,13 +150,13 @@ private lemma dyadic_raw (X : ℝ) (q : ℕ) [NeZero q] (x2 : 2≤X)
   exact (norm_sum_le _ _).trans ((sum_le_sum (fun t (_ : t∈cells) => one t)).trans_eq
     (by simp [cells,sq,mul_assoc]))
 
-private lemma count_log_cells (X : ℝ) (U : ℕ) (x2 : 2≤X) (uX : (U:ℝ)≤2*X^1001) :
-    ((Nat.log 2 U+1:ℕ):ℝ)≤2005*X := by
+private lemma count_log_cells (X : ℝ) (U : ℕ) (x2 : 2≤X) (uX : (U:ℝ)≤2*X^1026) :
+    ((Nat.log 2 U+1:ℕ):ℝ)≤2055*X := by
   by_cases zero : U=0
   · subst U; norm_num; linarith
   have xp : 0<X := by linarith
-  have ul : (2:ℝ)^(Nat.log 2 U)≤X^1002 :=
-    (show (2:ℝ)^(Nat.log 2 U)≤U by exact_mod_cast Nat.pow_log_le_self 2 zero).trans (uX.trans (by rw [show X^1002=X*X^1001 by ring]; exact mul_le_mul_of_nonneg_right x2 (pow_nonneg (by linarith : 0≤X) 1001)))
+  have ul : (2:ℝ)^(Nat.log 2 U)≤X^1027 :=
+    (show (2:ℝ)^(Nat.log 2 U)≤U by exact_mod_cast Nat.pow_log_le_self 2 zero).trans (uX.trans (by rw [show X^1027=X*X^1026 by ring]; exact mul_le_mul_of_nonneg_right x2 (pow_nonneg (by linarith : 0≤X) 1026)))
   have logb := Real.log_le_log (by positivity) ul
   rw [Real.log_pow,Real.log_pow] at logb
   have lb : (1:ℝ)/2≤Real.log 2 := by
@@ -167,16 +167,16 @@ private lemma count_log_cells (X : ℝ) (U : ℕ) (x2 : 2≤X) (uX : (U:ℝ)≤2
   linarith only [h,logb,Real.log_le_sub_one_of_pos xp,x2]
 
 /-- Sum over an entire interval of products, with arbitrary bounded coefficients. -/
-theorem critical_product_boxes_dyadic :
+theorem scaled_product_boxes_dyadic (cfg : InverseScale) :
     ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q : ℕ) [NeZero q], 2≤X → X^920≤q → (q:ℝ)≤X^1000 →
-    ∀ (L U : ℕ), L≤U → (U:ℝ)≤2*X^1001 → ∀ (a : ZMod q), IsUnit a →
+    ∀ (L U : ℕ), L≤U → (U:ℝ)≤2*X^cfg.u → ∀ (a : ZMod q), IsUnit a →
     ∀ (A B : Finset ℕ) (α β : ℕ → ℂ),
-    (∀ x ∈ A, X^99≤x ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1) →
-    (∀ y ∈ B, X^99≤y ∧ y<q ∧ y.Coprime q ∧ ‖β y‖≤1) →
+    (∀ x ∈ A, X^cfg.m≤x ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1) →
+    (∀ y ∈ B, X^cfg.m≤y ∧ y<q ∧ y.Coprime q ∧ ‖β y‖≤1) →
     ‖∑ y ∈ B,β y*∑ x ∈ A, if L<x*y ∧ x*y≤U then
-      α x*ZMod.stdAddChar ((x:ZMod q)⁻¹*(a*(y:ZMod q)⁻¹)) else 0‖ ≤ C*X^980 := by
-  obtain ⟨C,cp,boxes⟩ := critical_clipped_reciprocal_box
-  refine ⟨2005^2*(1003*C),by positivity,?_⟩
+      α x*ZMod.stdAddChar ((x:ZMod q)⁻¹*(a*(y:ZMod q)⁻¹)) else 0‖ ≤ C*X^(cfg.e+3) := by
+  obtain ⟨C,cp,boxes⟩ := scaled_clipped_reciprocal_box cfg
+  refine ⟨2055^2*(1003*C),by positivity,?_⟩
   intro X q inst x2 qlo qhi L U lu uX a ua A B α β ha hb
   have xp : 0<X := by linarith
   have qp := Nat.pos_of_ne_zero (NeZero.ne q)
@@ -185,12 +185,24 @@ theorem critical_product_boxes_dyadic :
     have h := Real.log_le_log (show (0:ℝ)<q by exact_mod_cast qp) qhi
     rw [Real.log_pow] at h; push_cast at h
     linarith only [h,Real.log_le_sub_one_of_pos xp,x2]
-  have K : 0<C*(3+Real.log q)*X^977 := by positivity
-  have h := dyadic_raw X q x2 L U lu uX a A B α β ha hb _ K
+  have K : 0<C*(3+Real.log q)*X^cfg.e := by positivity
+  have h := dyadic_raw cfg X q x2 L U lu uX a A B α β ha hb _ K
     (fun M V xm mv bound => boxes X q M V x2 qlo qhi xm mv bound a ua)
-  have b := mul_le_mul (pow_le_pow_left₀ (Nat.cast_nonneg _) (count_log_cells X U x2 uX) 2)
-    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left lq cp.le) (pow_nonneg xp.le 977)) K.le (by positivity)
+  have b := mul_le_mul (pow_le_pow_left₀ (Nat.cast_nonneg _) (count_log_cells X U x2 (uX.trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith : 1≤X) cfg.height) (by norm_num)))) 2)
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left lq cp.le) (pow_nonneg xp.le cfg.e)) K.le (by positivity)
   exact h.trans (b.trans_eq (by ring))
+
+#print axioms scaled_product_boxes_dyadic
+
+theorem critical_product_boxes_dyadic :
+    ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q : ℕ) [NeZero q], 2≤X → X^920≤q → (q:ℝ)≤X^1000 →
+    ∀ (L U : ℕ), L≤U → (U:ℝ)≤2*X^1001 → ∀ (a : ZMod q), IsUnit a →
+    ∀ (A B : Finset ℕ) (α β : ℕ → ℂ),
+    (∀ x ∈ A, X^99≤x ∧ x<q ∧ x.Coprime q ∧ ‖α x‖≤1) →
+    (∀ y ∈ B, X^99≤y ∧ y<q ∧ y.Coprime q ∧ ‖β y‖≤1) →
+    ‖∑ y ∈ B,β y*∑ x ∈ A, if L<x*y ∧ x*y≤U then
+      α x*ZMod.stdAddChar ((x:ZMod q)⁻¹*(a*(y:ZMod q)⁻¹)) else 0‖ ≤ C*X^980 :=
+  scaled_product_boxes_dyadic criticalScale
 
 #print axioms critical_product_boxes_dyadic
 
@@ -245,13 +257,13 @@ private lemma product_scale (a : ZMod q) (A B : Finset ℕ) (α β : ℕ → ℂ
   apply sum_congr rfl; intro x _
   split_ifs <;> field_simp [show (c:ℂ)≠0 by exact_mod_cast cp.ne',show (d:ℂ)≠0 by exact_mod_cast dp.ne']; ring
 
-private lemma weighted_blocks :
+private lemma weighted_blocks (cfg : InverseScale) :
     ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (q : ℕ) [NeZero q], 2≤X → X^920≤q → (q:ℝ)≤X^1000 →
-    ∀ (L U T : ℕ), L≤U → (U:ℝ)≤2*X^1001 → ∀ (a : ZMod q), IsUnit a →
-    ∀ (A B : Finset ℕ), (∀ x ∈ A, X^99≤x ∧ x<q ∧ x.Coprime q) →
-    (∀ y ∈ B, X^99≤y ∧ y<q ∧ y.Coprime q) →
-    ‖productBlock a A B (fun n => (longMu T n:ℂ)) (fun n => (vonMangoldt n:ℂ)) L U‖≤C*X^982 := by
-  obtain ⟨C,cp,box⟩ := critical_product_boxes_dyadic
+    ∀ (L U T : ℕ), L≤U → (U:ℝ)≤2*X^cfg.u → ∀ (a : ZMod q), IsUnit a →
+    ∀ (A B : Finset ℕ), (∀ x ∈ A, X^cfg.m≤x ∧ x<q ∧ x.Coprime q) →
+    (∀ y ∈ B, X^cfg.m≤y ∧ y<q ∧ y.Coprime q) →
+    ‖productBlock a A B (fun n => (longMu T n:ℂ)) (fun n => (vonMangoldt n:ℂ)) L U‖≤C*X^(cfg.e+5) := by
+  obtain ⟨C,cp,box⟩ := scaled_product_boxes_dyadic cfg
   obtain ⟨e,div⟩ := divisor_power_envelope 1000
   refine ⟨((e:ℝ)+1)*1000*C,by positivity,?_⟩
   intro X q inst x2 qlo qhi L U T lu uX a ua A B ha hb
@@ -260,8 +272,8 @@ private lemma weighted_blocks :
   have xp : 0<X := by linarith
   have c0 : 0<c := by dsimp [c]; positivity
   have d0 : 0<d := by dsimp [d]; positivity
-  have wt (x : ℕ) (xx : X^99≤x) (xq : x<q) := weight_scales X q e div x2 qhi T x
-    (by exact_mod_cast ((pow_pos xp 99).trans_le xx)) xq
+  have wt (x : ℕ) (xx : X^cfg.m≤x) (xq : x<q) := weight_scales X q e div x2 qhi T x
+    (by exact_mod_cast ((pow_pos xp cfg.m).trans_le xx)) xq
   rw [product_scale _ _ _ _ _ _ _ c d c0 d0,norm_mul,norm_mul,Complex.norm_real,Complex.norm_real,
     Real.norm_eq_abs,Real.norm_eq_abs,abs_of_pos c0,abs_of_pos d0]
   have h := box X q x2 qlo qhi L U lu uX a ua A B (fun n => (longMu T n:ℂ)/c) (fun n => (vonMangoldt n:ℂ)/d)
@@ -277,12 +289,12 @@ private lemma weighted_blocks :
 
 /-- The whole Type II part of the inverse sum, with both Vaughan factors and
 the original coprimality screen. The same constant works for every interval. -/
-theorem critical_vaughan_inverse_tail_dyadic :
+theorem scaled_vaughan_inverse_tail_dyadic (cfg : InverseScale) :
     ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (F q : ℕ) [NeZero q], 2≤X → q∣F →
-    X^920≤q → (q:ℝ)≤X^1000 → ∀ L U T : ℕ, L≤U → (U:ℝ)≤2*X^1001 →
-    X^99≤((T+1:ℕ):ℝ) → ∀ a : ZMod q, IsUnit a →
-    ‖∑ n ∈ (Ioc L U).filter (fun n => n.Coprime F), (bilinearMark T n:ℂ)*inverseSample a n‖≤C*X^982 := by
-  obtain ⟨C,cp,bound⟩ := weighted_blocks
+    X^920≤q → (q:ℝ)≤X^1000 → ∀ L U T : ℕ, L≤U → (U:ℝ)≤2*X^cfg.u →
+    X^cfg.m≤((T+1:ℕ):ℝ) → ∀ a : ZMod q, IsUnit a →
+    ‖∑ n ∈ (Ioc L U).filter (fun n => n.Coprime F), (bilinearMark T n:ℂ)*inverseSample a n‖≤C*X^(cfg.e+5) := by
+  obtain ⟨C,cp,bound⟩ := weighted_blocks cfg
   refine ⟨C,cp,?_⟩
   intro X F q inst x2 qF qlo qhi L U T lu uX tX a ua
   classical
@@ -291,19 +303,19 @@ theorem critical_vaughan_inverse_tail_dyadic :
   let I := (Ioc L U).filter (fun n => n.Coprime F)
   let weight (p : ℕ × ℕ) := (longMu T p.1:ℂ)*vonMangoldt p.2*inverseSample a (p.1*p.2)
   have memS {x : ℕ} : x ∈ S ↔ T<x ∧ x<q ∧ x.Coprime F := by simp [S,and_assoc]
-  have prop (x : ℕ) (hx : x∈S) : X^99≤x ∧ x<q ∧ x.Coprime q := by
+  have prop (x : ℕ) (hx : x∈S) : X^cfg.m≤x ∧ x<q ∧ x.Coprime q := by
     obtain ⟨tx,xq,co⟩ := memS.mp hx
     exact ⟨tX.trans (by exact_mod_cast tx),xq,co.coprime_dvd_right qF⟩
   have factors {x y : ℕ} (tx : T<x) (ty : T<y) (h : x*y≤U) : x<q := by
     by_contra! le
     have h1 : X^920≤x := qlo.trans (by exact_mod_cast le)
-    have h2 : X^99≤y := tX.trans (by exact_mod_cast ty)
+    have h2 : X^cfg.m≤y := tX.trans (by exact_mod_cast ty)
     have xp : 1<X := by linarith
     have prod := mul_le_mul h1 h2 (pow_nonneg (by linarith : 0≤X) _) (Nat.cast_nonneg _)
     have cap := prod.trans ((show (x:ℝ)*y≤U by exact_mod_cast h).trans uX)
     rw [← pow_add] at cap
-    have b : 2*X^1001≤X^1002 := by rw [show X^1002=X*X^1001 by ring]; exact mul_le_mul_of_nonneg_right x2 (pow_nonneg (by linarith : 0≤X) 1001)
-    exact (pow_lt_pow_right₀ xp (show 1002<920+99 by decide)).not_ge (cap.trans b)
+    have b : 2*X^cfg.u≤X^(cfg.u+1) := by rw [show X^(cfg.u+1)=X*X^cfg.u by ring]; exact mul_le_mul_of_nonneg_right x2 (pow_nonneg (by linarith : 0≤X) cfg.u)
+    exact (pow_lt_pow_right₀ xp cfg.factors).not_ge (cap.trans b)
   have maps (p : ℕ × ℕ) (hp : p∈P) : p.1*p.2∈I := by
     obtain ⟨ab,intv⟩ := mem_filter.mp hp; obtain ⟨x,y⟩ := mem_product.mp ab
     exact mem_filter.mpr ⟨mem_Ioc.mpr intv,(memS.mp x).2.2.mul_left (memS.mp y).2.2⟩
@@ -357,6 +369,15 @@ theorem critical_vaughan_inverse_tail_dyadic :
   rw [show (∑ n ∈ (Ioc L U).filter (fun n => n.Coprime F), (bilinearMark T n:ℂ)*inverseSample a n)=
       productBlock a S S (fun x => (longMu T x:ℂ)) (fun y => (vonMangoldt y:ℂ)) L U from (split.trans conv).symm]
   exact bound X q x2 qlo qhi L U T lu uX a ua S S prop prop
+
+#print axioms scaled_vaughan_inverse_tail_dyadic
+
+theorem critical_vaughan_inverse_tail_dyadic :
+    ∃ C : ℝ, 0<C ∧ ∀ (X : ℝ) (F q : ℕ) [NeZero q], 2≤X → q∣F →
+    X^920≤q → (q:ℝ)≤X^1000 → ∀ L U T : ℕ, L≤U → (U:ℝ)≤2*X^1001 →
+    X^99≤((T+1:ℕ):ℝ) → ∀ a : ZMod q, IsUnit a →
+    ‖∑ n ∈ (Ioc L U).filter (fun n => n.Coprime F), (bilinearMark T n:ℂ)*inverseSample a n‖≤C*X^982 :=
+  scaled_vaughan_inverse_tail_dyadic criticalScale
 
 #print axioms critical_vaughan_inverse_tail_dyadic
 

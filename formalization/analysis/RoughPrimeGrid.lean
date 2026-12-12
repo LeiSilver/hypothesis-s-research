@@ -131,7 +131,7 @@ private lemma nonunit_grid {N : ℕ} (R U d : ℕ) (W : ℝ) (u : ZMod N) (g : �
 /-- The second alternative starts above the modulus so one cofactor
 period suffices for all the prescribed divisors. -/
 abbrev InPrimeGridRange (N R U : ℕ) (X : ℝ) : Prop :=
-  InCriticalPrimeRange N U X ∨ Even N ∧ 8≤X ∧ X^1002≤R ∧ (U:ℝ)≤2*X^1014
+  InCriticalPrimeRange N U X ∨ Even N ∧ 8≤X ∧ X^1002≤R ∧ (U:ℝ)≤2*X^1026
 
 /-- Prescribing k in the rough cofactor costs at most F divisor rows,
 provided every possible lcm is within the physical grid estimate. -/
@@ -175,13 +175,13 @@ theorem divisor_prime_grid_of_range :
         rw [Complex.norm_intCast]; exact_mod_cast abs_moebius_le_one (n:=d)) (norm_nonneg _)).trans_eq (one_mul _)
     · simp only [A,nonunit_grid R U (k.lcm d) W a g ua co,nonunit_grid R U (k.lcm d) W z g uz co,
         sub_self,mul_zero,norm_zero,zero_div]; positivity
-  have cap : (U:ℝ)≤2*X^1014 := by
+  have cap : (U:ℝ)≤2*X^1026 := by
     rcases ux with (h | ⟨_,h⟩) | ⟨_,_,_,h⟩
     · exact h.trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ x1 (by decide)) (by norm_num))
     · exact h.trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ x1 (by decide)) (by norm_num))
     · exact h
-  have uw : (U:ℝ)≤W := cap.trans (((mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le 1014)).trans_eq
-    (show X*X^1014=X^1015 by ring)).trans ((pow_le_pow_right₀ x1 (by decide : 1015≤1999)).trans wl))
+  have uw : (U:ℝ)≤W := cap.trans (((mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le 1026)).trans_eq
+    (show X*X^1026=X^1027 by ring)).trans ((pow_le_pow_right₀ x1 (by decide : 1027≤1999)).trans wl))
   rw [rough_divisor_expand k kp a g fp rp wp (.inl uw) left right,rough_divisor_expand k kp z g fp rp wp (.inl uw) left right,← sum_sub_distrib]
   simp_rw [← mul_sub]
   calc
@@ -582,7 +582,7 @@ private lemma signed_interval_bound :
     let X := (N:ℝ)^((1:ℝ)/1000)
     let Z := ⌊Real.log N/400000⌋₊
     2≤X → X^1999≤W → W≤X^2001 → 1≤D → D≤X^((1:ℝ)/100) →
-    Z≤R → X^999≤R → R≤Q → (Q:ℝ)≤2*X^1014 → InPrimeGridRange N R Q X →
+    Z≤R → X^999≤R → R≤Q → (Q:ℝ)≤2*X^1026 → InPrimeGridRange N R Q X →
     ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
     MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
@@ -597,11 +597,11 @@ private lemma signed_interval_bound :
   have fm := (mark_sieve_parameters N W x2 wl).1
   have d1 : (D:ℝ)≤X := dX.trans (by simpa using Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (1:ℝ)/100≤1))
   have qd : (Q:ℝ)*D≤W := calc
-    _ ≤ 2*X^1014*X := mul_le_mul cap d1 (by linarith) (by positivity)
-    _ = 2*X^1015 := by ring
-    _ ≤ X*X^1015 := mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le _)
-    _ = X^1016 := by ring
-    _ ≤ W := (pow_le_pow_right₀ x1 (by decide : 1016≤1999)).trans wl
+    _ ≤ 2*X^1026*X := mul_le_mul cap d1 (by linarith) (by positivity)
+    _ = 2*X^1027 := by ring
+    _ ≤ X*X^1027 := mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le _)
+    _ = X^1028 := by ring
+    _ ≤ W := (pow_le_pow_right₀ x1 (by decide : 1028≤1999)).trans wl
   have df : (D:ℝ)*F≤X^((2:ℝ)/100) := (mul_le_mul dX fm (Nat.cast_nonneg _) (by positivity)).trans_eq
     (by rw [← Real.rpow_add xp]; norm_num)
   have small : (D:ℝ)*F≤X := df.trans (by simpa using Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (2:ℝ)/100≤1))
@@ -654,7 +654,7 @@ theorem wide_signed_mark_band :
     let X := (N:ℝ)^((1:ℝ)/1000)
     let Z := ⌊Real.log N/400000⌋₊
     Even N → 8≤X → X^1999≤W → W≤X^2001 → 1≤D → D≤X^((1:ℝ)/100) →
-    X^1002≤R → R≤U → (U:ℝ)≤2*X^1014 →
+    X^1002≤R → R≤U → (U:ℝ)≤2*X^1026 →
     ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
     MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →

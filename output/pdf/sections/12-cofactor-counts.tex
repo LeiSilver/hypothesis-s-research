@@ -4046,6 +4046,75 @@ Here $UD\le W$ continues to hold. The independent norm comparisons
 and sum over heights now give $O(r^{-46})$ as before.
 \end{proof}
 
-The prime tail above $\lfloor2X^{1014}\rfloor$ still requires
+\begin{proposition}[Longer prime intervals at the original modulus]
+\label[proposition]{prop:long-inverse}
+Let $X=N^{1/1000}\ge2$, $q\mid N$, $X^{920}\le q$ and $(a,q)=1$.
+For integers $0\le L\le U\le2X^{1026}$,
+\[
+ \left|\sum_{\substack{L<p\le U\\p\ {\rm prime}\\(p,N)=1}}
+       (\log p)e_q(a\bar p)\right|\ll X^{995}.
+\]
+Under the hypotheses of \cref{prop:wide-prime-band}, both estimates
+hold up to $2X^{1026}=2N^{1.026}$ in place of $2X^{1006}$.
+The lower cutoff $Q$ and the errors $O(r^{-48})$ for the signed sum
+and $O(r^{-46})$ for the sum of norm differences are unchanged.
+\end{proposition}
+
+\begin{proof}
+Use Vaughan's identity as in \eqref{eq:critical-prime-inverse} with
+both cutoffs equal to $\lfloor X^{120}\rfloor$. For Type~I the
+free interval in row $d$ ends at $B_d=\lfloor U/d\rfloor$.
+In either short convolution the row set $\mathcal D$ has size at
+most $X^{240}$. Only $d\le X^{110}$ can give $B_d>q$, since
+$U\le X^{1027}$ and $q\ge X^{920}$. Thus
+\[
+ \sum_{d\in\mathcal D} B_d
+ \le X^{240}q+X^{110}U\le 3qX^{240}.
+\]
+The fourth moment in the proof of \eqref{eq:critical-prime-inverse}
+gives $|K(a,b;q)|\ll X^{751}$. Summing the individual completion
+costs bounds the sum of absolute unweighted rows by
+\[
+ \ll \tau(N)X^{751}
+ \sum_{d\in\mathcal D}(B_d/q+1+\log q)\ll X^{993}.
+\]
+This holds for every choice of lower endpoints. Partial summation
+for the log-weighted rows and the coefficient bound $\log d$ for
+the other rows each cost $O(X)$, giving $O(X^{994})$ for Type~I.
+
+For Type~II the two factors exceed $X^{120}$ and are below $q$,
+since $qX^{120}>U$. In a product block let $M\le V$ be the two
+upper bounds, so $MV\le4X^{1026}$ and
+$X^{120}\le M\le2X^{513}$. In the reciprocal energy calculation
+take $T=\lceil X^{700}\rceil$ and $K=1+\lfloor q/T\rfloor$ as before.
+Now $KM\le4X^{813}$ and $q\le MX^{880}$. In particular
+$q(2H+1)\ll MX^{880}$ for $H=\lfloor(KM^2+2TM)/q\rfloor$.
+The divisor bounds give $qJ\ll M^3X^{881}$. The fourth power of the
+rectangular sum with bounded coefficients is at most
+\[
+ V^3qJ\ll X^{881}(MV)^3\ll X^{3959}\le X^{4\cdot990}.
+\]
+Clipping costs $O(X)$, the number of blocks is $O(X^2)$ and the two
+coefficient bounds cost $O(X^2)$ together. This gives $O(X^{995})$.
+The short primes and the proper prime powers cost
+$O(X^{121}+X^{515})$ by the same estimates as before.
+
+For $(h,N)\le X^{80}$ reduce the frequency directly to
+$q=N/(h,N)$. Partial summation gives the tested bound $O(X^{995})$.
+Use the local argument of \cref{prop:short-spectrum} with
+$L=W/(bR)$, $T=\lceil2L\rceil$ and $K=\lceil L/X^4\rceil$.
+Here $L\ge X^{971}$, $K\ge X^{967}$ and $T/K\le3X^4$.
+Thus $N/(KX^{80})\le X^{-47}$. After the constant mode cancels,
+the averaged difference is
+\[
+ \ll X^4(X^{995}+X^{-470}U)\ll X^{999}.
+\]
+The shift error still costs $O(X^{-1/2})$ after normalization.
+Cutting at $\lfloor2X^{1002+k}\rfloor$ for $0\le k<24$ gives at
+most 25 pieces. Since $UD\le W$, the sieve expansion and the
+summation over labels and heights apply without further changes.
+\end{proof}
+
+The prime tail above $\lfloor2X^{1026}\rfloor$ still requires
 cancellation at zero twist. The noncritical mixed heights and the
 ordinary-prime form $P_N(A)$ also remain open.

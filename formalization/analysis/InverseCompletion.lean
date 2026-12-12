@@ -543,6 +543,65 @@ theorem screened_type_one_bound (F B : ℕ) (fp : 0<F) (D : Finset ℕ) (lo hi :
 
 #print axioms screened_type_one_bound
 
+/-- Completion with a budget for the sum of the individual upper endpoints. -/
+theorem length_type_one (m : ℕ) :
+    ∃ C : ℝ, 0<C ∧ ∀ (N q : ℕ) [NeZero q], 0<N → q≤N →
+    ∀ (D : Finset ℕ) (lo hi : ℕ → ℕ) (c : ℕ → ZMod q),
+    (∀ d ∈ D, IsUnit (c d)) →
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    (D.card:ℝ)≤X^m → (∑ d ∈ D,(hi d:ℝ))≤3*q*X^m →
+    (∑ d ∈ D, ‖screenedInverseSum N (lo d) (hi d) (c d)‖)≤C*X^(m+753) := by
+  obtain ⟨A,divisors⟩ := divisor_power_envelope 1000
+  let K : ℝ := (A:ℝ)+1
+  have kp : 1≤K := by dsimp [K]; linarith [Nat.cast_nonneg (α:=ℝ) A]
+  have k0 : 0≤K := by linarith
+  refine ⟨2008*K^2,by positivity,?_⟩
+  intro N q inst hn qn D lo hi c unit X card total
+  have np : (1:ℝ)≤N := by exact_mod_cast hn
+  have xp : 1≤X := Real.one_le_rpow np (by norm_num)
+  have xn : 0≤X := by linarith
+  have qpos : 0<(q:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q)
+  have exactN : X^1000=(N:ℝ) := by
+    dsimp only [X]; rw [← Real.rpow_mul_natCast (Nat.cast_nonneg _)]; norm_num
+  have div (n : ℕ) (pos : 0<n) (le : n≤N) : (n.divisors.card:ℝ)≤K*X := by
+    apply le_of_pow_le_pow_left₀ (n:=1000) (by decide) (mul_nonneg k0 xn)
+    rw [mul_pow,exactN]
+    have v := (divisors n pos).trans (Nat.mul_le_mul_left _ le)
+    have ak : (A:ℝ)≤K^1000 := (show (A:ℝ)≤K by dsimp [K]; linarith).trans (le_self_pow₀ kp (by decide))
+    exact (show (n.divisors.card:ℝ)^1000≤(A:ℝ)*N by exact_mod_cast v).trans (mul_le_mul_of_nonneg_right ak (Nat.cast_nonneg _))
+  have qr : (q:ℝ)≤X^1000 := by rw [exactN]; exact_mod_cast qn
+  have lg : Real.log q≤1000*X := by
+    have t := Real.log_le_log qpos qr
+    rw [Real.log_pow] at t; push_cast at t
+    linarith [Real.log_le_sub_one_of_pos (by linarith : 0<X)]
+  have dt := div q (Nat.pos_of_ne_zero (NeZero.ne q)) qn
+  have dn := div N hn le_rfl
+  have lg0 := Real.log_natCast_nonneg q
+  have amp : 0≤amplitude q := Real.sqrt_nonneg _
+  have bound : amplitude q ≤ 2*K*X^751 := by
+    apply le_of_pow_le_pow_left₀ (n:=4) (by decide) (by positivity)
+    rw [amplitude_pow]
+    calc
+      _ ≤ 2*(X^1000)^3*(K*X)^3 := by gcongr
+      _ = 2*K^3*X^3003 := by ring
+      _ ≤ 2^4*K^4*X^3004 := by gcongr <;> norm_num
+      _ = _ := by ring
+  have time : (∑ d ∈ D, ((hi d:ℝ)+q*(1+Real.log q)))≤1004*q*X^m*X := by
+    rw [sum_add_distrib,sum_const,nsmul_eq_mul]
+    have h := mul_le_mul card (mul_le_mul_of_nonneg_left (show 1+Real.log q≤1001*X by linarith)
+      (Nat.cast_nonneg (α:=ℝ) q)) (by positivity) (by positivity)
+    linarith only [total,h,mul_le_mul_of_nonneg_left xp (show 0≤(q:ℝ)*X^m by positivity)]
+  apply le_of_mul_le_mul_left _ qpos
+  calc
+    _ ≤ (N.divisors.card:ℝ)*(amplitude q*∑ d ∈ D, ((hi d:ℝ)+q*(1+Real.log q))) := by
+      simp only [mul_sum]; exact sum_le_sum fun d hd => screened_bound N _ _ hn _ (unit d hd)
+    _ ≤ (K*X)*(2*K*X^751*(1004*q*X^m*X)) := by
+      exact mul_le_mul dn (mul_le_mul bound time (sum_nonneg fun _ _ => by positivity)
+        (by positivity)) (mul_nonneg amp (sum_nonneg fun _ _ => by positivity)) (by positivity)
+    _ = _ := by ring
+
+#print axioms length_type_one
+
 /-- Power saving in the critical Type I range, with the original coprimality
 screen and arbitrary independent sharp subintervals in all short rows. -/
 theorem critical_screened_type_one_dyadic :
@@ -675,6 +734,36 @@ theorem critical_log_type_one_dyadic :
     _ = _ := by rw [← sum_mul,logStep_sum,mul_comm]
 
 #print axioms critical_log_type_one_dyadic
+
+theorem length_log_type_one (m : ℕ) :
+    ∃ C : ℝ, 0<C ∧ ∀ (N q B : ℕ) [NeZero q], 0<N → q≤N →
+    ∀ (D : Finset ℕ) (lo hi : ℕ → ℕ) (c : ℕ → ZMod q),
+    (∀ d ∈ D, IsUnit (c d)) → (∀ d ∈ D, hi d≤B) →
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    (D.card:ℝ)≤X^m → (∑ d ∈ D,(hi d:ℝ))≤3*q*X^m →
+    (∑ d ∈ D, ‖∑ n ∈ (Ioc (lo d) (hi d)).filter (fun n => n.Coprime N),
+      (Real.log n:ℂ)*inverseSample (c d) n‖)≤C*X^(m+753)*Real.log B := by
+  classical
+  obtain ⟨C,cp,plain⟩ := length_type_one m
+  refine ⟨C,cp,?_⟩
+  intro N q B inst hn qn D lo hi c unit cap X card total
+  let row (d j : ℕ) := screenedInverseSum N (max (lo d) j) (hi d) (c d)
+  have each (d : ℕ) (hd : d∈D) :
+      ‖∑ n ∈ (Ioc (lo d) (hi d)).filter (fun n => n.Coprime N),(Real.log n:ℂ)*inverseSample (c d) n‖≤
+      ∑ j ∈ range B,logStep j*‖row d j‖ := by
+    rw [log_parts N (lo d) (hi d) B (cap d hd)]
+    refine (norm_sum_le _ _).trans_eq ?_
+    simp only [row,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (logStep_nonneg _)]
+  calc
+    _ ≤ _ := sum_le_sum each
+    _ = ∑ j ∈ range B,logStep j*(∑ d ∈ D, ‖row d j‖) := by rw [sum_comm]; simp only [mul_sum]
+    _ ≤ ∑ j ∈ range B,logStep j*(C*X^(m+753)) := by
+      apply sum_le_sum; intro j _
+      exact mul_le_mul_of_nonneg_left (plain N q hn qn D (fun d => max (lo d) j) hi c unit card total)
+        (logStep_nonneg j)
+    _ = _ := by rw [← sum_mul,logStep_sum,mul_comm]
+
+#print axioms length_log_type_one
 
 theorem critical_log_type_one :
     ∃ C : ℝ, 0<C ∧ ∀ (N q B : ℕ) [NeZero q], 0<N → q≤N →
