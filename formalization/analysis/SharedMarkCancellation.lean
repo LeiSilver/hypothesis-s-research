@@ -188,19 +188,19 @@ private lemma split_outer {R Q k : ℕ} (kp : 0<k) :
   linarith only [all]
 
 private lemma critical_low_constants (X W : ℝ) (x2 : 2≤X) (wl : X^1999≤W) (wh : W≤X^2001) :
-    let R := ⌈X^999⌉₊
+    let R := ⌈X^995⌉₊
     let Q := ⌊2*X^1002⌋₊
     let B := ⌊2*W⌋₊
     R≤Q ∧ 1≤B ∧ 1≤W ∧ (2*W≤(B+1:ℕ) ∧ ((B+1:ℕ):ℝ)≤3*W) ∧
-    2*(2*Real.log B+Chebyshev.psi R+(Chebyshev.psi Q-Chebyshev.theta Q))≤20000*X^999 ∧
+    2*(2*Real.log B+Chebyshev.psi R+(Chebyshev.psi Q-Chebyshev.theta Q))≤20000*X^995 ∧
     X^999*Real.sqrt X≤Real.sqrt W := by
   intro R Q B
   have xp : 0<X := by linarith
   have x1 : 1≤X := by linarith
   have w1 := (one_le_pow₀ x1 (n:=1999)).trans wl
-  have rlo := Nat.le_ceil (X^999)
-  have ru : (R:ℝ)≤2*X^999 := (Nat.ceil_lt_add_one (pow_nonneg xp.le 999)).le.trans
-    (by linarith only [one_le_pow₀ x1 (n:=999)])
+  have rlo := Nat.le_ceil (X^995)
+  have ru : (R:ℝ)≤2*X^995 := (Nat.ceil_lt_add_one (pow_nonneg xp.le 995)).le.trans
+    (by linarith only [one_le_pow₀ x1 (n:=995)])
   have rq : R≤Q := Nat.le_floor (ru.trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ x1 (by decide)) (by norm_num)))
   have bb : 1≤B := Nat.le_floor (by push_cast; linarith)
   have boundB : (B:ℝ)≤X^2002 := (Nat.floor_le (by linarith : 0≤2*W)).trans
@@ -215,7 +215,7 @@ private lemma critical_low_constants (X W : ℝ) (x2 : 2≤X) (wl : X^1999≤W) 
     _ ≤ X^2*X^1002 := mul_le_mul_of_nonneg_right (by nlinarith only [x2,sq_nonneg (X-1)]) (pow_nonneg xp.le _)
     _ = _ := by ring)
   have sq := (Real.sqrt_le_iff.mpr ⟨pow_nonneg xp.le 502,qb⟩)
-  have rp : 0<R := by exact_mod_cast (pow_pos xp 999).trans_le rlo
+  have rp : 0<R := by exact_mod_cast (pow_pos xp 995).trans_le rlo
   have qp : 1≤Q := le_trans rp rq
   have lq := Real.log_le_log (by exact_mod_cast qp : 0<(Q:ℝ)) qb
   rw [← pow_mul,Real.log_pow] at lq
@@ -224,13 +224,13 @@ private lemma critical_low_constants (X W : ℝ) (x2 : 2≤X) (wl : X^1999≤W) 
     (Real.log_nonneg (by exact_mod_cast qp)) (by positivity))
   have root := (Real.le_sqrt (mul_nonneg (pow_nonneg xp.le 999) (Real.sqrt_nonneg X)) (by linarith : 0≤W)).mpr
     (show (X^999*Real.sqrt X)^2≤W by rw [mul_pow,Real.sq_sqrt xp.le]; convert wl using 1; ring)
-  have lin : X≤X^999 := by simpa using (pow_le_pow_right₀ x1 (by decide : 1≤999))
-  have pw : X^502*X≤X^999 := by rw [show X^502*X=X^503 by ring]; exact pow_le_pow_right₀ x1 (by decide)
+  have lin : X≤X^995 := by simpa using (pow_le_pow_right₀ x1 (by decide : 1≤995))
+  have pw : X^502*X≤X^995 := by rw [show X^502*X=X^503 by ring]; exact pow_le_pow_right₀ x1 (by decide)
   refine ⟨rq,bb,w1,⟨?_,?_⟩,?_,root⟩
   · exact_mod_cast (Nat.lt_floor_add_one (2*W)).le
   · push_cast; linarith only [Nat.floor_le (by linarith : 0≤2*W),w1]
   · push_cast at lb
-    nlinarith only [lb,xlog,psi,mul_le_mul_of_nonneg_right lg4 (pow_nonneg xp.le 999),loss,lin,pw,pow_nonneg xp.le 999]
+    nlinarith only [lb,xlog,psi,mul_le_mul_of_nonneg_right lg4 (pow_nonneg xp.le 995),loss,lin,pw,pow_nonneg xp.le 995]
 
 /-- Uniform cancellation of the full long von Mangoldt row after prescribing
 one divisor of the cofactor, including the critical two-class energy test. -/
@@ -238,21 +238,21 @@ theorem critical_long_divisible_mangoldt :
     ∃ C : ℝ, 0<C ∧ ∀ (N b : ℕ) [NeZero N] (W : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
     let Q := ⌊2*X^1002⌋₊
-    Even N → 2≤X → X^1999≤W → W≤X^2001 → 0<b → (b:ℝ)≤X^2 →
+    Even N → 2≤X → X^1999≤W → W≤X^2001 → 0<b → (b:ℝ)≤X^6 →
     ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
     MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
     ‖testedCofactorSum ⌊2*W⌋₊ W {b} u g (outerTail Q vonMangoldt)-
-     testedCofactorSum ⌊2*W⌋₊ W {b} v g (outerTail Q vonMangoldt)‖≤C*X^999 := by
+     testedCofactorSum ⌊2*W⌋₊ W {b} v g (outerTail Q vonMangoldt)‖≤C*X^995 := by
   obtain ⟨G,gp,grid⟩ := energy_prime_grid_absolute
   refine ⟨20000+G,by linarith,?_⟩
   intro N b inst W X Q even x2 wl wh bp bx u v hu hv g h hh prim left right unit
-  let R := ⌈X^999⌉₊
+  let R := ⌈X^995⌉₊
   let B := ⌊2*W⌋₊
   have xp : 0<X := by linarith
   have hn := Nat.pos_of_ne_zero (NeZero.ne N)
   have wp := (pow_pos xp 1999).trans_le wl
-  have rp : 0<R := by exact_mod_cast (pow_pos xp 999).trans_le (Nat.le_ceil _)
+  have rp : 0<R := by exact_mod_cast (pow_pos xp 995).trans_le (Nat.le_ceil _)
   obtain ⟨rq,bb,w1,edge,coeff,_⟩ := critical_low_constants X W x2 wl wh
   have low := (low_energy hn B R Q b bp bb W w1 edge u v hu hv g h hh prim right unit).trans coeff
   by_cases bc : b.Coprime N
@@ -272,7 +272,7 @@ theorem critical_long_divisible_mangoldt :
       apply eq_empty_iff_forall_notMem.mpr
       intro k hk
       exact bc ((ZMod.isUnit_iff_coprime b N).mp (isUnit_of_mul_isUnit_left ((mem_filter.mp hk).2 ▸ hz)))
-    simp [testedCofactorSum,empty u hu,empty v hv,B,mul_nonneg (show 0≤20000+G by linarith) (pow_nonneg xp.le 999)]
+    simp [testedCofactorSum,empty u hu,empty v hv,B,mul_nonneg (show 0≤20000+G by linarith) (pow_nonneg xp.le 995)]
 
 #print axioms critical_long_divisible_mangoldt
 
@@ -361,16 +361,16 @@ private lemma long_prime_grid {N Q b : ℕ} [NeZero N] (W : ℝ) (wp : 0<W) (qp 
   simp only [middle,divisibilitySum,eq,outerTail,ordinaryMark,sum_filter]
 
 /-- Each long ordinary-prime row cancels uniformly after prescribing any
-cofactor divisor up to X squared, even on the portion beyond the inverse-prime range. -/
+cofactor divisor up to X^6, even on the portion beyond the inverse-prime range. -/
 theorem critical_long_prime_grid :
     ∃ C : ℝ, 0<C ∧ ∀ (N b : ℕ) [NeZero N] (W : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
     let Q := ⌊2*X^1002⌋₊
-    Even N → 2≤X → X^1999≤W → W≤X^2001 → 0<b → (b:ℝ)≤X^2 →
+    Even N → 2≤X → X^1999≤W → W≤X^2001 → 0<b → (b:ℝ)≤X^6 →
     ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
     MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
-    ‖criticalPrimeGrid Q ⌊2*W⌋₊ b W u g-criticalPrimeGrid Q ⌊2*W⌋₊ b W v g‖/Real.sqrt W≤C*(X^999/Real.sqrt W) := by
+    ‖criticalPrimeGrid Q ⌊2*W⌋₊ b W u g-criticalPrimeGrid Q ⌊2*W⌋₊ b W v g‖/Real.sqrt W≤C*(X^995/Real.sqrt W) := by
   obtain ⟨G,gp,all⟩ := critical_long_divisible_mangoldt
   refine ⟨G+40000000,by linarith,?_⟩
   intro N b inst W X Q even x2 wl wh bp bx u v hu hv g h hh prim left right unit
@@ -384,12 +384,12 @@ theorem critical_long_prime_grid :
   have e (z : ZMod N) (hz : IsUnit z) := prime_loss_in_grid W bp z hz g h hh prim right unit x2 wl wh
   have height : Real.sqrt W≤X^1001 := (Real.sqrt_le_iff.mpr ⟨by positivity,
     wh.trans ((pow_le_pow_right₀ x1 (by decide : 2001≤2002)).trans_eq (by ring))⟩)
-  have ec (z : ZMod N) (hz : IsUnit z) : ‖A z-P z‖/Real.sqrt W≤20000000*(X^999/Real.sqrt W) := by
+  have ec (z : ZMod N) (hz : IsUnit z) : ‖A z-P z‖/Real.sqrt W≤20000000*(X^995/Real.sqrt W) := by
     refine (e z hz).trans ?_
     rw [←mul_div_assoc,←mul_div_assoc]
     apply (div_le_div_iff₀ (pow_pos xp _) (Real.sqrt_pos.mpr wp)).mpr
-    have room : Real.sqrt W≤X^999*X^107 := height.trans
-      ((pow_le_pow_right₀ x1 (by decide : 1001≤1106)).trans_eq (by ring))
+    have room : Real.sqrt W≤X^995*X^107 := height.trans
+      ((pow_le_pow_right₀ x1 (by decide : 1001≤1102)).trans_eq (by ring))
     nlinarith only [room]
   rw [long_prime_grid W wp qp bp u hu g left right,long_prime_grid W wp qp bp v hv g left right]
   change ‖P u-P v‖/_≤_
@@ -400,49 +400,112 @@ theorem critical_long_prime_grid :
   refine (div_le_div_of_nonneg_right tri (Real.sqrt_nonneg _)).trans ?_
   rw [add_div,add_div]
   change ‖A u-P u‖/_+‖A u-A v‖/_+‖A v-P v‖/_≤_
-  change ‖A u-A v‖≤G*X^999 at big
+  change ‖A u-A v‖≤G*X^995 at big
   have scaled := div_le_div_of_nonneg_right big (Real.sqrt_nonneg W)
   rw [mul_div_assoc] at scaled
   linarith only [scaled,ec u hu,ec v hv]
 
 #print axioms critical_long_prime_grid
 
-private lemma long_rough_rows :
-    ∃ C : ℝ, 0<C ∧ ∀ (N F n : ℕ) [NeZero N] (W : ℝ),
+private lemma shifted_long_grid :
+    ∃ C : ℝ, 0<C ∧ ∀ (N H b : ℕ) [NeZero N] (W : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
     let Q := ⌊2*X^1002⌋₊
-    Even N → 2≤X → X^1999≤W → W≤X^2001 → 0<F → 1<n → (n:ℝ)*F≤X^2 →
+    Even N → 2≤X → X^1999≤W → W≤X^2001 → Q≤H → (H:ℝ)≤2*X^1046 → (H=Q ∨ 8≤X) →
+    0<b → (b:ℝ)≤X^6 →
     ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
     MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
-    ‖roughDivisorGrid Q ⌊2*W⌋₊ F n W u g-roughDivisorGrid Q ⌊2*W⌋₊ F n W v g‖/Real.sqrt W≤F*(C*(X^999/Real.sqrt W)) := by
-  obtain ⟨C,cp,grid⟩ := critical_long_prime_grid
+    ‖criticalPrimeGrid H ⌊2*W⌋₊ b W u g-criticalPrimeGrid H ⌊2*W⌋₊ b W v g‖/Real.sqrt W≤C/(X^4*Real.sqrt X) := by
+  obtain ⟨C,cp,tail⟩ := critical_long_prime_grid
+  obtain ⟨M,mp,mid⟩ := middle_energy_prime_grid
+  refine ⟨C+M,by positivity,?_⟩
+  intro N H b inst W X Q even x2 wl wh qh cap alt bp bx u v hu hv g h hh prim left right unit
+  have x1 : 1≤X := by linarith
+  have xp : 0<X := by linarith
+  have wp := (pow_pos xp _).trans_le wl
+  have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
+  have nn : X^1000=(N:ℝ) := by dsimp [X]; rw [←Real.rpow_mul_natCast np.le]; norm_num
+  have ql : X^1002≤(Q:ℝ) := by
+    have up : 2*X^1002<(Q:ℝ)+1 := Nat.lt_floor_add_one _
+    linarith only [up,one_le_pow₀ x1 (n:=1002)]
+  have room : X^995*(X^4*Real.sqrt X)≤Real.sqrt W := by
+    rw [←mul_assoc,←pow_add]
+    exact (critical_low_constants X W x2 wl wh).2.2.2.2.2
+  have base := tail N b W even x2 wl wh bp bx u v hu hv g h hh prim left right unit
+  have sz := base.trans (show C*(X^995/Real.sqrt W)≤C/(X^4*Real.sqrt X) by
+    rw [←mul_div_assoc]
+    apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
+    rw [mul_assoc]; exact mul_le_mul_of_nonneg_left room cp.le)
+  rcases alt with eq|x8
+  · rw [eq]; exact sz.trans (div_le_div_of_nonneg_right (by linarith) (by positivity))
+  by_cases bc : b.Coprime N
+  · have e := mid N Q H b W even x8 wl wh ql qh cap bp bx bc u v hu hv g h hh prim left right unit
+    have period (R : ℕ) (qr : Q≤R) : criticalGridEnd N R b W=N := by
+      have rl := ql.trans (show (Q:ℝ)≤R by exact_mod_cast qr)
+      have bound : 2*W≤(R:ℝ)*b*N := calc
+        _ ≤ X*X^2001 := mul_le_mul x2 wh wp.le xp.le
+        _ = X^1002*N := by rw [←nn]; ring
+        _ ≤ _ := mul_le_mul_of_nonneg_right (rl.trans (le_mul_of_one_le_right (by positivity)
+          (by exact_mod_cast bp))) np.le
+      have pos := (show 0<2*W by positivity).trans_le bound
+      have ce : ⌈2*W/((R:ℝ)*b*N)⌉₊=1 :=
+        le_antisymm (Nat.ceil_le.mpr (by simpa using (div_le_one pos).mpr bound)) (Nat.ceil_pos.mpr (by positivity))
+      simp only [criticalGridEnd,ce,one_mul]
+    have hb : H≤⌊2*W⌋₊ := Nat.le_floor (cap.trans (mul_le_mul_of_nonneg_left
+      ((pow_le_pow_right₀ x1 (by decide : 1046≤1999)).trans wl) (by norm_num)))
+    have split (z : ZMod N) : criticalPrimeGrid Q ⌊2*W⌋₊ b W z g =
+        criticalPrimeGrid Q H b W z g+criticalPrimeGrid H ⌊2*W⌋₊ b W z g := by
+      simp only [criticalPrimeGrid,period Q le_rfl,period H qh,sum_filter]
+      exact (sum_Ioc_consecutive _ qh hb).symm
+    rw [split u,split v,add_sub_add_comm] at sz
+    rw [add_div]
+    apply le_trans _ (add_le_add sz e)
+    rw [←add_div]
+    apply div_le_div_of_nonneg_right _ (by positivity)
+    have tri (a b : ℂ) : ‖b‖≤‖a+b‖+‖a‖ := by
+      simpa using norm_sub_le (a+b) a
+    exact tri _ _
+  · rw [nonunit_grid H _ b W u g hu bc,nonunit_grid H _ b W v g hv bc,sub_self,norm_zero,zero_div]
+    positivity
+
+private lemma long_rough_rows :
+    ∃ C : ℝ, 0<C ∧ ∀ (N H F n : ℕ) [NeZero N] (W : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let Q := ⌊2*X^1002⌋₊
+    Even N → 2≤X → X^1999≤W → W≤X^2001 → Q≤H → (H:ℝ)≤2*X^1046 → (H=Q ∨ 8≤X) →
+    0<F → 1<n → (n:ℝ)*F≤X^6 →
+    ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
+    MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
+    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
+    ‖roughDivisorGrid H ⌊2*W⌋₊ F n W u g-roughDivisorGrid H ⌊2*W⌋₊ F n W v g‖/Real.sqrt W≤F*(C/(X^4*Real.sqrt X)) := by
+  obtain ⟨C,cp,grid⟩ := shifted_long_grid
   refine ⟨C,cp,?_⟩
-  intro N F n inst W X Q even x2 wl wh fp np nx u v hu hv g h hh prim left right unit
+  intro N H F n inst W X Q even x2 wl wh qh cap alt fp np nx u v hu hv g h hh prim left right unit
   have xp : 0<X := by linarith
   have wp := (pow_pos xp 1999).trans_le wl
   have qp : 0<Q := Nat.le_floor (by push_cast; linarith only [one_le_pow₀ (show 1≤X by linarith) (n:=1002)])
-  let A (d : ℕ) := criticalPrimeGrid Q ⌊2*W⌋₊ (n.lcm d) W u g-criticalPrimeGrid Q ⌊2*W⌋₊ (n.lcm d) W v g
-  have each (d) (hd : d∈F.divisors) : ‖(μ d:ℂ)*A d‖/Real.sqrt W≤C*(X^999/Real.sqrt W) := by
+  let A (d : ℕ) := criticalPrimeGrid H ⌊2*W⌋₊ (n.lcm d) W u g-criticalPrimeGrid H ⌊2*W⌋₊ (n.lcm d) W v g
+  have each (d) (hd : d∈F.divisors) : ‖(μ d:ℂ)*A d‖/Real.sqrt W≤C/(X^4*Real.sqrt X) := by
     have dp := Nat.pos_of_mem_divisors hd
     have bnd := (Nat.le_of_dvd (Nat.mul_pos (by omega : 0<n) dp)
       (Nat.lcm_dvd (dvd_mul_right n d) (dvd_mul_left d n))).trans
       (Nat.mul_le_mul_left n (Nat.le_of_dvd fp (Nat.dvd_of_mem_divisors hd)))
-    have row := grid N (n.lcm d) W even x2 wl wh (Nat.lcm_pos (by omega) dp)
+    have row := grid N H (n.lcm d) W even x2 wl wh qh cap alt (Nat.lcm_pos (by omega) dp)
       ((by exact_mod_cast bnd : (n.lcm d:ℝ)≤(n:ℝ)*F).trans nx) u v hu hv g h hh prim left right unit
     have mu : ‖(μ d:ℂ)‖≤1 := by rw [Complex.norm_intCast]; exact_mod_cast abs_moebius_le_one (n:=d)
     rw [norm_mul]
     exact (div_le_div_of_nonneg_right ((mul_le_mul_of_nonneg_right mu (norm_nonneg (A d))).trans_eq (one_mul _))
       (Real.sqrt_nonneg W)).trans row
-  rw [rough_divisor_expand n (by omega) u g fp qp wp (.inr np) left right,
-    rough_divisor_expand n (by omega) v g fp qp wp (.inr np) left right,← sum_sub_distrib]
+  rw [rough_divisor_expand n (by omega) u g fp (qp.trans_le qh) wp (.inr np) left right,
+    rough_divisor_expand n (by omega) v g fp (qp.trans_le qh) wp (.inr np) left right,← sum_sub_distrib]
   simp_rw [← mul_sub]
   have num : F.divisors.card≤F := by
     have sub : F.divisors⊆Icc 1 F := fun d hd => mem_Icc.mpr ⟨Nat.pos_of_mem_divisors hd,Nat.le_of_dvd fp (Nat.dvd_of_mem_divisors hd)⟩
     simpa using card_le_card sub
   calc
     _ ≤ (∑ d ∈ F.divisors,‖(μ d:ℂ)*A d‖)/Real.sqrt W := div_le_div_of_nonneg_right (norm_sum_le _ _) (Real.sqrt_nonneg _)
-    _ ≤ ∑ _d ∈ F.divisors,C*(X^999/Real.sqrt W) := by rw [sum_div]; exact sum_le_sum each
+    _ ≤ ∑ _d ∈ F.divisors,C/(X^4*Real.sqrt X) := by rw [sum_div]; exact sum_le_sum each
     _ ≤ _ := by simp only [sum_const,nsmul_eq_mul]; gcongr
 
 /-- The part of the original signed cofactor row where the input divides the
@@ -496,6 +559,49 @@ private lemma shared_expansion {N Q Z n : ℕ} {D W : ℝ} (u : ZMod N) (g : ℝ
       have pt := ht.trans_le (Nat.le_mul_of_pos_left t prime.pos)
       exact good ⟨ht,nt,((rough_primorial_iff _ _ pt).mpr rough).of_dvd_left (dvd_mul_left t p),row⟩
     simp [fail,fail']
+
+/-- The prescribed-divisor discrepancy above a moving prime threshold.
+The divisor range can pay for an entire Möbius sum of length X^4. -/
+theorem shifted_divisor_tail :
+    ∃ C : ℝ, 0<C ∧ ∀ (N H n : ℕ) [NeZero N] (W : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let Q := ⌊2*X^1002⌋₊
+    let Z := ⌊Real.log N/400000⌋₊
+    Even N → 8≤X → X^1999≤W → W≤X^2001 → Q≤H → (H:ℝ)≤2*X^1046 →
+    1<n → (n:ℝ)≤X^4 →
+    ∀ (u v : ZMod N), IsUnit u → IsUnit v → ∀ (g h : ℝ → ℂ),
+    MemLp h 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,h x) →
+    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖h x‖^2)≤1 →
+    ‖sharedPrimeTail H Z n 1 W u g-sharedPrimeTail H Z n 1 W v g‖/Real.sqrt W≤
+      X^((1:ℝ)/100)*(C/(X^4*Real.sqrt X)) := by
+  obtain ⟨C,cp,rows⟩ := long_rough_rows
+  refine ⟨C,cp,?_⟩
+  intro N H n inst W X Q Z even x8 wl wh qh cap np nx u v hu hv g h hh prim left right unit
+  have xp : 0<X := by linarith
+  have x1 : 1≤X := by linarith
+  have x2 : 2≤X := by linarith
+  let F := primorial Z
+  have fm := (mark_sieve_parameters N W x2 wl).1
+  change (F:ℝ)≤X^((1:ℝ)/100) at fm
+  have fb : (F:ℝ)≤X := fm.trans (by simpa using Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (1:ℝ)/100≤1))
+  have bound := (mul_le_mul nx fb (Nat.cast_nonneg _) (by positivity)).trans
+    ((show X^4*X=X^5 by ring).le.trans (pow_le_pow_right₀ x1 (by decide : 5≤6)))
+  have zq : Z≤H := by
+    apply le_trans _ qh
+    apply Nat.floor_mono
+    have pos : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
+    have scale : X^1000=(N:ℝ) := by dsimp only [X]; rw [←Real.rpow_mul_natCast pos.le]; norm_num
+    exact (show Real.log N/400000≤(N:ℝ) by linarith [Real.log_le_sub_one_of_pos pos]).trans
+      (scale.ge.trans (by linarith only [pow_le_pow_right₀ x1 (by decide : 1000≤1002),pow_nonneg xp.le 1002]))
+  have one (z : ZMod N) : sharedPrimeTail H Z n 1 W z g =
+      roughDivisorGrid H ⌊2*W⌋₊ F n W z g := by
+    rw [shared_expansion z g zq le_rfl]
+    simp [F]
+  rw [one,one]
+  exact (rows N H F n W even x2 wl wh qh cap (.inr x8) (primorial_pos _) np bound u v hu hv g h hh prim left right unit).trans
+    (mul_le_mul_of_nonneg_right fm (by positivity))
+
+#print axioms shifted_divisor_tail
 
 /-- The real cutoff expansion with a prescribed cofactor divisor. -/
 theorem shared_cutoff_divisors {N : ℕ} {Q Z a : ℕ} {D W : ℝ} (u : ZMod N) (g : ℝ → ℂ)
@@ -566,11 +672,27 @@ theorem critical_shared_prime_at_height :
       _ ≤ ((n:ℝ)*d)*F := mul_le_mul_of_nonneg_right (by exact_mod_cast maxb) (Nat.cast_nonneg _)
       _ ≤ ((n:ℝ)*D)*F := by gcongr
       _ ≤ _ := by rwa [mul_assoc]
-    have e := rows N F (n.lcm d) W even x2 wl wh (primorial_pos _) (by omega) bound u v hu hv g h hh prim left right unit
+    have x1 : 1≤X := by linarith
+    have qc := (Nat.floor_le (show 0≤2*X^1002 by positivity)).trans
+      (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ x1 (by decide : 1002≤1046)) (by norm_num))
+    have e := rows N Q F (n.lcm d) W even x2 wl wh le_rfl qc (.inl rfl) (primorial_pos _)
+      (by omega) (bound.trans (pow_le_pow_right₀ x1 (by decide : 2≤6))) u v hu hv g h hh prim left right unit
+    have wp := (pow_pos xp 1999).trans_le wl
+    have gain : C/(X^4*Real.sqrt X)≤C*(X^999/Real.sqrt W) := by
+      rw [←mul_div_assoc]
+      apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
+      rw [mul_assoc]
+      apply mul_le_mul_of_nonneg_left _ cp.le
+      have root : Real.sqrt W≤X^1001 := Real.sqrt_le_iff.mpr ⟨by positivity,
+        wh.trans ((pow_le_pow_right₀ x1 (by decide : 2001≤2002)).trans_eq (by ring))⟩
+      rw [←mul_assoc,←pow_add]
+      exact root.trans ((pow_le_pow_right₀ x1 (by decide : 1001≤1003)).trans
+        (le_mul_of_one_le_right (by positivity) (Real.one_le_sqrt.mpr x1)))
+    have e' := e.trans (mul_le_mul_of_nonneg_left gain (Nat.cast_nonneg F))
     have mu : ‖(μ d:ℂ)‖≤1 := by rw [Complex.norm_intCast]; exact_mod_cast abs_moebius_le_one (n:=d)
     rw [norm_mul]
     exact (div_le_div_of_nonneg_right ((mul_le_mul_of_nonneg_right mu (norm_nonneg _)).trans_eq (one_mul _))
-      (Real.sqrt_nonneg _)).trans e
+      (Real.sqrt_nonneg _)).trans e'
   rw [shared_expansion u g zq d1,shared_expansion v g zq d1,← sum_sub_distrib]; simp_rw [← mul_sub]
   calc
     _ ≤ (∑ d ∈ Icc 1 ⌊D⌋₊,‖(μ d:ℂ)*(H d u-H d v)‖)/Real.sqrt W := div_le_div_of_nonneg_right (norm_sum_le _ _) (Real.sqrt_nonneg _)

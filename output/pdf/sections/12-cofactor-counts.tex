@@ -4207,6 +4207,122 @@ Since $0<das+ebt<(da+eb)X^{937}\le N$, the negative sign is
 impossible and the positive sign gives equality over the integers.
 \end{proof}
 
-The prime tail above $\lfloor2X^{1064}\rfloor$ still requires
-cancellation at zero twist. The noncritical mixed heights and the
-ordinary-prime form $P_N(A)$ also remain open.
+\begin{proposition}[Simultaneous prime and cofactor cutoffs]
+\label[proposition]{prop:joint-cutoffs}
+Use $N,X,r,W,Z,Q$ and the energy tests of \cref{prop:wide-prime-band}.
+For an integer $Q\le H\le2X^{1046}$ and real $1\le D\le X^4$, let
+$S^{(H,D)}$ be $S_{H,\lfloor2W\rfloor}$ there, with cutoff $D$
+in both $t>D$ and $U_D(t)$. Write $\Delta$ for the difference between
+two arbitrary unit classes with the same test. Let $A_{H,n}$ be
+$S^{(H,1)}$ restricted to $n\mid t$. Uniformly for integers $1<n\le X^4$,
+\[
+ \frac{|\Delta A_{H,n}|}{\sqrt W}\ll\frac{r}{X^4\sqrt X},
+ \qquad
+ \frac{|\Delta S^{(H,D)}-\Delta S^{(H,1)}|}{\sqrt W}\ll r^{-49}.
+\]
+
+Write $\mathcal J_W^{(H,D)}$ for the norm of
+\cref{prop:critical-packet-variance} formed from $S^{(H,D)}$.
+For all sufficiently large even $N$, take any set of critical heights
+$W_j=2^{j/2}$ with nonnegative integer indices. At each height choose
+any subset of the positive labels up to $2(\log N)^2(\log\log N)^4$,
+coefficients $|c_{j,n}|\le1$ and two unit classes per label.
+Choose $H_j$ as above and $1\le D_j,V_j\le X^4$ independently. Then
+\begin{align*}
+ \sum_j\left|\mathcal J_{W_j}^{(H_j,D_j)}(c_j)
+        -\mathcal J_{W_j}^{(H_j,1)}(c_j)\right|&\ll r^{-47},\\
+ \sum_j\left|\mathcal J_{W_j}^{(Q,D_j)}(c_j)
+        -\mathcal J_{W_j}^{(H_j,V_j)}(c_j)\right|&\ll r^{-46}.
+\end{align*}
+At $H_j=\lfloor2X^{1046}\rfloor$ and $V_j=X^4$, every record
+$(p,t)$ in the resulting tail satisfies
+\[
+ 2N^{1.046}<p<2N^{1.997},\qquad N^{0.004}<t<N^{0.955}.
+\]
+\end{proposition}
+
+\begin{proof}
+We need two versions of the inverse estimate
+\eqref{eq:critical-prime-inverse} for $q\mid N$, $q\ge X^{920}$.
+For each triple
+\[
+ (m,u,e)=(202,1002,952)\quad\text{or}\quad(229,1046,978)
+\]
+use the proof of \cref{prop:split-short} with Vaughan cutoff
+$\lfloor X^m\rfloor$ and upper endpoint $U\le2X^u$.
+The harmonic bound still holds since $X^{1065}X^9\le qX^m$.
+Type~I costs $O(X^{m+754})$ including logarithms. In Type~II we
+still have $KM\le4X^{766}$ with $T_0=\lceil X^{766}\rceil$, and
+$q\le MX^{1000-m}$. Thus
+\[
+ qJ\ll M^3X^{1001-m},\qquad
+ V^3qJ\ll X^{1001-m+3u}\le X^{4e}.
+\]
+The primes below the cube of the cutoff and the proper prime powers
+cost $O(X^{3m+1}+X^{534})$. Including the same losses for clipping,
+blocks and coefficients gives $O(X^{e+5})$ on every interval.
+For $(h,N)\le X^{80}$ reduction to the conductor and partial summation
+therefore give tested bounds $O(X^{957})$ and $O(X^{983})$, respectively.
+
+Prescribe $b\mid t$ with $1\le b\le X^6$ and allow all positive $t$
+before sieving. A nonunit $b$ gives empty rows. First take
+$R=\lceil X^{995}\rceil$ and $U=Q$. Use the six shifts of
+\cref{prop:critical-mark-cutoff} with $K=\lceil X^{971}\rceil$ and
+$E=\lceil2W/(RbN)\rceil$ periods in the index $t/b$. Here $Eb\le3X^6$.
+The argument of $g$ moves by at most $6KUb/W\le24b/X^{26}\le1$,
+so its value changes by at most $5b/X^{13}$. The shift cost is
+$O(UEb/X^{13})=O(X^{995})$. Since $N/K\le X^{29}$ and
+$N/(KX^{80})\le X^{-51}$, the Fourier cost after cancellation of
+the constant mode is
+\[
+ \ll E X^{29}(X^{957}+X^{-204}U)\ll X^{992}.
+\]
+For $p>Q$ use the complement argument of
+\cref{prop:shared-row-cancellation}. In the identity for the marks
+of $bk$, subtract the Mangoldt divisors up to $Q$ from $\log k$.
+After setting aside the primes in $(R,Q]$ just estimated, the
+remaining prefix discrepancy is
+\[
+ \ll \log(2W)+\psi(R)+\psi(Q)-\vartheta(Q)\ll X^{995}.
+\]
+Partial summation preserves this bound. Replacing the long Mangoldt
+marks by primes costs $O(X^{-107}\sqrt W)=O(X^{995})$.
+Thus the normalized difference above $Q$ is
+$O(X^{995}/\sqrt W)=O(1/(X^4\sqrt X))$.
+
+To move from $Q$ to $H$, cut $(Q,H]$ as in \cref{prop:split-short}
+into at most 63 intervals $(R,U]$ with $R\ge X^{1002}$ and $U\le2XR$.
+In the twelve shifts of \cref{prop:short-spectrum} take
+\[
+ L=W/(Rb)\ge X^{946},\quad T=\lceil2L\rceil\le N,\quad
+ K=\lceil L/X^{12}\rceil\ge X^{934}.
+\]
+Now $T/K\le3X^{12}$ and $N/(KX^{80})\le X^{-9}$.
+The Fourier cost is $\ll X^{12}(X^{983}+X^{-90}U)\ll X^{995}$.
+The argument of $g$ moves by at most $12KUb/W\le48X^{-11}$,
+so its value changes by at most $8/(X^5\sqrt X)$. As in
+\cref{prop:wide-prime-band}, each class has at most $2W/N+1$
+samples that can move, by injectivity of the product on these samples.
+Using $\log U\ll\sqrt X$ and $\sqrt W/N\le\sqrt X$ gives normalized
+shift cost $O(1/(X^4\sqrt X))$. This proves the same normalized
+bound above $H$ for every prescribed $b$.
+
+For $n>1$, the condition $n\mid t$ forces $t>1$. Expand the sieve
+over $d\mid F$ with $F=\prod_{\ell\le Z,\ \ell\ {\rm prime}}\ell\le r$.
+Each prescribed divisor $b=[n,d]$ is at most $X^4r\le X^6$,
+giving the estimate for $\Delta A_{H,n}$. We have the exact identity
+\[
+ S^{(H,D)}=\sum_{n\le D}\mu(n)A_{H,n}
+\]
+since $U_D(t)=0$ for $1<t\le D$. Summing over $n>1$ costs
+$O(r/\sqrt X)=O(r^{-49})$. The reverse triangle inequality for
+the two suprema, at most $r$ labels and $O(r)$ heights give the
+first norm estimate. Apply it at both $Q$ and $H_j$, using
+\cref{prop:split-short} at cofactor cutoff one between them.
+This gives the second estimate. The support bounds follow from
+$p>2X^{1046}$, $t>X^4$ and $pt\le2W\le2X^{2001}$.
+\end{proof}
+
+Cancellation at zero twist in this remaining range is open.
+The noncritical mixed heights and the ordinary-prime form $P_N(A)$
+also remain open.

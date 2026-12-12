@@ -16,6 +16,8 @@ In the critical window $N^{1.999}\le W\le N^{2.001}$, Proposition 12.80 replaces
 
 Propositions 12.82–12.85 prove cancellation at zero twist on $2N^{1.002}<p\le 2N^{1.064}$. Moving the lower prime cutoff anywhere in this interval costs $O(N^{-0.00046})$ in total norm error over the critical heights. Proposition 12.85 treats part of the short Vaughan convolution as a bilinear sum. Beyond $2N^{1.064}$ every remaining cofactor is below $N^{0.937}$. Corollary 12.86 gives an exact criterion for two dilated prime frequencies to coincide in this tail. Cancellation of the tail at zero twist remains open. [Proof, pp. 220–221](output/pdf/hypothesis_s_paper.pdf#page=220) · [Inverse sums](formalization/analysis/PrimeInverse.lean) · [Norm comparison and frequencies](formalization/analysis/WidePrimeBand.lean)
 
+Proposition 12.87 lets us change both the prime cutoff and the Möbius weight at the same total cost $O(N^{-0.00046})$. Taking the prime cutoff $2N^{1.046}$ and the cofactor cutoff $N^{0.004}$ leaves only $2N^{1.046}<p<2N^{1.997}$ and $N^{0.004}<t<N^{0.955}$. The new weight is $U_{N^{0.004}}(t)$ throughout this range. The larger prime cutoff in Proposition 12.85 applies with the smaller cofactor cutoff. [Proof, pp. 221–223](output/pdf/hypothesis_s_paper.pdf#page=221) · [Divisor estimates](formalization/analysis/SharedMarkCancellation.lean) · [Both cutoffs](formalization/analysis/WidePrimeBand.lean)
+
 A concrete consequence of S is equation (3.6) of Theorem 3.2. For each fixed $0<a<b$, the count of prime pairs $(p,p+N)$ with $aN<p<bN$ must be asymptotic to $(b-a)N\mathfrak S(N)/(\log N)^2$ through **all** even $N$.
 
 ## Checking the evidence

@@ -117,7 +117,7 @@ theorem rough_divisor_expand (d₀ : ℕ) (d₀p : 0<d₀) {N R U F : ℕ} [NeZe
 
 #print axioms rough_divisor_expand
 
-private lemma nonunit_grid {N : ℕ} (R U d : ℕ) (W : ℝ) (u : ZMod N) (g : ℝ → ℂ)
+lemma nonunit_grid {N : ℕ} (R U d : ℕ) (W : ℝ) (u : ZMod N) (g : ℝ → ℂ)
     (hu : IsUnit u) (bad : ¬d.Coprime N) : criticalPrimeGrid R U d W u g=0 := by
   unfold criticalPrimeGrid
   apply sum_eq_zero; intro p _
@@ -127,6 +127,8 @@ private lemma nonunit_grid {N : ℕ} (R U d : ℕ) (W : ℝ) (u : ZMod N) (g : �
     rw [← eq] at hu
     exact bad ((ZMod.isUnit_iff_coprime _ _).mp (isUnit_of_mul_isUnit_left (isUnit_of_mul_isUnit_left hu)))
   rw [empty,sum_empty,mul_zero]
+
+#print axioms nonunit_grid
 
 /-- The second alternative starts above the modulus so one cofactor
 period suffices for all the prescribed divisors. -/

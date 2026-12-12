@@ -346,6 +346,25 @@ theorem wide_tested_prime_frequency :
 
 #print axioms wide_tested_prime_frequency
 
+private lemma direct_tested_frequency (u e : ℕ)
+    (base : ∃ C : ℝ, 0<C ∧ ∀ (N q L U : ℕ) [NeZero q], 0<N → q∣N → L≤U →
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    2≤X → X^920≤q → (U:ℝ)≤2*X^u → ∀ a : ZMod q, IsUnit a →
+    ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
+      (Real.log p:ℂ)*ZMod.stdAddChar (a*(p:ZMod q)⁻¹)‖ ≤ C*X^e) :
+    ∃ C : ℝ, 0<C ∧ ∀ (N L U h : ℕ) [NeZero N],
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    2≤X → ((N.gcd h:ℕ):ℝ)≤X^80 → (U:ℝ)≤2*X^u → ∀ b : ZMod N, IsUnit b →
+    ∀ (g v : ℝ → ℂ), MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
+    (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 → ∀ s : ℝ, 0≤s →
+    ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
+      g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹)))‖≤C*X^e := by
+  obtain ⟨C,cp,short⟩ := reduced_prime_frequency u e base
+  have pre := tested_from_prefixes (fun _ => True) 80 u e
+    ⟨C,cp,fun N L U h inst lu _ => short N L U h lu⟩
+  obtain ⟨C',cp',result⟩ := pre
+  exact ⟨C',cp',fun N L U h inst => result N L U h trivial⟩
+
 /-- Energy testing on the longer interval without lifting the modulus. -/
 theorem extended_tested_prime_frequency :
     ∃ C : ℝ, 0<C ∧ ∀ (N L U h : ℕ) [NeZero N],
@@ -354,13 +373,35 @@ theorem extended_tested_prime_frequency :
     ∀ (g v : ℝ → ℂ), MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
     (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 → ∀ s : ℝ, 0≤s →
     ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
-      g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹)))‖≤C*X^995 := by
-  obtain ⟨C,cp,short⟩ := reduced_prime_frequency 1064 995 long_prime_inverse
-  have pre := tested_from_prefixes (fun _ => True) 80 1064 995
-    ⟨C,cp,fun N L U h inst lu _ => short N L U h lu⟩
-  obtain ⟨C',cp',result⟩ := pre
-  exact ⟨C',cp',fun N L U h inst => result N L U h trivial⟩
+      g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹)))‖≤C*X^995 :=
+  direct_tested_frequency 1064 995 long_prime_inverse
 
 #print axioms extended_tested_prime_frequency
+
+/-- Energy testing on the longer interval without lifting the modulus. -/
+theorem inner_tested_prime_frequency :
+    ∃ C : ℝ, 0<C ∧ ∀ (N L U h : ℕ) [NeZero N],
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    2≤X → ((N.gcd h:ℕ):ℝ)≤X^80 → (U:ℝ)≤2*X^1002 → ∀ b : ZMod N, IsUnit b →
+    ∀ (g v : ℝ → ℂ), MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
+    (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 → ∀ s : ℝ, 0≤s →
+    ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
+      g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹)))‖≤C*X^957 :=
+  direct_tested_frequency 1002 957 inner_prime_inverse
+
+#print axioms inner_tested_prime_frequency
+
+/-- Energy testing on the longer interval without lifting the modulus. -/
+theorem middle_tested_prime_frequency :
+    ∃ C : ℝ, 0<C ∧ ∀ (N L U h : ℕ) [NeZero N],
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    2≤X → ((N.gcd h:ℕ):ℝ)≤X^80 → (U:ℝ)≤2*X^1046 → ∀ b : ZMod N, IsUnit b →
+    ∀ (g v : ℝ → ℂ), MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
+    (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 → ∀ s : ℝ, 0≤s →
+    ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
+      g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹)))‖≤C*X^983 :=
+  direct_tested_frequency 1046 983 middle_prime_inverse
+
+#print axioms middle_tested_prime_frequency
 
 end HypothesisS

@@ -375,30 +375,20 @@ private lemma averaged_class_cost :
     ∀ (g v : ℝ → ℂ), MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
     (∀ x, 2≤x → g x=0) → (∫ x,‖v x‖^2)≤1 →
     ‖averagedAt 6 R U (E*N) K s a g-averagedAt 6 R U (E*N) K s b g‖ ≤
-      2*E*((N:ℝ)/K*(C*X^983)+((N:ℝ)/(K*X^18))^4*(N/K)*(6*(U:ℝ))) := by
-  classical
-  obtain ⟨C₀,c₀,short⟩ := critical_tested_prime_frequency
-  obtain ⟨C₁,c₁,long⟩ := stretched_tested_prime_frequency
-  let C := C₀+C₁
-  have cp : 0<C := add_pos c₀ c₁
+      2*E*((N:ℝ)/K*(C*X^957)+((N:ℝ)/(K*X^80))^4*(N/K)*(6*(U:ℝ))) := by
+
+  obtain ⟨C,cp,freq⟩ := inner_tested_prime_frequency
   refine ⟨C,cp,?_⟩
   intro N R U E K inst kp kn X x2 uX s sn a b ua ub g v hv prim supp unit
   have xp : 0<X := by linarith
-  let amp := C*X^983
-  apply spectrum_cost R U E K 4 kp kn (X^18) amp s (by positivity) (by dsimp [amp]; positivity)
+  have cap : (U:ℝ)≤2*X^1002 := uX.elim
+    (fun sm => sm.trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith : 1≤X)
+      (by decide : 1001≤1002)) (by norm_num))) And.right
+  apply spectrum_cost R U E K 4 kp kn (X^80) (C*X^957) s (by positivity) (by positivity)
     sn a b ua ub g v hv prim supp unit
   intro h z hz hh t
-  have ts : 0≤(t:ℝ)*s := mul_nonneg (Nat.cast_nonneg _) sn
-  have x1 : 1≤X := by linarith
-  rcases uX with small | ⟨even,large⟩
-  · have bd := short N R U h.val x2 (hh.trans (pow_le_pow_right₀ x1 (by decide : 18≤80)))
-      small z hz g v hv prim supp unit (t*s) ts
-    have growth : C₀*X^982≤amp := mul_le_mul (by dsimp [C]; linarith : C₀≤C)
-      (pow_le_pow_right₀ x1 (by decide : 982≤983)) (pow_nonneg xp.le _) cp.le
-    simpa only [primeMode,primeBand,ZMod.natCast_zmod_val] using bd.trans growth
-  · have bd := long N R U h.val even x2 hh large z hz g v hv prim supp unit (t*s) ts
-    have growth : C₁*X^983≤amp := mul_le_mul_of_nonneg_right (by dsimp [C]; linarith : C₁≤C) (pow_nonneg xp.le _)
-    simpa only [primeMode,primeBand,ZMod.natCast_zmod_val] using bd.trans growth
+  have e := freq N R U h.val x2 hh cap z hz g v hv prim supp unit (t*s) (by positivity)
+  simpa only [primeMode,primeBand,ZMod.natCast_zmod_val] using e
 
 /-- A multiple of the modulus beyond the support of every cofactor row. -/
 noncomputable abbrev criticalGridEnd (N R b : ℕ) (W : ℝ) :=
@@ -433,12 +423,12 @@ prime band, including the part above the original mark cutoff. -/
 theorem energy_prime_grid_absolute :
     ∃ C : ℝ, 0<C ∧ ∀ (N R U b : ℕ) [NeZero N] (W : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
-    2≤X → X^1999≤W → W≤X^2001 → X^999≤R → R≤U →
-    InCriticalPrimeRange N U X → 0<b → (b:ℝ)≤X^2 → b.Coprime N →
+    2≤X → X^1999≤W → W≤X^2001 → X^995≤R → R≤U →
+    InCriticalPrimeRange N U X → 0<b → (b:ℝ)≤X^6 → b.Coprime N →
     ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
     MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
-    ‖criticalPrimeGrid R U b W a g-criticalPrimeGrid R U b W z g‖ ≤ C*X^999 := by
+    ‖criticalPrimeGrid R U b W a g-criticalPrimeGrid R U b W z g‖ ≤ C*X^995 := by
   obtain ⟨C,cp,main⟩ := averaged_class_cost
   let C' := 6*(C+12)+180
   refine ⟨C',by dsimp [C']; linarith,?_⟩
@@ -451,40 +441,40 @@ theorem energy_prime_grid_absolute :
   have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
   have eqN : X^1000=(N:ℝ) := by dsimp only [X]; rw [← Real.rpow_mul_natCast (Nat.cast_nonneg _)]; norm_num
   have wp := (pow_pos xp 1999).trans_le wlo
-  have rp := (pow_pos xp 999).trans_le rlo
+  have rp := (pow_pos xp 995).trans_le rlo
   have br : (1:ℝ)≤b := by exact_mod_cast bp
   have bpos : 0<(b:ℝ) := by exact_mod_cast bp
   let s := (b:ℝ)/W
   have sp : 0<s := div_pos bpos wp
-  let K := ⌈X^987⌉₊
-  have kl : X^987≤(K:ℝ) := Nat.le_ceil _
-  have kp : 0<K := by exact_mod_cast (pow_pos xp 987).trans_le kl
+  let K := ⌈X^971⌉₊
+  have kl : X^971≤(K:ℝ) := Nat.le_ceil _
+  have kp : 0<K := by exact_mod_cast (pow_pos xp 971).trans_le kl
   have kr : 0<(K:ℝ) := by exact_mod_cast kp
-  have kh : (K:ℝ)≤2*X^987 := by
-    have hh := Nat.ceil_lt_add_one (pow_nonneg xn 987)
-    linarith [one_le_pow₀ x1 (n:=987)]
+  have kh : (K:ℝ)≤2*X^971 := by
+    have hh := Nat.ceil_lt_add_one (pow_nonneg xn 971)
+    linarith [one_le_pow₀ x1 (n:=971)]
   have kn : K≤N := by
-    have keep : 2*X^987≤X^988 := (mul_le_mul_of_nonneg_right x2 (pow_nonneg xn _)).trans_eq (by ring)
-    exact_mod_cast kh.trans (keep.trans ((pow_le_pow_right₀ x1 (by decide : 988≤1000)).trans_eq eqN))
+    have keep : 2*X^971≤X^972 := (mul_le_mul_of_nonneg_right x2 (pow_nonneg xn _)).trans_eq (by ring)
+    exact_mod_cast kh.trans (keep.trans ((pow_le_pow_right₀ x1 (by decide : 972≤1000)).trans_eq eqN))
   let E := ⌈2*W/((R:ℝ)*b*N)⌉₊
   have den : 0<(R:ℝ)*b*N := by positivity
   have lim : 2*W/((R:ℝ)*b*N)≤(E:ℝ) := Nat.le_ceil _
   have edge : 2≤(R:ℝ)*(E*N)*s := by
     have h := (div_le_iff₀ den).mp lim
     dsimp only [s]; field_simp; linarith only [h]
-  have period_cost : (E:ℝ)*b≤3*X^2 := by
+  have period_cost : (E:ℝ)*b≤3*X^6 := by
     have h := Nat.ceil_lt_add_one (show 0≤2*W/((R:ℝ)*b*N) by positivity)
     have h' := mul_le_mul_of_nonneg_right h.le bpos.le
     have cancel : (2*W/((R:ℝ)*b*N)+1)*b=2*W/((R:ℝ)*N)+b := by field_simp
-    have ratio : 2*W/((R:ℝ)*N)≤2*X^2 := by
+    have ratio : 2*W/((R:ℝ)*N)≤2*X^6 := by
       apply (div_le_iff₀ (mul_pos rp np)).mpr
       calc
         _ ≤ 2*X^2001 := by linarith
-        _ = 2*X^2*(X^999*N) := by rw [← eqN]; ring
+        _ = 2*X^6*(X^995*N) := by rw [← eqN]; ring
         _ ≤ _ := by gcongr
     rw [cancel] at h'
     linarith only [h',ratio,bX]
-  have periods : (E:ℝ)≤3*X^2 := (le_mul_of_one_le_right (Nat.cast_nonneg E) br).trans period_cost
+  have periods : (E:ℝ)≤3*X^6 := (le_mul_of_one_le_right (Nat.cast_nonneg E) br).trans period_cost
   have mesh : (U:ℝ)*s≤2*b/X^997 := by
     dsimp only [s]; rw [← mul_div_assoc]
     apply (div_le_div_iff₀ wp (pow_pos xp _)).mpr
@@ -492,36 +482,36 @@ theorem energy_prime_grid_absolute :
       _ ≤ (2*X^1002*b)*X^997 := by gcongr
       _ = (2*b)*X^1999 := by ring
       _ ≤ _ := by gcongr
-  let A := 5*b/X^5
+  let A := 5*b/X^13
   have an : 0≤A := by dsimp [A]; positivity
-  have six : 6*(K:ℝ)*(U*s)≤24*b/X^10 := by
+  have six : 6*(K:ℝ)*(U*s)≤24*b/X^26 := by
     have h := mul_le_mul (mul_le_mul_of_nonneg_left kh (by norm_num : (0:ℝ)≤6)) mesh
       (mul_nonneg (Nat.cast_nonneg U) sp.le) (by positivity)
     exact h.trans_eq (by field_simp; ring)
   have low : 6*(K:ℝ)*(U*s)≤1 := by
-    apply six.trans; apply (div_le_one (pow_pos xp 10)).mpr
-    have h := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤2) x2 8
+    apply six.trans; apply (div_le_one (pow_pos xp 26)).mpr
+    have h := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤2) x2 20
     norm_num at h
     exact (mul_le_mul_of_nonneg_left bX (by norm_num : (0:ℝ)≤24)).trans
-      ((mul_le_mul_of_nonneg_right (by linarith : 24≤X^8) (sq_nonneg X)).trans_eq (by ring))
+      ((mul_le_mul_of_nonneg_right (by linarith : 24≤X^20) (pow_nonneg xp.le 6)).trans_eq (by ring))
   have step : 6*(K:ℝ)*(U*s)≤A^2 := six.trans (by
     dsimp only [A]; rw [div_pow,← pow_mul]
     apply div_le_div_of_nonneg_right _ (pow_nonneg xn _)
     nlinarith only [br,mul_le_mul_of_nonneg_right br bpos.le])
-  have nk : (N:ℝ)/K≤X^13 := by
+  have nk : (N:ℝ)/K≤X^29 := by
     apply (div_le_iff₀ kr).mpr; rw [← eqN]
-    exact (show X^1000=X^13*X^987 by ring).le.trans (mul_le_mul_of_nonneg_left kl (pow_nonneg xn _))
-  have ratio : (N:ℝ)/(K*X^18)≤1/X^5 := by
-    rw [← div_div]; apply (div_le_div_iff₀ (pow_pos xp 18) (pow_pos xp 5)).mpr
+    exact (show X^1000=X^29*X^971 by ring).le.trans (mul_le_mul_of_nonneg_left kl (pow_nonneg xn _))
+  have ratio : (N:ℝ)/(K*X^80)≤1/X^51 := by
+    rw [← div_div]; apply (div_le_div_iff₀ (pow_pos xp 80) (pow_pos xp 51)).mpr
     exact (mul_le_mul_of_nonneg_right nk (pow_nonneg xn _)).trans_eq (by ring)
-  have bad : ((N:ℝ)/(K*X^18))^4*(N/K)≤1/X^7 := by
+  have bad : ((N:ℝ)/(K*X^80))^4*(N/K)≤1/X^175 := by
     have h := mul_le_mul (pow_le_pow_left₀ (by positivity) ratio 4) nk (by positivity) (by positivity)
     exact h.trans_eq (by field_simp)
   let f (u : ZMod N) := primeRowAt R U (E*N) s (u*(b:ZMod N)⁻¹) g
   let sm (u : ZMod N) := averagedAt 6 R U (E*N) K s (u*(b:ZMod N)⁻¹) g
-  have cost (u : ZMod N) : ‖sm u-f u‖≤90*X^999 := by
+  have cost (u : ZMod N) : ‖sm u-f u‖≤90*X^995 := by
     have e := row_shift_cost R U E K kp s A sp.le an low edge step g v hv prim unit left right (u*(b:ZMod N)⁻¹)
-    have eb : (E:ℝ)*A≤15*X^2/X^5 := by
+    have eb : (E:ℝ)*A≤15*X^6/X^13 := by
       dsimp only [A]; rw [← mul_div_assoc]
       apply div_le_div_of_nonneg_right _ (pow_nonneg xn _)
       linarith only [period_cost]
@@ -530,17 +520,17 @@ theorem energy_prime_grid_absolute :
   have invb : IsUnit (b:ZMod N)⁻¹ := by
     obtain ⟨r,rval⟩ := (ZMod.isUnit_iff_coprime _ _).mpr bc
     rw [← rval,ZMod.inv_coe_unit]; exact (r⁻¹).isUnit
-  have avg : ‖sm a-sm z‖≤6*(C+12)*X^999 := by
+  have avg : ‖sm a-sm z‖≤6*(C+12)*X^995 := by
     have e := main N R U E K kp kn x2 uX s sp.le _ _ (ua.mul invb) (uz.mul invb) g v hv prim right unit
     have h := mul_le_mul bad (show 6*(U:ℝ)≤12*X^1002 by linarith only [cap]) (by positivity) (by positivity)
-    have k := mul_le_mul_of_nonneg_right nk (by positivity : 0≤C*X^983)
+    have k := mul_le_mul_of_nonneg_right nk (by positivity : 0≤C*X^957)
     have ext := mul_le_mul (mul_le_mul_of_nonneg_left periods (by norm_num : (0:ℝ)≤2)) (add_le_add k h) (by positivity) (by positivity)
     refine e.trans (ext.trans ?_)
     calc
-      _ = 6*C*X^998+72*X^997 := by field_simp; ring
-      _ ≤ 6*C*X^999+72*X^999 := by gcongr <;> norm_num
+      _ = 6*C*X^992+72*X^833 := by field_simp; ring
+      _ ≤ 6*C*X^995+72*X^995 := by gcongr <;> norm_num
       _ = _ := by ring
-  have total : ‖f a-f z‖≤C'*X^999 := by
+  have total : ‖f a-f z‖≤C'*X^995 := by
     calc
       _ ≤ ‖f a-sm a‖+‖sm a-sm z‖+‖sm z-f z‖ := by
         have h := (norm_sub_le_norm_sub_add_norm_sub (f a) (sm a) (f z))
@@ -566,7 +556,10 @@ theorem energy_prime_grid_of_range :
   intro N R U b inst W X x2 wlo whi rlo ru cap bp bx bc a z ua uz g v hv prim left right unit
   have xp : 0<X := by linarith
   have wp := (pow_pos xp 1999).trans_le wlo
-  have base := grid N R U b W x2 wlo whi rlo ru cap bp (bx.trans (by nlinarith [sq_nonneg (X-1)])) bc a z ua uz g v hv prim left right unit
+  have x1 : 1≤X := by linarith
+  have base := (grid N R U b W x2 wlo whi ((pow_le_pow_right₀ x1 (by decide : 995≤999)).trans rlo)
+    ru cap bp (bx.trans (le_self_pow₀ x1 (by decide))) bc a z ua uz g v hv prim left right unit).trans
+    (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ x1 (by decide : 995≤999)) cp.le)
   have spacing : X^999*Real.sqrt X≤Real.sqrt W := by
     apply le_of_pow_le_pow_left₀ (n:=2) (by decide) (Real.sqrt_nonneg _)
     rw [mul_pow,Real.sq_sqrt xp.le,Real.sq_sqrt wp.le]
@@ -691,17 +684,22 @@ private lemma sparse_shift_cost {N : ℕ} [NeZero N] (R U K : ℕ) (kp : 0<K) (n
 /-- Beyond the old cutoff, sparse smoothing and the direct inverse estimate
 give a power saving without averaging over the modulus or the unit classes. -/
 private lemma local_prime_grid :
-    ∃ C : ℝ, 0<C ∧ ∀ (N R U b : ℕ) [NeZero N] (W : ℝ),
+    ∃ C : ℝ, 0<C ∧ ∀ (N R U b : ℕ) [NeZero N] (W Y : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
     Even N → 8≤X → X^1999≤W → W≤X^2001 → X^1002≤R → R≤U →
-    (U:ℝ)≤2*X^1064 → (U:ℝ)≤2*X*R → 0<b → (b:ℝ)≤X → b.Coprime N →
+    (U:ℝ)≤2*X^1064 → (U:ℝ)≤2*X*R → 0<b → (U:ℝ)*b*Y^2≤X^1066 → b.Coprime N →
+    1≤Y → Y≤X^4 → (Y=1 ∨ (U:ℝ)≤2*X^1046) →
     ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
     MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
-    ‖criticalPrimeGrid R U b W a g-criticalPrimeGrid R U b W z g‖/Real.sqrt W ≤ C/Real.sqrt X := by
-  obtain ⟨C,cp,freq⟩ := extended_tested_prime_frequency
+    ‖criticalPrimeGrid R U b W a g-criticalPrimeGrid R U b W z g‖/Real.sqrt W ≤ C/(Y*Real.sqrt X) := by
+  obtain ⟨C₁,c₁,freq⟩ := extended_tested_prime_frequency
+  obtain ⟨C₂,c₂,mid⟩ := middle_tested_prime_frequency
+  let C := C₁+C₂
+  have cp : 0<C := add_pos c₁ c₂
   refine ⟨6*(C+12)+2*51120,by positivity,?_⟩
-  intro N R U b inst W X _en x8 wl wh rl ru cap close bp bx bc a z ua uz g v hv prim left right unit
+  intro N R U b inst W Y X _en x8 wl wh rl ru cap close bp bx bc y1 yh alt a z ua uz g v hv prim left right unit
+  have yp : 0<Y := by linarith
   have x1 : 1≤X := by linarith
   have x2 : 2≤X := by linarith
   have xp : 0<X := by linarith
@@ -729,50 +727,51 @@ private lemma local_prime_grid :
   let L := W/((R:ℝ)*b)
   have lp : 0<L := by dsimp [L]; positivity
   have ls : L*(R*s)=1 := by dsimp only [L,s]; field_simp
-  have ll : X^933≤L := by
+  have ll : X^933*Y^2≤L := by
     apply (le_div_iff₀ (by positivity : 0<(R:ℝ)*b)).mpr
-    have ur : (R:ℝ)≤X^1065 := (show (R:ℝ)≤U by exact_mod_cast ru).trans
-      (cap.trans ((mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le _)).trans_eq (by ring)))
     calc
-      _ ≤ X^933*(X^1065*X) := by gcongr
+      _ = X^933*((R:ℝ)*b*Y^2) := by ring
+      _ ≤ X^933*X^1066 := by
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        exact le_trans (by gcongr : (R:ℝ)*b*Y^2≤(U:ℝ)*b*Y^2) bx
       _ = X^1999 := by ring
       _ ≤ _ := wl
-  have l1 : 1≤L := (one_le_pow₀ x1).trans ll
+  have l1 : 1≤L := (one_le_mul_of_one_le_of_one_le (one_le_pow₀ x1) (one_le_pow₀ y1)).trans ll
   have lh : 2*L≤N := by
     have h := mul_le_mul_of_nonneg_left edge lp.le
     linarith only [h,congrArg (fun y : ℝ => y*N) ls]
   let T := ⌈2*L⌉₊
   have tn : T≤N := Nat.ceil_le.mpr lh
   have th : (T:ℝ)≤3*L := by linarith [Nat.ceil_lt_add_one (show 0≤2*L by positivity)]
-  let K := ⌈L/X^4⌉₊
-  have kl : L/X^4≤(K:ℝ) := Nat.le_ceil _
-  have kr := (show 0<L/X^4 by positivity).trans_le kl
+  let K := ⌈L/(X^4*Y^2)⌉₊
+  have kl : L/(X^4*Y^2)≤(K:ℝ) := Nat.le_ceil _
+  have kr := (show 0<L/(X^4*Y^2) by positivity).trans_le kl
   have kp : 0<K := by exact_mod_cast kr
-  have km : X^929≤L/X^4 := (le_div_iff₀ (pow_pos xp _)).mpr (by rw [←pow_add]; exact ll)
-  have kh : (K:ℝ)≤2*(L/X^4) := by
-    linarith only [Nat.ceil_lt_add_one (by positivity : 0≤L/X^4),km,one_le_pow₀ x1 (n:=929)]
+  have km : X^929≤L/(X^4*Y^2) := (le_div_iff₀ (show 0<X^4*Y^2 by positivity)).mpr (by rw [←mul_assoc,←pow_add]; exact ll)
+  have kh : (K:ℝ)≤2*(L/(X^4*Y^2)) := by
+    linarith only [Nat.ceil_lt_add_one (by positivity : 0≤L/(X^4*Y^2)),km,one_le_pow₀ x1 (n:=929)]
   have kn : K≤N := by
     apply Nat.ceil_le.mpr
-    exact (div_le_self lp.le (one_le_pow₀ x1)).trans (by linarith)
-  have tk : (T:ℝ)/K≤3*X^4 := by
+    exact (div_le_self lp.le (one_le_mul_of_one_le_of_one_le (one_le_pow₀ x1) (one_le_pow₀ y1))).trans (by linarith)
+  have tk : (T:ℝ)/K≤3*(X^4*Y^2) := by
     apply (div_le_iff₀ kr).mpr
-    exact th.trans (by linarith only [(div_le_iff₀ (pow_pos xp _)).mp kl])
+    exact th.trans (by linarith only [(div_le_iff₀ (show 0<X^4*Y^2 by positivity)).mp kl])
   have ratio : (N:ℝ)/(K*X^80)≤1/X^9 := by
     apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
     rw [one_mul,←eqN]
     exact (show X^1000*X^9=X^929*X^80 by ring).le.trans
       (mul_le_mul_of_nonneg_right (km.trans kl) (by positivity))
-  let A := 8/(X*Real.sqrt X)
+  let A := 8/(X*Real.sqrt X*Y)
   have st : 12*K*((U:ℝ)*s)≤A^2 := calc
-    _ ≤ 12*(2*(L/X^4))*(2*X*R*s) := by gcongr
-    _ = 48*(L*(R*s))/X^3 := by field_simp; ring
+    _ ≤ 12*(2*(L/(X^4*Y^2)))*(2*X*R*s) := by gcongr
+    _ = 48*(L*(R*s))/(X^3*Y^2) := by field_simp; ring
     _ ≤ A^2 := by
       rw [ls,mul_one]; dsimp only [A]
-      rw [div_pow,mul_pow,Real.sq_sqrt xp.le,←pow_succ]
+      rw [div_pow,mul_pow,mul_pow,Real.sq_sqrt xp.le,←pow_succ]
       exact div_le_div_of_nonneg_right (by norm_num) (by positivity)
   have low := st.trans (pow_le_one₀ (by dsimp [A]; positivity)
-    ((div_le_one (by positivity : 0<X*Real.sqrt X)).mpr
-      (x8.trans (le_mul_of_one_le_right xp.le (Real.one_le_sqrt.mpr x1)))) (n:=2))
+    ((div_le_one (by positivity : 0<X*Real.sqrt X*Y)).mpr
+      ((x8.trans (le_mul_of_one_le_right xp.le (Real.one_le_sqrt.mpr x1))).trans (le_mul_of_one_le_right (by positivity) y1))) (n:=2))
   have wi : (N:ℝ)≤W := eqN.ge.trans ((pow_le_pow_right₀ x1 (by decide : 1000≤1999)).trans wl)
   have logU : Real.log U≤2130*Real.sqrt X := by
     have uc : (U:ℝ)≤X^1065 := cap.trans ((mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le _)).trans_eq (by ring))
@@ -782,7 +781,7 @@ private lemma local_prime_grid :
     rw [←Real.sqrt_eq_rpow] at lg; linarith
   let f (u : ZMod N) := primeRowAt R U N s (u*(b:ZMod N)⁻¹) g
   let sm (u : ZMod N) := averagedAt 12 R U N K s (u*(b:ZMod N)⁻¹) g
-  have shift (u : ZMod N) : ‖sm u-f u‖*Real.sqrt X≤51120*Real.sqrt W := by
+  have shift (u : ZMod N) : ‖sm u-f u‖*(Y*Real.sqrt X)≤51120*Real.sqrt W := by
     have h := sparse_shift_cost R U K kp nr W s A wp ws sn.le (by dsimp [A]; positivity)
       low edge st g v hv prim unit left right (u*(b:ZMod N)⁻¹)
     have c : 2*W/N+1≤3*W/N := by field_simp; linarith
@@ -791,7 +790,7 @@ private lemma local_prime_grid :
       rw [mul_pow,Real.sq_sqrt xp.le,←eqN]
       exact ⟨by positivity,wh.trans_eq (by ring)⟩
     calc
-      _ ≤ (3*W/N)*(2130*Real.sqrt X*A)*Real.sqrt X := mul_le_mul_of_nonneg_right
+      _ ≤ (3*W/N)*(2130*Real.sqrt X*A)*(Y*Real.sqrt X) := mul_le_mul_of_nonneg_right
         (h.trans (mul_le_mul c (mul_le_mul_of_nonneg_right logU (by dsimp [A]; positivity))
           (mul_nonneg (Real.log_natCast_nonneg _) (by dsimp [A]; positivity)) (by positivity))) (by positivity)
       _ = 51120*(Real.sqrt W/(N*Real.sqrt X))*Real.sqrt W := by
@@ -802,7 +801,7 @@ private lemma local_prime_grid :
   have invb : IsUnit (b:ZMod N)⁻¹ := by
     obtain ⟨r,rval⟩ := (ZMod.isUnit_iff_coprime _ _).mpr bc
     rw [←rval,ZMod.inv_coe_unit]; exact (r⁻¹).isUnit
-  have avg : ‖sm a-sm z‖≤6*(C+12)*X^999 := by
+  have avg : ‖sm a-sm z‖*Y≤6*(C+12)*X^999 := by
     have vanish (h u : ZMod N) (t : ℕ) (lo : T≤t) (_ : t<1*N) :
         primeMode R U t s h u g=0 := by
       apply sum_eq_zero
@@ -813,46 +812,60 @@ private lemma local_prime_grid :
         _ = (R:ℝ)*(2*L*s) := by linarith only [ls]
         _ ≤ _ := by gcongr
       rw [right _ big,zero_mul]
-    have h := short_spectrum_cost R U 1 K 10 T kp kn (X^80) (C*X^995) s (by positivity)
+    have h := short_spectrum_cost R U 1 K 10 T kp kn (X^80) (C*X^995/Y^3) s (by positivity)
       (by positivity) sn.le _ _ (ua.mul invb) (uz.mul invb) g v hv prim right unit
       (by simpa using tn) vanish (by
         intro h u hu gd t
-        have e := freq N R U h.val x2 gd cap u hu g v hv prim right unit (t*s) (by positivity)
-        simpa only [primeMode,primeBand,ZMod.natCast_zmod_val] using e)
+        have ts : 0≤(t:ℝ)*s := by positivity
+        apply (le_div_iff₀ (by positivity : 0<Y^3)).mpr
+        rcases alt with one|small
+        · rw [one,one_pow,mul_one]
+          have e := freq N R U h.val x2 gd cap u hu g v hv prim right unit (t*s) ts
+          simp only [ZMod.natCast_zmod_val] at e
+          exact e.trans (mul_le_mul_of_nonneg_right (by dsimp [C]; linarith) (by positivity))
+        · have e := mid N R U h.val x2 gd small u hu g v hv prim right unit (t*s) ts
+          simp only [ZMod.natCast_zmod_val] at e
+          exact (mul_le_mul e (pow_le_pow_left₀ yp.le yh 3) (by positivity) (by positivity)).trans
+            ((show C₂*X^983*(X^4)^3=C₂*X^995 by ring).le.trans
+              (mul_le_mul_of_nonneg_right (by dsimp [C]; linarith) (by positivity))))
     rw [one_mul] at h
-    apply h.trans
+    apply (mul_le_mul_of_nonneg_right h yp.le).trans
     calc
-      _ ≤ 2*(3*X^4)*(C*X^995+(1/X^9)^10*(6*(2*X^1064))) := by gcongr
-      _ = 6*(C*X^999+12*X^978) := by field_simp; ring
-      _ ≤ _ := by linarith only [pow_le_pow_right₀ x1 (by decide : 978≤999)]
+      _ ≤ 2*(3*(X^4*Y^2))*(C*X^995/Y^3+(1/X^9)^10*(6*(2*X^1064)))*Y := by gcongr
+      _ = 6*(C*X^999+12*X^978*Y^3) := by field_simp; ring
+      _ ≤ 6*(C*X^999+12*X^978*(X^4)^3) := by gcongr
+      _ = 6*(C*X^999+12*X^990) := by ring
+      _ ≤ _ := by linarith only [pow_le_pow_right₀ x1 (by decide : 990≤999)]
   have spacing : X^999*Real.sqrt X≤Real.sqrt W := by
     apply le_of_pow_le_pow_left₀ (n:=2) (by decide) sp.le
     rw [mul_pow,Real.sq_sqrt xp.le,Real.sq_sqrt wp.le]
     exact (show (X^999)^2*X=X^1999 by ring).le.trans wl
   rw [grid_rows R U b W a g bc,grid_rows R U b W z g bc,periods,one_mul]
-  apply (div_le_div_iff₀ sp (Real.sqrt_pos.mpr xp)).mpr
-  change ‖f a-f z‖*Real.sqrt X≤_
+  apply (div_le_div_iff₀ sp (mul_pos yp (Real.sqrt_pos.mpr xp))).mpr
+  change ‖f a-f z‖*(Y*Real.sqrt X)≤_
   have tri := norm_sub_le_norm_sub_add_norm_sub (f a) (sm a) (f z)
   rw [norm_sub_rev (f a) (sm a)] at tri
   have tri' := norm_sub_le_norm_sub_add_norm_sub (sm a) (sm z) (f z)
   have avg' := (mul_le_mul_of_nonneg_right avg (Real.sqrt_nonneg X)).trans
     ((mul_assoc ..).le.trans (mul_le_mul_of_nonneg_left spacing (by positivity)))
-  linarith only [mul_le_mul_of_nonneg_right tri (Real.sqrt_nonneg X),
-    mul_le_mul_of_nonneg_right tri' (Real.sqrt_nonneg X),shift a,shift z,avg']
+  linarith only [mul_le_mul_of_nonneg_right tri (mul_nonneg yp.le (Real.sqrt_nonneg X)),
+    mul_le_mul_of_nonneg_right tri' (mul_nonneg yp.le (Real.sqrt_nonneg X)),shift a,shift z,avg']
 
 /-- Assemble at most sixty-three intervals, each with its own shift scale. -/
-theorem wide_energy_prime_grid :
-    ∃ C : ℝ, 0<C ∧ ∀ (N R U b : ℕ) [NeZero N] (W : ℝ),
+private lemma variable_energy_grid :
+    ∃ C : ℝ, 0<C ∧ ∀ (N R U b : ℕ) [NeZero N] (W Y : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
     Even N → 8≤X → X^1999≤W → W≤X^2001 → X^1002≤R → R≤U →
-    (U:ℝ)≤2*X^1064 → 0<b → (b:ℝ)≤X → b.Coprime N →
+    (U:ℝ)≤2*X^1064 → 0<b → (U:ℝ)*b*Y^2≤X^1066 → b.Coprime N →
+    1≤Y → Y≤X^4 → (Y=1 ∨ (U:ℝ)≤2*X^1046) →
     ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
     MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
-    ‖criticalPrimeGrid R U b W a g-criticalPrimeGrid R U b W z g‖/Real.sqrt W ≤ C/Real.sqrt X := by
+    ‖criticalPrimeGrid R U b W a g-criticalPrimeGrid R U b W z g‖/Real.sqrt W ≤ C/(Y*Real.sqrt X) := by
   obtain ⟨C,cp,localBound⟩ := local_prime_grid
   refine ⟨63*C,by positivity,?_⟩
-  intro N R U b inst W X en x8 wl wh rl ru cap bp bx bc a z ua uz g v hv prim left right unit
+  intro N R U b inst W Y X en x8 wl wh rl ru cap bp bx bc y1 yh alt a z ua uz g v hv prim left right unit
+  have yp : 0<Y := by linarith
   have xp : 0<X := by linarith
   have x1 : 1≤X := by linarith
   have x2 : 2≤X := by linarith
@@ -873,11 +886,13 @@ theorem wide_energy_prime_grid :
     simp only [criticalGridEnd,ce,one_mul]
   let F (l u : ℕ) := criticalPrimeGrid l u b W a g-criticalPrimeGrid l u b W z g
   have piece (l u : ℕ) (lo : R≤l) (lu : l≤u) (hi : u≤U) (close : (u:ℝ)≤2*X*l) :
-      ‖F l u‖/Real.sqrt W≤C/Real.sqrt X :=
-    localBound N l u b W en x8 wl wh (rl.trans (by exact_mod_cast lo)) lu
-      ((show (u:ℝ)≤U by exact_mod_cast hi).trans cap) close bp bx bc a z ua uz g v hv prim left right unit
+      ‖F l u‖/Real.sqrt W≤C/(Y*Real.sqrt X) :=
+    localBound N l u b W Y en x8 wl wh (rl.trans (by exact_mod_cast lo)) lu
+      ((show (u:ℝ)≤U by exact_mod_cast hi).trans cap) close bp
+      (le_trans (by gcongr : (u:ℝ)*b*Y^2≤(U:ℝ)*b*Y^2) bx) bc y1 yh
+      (alt.imp_right fun h => (by exact_mod_cast hi : (u:ℝ)≤U).trans h) a z ua uz g v hv prim left right unit
   have block (k u : ℕ) (lo : R≤u) (hi : u≤U) (lim : (u:ℝ)≤2*X^(1002+k)) :
-      ‖F R u‖/Real.sqrt W≤(k+1:ℝ)*(C/Real.sqrt X) := by
+      ‖F R u‖/Real.sqrt W≤(k+1:ℝ)*(C/(Y*Real.sqrt X)) := by
     induction k generalizing u with
     | zero =>
       simp only [Nat.cast_zero,zero_add,one_mul]
@@ -891,7 +906,7 @@ theorem wide_energy_prime_grid :
           have gt : 2*X^(1002+k)<(M:ℝ)+1 := Nat.lt_floor_add_one _
           linarith only [gt,one_le_pow₀ x1 (n:=1002+k)]
         exact lim.trans (by rw [←Nat.add_assoc,pow_succ,mul_assoc,mul_comm (X^(1002+k))]; gcongr)
-      have cost : 0≤C/Real.sqrt X := by positivity
+      have cost : 0≤C/(Y*Real.sqrt X) := by positivity
       push_cast
       rw [add_mul,one_mul]
       by_cases um : u≤M
@@ -916,6 +931,53 @@ theorem wide_energy_prime_grid :
           (le_add_of_nonneg_left (by positivity))
   exact (block 62 U ru le_rfl cap).trans_eq (by push_cast; ring)
 
+theorem wide_energy_prime_grid :
+    ∃ C : ℝ, 0<C ∧ ∀ (N R U b : ℕ) [NeZero N] (W : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    Even N → 8≤X → X^1999≤W → W≤X^2001 → X^1002≤R → R≤U →
+    (U:ℝ)≤2*X^1064 → 0<b → (b:ℝ)≤X → b.Coprime N →
+    ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
+    MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
+    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
+    ‖criticalPrimeGrid R U b W a g-criticalPrimeGrid R U b W z g‖/Real.sqrt W ≤ C/Real.sqrt X := by
+  obtain ⟨C,cp,h⟩ := variable_energy_grid
+  refine ⟨C,cp,?_⟩
+  intro N R U b inst W X en x8 wl wh rl ru cap bp bx bc
+  have bound : (U:ℝ)*b*1^2≤X^1066 := by
+    have xp : 0<X := by linarith
+    rw [one_pow,mul_one]
+    exact (mul_le_mul (cap.trans (mul_le_mul_of_nonneg_right (by linarith : 2≤X)
+      (pow_nonneg xp.le _))) bx (by positivity) (by positivity)).trans_eq (by ring)
+  simpa only [one_mul] using h N R U b W 1 en x8 wl wh rl ru cap bp bound bc le_rfl
+    (one_le_pow₀ (by linarith : 1≤X)) (.inl rfl)
+
 #print axioms wide_energy_prime_grid
+
+/-- A shorter interval with room to sum a larger family of cofactor divisors. -/
+theorem middle_energy_prime_grid :
+    ∃ C : ℝ, 0<C ∧ ∀ (N R U b : ℕ) [NeZero N] (W : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    Even N → 8≤X → X^1999≤W → W≤X^2001 → X^1002≤R → R≤U →
+    (U:ℝ)≤2*X^1046 → 0<b → (b:ℝ)≤X^6 → b.Coprime N →
+    ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
+    MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
+    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
+    ‖criticalPrimeGrid R U b W a g-criticalPrimeGrid R U b W z g‖/Real.sqrt W ≤ C/(X^4*Real.sqrt X) := by
+  obtain ⟨C,cp,h⟩ := variable_energy_grid
+  refine ⟨C,cp,?_⟩
+  intro N R U b inst W X en x8 wl wh rl ru cap bp bx bc
+  have xp : 0<X := by linarith
+  have x1 : 1≤X := by linarith
+  have bound : (U:ℝ)*b*(X^4)^2≤X^1066 := calc
+    _ ≤ (X*X^1046)*X^6*(X^4)^2 := by
+      have u := cap.trans (mul_le_mul_of_nonneg_right (by linarith : 2≤X) (pow_nonneg xp.le _))
+      gcongr
+    _ = X^1061 := by ring
+    _ ≤ _ := pow_le_pow_right₀ x1 (by decide)
+  exact h N R U b W (X^4) en x8 wl wh rl ru
+    (cap.trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ x1 (by decide : 1046≤1064)) (by norm_num)))
+    bp bound bc (one_le_pow₀ x1) le_rfl (.inr cap)
+
+#print axioms middle_energy_prime_grid
 
 end HypothesisS

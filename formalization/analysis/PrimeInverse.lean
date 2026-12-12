@@ -184,7 +184,7 @@ theorem outer_vaughan_rows (P : InverseScale) :
 
 #print axioms outer_vaughan_rows
 
-private lemma critical_short_terms (P : InverseScale) (t : ℕ) (tl : 220≤t) (th : t≤234)
+private lemma critical_short_terms (P : InverseScale) (t : ℕ) (tl : 202≤t) (th : t≤234)
     (budget : t+754≤P.e+5) :
     ∃ C : ℝ, 0<C ∧ ∀ (N q L U T : ℕ) [NeZero q], 0<N → q∣N →
     ∀ (a : ZMod q), IsUnit a → ∀ c g : ArithmeticFunction ℝ,
@@ -342,7 +342,7 @@ private lemma ordinary_short_mass (N L U T : ℕ) (a : ZMod q) :
 /-- For every sufficiently large original modulus, every qualifying divisor
 and unit numerator, and every sharp subinterval up to twice the critical
 height, the ordinary-prime inverse sum has a uniform power saving. -/
-private lemma prime_inverse_at (P : InverseScale) (t : ℕ) (tl : 220≤t) (tu : t≤234)
+private lemma prime_inverse_at (P : InverseScale) (t : ℕ) (tl : 202≤t) (tu : t≤234)
     (tm : P.m≤t) (budget : t+754≤P.e+5) :
     ∃ C : ℝ, 0<C ∧ ∀ (N q L U : ℕ) [NeZero q], 0<N → q∣N → L≤U →
     let X := (N:ℝ)^((1:ℝ)/1000)
@@ -445,6 +445,28 @@ theorem long_prime_inverse :
   prime_inverse_at longScale 234 (by decide) (by decide) (by decide) (by decide)
 
 #print axioms long_prime_inverse
+
+theorem inner_prime_inverse :
+    ∃ C : ℝ, 0<C ∧ ∀ (N q L U : ℕ) [NeZero q], 0<N → q∣N → L≤U →
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    2≤X → X^920≤q → (U:ℝ)≤2*X^1002 → ∀ a : ZMod q, IsUnit a →
+    ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
+      (Real.log p:ℂ)*ZMod.stdAddChar (a*(p:ZMod q)⁻¹)‖ ≤ C*X^957 :=
+  prime_inverse_at ⟨202,1002,952,by decide,by decide,by decide,by decide⟩ 202
+    (by decide) (by decide) (by decide) (by decide)
+
+#print axioms inner_prime_inverse
+
+theorem middle_prime_inverse :
+    ∃ C : ℝ, 0<C ∧ ∀ (N q L U : ℕ) [NeZero q], 0<N → q∣N → L≤U →
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    2≤X → X^920≤q → (U:ℝ)≤2*X^1046 → ∀ a : ZMod q, IsUnit a →
+    ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
+      (Real.log p:ℂ)*ZMod.stdAddChar (a*(p:ZMod q)⁻¹)‖ ≤ C*X^983 :=
+  prime_inverse_at ⟨229,1046,978,by decide,by decide,by decide,by decide⟩ 229
+    (by decide) (by decide) (by decide) (by decide)
+
+#print axioms middle_prime_inverse
 
 /-- Arithmetic of the Poisson error after multiplying by the number of
 short-divisor pairs and by the dyadic block count. -/
