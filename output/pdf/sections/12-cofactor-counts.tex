@@ -3876,9 +3876,101 @@ Summing over $O(r)$ heights and applying \cref{prop:critical-long-products}
 proves the comparison.
 \end{proof}
 
-The remaining signed sums at zero twist have a distinguished prime
-$b$ occurring exactly once. Smaller repeated prime factors in $tv$
-are still allowed. The mean over twists in
-\cref{prop:mark-twist-mean} allows zero to be exceptional at every
-modulus. The noncritical mixed heights and the ordinary-prime form
-$P_N(A)$ remain open.
+We return to the ordinary prime mark $p$ before the Vaughan
+decomposition. Above the cutoff in \cref{prop:critical-mark-cutoff},
+only a small fraction of the primes can contribute even after the
+forward shifts. This gives cancellation on a longer interval at zero
+twist.
+
+\begin{proposition}[Untwisted cancellation up to $2N^{1.006}$]
+\label[proposition]{prop:wide-prime-band}
+Let $N$ be even, $X=N^{1/1000}\ge8$, $r=X^{1/100}$,
+$X^{1999}\le W\le X^{2001}$ and $Z=\lfloor(\log N)/400000\rfloor$.
+For integers $X^{1002}\le R\le U\le 2X^{1006}$, real $1\le D\le r$,
+a unit class $a\bmod N$ and an energy test $g$ as in
+\cref{prop:critical-mark-cutoff}, put
+\[
+ S_{R,U}(a;g)=
+ \sum_{\substack{R<p\le U\\p\ {\rm prime}\\(p,N)=1}}
+ (\log p)\!\!\sum_{\substack{t>D,\ pt\equiv a\bmod N\\P^-(pt)>Z}}
+ U_D(t)\,g(pt/W).
+\]
+Uniformly for every pair of unit classes $a,z$,
+\[
+ \frac{|S_{R,U}(a;g)-S_{R,U}(z;g)|}{\sqrt W}\ll r^{-48}.
+\]
+
+Let $\mathcal J_W^{(H)}(c)$ denote the original signed norm of
+\cref{prop:critical-packet-variance} with the lower prime cutoff
+$Q=\lfloor2X^{1002}\rfloor$ replaced by $H$. At every sufficiently
+large even $N$, take any family of critical half-dyadic heights, small
+inputs and coefficients as in \cref{prop:critical-long-products}.
+Choose $1\le D_j\le r$ and integers $Q\le H_j\le 2X^{1006}$
+independently at each height. Then
+\[
+ \sum_j\left|\mathcal J_{W_j}^{(Q)}(c_j)
+              -\mathcal J_{W_j}^{(H_j)}(c_j)\right|\ll r^{-46}.
+\]
+\end{proposition}
+
+\begin{proof}
+First prescribe a divisor $1\le b\le X$ of the cofactor, with $(b,N)=1$.
+Write $s=b/W$ and $a'=a\bar b\bmod N$. The corresponding unsieved
+row samples $g(pis)$ at $i\equiv a'\bar p\bmod N$. One period
+$0\le i<N$ suffices since $RN\ge2W$.
+
+For every frequency $(h,N)\le X^{14}$ the inverse prime sum with
+phase $e_N(ha'\bar p)$ is $O(X^{987})$ on every prefix up to $U$.
+Indeed let $A$ be a power of two in $[X^5,2X^5]$ and $M=AN$.
+Both moduli have the same prime divisors. At modulus $M$ the
+frequency $Ah$ has gcd with $M$ at most $2X^{19}\le M^{.02}$.
+Reduction to its conductor permits \eqref{eq:critical-prime-inverse}
+with ambient modulus $M$, since $2M^{1.001}\ge2X^{1006}$ and
+$M^{.982}\ll X^{987}$. Partial summation inserts $g(pis)$ with
+bounded cost as in \cref{prop:critical-mark-cutoff}.
+
+Set $K=\lceil X^{988}\rceil$ and average the residue of $i$ over
+twelve independent forward shifts from $0$ to $K-1$. For a total
+shift $j\le12K$ we have $jUs\le48X^{-4}\le1$. The zero extension
+of $g$ therefore makes the shifted sample equal to $g(p(i+j)s)$
+even when the residue wraps around. Cauchy--Schwarz bounds the
+change by $8X^{-2}$. To count the primes that can move a sample,
+put $i_p$ equal to the least residue of $a'\bar p$. A change requires
+$0<i_p<N$ and $pi_p\le2W$. The map $p\mapsto pi_p$ is injective
+because $p>N$ and $i_p<N$. Its image lies in the single class $a'$.
+Thus the error per class after normalization is at most
+\[
+ \frac{(2W/N+1)\log U}{\sqrt W}\,\frac8{X^2}
+ \ll X^{-1/2},
+\]
+using $\sqrt W/N\le\sqrt X$ and $\log U\le1007X$.
+
+With $m(h)=K^{-1}\sum_{0\le i<K} e_N(hi)$, the same period
+estimate and Parseval identity as in \cref{prop:critical-mark-cutoff}
+give
+\[
+ \sum_h |m(h)|^{12}\le N/K\le X^{12},\qquad
+ \sum_{\substack{h\ne0\\(h,N)>X^{14}}}|m(h)|^{12}
+ \le \left(\frac{N}{KX^{14}}\right)^{10}\frac NK\le X^{-8}.
+\]
+The constant mode cancels between classes. Fourier inversion over
+one period, using the tested inverse bound on the good frequencies
+and Chebyshev's bound on the others, costs
+$O(X^{12}X^{987}+X^{-8}X^{1006})=O(X^{999})$.
+After division by $\sqrt W$ this is $O(X^{-1/2})$.
+
+Finally $UD\le W$, so the test vanishes at $t\le D$. All marked
+primes exceed $Z$. Expanding the roughness indicator and $U_D$
+uses divisors $b=[d,e]$ with $d\le D$ and $e\mid\prod_{p\le Z}p$.
+There are at most $r^2$ terms and $b\le r^2\le X$, by the primorial
+bound in \cref{prop:critical-mark-cutoff}. Nonunit divisors give
+empty rows. This proves the first estimate since $r^2/\sqrt X=r^{-48}$.
+For $R=Q$ and $U=H_j$, the interval is exactly the difference of
+the two prime tails. Summing the absolute label coefficients costs
+at most $r$ per height. The uniform test bound passes to the
+difference of suprema, and there are $O(r)$ heights.
+\end{proof}
+
+The prime tail above $\lfloor2X^{1006}\rfloor$ still requires
+cancellation at zero twist. The noncritical mixed heights and the
+ordinary-prime form $P_N(A)$ also remain open.

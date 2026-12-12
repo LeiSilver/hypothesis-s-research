@@ -14,6 +14,8 @@
 
 In the critical window $N^{1.999}\le W\le N^{2.001}$, Proposition 12.80 replaces the ordinary prime mark by a Vaughan sum over $m=vb$ with cofactor $t$. Proposition 12.81 discards products $tvb$ divisible by a proper prime power above $r^{118}$, where $r=N^{1/100000}$. On every remaining nonzero term, $b>r^{118}$ is prime and coprime to $tv$. The total error relative to the original norms is $O(r^{-3})$ over all critical heights at each sufficiently large even modulus. Cancellation in this signed sum remains open. [Proof, pp. 216–217](output/pdf/hypothesis_s_paper.pdf#page=216) · [Lean proof](formalization/analysis/LongProductPowers.lean)
 
+Proposition 12.82 proves cancellation at zero twist on the additional ordinary-prime interval $2N^{1.002}<p\le 2N^{1.006}$. Raising the lower prime cutoff anywhere in this interval costs $O(N^{-0.00046})$ in total norm error over the critical heights. This comparison uses the original signed cofactor weights. The tail above $2N^{1.006}$ is still open. [Proof, pp. 217–218](output/pdf/hypothesis_s_paper.pdf#page=217) · [Lean proof](formalization/analysis/WidePrimeBand.lean)
+
 A concrete consequence of S is equation (3.6) of Theorem 3.2. For each fixed $0<a<b$, the count of prime pairs $(p,p+N)$ with $aN<p<bN$ must be asymptotic to $(b-a)N\mathfrak S(N)/(\log N)^2$ through **all** even $N$.
 
 ## Checking the evidence

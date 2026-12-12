@@ -128,17 +128,25 @@ private lemma nonunit_grid {N : ℕ} (R U d : ℕ) (W : ℝ) (u : ZMod N) (g : �
     exact bad ((ZMod.isUnit_iff_coprime _ _).mp (isUnit_of_mul_isUnit_left (isUnit_of_mul_isUnit_left hu)))
   rw [empty,sum_empty,mul_zero]
 
+/-- The second alternative starts above the modulus so one cofactor
+period suffices for all the prescribed divisors. -/
+abbrev InPrimeGridRange (N R U : ℕ) (X : ℝ) : Prop :=
+  InCriticalPrimeRange N U X ∨ Even N ∧ 8≤X ∧ X^1002≤R ∧ (U:ℝ)≤2*X^1006
+
 /-- Prescribing k in the rough cofactor costs at most F divisor rows,
 provided every possible lcm is within the physical grid estimate. -/
 theorem divisor_prime_grid_of_range :
     ∃ C : ℝ, 0<C ∧ ∀ (N R U F k : ℕ) [NeZero N] (W : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
-    2≤X → X^1999≤W → W≤X^2001 → X^999≤R → R≤U → InCriticalPrimeRange N U X →
+    2≤X → X^1999≤W → W≤X^2001 → X^999≤R → R≤U → InPrimeGridRange N R U X →
     0<F → 0<k → (k:ℝ)*F≤X → ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
     MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
     ‖roughDivisorGrid R U F k W a g-roughDivisorGrid R U F k W z g‖/Real.sqrt W ≤ F*(C/Real.sqrt X) := by
-  obtain ⟨C,cp,main⟩ := energy_prime_grid_of_range
+  obtain ⟨C₀,c₀,main⟩ := energy_prime_grid_of_range
+  obtain ⟨C₁,c₁,wide⟩ := wide_energy_prime_grid
+  let C := max C₀ C₁
+  have cp : 0<C := c₀.trans_le (le_max_left ..)
   refine ⟨C,cp,?_⟩
   intro N R U F k inst W X x2 wl wh rl ru ux fp kp kF a z ua uz g v hv prim left right unit
   have x1 : 1≤X := by linarith
@@ -154,16 +162,26 @@ theorem divisor_prime_grid_of_range :
       have le := (Nat.le_of_dvd (Nat.mul_pos kp dp) div).trans (Nat.mul_le_mul_left k dF)
       exact (show (k.lcm d:ℝ)≤(k:ℝ)*F by exact_mod_cast le).trans kF
     by_cases co : (k.lcm d).Coprime N
-    · have h := main N R U (k.lcm d) W x2 wl wh rl ru ux (Nat.lcm_pos kp dp) upper co a z ua uz g v hv prim left right unit
+    · have h : ‖A d‖/Real.sqrt W≤C/Real.sqrt X := by
+        rcases ux with short | ⟨en,x8,high,cap⟩
+        · exact (main N R U (k.lcm d) W x2 wl wh rl ru short (Nat.lcm_pos kp dp) upper co
+            a z ua uz g v hv prim left right unit).trans
+            (div_le_div_of_nonneg_right (le_max_left ..) (Real.sqrt_nonneg _))
+        · exact (wide N R U (k.lcm d) W en x8 wl wh high ru cap (Nat.lcm_pos kp dp) upper co
+            a z ua uz g v hv prim left right unit).trans
+            (div_le_div_of_nonneg_right (le_max_right ..) (Real.sqrt_nonneg _))
       rw [norm_mul]; refine le_trans (div_le_div_of_nonneg_right ?_ (Real.sqrt_nonneg _)) h
       exact (mul_le_mul_of_nonneg_right (show ‖(μ d:ℂ)‖≤1 by
         rw [Complex.norm_intCast]; exact_mod_cast abs_moebius_le_one (n:=d)) (norm_nonneg _)).trans_eq (one_mul _)
     · simp only [A,nonunit_grid R U (k.lcm d) W a g ua co,nonunit_grid R U (k.lcm d) W z g uz co,
         sub_self,mul_zero,norm_zero,zero_div]; positivity
-  have cap : (U:ℝ)≤2*X^1002 := ux.elim
-    (fun h => h.trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ x1 (by decide : 1001≤1002)) (by norm_num))) And.right
-  have uw : (U:ℝ)≤W := cap.trans (((mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le 1002)).trans_eq
-    (show X*X^1002=X^1003 by ring)).trans ((pow_le_pow_right₀ x1 (by decide : 1003≤1999)).trans wl))
+  have cap : (U:ℝ)≤2*X^1006 := by
+    rcases ux with (h | ⟨_,h⟩) | ⟨_,_,_,h⟩
+    · exact h.trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ x1 (by decide)) (by norm_num))
+    · exact h.trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ x1 (by decide)) (by norm_num))
+    · exact h
+  have uw : (U:ℝ)≤W := cap.trans (((mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le 1006)).trans_eq
+    (show X*X^1006=X^1007 by ring)).trans ((pow_le_pow_right₀ x1 (by decide : 1007≤1999)).trans wl))
   rw [rough_divisor_expand k kp a g fp rp wp (.inl uw) left right,rough_divisor_expand k kp z g fp rp wp (.inl uw) left right,← sum_sub_distrib]
   simp_rw [← mul_sub]
   calc
@@ -190,7 +208,7 @@ private lemma rough_grid_of_range :
   have x1 : 1≤X := by linarith
   have xp : 0<X := by linarith
   have fX : (F:ℝ)≤X := fx.trans (by simpa using Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (1:ℝ)/100≤1))
-  have e := h N R U F 1 W x2 wl wh rl ru ux fp (by decide) (by simpa only [Nat.cast_one,one_mul] using fX) a z ua uz g v hv prim left right unit
+  have e := h N R U F 1 W x2 wl wh rl ru (.inl ux) fp (by decide) (by simpa only [Nat.cast_one,one_mul] using fX) a z ua uz g v hv prim left right unit
   have cost := mul_le_mul_of_nonneg_right fx (by positivity : 0≤C/Real.sqrt X)
   have rate : X^((1:ℝ)/100)*(C/Real.sqrt X)=C*X^((-49:ℝ)/100) := by
     rw [Real.sqrt_eq_rpow,show (-49:ℝ)/100=1/100-1/2 by norm_num,Real.rpow_sub xp]; ring
@@ -538,7 +556,7 @@ The two classes, energy tests and bounded coefficients may vary with d. -/
 theorem critical_divisor_band_sum :
     ∃ C : ℝ, 0<C ∧ ∀ (N R U F D : ℕ) [NeZero N] (W : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
-    2≤X → X^1999≤W → W≤X^2001 → X^999≤R → R≤U → InCriticalPrimeRange N U X →
+    2≤X → X^1999≤W → W≤X^2001 → X^999≤R → R≤U → InPrimeGridRange N R U X →
     0<F → (D:ℝ)*F≤X → ∀ (a z : ℕ → ZMod N) (g v : ℕ → ℝ → ℂ) (c : ℕ → ℂ),
     (∀ d ∈ Icc 1 D, IsUnit (a d) ∧ IsUnit (z d) ∧ ‖c d‖≤1 ∧ MemLp (v d) 2 volume ∧
       (∀ l r, l≤r → g d r-g d l=∫ x in l..r,v d x) ∧
@@ -559,43 +577,38 @@ theorem critical_divisor_band_sum :
 
 #print axioms critical_divisor_band_sum
 
-/-- For all the D allowed by Theorem 12.50, cancellation of its actual signed
-mark between the original cutoff and the even-modulus endpoint. -/
-theorem even_signed_original_mark_band :
-    ∃ C : ℝ, 0<C ∧ ∀ (N : ℕ) [NeZero N] (W D : ℝ),
+private lemma signed_interval_bound :
+    ∃ C : ℝ, 0<C ∧ ∀ (N R Q : ℕ) [NeZero N] (W D : ℝ),
     let X := (N:ℝ)^((1:ℝ)/1000)
-    let P := X^((1:ℝ)/100)*Real.sqrt W
-    let Q := ⌊2*X^1002⌋₊
     let Z := ⌊Real.log N/400000⌋₊
-    Even N → 2≤X → X^1999≤W → W≤X^2001 → 1≤D → D≤X^((1:ℝ)/100) →
+    2≤X → X^1999≤W → W≤X^2001 → 1≤D → D≤X^((1:ℝ)/100) →
+    Z≤R → X^999≤R → R≤Q → (Q:ℝ)≤2*X^1006 → InPrimeGridRange N R Q X →
     ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
     MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
     (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
-    ‖signedMarkedBand ⌊P⌋₊ Q Z D W a g-signedMarkedBand ⌊P⌋₊ Q Z D W z g‖/Real.sqrt W≤C*X^((-48:ℝ)/100) := by
+    ‖signedMarkedBand R Q Z D W a g-signedMarkedBand R Q Z D W z g‖/Real.sqrt W≤C*X^((-48:ℝ)/100) := by
   obtain ⟨C,cp,rows⟩ := critical_divisor_band_sum
   refine ⟨C,cp,?_⟩
-  intro N inst W D X P Q Z even x2 wl wh dp dX a z ua uz g v hv prim left right unit
+  intro N R Q inst W D X Z x2 wl wh dp dX zP rl ru cap valid a z ua uz g v hv prim left right unit
   have x1 : 1≤X := by linarith
   have xp : 0<X := by linarith
   have wp := (pow_pos xp 1999).trans_le wl
   let F := primorial Z
-  obtain ⟨fm,zP⟩ := mark_sieve_parameters N W x2 wl
-  obtain ⟨rl,ru,_⟩ := mark_window 1 W X x2 wl wh
-  have cap : (Q:ℝ)≤2*X^1002 := Nat.floor_le (by positivity)
+  have fm := (mark_sieve_parameters N W x2 wl).1
   have d1 : (D:ℝ)≤X := dX.trans (by simpa using Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (1:ℝ)/100≤1))
   have qd : (Q:ℝ)*D≤W := calc
-    _ ≤ 2*X^1002*X := mul_le_mul cap d1 (by linarith) (by positivity)
-    _ = 2*X^1003 := by ring
-    _ ≤ X*X^1003 := mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le _)
-    _ = X^1004 := by ring
-    _ ≤ W := (pow_le_pow_right₀ x1 (by decide : 1004≤1999)).trans wl
+    _ ≤ 2*X^1006*X := mul_le_mul cap d1 (by linarith) (by positivity)
+    _ = 2*X^1007 := by ring
+    _ ≤ X*X^1007 := mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le _)
+    _ = X^1008 := by ring
+    _ ≤ W := (pow_le_pow_right₀ x1 (by decide : 1008≤1999)).trans wl
   have df : (D:ℝ)*F≤X^((2:ℝ)/100) := (mul_le_mul dX fm (Nat.cast_nonneg _) (by positivity)).trans_eq
     (by rw [← Real.rpow_add xp]; norm_num)
   have small : (D:ℝ)*F≤X := df.trans (by simpa using Real.rpow_le_rpow_of_exponent_le x1 (by norm_num : (2:ℝ)/100≤1))
   have floor_le := Nat.floor_le (show 0≤D by linarith)
   have floorDF := mul_le_mul_of_nonneg_right floor_le (Nat.cast_nonneg F)
-  let H (d : ℕ) (u : ZMod N) := roughDivisorGrid ⌊P⌋₊ Q F d W u g
-  have bound := rows N ⌊P⌋₊ Q F ⌊D⌋₊ W x2 wl wh rl ru (.inr ⟨even,cap⟩) (primorial_pos _) (floorDF.trans small)
+  let H (d : ℕ) (u : ZMod N) := roughDivisorGrid R Q F d W u g
+  have bound := rows N R Q F ⌊D⌋₊ W x2 wl wh rl ru valid (primorial_pos _) (floorDF.trans small)
     (fun _ => a) (fun _ => z) (fun _ => g) (fun _ => v) (fun d => (μ d:ℂ)) (by
       intro d _
       refine ⟨ua,uz,?_,hv,prim,left,right,unit⟩
@@ -610,6 +623,55 @@ theorem even_signed_original_mark_band :
     _ = C*X^((-48:ℝ)/100) := by
       rw [Real.sqrt_eq_rpow,show (-48:ℝ)/100=2/100-1/2 by norm_num,Real.rpow_sub xp]; ring
 
+/-- For all the D allowed by Theorem 12.50, cancellation of its actual signed
+mark between the original cutoff and the even-modulus endpoint. -/
+theorem even_signed_original_mark_band :
+    ∃ C : ℝ, 0<C ∧ ∀ (N : ℕ) [NeZero N] (W D : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let P := X^((1:ℝ)/100)*Real.sqrt W
+    let Q := ⌊2*X^1002⌋₊
+    let Z := ⌊Real.log N/400000⌋₊
+    Even N → 2≤X → X^1999≤W → W≤X^2001 → 1≤D → D≤X^((1:ℝ)/100) →
+    ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
+    MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
+    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
+    ‖signedMarkedBand ⌊P⌋₊ Q Z D W a g-signedMarkedBand ⌊P⌋₊ Q Z D W z g‖/Real.sqrt W≤C*X^((-48:ℝ)/100) := by
+  obtain ⟨C,cp,rows⟩ := signed_interval_bound
+  refine ⟨C,cp,?_⟩
+  intro N inst W D X P Q Z even x2 wl wh dp dX
+  obtain ⟨rl,ru,_⟩ := mark_window 1 W X x2 wl wh
+  have cap : (Q:ℝ)≤2*X^1002 := Nat.floor_le (by positivity)
+  exact rows N ⌊P⌋₊ Q W D x2 wl wh dp dX (mark_sieve_parameters N W x2 wl).2 rl ru
+    (cap.trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith : 1≤X) (by decide)) (by norm_num)))
+    (.inl (.inr ⟨even,cap⟩))
+
 #print axioms even_signed_original_mark_band
+
+/-- Uniform cancellation on every subinterval of the new band, with the
+original signed cofactor weight, support and least-prime-factor condition. -/
+theorem wide_signed_mark_band :
+    ∃ C : ℝ, 0<C ∧ ∀ (N R U : ℕ) [NeZero N] (W D : ℝ),
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let Z := ⌊Real.log N/400000⌋₊
+    Even N → 8≤X → X^1999≤W → W≤X^2001 → 1≤D → D≤X^((1:ℝ)/100) →
+    X^1002≤R → R≤U → (U:ℝ)≤2*X^1006 →
+    ∀ (a z : ZMod N), IsUnit a → IsUnit z → ∀ (g v : ℝ → ℂ),
+    MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
+    (∀ x, x≤1 → g x=0) → (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 →
+    ‖signedMarkedBand R U Z D W a g-signedMarkedBand R U Z D W z g‖/Real.sqrt W≤C*X^((-48:ℝ)/100) := by
+  obtain ⟨C,cp,rows⟩ := signed_interval_bound
+  refine ⟨C,cp,?_⟩
+  intro N R U inst W D X Z even x8 wl wh dp dX rl ru cap
+  have x1 : 1≤X := by linarith
+  have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
+  have nn : X^1000=(N:ℝ) := by dsimp only [X]; rw [←Real.rpow_mul_natCast np.le]; norm_num
+  have zr : Z≤R := by
+    have zn : Z≤N := Nat.floor_le_of_le ((div_le_self (Real.log_natCast_nonneg N) (by norm_num)).trans
+      (by linarith [Real.log_le_sub_one_of_pos np]))
+    exact zn.trans (by exact_mod_cast nn.ge.trans ((pow_le_pow_right₀ x1 (by decide : 1000≤1002)).trans rl))
+  exact rows N R U W D (by linarith) wl wh dp dX zr ((pow_le_pow_right₀ x1 (by decide)).trans rl)
+    ru cap (.inr ⟨even,x8,rl,cap⟩)
+
+#print axioms wide_signed_mark_band
 
 end HypothesisS
