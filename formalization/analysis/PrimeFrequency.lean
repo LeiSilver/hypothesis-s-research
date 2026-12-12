@@ -350,13 +350,13 @@ theorem wide_tested_prime_frequency :
 theorem extended_tested_prime_frequency :
     ∃ C : ℝ, 0<C ∧ ∀ (N L U h : ℕ) [NeZero N],
     let X := (N:ℝ)^((1:ℝ)/1000)
-    2≤X → ((N.gcd h:ℕ):ℝ)≤X^80 → (U:ℝ)≤2*X^1026 → ∀ b : ZMod N, IsUnit b →
+    2≤X → ((N.gcd h:ℕ):ℝ)≤X^80 → (U:ℝ)≤2*X^1064 → ∀ b : ZMod N, IsUnit b →
     ∀ (g v : ℝ → ℂ), MemLp v 2 volume → (∀ l r, l≤r → g r-g l=∫ x in l..r,v x) →
     (∀ x, 2≤x → g x=0) → (∫ x, ‖v x‖^2)≤1 → ∀ s : ℝ, 0≤s →
     ‖∑ p ∈ (Ioc L U).filter (fun p => p.Prime ∧ p.Coprime N),
       g (p*s)*((Real.log p:ℂ)*ZMod.stdAddChar ((h:ZMod N)*(b*(p:ZMod N)⁻¹)))‖≤C*X^995 := by
-  obtain ⟨C,cp,short⟩ := reduced_prime_frequency 1026 995 long_prime_inverse
-  have pre := tested_from_prefixes (fun _ => True) 80 1026 995
+  obtain ⟨C,cp,short⟩ := reduced_prime_frequency 1064 995 long_prime_inverse
+  have pre := tested_from_prefixes (fun _ => True) 80 1064 995
     ⟨C,cp,fun N L U h inst lu _ => short N L U h lu⟩
   obtain ⟨C',cp',result⟩ := pre
   exact ⟨C',cp',fun N L U h inst => result N L U h trivial⟩

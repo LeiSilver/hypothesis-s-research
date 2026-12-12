@@ -4115,6 +4115,98 @@ most 25 pieces. Since $UD\le W$, the sieve expansion and the
 summation over labels and heights apply without further changes.
 \end{proof}
 
-The prime tail above $\lfloor2X^{1026}\rfloor$ still requires
+\begin{proposition}[Splitting the short convolution at the Vaughan cutoff]
+\label[proposition]{prop:split-short}
+All three estimates of \cref{prop:long-inverse} hold with the
+upper endpoint $2X^{1026}$ replaced by $2X^{1064}=2N^{1.064}$.
+In particular, the inverse sum is still $O(X^{995})$ for every
+$q\mid N$ with $q\ge X^{920}$ and every unit numerator. The signed
+sum and norm comparisons retain the errors $O(r^{-48})$ and
+$O(r^{-46})$, respectively.
+\end{proposition}
+
+\begin{proof}
+Set both Vaughan cutoffs to $T=\lfloor X^{234}\rfloor$.
+The primes up to $T^3$ cost $O(X^{703})$ by absolute values.
+We may therefore take $T^3\le L\le U\le2X^{1064}$ in the proof of
+the inverse estimate. The cost of replacing ordinary primes by
+the von Mangoldt function is $O(X^{534})$.
+
+Write $n=dk$ in the two short convolutions. In the log-weighted
+convolution $d\le T$. In the other, the coefficient
+$g(d)=\sum_{ij=d,\,i,j\le T}\mu(i)\Lambda(j)$ satisfies
+$|g(d)|\le\log d$ and is supported on $d\le T^2$.
+First restrict both sums to $d\le T$. The total length bound is
+\[
+ \sum_{d\le T}\lfloor U/d\rfloor
+ \le U(1+\log T)\le 3qX^{234}.
+\]
+Indeed $U\le X^{1065}$ and $1+\log T\le235X\le X^9$ for $X\ge2$.
+The same completion argument as in \cref{prop:long-inverse}
+now gives $O(X^{234+753})$ for the sum of absolute unweighted
+rows, hence $O(X^{988})$ including the logarithms.
+
+The remaining rows have $T<d\le T^2$. The restriction $dk>L$
+forces $k>T$, even at $L=T^3$. Thus these rows and the original
+bilinear tail both have the form of the clipped Type~II sum in
+the proof of \eqref{eq:critical-prime-inverse}. In the new rows the
+two coefficients are $g(d)$ and $1$. Both factors exceed $X^{234}$
+and are less than $q$ since $qX^{234}>U$. Coprimality with $N$
+is imposed on each factor, and the condition $L<dk\le U$ is exact.
+
+For either sum the block bounds satisfy $X^{234}\le M\le V$ and
+$MV\le4X^{1064}$. Thus $M\le2X^{532}$. Choose the reciprocal energy
+parameter $T_0=\lceil X^{766}\rceil$ and $K=1+\lfloor q/T_0\rfloor$.
+Then $T_0<q$, $K\le2X^{234}$, $KM\le4X^{766}$ and
+$q\le MX^{766}$. The energy inequality with
+$H=\lfloor(KM^2+2T_0M)/q\rfloor$ gives
+\[
+ qJ\ll M^3X^{767},\qquad
+ V^3qJ\ll X^{767}(MV)^3\ll X^{3959}.
+\]
+The rectangular sum with bounded coefficients is $O(X^{990})$.
+Clipping and summing blocks cost $O(X^3)$ together. Restoring
+coefficients costs $O(X)$ for the extra rows and $O(X^2)$ for the
+original tail. This proves the inverse estimate.
+
+In the local argument of \cref{prop:short-spectrum} the cofactor
+length $W/(bR)$ is now at least $X^{933}$, so the shift length
+$K$ is at least $X^{929}$. At $(h,N)\le X^{80}$ the tested inverse
+estimate costs $O(X^{995})$. On the other nonzero frequencies use
+$N/(KX^{80})\le X^{-9}$. The averaged difference is
+\[
+ \ll X^4(X^{995}+X^{-90}U)\ll X^{999}.
+\]
+The shift error after normalization remains $O(X^{-1/2})$.
+Cutting at $\lfloor2X^{1002+k}\rfloor$ for $0\le k<62$
+uses at most 63 pieces, and $UD\le W$ still holds. The sieve and
+the independent norm comparisons give the stated errors.
+\end{proof}
+
+\begin{corollary}[Coincident frequencies in the remaining tail]
+\label[corollary]{cor:residual-collision}
+Put $H=\lfloor2X^{1064}\rfloor$. Every record $(p,t)$ with $p>H$
+and $pt\le2W$ at a critical height has $t<X^{937}$.
+Consider two such records $(p,t)$ and $(p',s)$, possibly at different
+critical heights. For positive integers $a,b,d,e$ with $da+eb\le X^{63}$,
+suppose $pt\equiv az$ and $p's\equiv\sigma bz\bmod N$, where $a,b,z$
+are units and $\sigma=\pm1$ in $\mathbb Z/N\mathbb Z$. Then
+\[
+ dp\equiv ep'\pmod N
+ \quad\Longleftrightarrow\quad
+ \sigma=1\ \text{and}\ das=ebt.
+\]
+The dilations $d,e$ need not be units.
+\end{corollary}
+
+\begin{proof}
+The support bound follows from $p>2X^{1064}$ and $W\le X^{2001}$.
+Multiplication by the unit $ts$ and cancellation of $z$ turn the
+frequency congruence into $das\equiv\sigma ebt\bmod N$.
+Since $0<das+ebt<(da+eb)X^{937}\le N$, the negative sign is
+impossible and the positive sign gives equality over the integers.
+\end{proof}
+
+The prime tail above $\lfloor2X^{1064}\rfloor$ still requires
 cancellation at zero twist. The noncritical mixed heights and the
 ordinary-prime form $P_N(A)$ also remain open.

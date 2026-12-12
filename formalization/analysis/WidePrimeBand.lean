@@ -40,7 +40,7 @@ theorem mixed_wide_prime_cutoff :
     Even N → ∀ (J : Finset ℕ) (H : ℕ → ℕ) (D : ℕ → ℝ) (I : ℕ → Finset ℕ)
       (c : ℕ → ℕ → ℂ) (u v : ℕ → ℕ → ZMod N),
     (∀ j∈J, X^1999≤W j ∧ W j≤X^2001 ∧ 1≤D j ∧ D j≤r ∧ I j⊆Icc 1 Y) →
-    (∀ j∈J, Q≤H j ∧ (H j:ℝ)≤2*X^1026) →
+    (∀ j∈J, Q≤H j ∧ (H j:ℝ)≤2*X^1064) →
     (∀ j∈J, ∀ n∈I j, ‖c j n‖≤1 ∧ IsUnit (u j n) ∧ IsUnit (v j n)) →
     (∑ j∈J,|signedPacketNorm Q ⌊2*W j⌋₊ Z (D j) (W j) (I j) (c j) (u j) (v j) -
       signedPacketNorm (H j) ⌊2*W j⌋₊ Z (D j) (W j) (I j) (c j) (u j) (v j)|) ≤ C/r^46 := by
@@ -80,7 +80,7 @@ theorem mixed_wide_prime_cutoff :
         _ ≤ r := yc
       let B := ⌊2*W j⌋₊
       have hb : H j≤B := Nat.le_floor (cap.trans (mul_le_mul_of_nonneg_left
-        ((pow_le_pow_right₀ x1 (by decide : 1026≤1999)).trans wl) (by norm_num)))
+        ((pow_le_pow_right₀ x1 (by decide : 1064≤1999)).trans wl) (by norm_num)))
       have same := (one_period (W j) X x2 nn wp wh Q ql).trans
         (one_period (W j) X x2 nn wp wh (H j) (ql.trans (by exact_mod_cast qh))).symm
       let F (A : ℕ) (g : ℝ → ℂ) := ∑ n∈I j,c j n*(signedMarkedBand A B Z (D j) (W j) (u j n) g -
@@ -110,5 +110,73 @@ theorem mixed_wide_prime_cutoff :
     _ = _ := by field_simp
 
 #print axioms mixed_wide_prime_cutoff
+
+/-- Once the longer prime band has been removed, all remaining cofactors
+lie in a short initial interval. -/
+theorem residual_cofactor_bound (X W : ℝ) (p t : ℕ) (xp : 0<X)
+    (wh : W≤X^2001) (hp : ⌊2*X^1064⌋₊<p) (cap : (p:ℝ)*t≤2*W) :
+    (t:ℝ)<X^937 := by
+  have pl : 2*X^1064<(p:ℝ) := Nat.lt_of_floor_lt hp
+  by_contra! large
+  have lt := mul_lt_mul_of_pos_right pl (pow_pos xp 937)
+  have up := (mul_le_mul_of_nonneg_left large (Nat.cast_nonneg (α:=ℝ) p)).trans cap
+  rw [mul_assoc,←pow_add] at lt
+  exact lt.not_ge (up.trans (mul_le_mul_of_nonneg_left wh (by norm_num)))
+
+#print axioms residual_cofactor_bound
+
+/-- Exact collision criterion for two dilations of the prime marks.
+The dilations need not be units, and the two heights may differ. -/
+theorem residual_mark_collision {N : ℕ} [NeZero N] (W V : ℝ) (p q t s a b d e : ℕ)
+    (z σ : ZMod N) :
+    let X := (N:ℝ)^((1:ℝ)/1000)
+    let H := ⌊2*X^1064⌋₊
+    W≤X^2001 → V≤X^2001 → H<p → H<q → (p:ℝ)*t≤2*W → (q:ℝ)*s≤2*V →
+    0<t → 0<s → 0<a → 0<b → 0<d → 0<e → (d:ℝ)*a+e*b≤X^63 →
+    IsUnit z → IsUnit (a:ZMod N) → IsUnit (b:ZMod N) → (σ=1 ∨ σ= -1) →
+    (p:ZMod N)*t=a*z → (q:ZMod N)*s=σ*(b*z) →
+    ((d:ZMod N)*p=e*q ↔ σ=1 ∧ d*a*s=e*b*t) := by
+  intro X H wh vh hp hq pt qs tp sp ap bp dp ep short uz ua ub sign rx ry
+  have np : 0<(N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
+  have xp : 0<X := by dsimp [X]; positivity
+  have exactN : X^1000=(N:ℝ) := by dsimp [X]; rw [←Real.rpow_mul_natCast np.le]; norm_num
+  have tx := residual_cofactor_bound X W p t xp wh hp pt
+  have sx := residual_cofactor_bound X V q s xp vh hq qs
+  have small : d*a*s+e*b*t<N := by
+    have bd : (d:ℝ)*a*s+e*b*t<N := calc
+      _ < (d:ℝ)*a*X^937+e*b*X^937 :=
+        add_lt_add (mul_lt_mul_of_pos_left sx (by positivity)) (mul_lt_mul_of_pos_left tx (by positivity))
+      _ ≤ X^63*X^937 := by rw [←add_mul]; gcongr
+      _ = _ := by rw [←pow_add]; exact exactN
+    exact_mod_cast bd
+  have us : IsUnit σ := by rcases sign with h|h <;> simp [h]
+  have ut := isUnit_of_mul_isUnit_right (show IsUnit ((p:ZMod N)*t) by rw [rx]; exact ua.mul uz)
+  have uv := isUnit_of_mul_isUnit_right (show IsUnit ((q:ZMod N)*s) by rw [ry]; exact us.mul (ub.mul uz))
+  have left : (t:ZMod N)*s*(d*p)=z*((d*a*s:ℕ):ZMod N) := by
+    push_cast
+    calc
+      _ = (d:ZMod N)*s*(p*t) := by ring
+      _ = _ := by rw [rx]; ring
+  have right : (t:ZMod N)*s*(e*q)=z*(σ*((e*b*t:ℕ):ZMod N)) := by
+    push_cast
+    calc
+      _ = (e:ZMod N)*t*(q*s) := by ring
+      _ = _ := by rw [ry]; ring
+  constructor
+  · intro eq
+    have same := uz.mul_left_cancel (left.symm.trans ((congrArg (fun w : ZMod N => (t:ZMod N)*s*w) eq).trans right))
+    rcases sign with plus|minus
+    · rw [plus,one_mul] at same
+      have l : d*a*s<N := by omega
+      have r : e*b*t<N := by omega
+      exact ⟨plus,by simpa only [ZMod.val_natCast_of_lt l,ZMod.val_natCast_of_lt r] using congrArg ZMod.val same⟩
+    · have zero : ((d*a*s+e*b*t:ℕ):ZMod N)=0 := by
+        rw [Nat.cast_add,same,minus,neg_one_mul,neg_add_cancel]
+      exact False.elim (small.not_ge (Nat.le_of_dvd (by positivity) ((ZMod.natCast_eq_zero_iff _ _).mp zero)))
+  · rintro ⟨plus,same⟩
+    apply (ut.mul uv).mul_left_cancel
+    rw [left,right,plus,one_mul,same]
+
+#print axioms residual_mark_collision
 
 end HypothesisS

@@ -150,13 +150,13 @@ private lemma dyadic_raw (cfg : InverseScale) (X : ℝ) (q : ℕ) [NeZero q] (x2
   exact (norm_sum_le _ _).trans ((sum_le_sum (fun t (_ : t∈cells) => one t)).trans_eq
     (by simp [cells,sq,mul_assoc]))
 
-private lemma count_log_cells (X : ℝ) (U : ℕ) (x2 : 2≤X) (uX : (U:ℝ)≤2*X^1026) :
-    ((Nat.log 2 U+1:ℕ):ℝ)≤2055*X := by
+private lemma count_log_cells (X : ℝ) (U : ℕ) (x2 : 2≤X) (uX : (U:ℝ)≤2*X^1064) :
+    ((Nat.log 2 U+1:ℕ):ℝ)≤2131*X := by
   by_cases zero : U=0
   · subst U; norm_num; linarith
   have xp : 0<X := by linarith
-  have ul : (2:ℝ)^(Nat.log 2 U)≤X^1027 :=
-    (show (2:ℝ)^(Nat.log 2 U)≤U by exact_mod_cast Nat.pow_log_le_self 2 zero).trans (uX.trans (by rw [show X^1027=X*X^1026 by ring]; exact mul_le_mul_of_nonneg_right x2 (pow_nonneg (by linarith : 0≤X) 1026)))
+  have ul : (2:ℝ)^(Nat.log 2 U)≤X^1065 :=
+    (show (2:ℝ)^(Nat.log 2 U)≤U by exact_mod_cast Nat.pow_log_le_self 2 zero).trans (uX.trans (by rw [show X^1065=X*X^1064 by ring]; exact mul_le_mul_of_nonneg_right x2 (pow_nonneg (by linarith : 0≤X) 1064)))
   have logb := Real.log_le_log (by positivity) ul
   rw [Real.log_pow,Real.log_pow] at logb
   have lb : (1:ℝ)/2≤Real.log 2 := by
@@ -176,7 +176,7 @@ theorem scaled_product_boxes_dyadic (cfg : InverseScale) :
     ‖∑ y ∈ B,β y*∑ x ∈ A, if L<x*y ∧ x*y≤U then
       α x*ZMod.stdAddChar ((x:ZMod q)⁻¹*(a*(y:ZMod q)⁻¹)) else 0‖ ≤ C*X^(cfg.e+3) := by
   obtain ⟨C,cp,boxes⟩ := scaled_clipped_reciprocal_box cfg
-  refine ⟨2055^2*(1003*C),by positivity,?_⟩
+  refine ⟨2131^2*(1003*C),by positivity,?_⟩
   intro X q inst x2 qlo qhi L U lu uX a ua A B α β ha hb
   have xp : 0<X := by linarith
   have qp := Nat.pos_of_ne_zero (NeZero.ne q)

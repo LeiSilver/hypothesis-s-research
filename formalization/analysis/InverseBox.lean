@@ -349,13 +349,13 @@ structure InverseScale where
   m : ℕ
   u : ℕ
   e : ℕ
-  short : m ≤ 120
-  height : u ≤ 1026
+  short : m ≤ 234
+  height : u ≤ 1064
   factors : u + 1 < 920 + m
   fourth : 1001 + 3*u ≤ m + 4*e
 
 @[expose] def criticalScale : InverseScale := ⟨99,1001,977,by decide,by decide,by decide,by decide⟩
-@[expose] def longScale : InverseScale := ⟨120,1026,990,by decide,by decide,by decide,by decide⟩
+@[expose] def longScale : InverseScale := ⟨234,1064,990,by decide,by decide,by decide,by decide⟩
 
 set_option maxRecDepth 12000 in
 /-- A power saving for rectangular Type II sums, uniform in the individual modulus
@@ -379,34 +379,34 @@ theorem scaled_reciprocal_box (P : InverseScale) :
   have qp : 0<(q:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q)
   have mp : 0≤(M:ℝ) := Nat.cast_nonneg _
   have vp : 0≤(V:ℝ) := Nat.cast_nonneg _
-  have mh : (M:ℝ)≤2*X^513 := by
+  have mh : (M:ℝ)≤2*X^532 := by
     apply le_of_pow_le_pow_left₀ (n:=2) (by decide) (by positivity)
     calc
       _ ≤ (M:ℝ)*V := by rw [sq]; exact mul_le_mul_of_nonneg_left (by exact_mod_cast mv) mp
       _ ≤ _ := prod
-      _ ≤ 4*X^1026 := mul_le_mul_of_nonneg_left (step P.u 1026 P.height) (by norm_num)
+      _ ≤ 4*X^1064 := mul_le_mul_of_nonneg_left (step P.u 1064 P.height) (by norm_num)
       _ = _ := by ring
-  let T := ⌈X^700⌉₊
+  let T := ⌈X^766⌉₊
   let K := q/T+1
-  have tt : X^700≤(T:ℝ) := Nat.le_ceil _
-  have th : (T:ℝ)≤2*X^700 := by
-    have h := Nat.ceil_lt_add_one (show 0≤X^700 by positivity)
-    linarith [one_le_pow₀ x1 (n:=700)]
+  have tt : X^766≤(T:ℝ) := Nat.le_ceil _
+  have th : (T:ℝ)≤2*X^766 := by
+    have h := Nat.ceil_lt_add_one (show 0≤X^766 by positivity)
+    linarith [one_le_pow₀ x1 (n:=766)]
   have tp : 0<T := by exact_mod_cast (lt_of_lt_of_le (pow_pos xp _) tt)
   have tq : T<q := by
-    have h := mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le 700)
-    have strict := pow_lt_pow_right₀ (by linarith : 1<X) (show 701<920 by decide)
-    have iden : X*X^700=X^701 := by ring
+    have h := mul_le_mul_of_nonneg_right x2 (pow_nonneg xp.le 766)
+    have strict := pow_lt_pow_right₀ (by linarith : 1<X) (show 767<920 by decide)
+    have iden : X*X^766=X^767 := by ring
     exact_mod_cast (th.trans_lt (((h.trans_eq iden).trans_lt strict).trans_le qlo))
-  have kh : (K:ℝ)≤2*X^300 := by
+  have kh : (K:ℝ)≤2*X^234 := by
     have h : (q/T:ℕ) * (T:ℝ) ≤ (q:ℝ) := by exact_mod_cast Nat.div_mul_le_self q T
-    have h' : ((q/T:ℕ):ℝ)≤X^300 := by
-      apply le_of_mul_le_mul_right _ (show 0<X^700 from pow_pos xp _)
+    have h' : ((q/T:ℕ):ℝ)≤X^234 := by
+      apply le_of_mul_le_mul_right _ (show 0<X^766 from pow_pos xp _)
       calc
         _ ≤ ((q/T:ℕ):ℝ)*T := mul_le_mul_of_nonneg_left tt (Nat.cast_nonneg _)
         _ ≤ _ := h.trans qhi
         _ = _ := by ring
-    dsimp only [K]; push_cast; linarith [one_le_pow₀ x1 (n:=300)]
+    dsimp only [K]; push_cast; linarith [one_le_pow₀ x1 (n:=234)]
   have room : q≤T*K := by
     dsimp only [K]; have h := Nat.mod_add_div q T; have r := Nat.mod_lt q tp
     rw [Nat.mul_add,Nat.mul_one]; omega
@@ -416,15 +416,14 @@ theorem scaled_reciprocal_box (P : InverseScale) :
     have raw : (n.divisors.card:ℝ)^5000≤(c:ℝ)*n := by exact_mod_cast divisors n hn
     have cl : (c:ℝ)≤L^5000 := (show (c:ℝ)≤L by dsimp [L]; linarith).trans (le_self_pow₀ l1 (by decide))
     exact raw.trans (mul_le_mul cl bd (Nat.cast_nonneg _) (by positivity))
-  have km : (K:ℝ)*M≤4*X^813 := (mul_le_mul kh mh mp (by positivity)).trans_eq (by ring)
+  have km : (K:ℝ)*M≤4*X^766 := (mul_le_mul kh mh mp (by positivity)).trans_eq (by ring)
   have envcap : ((K:ℝ)*M+T)^2≤X^5000 := by
-    have s := step 700 813 (by decide)
-    have six : (K:ℝ)*M+T≤6*X^813 := by linarith
+    have six : (K:ℝ)*M+T≤6*X^766 := by linarith
     have sixX : (6:ℝ)≤X^3 := by
       have h := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤2) x2 3
       norm_num at h; linarith
-    have bd : (K:ℝ)*M+T≤X^816 := six.trans ((mul_le_mul_of_nonneg_right sixX (pow_nonneg xp.le 813)).trans_eq (by ring))
-    exact (pow_le_pow_left₀ (by positivity) bd 2).trans ((show (X^816)^2=X^1632 by ring).le.trans (step 1632 5000 (by decide)))
+    have bd : (K:ℝ)*M+T≤X^769 := six.trans ((mul_le_mul_of_nonneg_right sixX (pow_nonneg xp.le 766)).trans_eq (by ring))
+    exact (pow_le_pow_left₀ (by positivity) bd 2).trans ((show (X^769)^2=X^1538 by ring).le.trans (step 1538 5000 (by decide)))
   let D := ⌊L*X⌋₊
   have dh : (D:ℝ)≤L*X := Nat.floor_le (by positivity)
   have tauq := div q (Nat.pos_of_ne_zero (NeZero.ne q)) (qhi.trans (step 1000 5000 (by decide)))
@@ -438,11 +437,11 @@ theorem scaled_reciprocal_box (P : InverseScale) :
       q*(M^2*((2*(H:ℝ)+1)*(2*D))) := by exact_mod_cast energy
   let d := 1000-P.m
   have eq : P.m+d=1000 := by dsimp [d]; have := P.short; omega
-  have big : 813≤d := by dsimp [d]; have := P.short; omega
+  have big : 766≤d := by dsimp [d]; have := P.short; omega
   have qM : (q:ℝ)≤M*X^d := qhi.trans ((show X^1000=X^P.m*X^d by rw [←pow_add,eq]).le.trans
     (mul_le_mul_of_nonneg_right mlo (pow_nonneg xp.le d)))
-  have b1 : (T:ℝ)≤2*X^d := th.trans (mul_le_mul_of_nonneg_left (step 700 d (by omega)) (by norm_num))
-  have b2 : (K:ℝ)*M≤4*X^d := km.trans (mul_le_mul_of_nonneg_left (step 813 d big) (by norm_num))
+  have b1 : (T:ℝ)≤2*X^d := th.trans (mul_le_mul_of_nonneg_left (step 766 d big) (by norm_num))
+  have b2 : (K:ℝ)*M≤4*X^d := km.trans (mul_le_mul_of_nonneg_left (step 766 d big) (by norm_num))
   have modes : (q:ℝ)*(2*H+1)≤17*M*X^d := by
     have k := mul_le_mul_of_nonneg_right b2 mp
     have t := mul_le_mul_of_nonneg_right b1 mp
