@@ -2,7 +2,7 @@
 
 The standalone files import Lean core. The tables below identify the result each one checks in the [manuscript](../output/pdf/hypothesis_s_paper.pdf). The full proofs of Theorems 12.48–12.50 are in the manuscript. The Hardy-space operator and the two limits in Theorem 12.2 remain outside the formalization.
 
-## Critical prime rows and cofactor correlations (Propositions 12.65–12.80)
+## Critical prime rows and cofactor correlations (Propositions 12.65–12.81)
 
 | Step | Lean statement and scope |
 | --- | --- |
@@ -27,6 +27,7 @@ The standalone files import Lean core. The tables below identify the result each
 | Height cutoff and sparse pairs | `critical_filtered_cutoff_comparison` bounds the change of the signed linear sum. `height_cutoff_mark_cap` bounds the surviving right primes. `sparse_cofactor_record_mass` sums absolute weights before any cancellation. `mixed_sparse_cofactor_packets` compares the remaining pair norms with the original ones at all critical heights. [SparseCofactorPairs.lean](analysis/SparseCofactorPairs.lean) |
 | Additive twists at a fixed modulus | `mixed_mark_twist_mean` places each energy supremum inside the twist average. `twist_exception_fraction` gives the exceptional proportion. `mixed_zero_mark_twist` compares the untwisted norm with the original critical norm. [AdditiveTwistPacket.lean](analysis/AdditiveTwistPacket.lean) |
 | Untwisted long products | `critical_long_product_variation` bounds the sum of absolute row errors. `mixed_long_product_norm` compares the original critical norms across all heights with the long-product norms of Proposition 12.80. [CriticalLongProduct.lean](analysis/CriticalLongProduct.lean) |
+| Large prime powers in the full product | `critical_large_power_products` counts discarded integers in each unit class. `long_product_prime_factor` proves primality and coprimality of the surviving factor. `mixed_power_screen_norm` compares the original norms with the screened norms of Proposition 12.81, taking each energy supremum before summing. [LongProductPowers.lean](analysis/LongProductPowers.lean) |
 
 [CofactorRows.lean](analysis/CofactorRows.lean) uses mathlib to prove both estimates of Proposition 12.51. `packet_mark_discrepancy` gives the weighted bound for arbitrary pairs of residues and `fourth_power_mark_band` proves the normalized bound at $W=N^4$ with the stated ranges of $R$ and $Z$. The same file verifies enumeration of each residue class and vanishing of every omitted sample.
 

@@ -3806,8 +3806,79 @@ also bound the difference of the two suprema. Summing over $O(r)$
 heights gives the claim.
 \end{proof}
 
-The critical contribution now requires cancellation in the displayed
-long-product sums at zero twist. The mean over twists in
+\begin{proposition}[A prime factor of multiplicity one at every critical height]
+\label[proposition]{prop:long-product-powers}
+Use the data of \cref{prop:critical-long-products}. For each unit class
+$z\bmod N$, let $E_z$ be the set of positive integers $m\le B$ with
+$m\equiv z\bmod N$ for which some prime $p$ and integer $k\ge2$ satisfy
+\[
+                 p^k\mid m,\qquad p^k>r^{118}.
+\]
+Uniformly over the critical heights and unit classes,
+$|E_z|/\sqrt W\ll r^{-7}$.
+
+In the long-product row for $z$, discard every term with $tvb\in E_z$.
+Write $\mathcal V_W^\ast(c)$ for the resulting norm, with the same energy
+unit ball. Each remaining term of nonzero weight satisfies
+\[
+             b>r^{118},\qquad b\ \text{prime},\qquad (b,tv)=1.
+\]
+For every sufficiently large even $N$ and every admissible family of
+heights and original cutoffs $1\le D_j\le r$,
+\[
+ \sum_j\big|\mathcal J_{W_j}(c_j)-\mathcal V_{W_j}^\ast(c_j)\big|
+ \ll r^{-3}.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose one witness $(p,k)$ per discarded integer, and let $S$ be the
+set of distinct witnesses. As $p^k$ is a unit modulo $N$, the quotient
+$m/p^k$ lies in a single residue class. Consequently
+\[
+ |E_z|\le |S|+\frac BN\sum_{(p,k)\in S}p^{-k}.
+\]
+To bound the endpoint term, take one representative $m$ per witness.
+The two ranges in the proof of \cref{prop:shared-mark-complement}
+give $|S|/\sqrt W\ll X^{-107}$. Indeed those counts use only one
+quotient per power, the product bound and the unit congruence.
+The lower cutoff on the power there served to guarantee uniqueness
+of the quotient, which the choice of representatives supplies here.
+
+Since $p^k>r^{118}$ and $p^k\ge p^2$,
+\[
+ p^{-k}=(p^k)^{-29/59}(p^k)^{-30/59}
+          \le r^{-58}p^{-60/59}.
+\]
+There are $O(\log B)=O(r)$ possible exponents and the sum over bases
+converges. Now $B/(N\sqrt W)\le2\sqrt W/N\le2r^{50}$, giving the
+claimed $O(r^{-7})$ bound.
+
+The two cuts on $t$ and $tb$ imply
+\[
+ t\le W/X^{1002}\le\sqrt W/r^{150},
+ \qquad tb>\sqrt W/r^{32}.
+\]
+Here $\sqrt W\le X^{1000.5}$ and $r^{150}=X^{1.5}$.
+Thus $b>r^{118}$. If $\Lambda(b)\ne0$ then $b$ is a prime power.
+A composite $b$ would itself be a forbidden divisor of $tvb$.
+A prime $b$ dividing $tv$ would give the forbidden divisor $b^2$.
+
+Finally, at a fixed product $m$ there are at most $\tau(m)$ choices
+each for $t$ and $b$. Both $|U_{T(W)}(t)|$ and $|\alpha_U(v)|$ are
+at most $\tau(m)$. Since $|g|\le2$, the total absolute weight per
+product and class before label coefficients is at most
+$2\tau(m)^4\log B$. Uniformly for $m\le B\le N^3$ the divisor bound
+gives $\tau(m)^4\ll r$. Multiplying the normalized count by these
+weights and $\sum_n|c_n|\le r$ costs $O(r^{-4})$ per height.
+The bound holds for each original test before taking either supremum.
+Summing over $O(r)$ heights and applying \cref{prop:critical-long-products}
+proves the comparison.
+\end{proof}
+
+The remaining signed sums at zero twist have a distinguished prime
+$b$ occurring exactly once. Smaller repeated prime factors in $tv$
+are still allowed. The mean over twists in
 \cref{prop:mark-twist-mean} allows zero to be exceptional at every
 modulus. The noncritical mixed heights and the ordinary-prime form
 $P_N(A)$ remain open.
